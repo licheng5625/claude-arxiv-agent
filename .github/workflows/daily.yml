@@ -1,0 +1,111 @@
+name: Daily Paper Comic
+
+on:
+  schedule:
+    - cron: '0 8 * * *'  # UTC 08:00 = 北京时间 16:00
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  search-and-generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Search arXiv papers
+        run: python3 search.py
+
+      - name: Generate paper-comic with Claude Code
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
+          if [ "$PAPER_COUNT" -eq "0" ]; then
+            echo "No new papers today."
+            echo "[]" > data/papers_comic.json
+          else
+            echo "Found $PAPER_COUNT candidates. Claude will curate and select."
+            claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read data/papers_raw.json — these are today's candidates.
+          Curate: select the most important/innovative papers (3-8), rank them.
+          For each selected paper, generate comic analysis + SVG diagram.
+          Write output to data/papers_comic.json, then run: python3 build_site.py
+          PROMPT
+            )" \
+              --permission-mode bypassPermissions \
+              --max-turns 30 \
+              --output-format text
+          fi
+
+      - name: Validate output
+        run: |
+          if [ ! -f data/papers_comic.json ]; then
+            echo "::error::papers_comic.json not generated"
+            exit 1
+          fi
+          python3 -c "
+          import json, sys
+          data = json.load(open('data/papers_comic.json'))
+          if not isinstance(data, list):
+              print('::error::papers_comic.json is not a JSON array')
+              sys.exit(1)
+          for p in data:
+              if 'comic' not in p:
+                  print(f'::error::Missing comic field in paper {p.get(\"arxiv_id\", \"unknown\")}')
+                  sys.exit(1)
+          print(f'Validation OK: {len(data)} papers with comic data')
+          "
+
+      - name: Build site
+        run: python3 build_site.py
+
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/papers_history.json site/papers/index.json
+          git diff --cached --quiet || git commit -m "chore: update papers for $(date -u +%Y-%m-%d)"
+          git push
+
+  deploy-pages:
+    needs: search-and-generate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pull latest
+        run: git pull origin main
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
