@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   search-and-generate:
-    runs-on: ubuntu-latest
+    runs-on: ["self-hosted", "Linux"]
     steps:
       - uses: actions/checkout@v4
 
@@ -91,7 +91,7 @@ jobs:
 
   deploy-pages:
     needs: search-and-generate
-    runs-on: ubuntu-latest
+    runs-on: ["self-hosted", "Linux"]
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
