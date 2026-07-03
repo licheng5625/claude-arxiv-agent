@@ -19,6 +19,12 @@ if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${ANTHROPIC_AUTH_TOKEN:-}" ]; then
   exit 1
 fi
 
+# 确保环境变量对 claude 子进程可见
+export ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}"
+export ANTHROPIC_AUTH_TOKEN="${ANTHROPIC_AUTH_TOKEN:-}"
+export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-}"
+export ANTHROPIC_MODEL="${ANTHROPIC_MODEL:-}"
+
 echo "=== [1/4] Search arXiv ==="
 python3 search.py
 
