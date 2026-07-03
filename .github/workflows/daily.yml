@@ -9,6 +9,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  actions: write
 
 jobs:
   search-and-generate:
@@ -42,54 +43,44 @@ jobs:
             echo "[]" > data/papers_comic.json
             exit 0
           fi
-
-          PROMPT_BASE='Read CLAUDE.md for full instructions.
-          Read data/papers_raw.json — these are today'\''s candidates.
+          echo "Found $PAPER_COUNT candidates. Claude will curate and select."
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read data/papers_raw.json — these are today's candidates.
           Curate: select the most important/innovative papers (3-8), rank them.
           For each selected paper, generate comic analysis + SVG diagram.
-          Write output to data/papers_comic.json, then run: python3 build_site.py'
-
-          PROMPT_RETRY='Read CLAUDE.md for full instructions.
-          Read data/papers_raw.json — these are today'\''s candidates.
-          IMPORTANT: Last attempt failed validation. Every paper MUST have ALL these fields:
-          arxiv_id, title, authors, categories, pdf_url, abs_url, date, rank, reason, comic, svg
-          - reason: 一句话说明为什么选中这篇
-          - rank: 整数，从1开始
-          Curate and generate. Write to data/papers_comic.json, then run: python3 build_site.py'
-
-          validate() {
-            python3 -c "
-          import json, sys
-          data = json.load(open('data/papers_comic.json'))
-          if not isinstance(data, list) or len(data) == 0:
-              sys.exit(1)
-          required = ['comic', 'rank', 'reason', 'arxiv_id', 'title', 'svg']
-          for p in data:
-              for f in required:
-                  if f not in p or not p[f]:
-                      print(f'Missing {f} in {p.get(\"arxiv_id\", \"?\")}')
-                      sys.exit(1)
-          print(f'OK: {len(data)} papers, all fields present')
-          "
-          }
-
-          echo "Found $PAPER_COUNT candidates. Attempt 1..."
-          claude -p "$PROMPT_BASE" \
+          Write output to data/papers_comic.json, then run: python3 build_site.py
+          PROMPT
+          )" \
             --permission-mode bypassPermissions \
             --max-turns 30 \
             --output-format text
 
-          if validate; then
-            echo "Validation passed on first attempt."
-          else
-            echo "Validation failed. Attempt 2 with stricter prompt..."
-            claude -p "$PROMPT_RETRY" \
-              --permission-mode bypassPermissions \
-              --max-turns 30 \
-              --output-format text
-            validate || { echo "::error::Validation failed after retry"; exit 1; }
-            echo "Validation passed on retry."
-          fi
+      - name: Validate output
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 -c "
+          import json, sys, pathlib
+          if not pathlib.Path('data/papers_comic.json').exists():
+              print('::error::papers_comic.json not generated')
+              sys.exit(1)
+          data = json.load(open('data/papers_comic.json'))
+          if not isinstance(data, list) or len(data) == 0:
+              print('::error::papers_comic.json is empty or not a list')
+              sys.exit(1)
+          required = ['comic', 'rank', 'reason', 'arxiv_id', 'title', 'svg']
+          for p in data:
+              missing = [f for f in required if f not in p or not p[f]]
+              if missing:
+                  print(f'::error::Paper {p.get(\"arxiv_id\", \"?\")} missing: {missing}')
+                  sys.exit(1)
+          print(f'Validation OK: {len(data)} papers, all fields present')
+          " || {
+            echo "Validation failed. Re-triggering workflow..."
+            gh workflow run daily.yml
+            exit 1
+          }
 
       - name: Build site
         run: python3 build_site.py
