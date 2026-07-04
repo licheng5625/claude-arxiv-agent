@@ -59,6 +59,7 @@ jobs:
       - name: Validate output
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_HOST: github.tools.sap
         run: |
           python3 -c "
           import json, sys, pathlib
