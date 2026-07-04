@@ -59,7 +59,6 @@ jobs:
       - name: Validate output
         env:
           GH_TOKEN: ${{ github.token }}
-          GH_HOST: github.tools.sap
         run: |
           python3 -c "
           import json, sys, pathlib
@@ -79,7 +78,11 @@ jobs:
           print(f'Validation OK: {len(data)} papers, all fields present')
           " || {
             echo "Validation failed. Re-triggering workflow..."
-            gh workflow run daily.yml
+            curl -X POST \
+              -H "Authorization: token $GH_TOKEN" \
+              -H "Accept: application/vnd.github.v3+json" \
+              "https://github.tools.sap/api/v3/repos/${{ github.repository }}/actions/workflows/daily.yml/dispatches" \
+              -d '{"ref":"main"}'
             exit 1
           }
 
