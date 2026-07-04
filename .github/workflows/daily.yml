@@ -41,6 +41,7 @@ jobs:
           if [ "$PAPER_COUNT" -eq "0" ]; then
             echo "No new papers today."
             echo "[]" > data/papers_comic.json
+            echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
             exit 0
           fi
           echo "Found $PAPER_COUNT candidates. Claude will curate and select."
@@ -57,6 +58,7 @@ jobs:
             --output-format text
 
       - name: Validate output
+        if: env.SKIP_DEPLOY != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -87,9 +89,11 @@ jobs:
           }
 
       - name: Build site
+        if: env.SKIP_DEPLOY != 'true'
         run: python3 build_site.py
 
       - name: Commit updated data
+        if: env.SKIP_DEPLOY != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
