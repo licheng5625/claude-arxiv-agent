@@ -35,7 +35,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ANTHROPIC_MODEL: claude-opus-4-6
+          ANTHROPIC_MODEL: claude-opus-4-8
         run: |
           PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
           if [ "$PAPER_COUNT" -eq "0" ]; then
