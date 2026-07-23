@@ -17,19 +17,106 @@
     }
 
     const dates = [...new Set(papers.map(p => p.date))].sort().reverse();
+    const RECENT_COUNT = 7;
+    let currentDate = dates[0];
 
-    dates.forEach((d, i) => {
-        const btn = document.createElement('button');
-        btn.textContent = d;
-        btn.dataset.date = d;
-        if (i === 0) btn.classList.add('active');
-        btn.onclick = () => filterByDate(d);
-        dateNav.appendChild(btn);
-    });
+    function fmtLabel(d) {
+        // 2026-07-22 -> 7月22日
+        const [y, m, day] = d.split('-');
+        return `${parseInt(m, 10)}月${parseInt(day, 10)}日`;
+    }
+
+    function buildNav() {
+        dateNav.innerHTML = '';
+        const idx = dates.indexOf(currentDate);
+        const half = Math.floor(RECENT_COUNT / 2);
+
+        // Sliding window centered on the current date
+        let start = Math.max(0, Math.min(idx - half, dates.length - RECENT_COUNT));
+        start = Math.max(0, start);
+        const window = dates.slice(start, start + RECENT_COUNT);
+        const inWindow = new Set(window);
+        const older = dates.filter(d => !inWindow.has(d));
+
+        // Prev arrow — moves left toward newer dates (list is newest-first)
+        const prev = document.createElement('button');
+        prev.className = 'nav-arrow';
+        prev.textContent = '‹';
+        prev.title = '更新';
+        prev.disabled = idx <= 0;
+        prev.onclick = () => filterByDate(dates[idx - 1]);
+        dateNav.appendChild(prev);
+
+        window.forEach(d => {
+            const btn = document.createElement('button');
+            btn.className = 'date-pill';
+            btn.textContent = fmtLabel(d);
+            btn.dataset.date = d;
+            if (d === currentDate) btn.classList.add('active');
+            btn.onclick = () => filterByDate(d);
+            dateNav.appendChild(btn);
+        });
+
+        // Next arrow — moves right toward older dates
+        const next = document.createElement('button');
+        next.className = 'nav-arrow';
+        next.textContent = '›';
+        next.title = '更早';
+        next.disabled = idx >= dates.length - 1;
+        next.onclick = () => filterByDate(dates[idx + 1]);
+        dateNav.appendChild(next);
+
+        // Dates outside the window collapsed into a styled dropdown button
+        if (older.length) {
+            const wrap = document.createElement('div');
+            wrap.className = 'date-more-wrap';
+
+            const trigger = document.createElement('button');
+            trigger.className = 'date-more';
+            trigger.textContent = `更多 (${older.length})`;
+            const caret = document.createElement('span');
+            caret.className = 'caret';
+            caret.textContent = '▾';
+            trigger.appendChild(caret);
+
+            const menu = document.createElement('div');
+            menu.className = 'date-more-menu';
+
+            const groups = {};
+            older.forEach(d => {
+                const key = d.slice(0, 7); // YYYY-MM
+                (groups[key] = groups[key] || []).push(d);
+            });
+            Object.keys(groups).sort().reverse().forEach(key => {
+                const [y, m] = key.split('-');
+                const label = document.createElement('div');
+                label.className = 'date-more-group';
+                label.textContent = `${y}年${parseInt(m, 10)}月`;
+                menu.appendChild(label);
+                groups[key].forEach(d => {
+                    const item = document.createElement('button');
+                    item.className = 'date-more-item';
+                    item.textContent = fmtLabel(d);
+                    item.onclick = (e) => { e.stopPropagation(); filterByDate(d); };
+                    menu.appendChild(item);
+                });
+            });
+
+            trigger.onclick = (e) => {
+                e.stopPropagation();
+                wrap.classList.toggle('open');
+            };
+            document.addEventListener('click', () => wrap.classList.remove('open'));
+
+            wrap.appendChild(trigger);
+            wrap.appendChild(menu);
+            dateNav.appendChild(wrap);
+        }
+    }
 
     function filterByDate(date) {
-        document.querySelectorAll('.date-nav button').forEach(b => b.classList.remove('active'));
-        document.querySelector(`[data-date="${date}"]`).classList.add('active');
+        currentDate = date;
+        buildNav();
         renderPapers(papers.filter(p => p.date === date));
     }
 
