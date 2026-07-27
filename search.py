@@ -2,9 +2,11 @@
 """
 arXiv 论文搜索（RSS feed 版）
 从 cs.AI/LG/MA/CL RSS 获取当日新论文，按关键词过滤。
+支持 ARXIV_DATE 环境变量指定日期（用于重跑历史日期）。
 """
 
 import json
+import os
 import re
 import socket
 import time
@@ -160,6 +162,27 @@ def main():
     keywords = load_keywords()
     print(f"[INFO] Keywords: {keywords}")
 
+    # Allow manual date override via env var (e.g. for re-running a past date)
+    target_date = os.environ.get("ARXIV_DATE", "").strip()
+    if target_date:
+        print(f"[INFO] ARXIV_DATE override: {target_date}")
+    else:
+        target_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        print(f"[INFO] Using today's date: {target_date}")
+
+    history = load_history()
+
+    # If target date already has papers in history, re-export them (re-run mode)
+    historical = [p for p in history.get("papers", []) if p.get("published") == target_date or p.get("updated") == target_date]
+    if historical and os.environ.get("ARXIV_DATE", "").strip():
+        print(f"[INFO] Re-run mode: found {len(historical)} papers for {target_date} in history, re-exporting.")
+        new_papers = historical
+        OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+        OUTPUT_FILE.write_text(json.dumps(new_papers, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"[INFO] Output written to {OUTPUT_FILE}")
+        return new_papers
+
+    # Normal mode: fetch from RSS feeds
     all_papers: list[dict] = []
     seen_ids: set[str] = set()
 
@@ -169,7 +192,6 @@ def main():
             data = fetch_feed(feed_url)
             print(f"[INFO] Response size: {len(data)} bytes")
             papers = parse_feed(data, keywords)
-            # Dedup across feeds
             new = [p for p in papers if p["arxiv_id"] not in seen_ids]
             seen_ids.update(p["arxiv_id"] for p in new)
             all_papers.extend(new)
@@ -180,17 +202,15 @@ def main():
 
     print(f"[INFO] Total matched: {len(all_papers)} papers")
 
-    history = load_history()
     new_papers = deduplicate(all_papers, history)
     print(f"[INFO] {len(new_papers)} new papers after dedup")
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(json.dumps(new_papers, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     history["papers"].extend(new_papers)
-    if today not in history.get("dates", []):
-        history.setdefault("dates", []).append(today)
+    if target_date not in history.get("dates", []):
+        history.setdefault("dates", []).append(target_date)
     save_history(history)
 
     print(f"[INFO] Output written to {OUTPUT_FILE}")

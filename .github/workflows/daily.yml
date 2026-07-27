@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: '0 6 * * *'  # UTC 08:00 = 北京时间 16:00
   workflow_dispatch:
+    inputs:
+      date:
+        description: 'Date to process (YYYY-MM-DD). Defaults to today (UTC).'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -29,6 +34,8 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
 
       - name: Search arXiv papers
+        env:
+          ARXIV_DATE: ${{ github.event.inputs.date }}
         run: python3 search.py
 
       - name: Generate paper-comic with Claude Code
