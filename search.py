@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """
-arXiv 论文搜索脚本
-按关键词搜索最近 24 小时内更新的论文，输出结构化 JSON 供后续处理。
+arXiv 论文搜索（RSS feed 版）
+从 cs.AI/LG/MA/CL RSS 获取当日新论文，按关键词过滤。
 """
 
 import json
+import re
+import socket
 import time
 import urllib.request
 import urllib.error
@@ -18,8 +20,16 @@ KEYWORDS_FILE = BASE_DIR / "search_keywords.txt"
 OUTPUT_FILE = BASE_DIR / "data" / "papers_raw.json"
 HISTORY_FILE = BASE_DIR / "data" / "papers_history.json"
 
-ARXIV_API = "https://export.arxiv.org/api/query"
-MAX_RESULTS = 80
+# RSS feeds to fetch (covers AI, ML, multi-agent)
+RSS_FEEDS = [
+    "https://rss.arxiv.org/rss/cs.AI",
+    "https://rss.arxiv.org/rss/cs.LG",
+    "https://rss.arxiv.org/rss/cs.MA",
+    "https://rss.arxiv.org/rss/cs.CL",
+]
+
+DC = "http://purl.org/dc/elements/1.1/"
+ARXIV_NS = "http://arxiv.org/schemas/atom"
 
 
 def load_keywords() -> list[str]:
@@ -28,67 +38,103 @@ def load_keywords() -> list[str]:
     return [line.strip() for line in KEYWORDS_FILE.read_text().splitlines() if line.strip()]
 
 
-def build_query(keywords: list[str]) -> str:
-    parts = [f'all:"{kw}"' for kw in keywords]
-    return " OR ".join(parts)
+def keyword_matches(text: str, keywords: list[str]) -> bool:
+    """Match keywords with word boundaries to avoid substring false positives."""
+    text_lower = text.lower()
+    for kw in keywords:
+        pattern = r"\b" + re.escape(kw.lower()) + r"\b"
+        if re.search(pattern, text_lower):
+            return True
+    return False
 
 
-def search_arxiv(query: str, max_results: int = MAX_RESULTS) -> list[dict]:
-    encoded = urllib.parse.quote(query)
-    url = f"{ARXIV_API}?search_query={encoded}&max_results={max_results}&sortBy=lastUpdatedDate&sortOrder=descending"
-
-    print(f"[INFO] Querying arXiv: {query[:80]}...")
+def fetch_feed(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": "claude-arxiv-agent/1.0"})
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
-                data = resp.read()
-            break
+                return resp.read()
         except urllib.error.HTTPError as e:
-            if e.code == 429 and attempt < 2:
+            if e.code == 429 and attempt < 3:
                 wait = 5 * (attempt + 1)
-                print(f"[WARN] Rate limited, retrying in {wait}s...")
+                print(f"[WARN] Rate limited {url}, retrying in {wait}s...")
                 time.sleep(wait)
             else:
                 raise
+        except (urllib.error.URLError, TimeoutError, socket.timeout, OSError) as e:
+            if attempt < 3:
+                wait = 5 * (attempt + 1)
+                print(f"[WARN] Network error ({type(e).__name__}: {e}), retrying in {wait}s...")
+                time.sleep(wait)
+            else:
+                raise
+    raise RuntimeError(f"Failed to fetch {url}")
 
-    ns = {"a": "http://www.w3.org/2005/Atom"}
+
+def parse_abstract(description: str) -> str:
+    """Extract abstract text from RSS description field."""
+    text = description or ""
+    # Remove 'arXiv:xxxxx Announce Type: xxx\nAbstract:' prefix
+    match = re.search(r"Abstract:\s*(.+)", text, re.DOTALL)
+    if match:
+        return match.group(1).strip().replace("\n", " ")
+    return text.strip().replace("\n", " ")
+
+
+def parse_feed(data: bytes, keywords: list[str]) -> list[dict]:
     root = ET.fromstring(data)
-
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
     papers = []
+    seen_ids: set[str] = set()
 
-    for entry in root.findall("a:entry", ns):
+    for item in root.findall(".//item"):
         try:
-            updated = entry.find("a:updated", ns).text.strip()
-            updated_dt = datetime.fromisoformat(updated.replace("Z", "+00:00"))
-            if updated_dt < cutoff:
+            link = item.findtext("link", "").strip()
+            if not link or "arxiv.org/abs/" not in link:
                 continue
 
-            arxiv_id_full = entry.find("a:id", ns).text.strip().split("/abs/")[-1]
-            arxiv_id = arxiv_id_full.split("v")[0]
-            title = entry.find("a:title", ns).text.strip().replace("\n", " ")
-            authors = [a.find("a:name", ns).text for a in entry.findall("a:author", ns)]
-            summary = entry.find("a:summary", ns).text.strip().replace("\n", " ")
-            published = entry.find("a:published", ns).text[:10]
-            updated_str = updated[:10]
-            categories = [c.get("term") for c in entry.findall("a:category", ns)]
-            pdf_url = f"https://arxiv.org/pdf/{arxiv_id_full}"
-            abs_url = f"https://arxiv.org/abs/{arxiv_id_full}"
+            # arxiv_id from link: https://arxiv.org/abs/2607.21596
+            arxiv_id_full = link.split("/abs/")[-1].split("?")[0]
+            arxiv_id = re.sub(r"v\d+$", "", arxiv_id_full)
 
+            if arxiv_id in seen_ids:
+                continue
+
+            title = item.findtext("title", "").strip()
+            desc = item.findtext("description", "")
+            abstract = parse_abstract(desc)
+            authors_text = item.findtext(f"{{{DC}}}creator", "").strip()
+            authors = [a.strip() for a in authors_text.split(",") if a.strip()]
+            categories = [c.text.strip() for c in item.findall("category") if c.text]
+
+            pub_date_str = item.findtext("pubDate", "").strip()
+            published = ""
+            if pub_date_str:
+                try:
+                    # Format: 'Mon, 27 Jul 2026 00:00:00 -0400'
+                    dt = datetime.strptime(pub_date_str, "%a, %d %b %Y %H:%M:%S %z")
+                    published = dt.strftime("%Y-%m-%d")
+                except ValueError:
+                    published = ""
+
+            # Keyword filter: title + abstract must match at least one keyword
+            combined = title + " " + abstract
+            if not keyword_matches(combined, keywords):
+                continue
+
+            seen_ids.add(arxiv_id)
             papers.append({
                 "arxiv_id": arxiv_id,
                 "title": title,
                 "authors": authors,
-                "summary": summary,
+                "summary": abstract,
                 "published": published,
-                "updated": updated_str,
+                "updated": published,
                 "categories": categories,
-                "pdf_url": pdf_url,
-                "abs_url": abs_url,
+                "pdf_url": f"https://arxiv.org/pdf/{arxiv_id_full}",
+                "abs_url": f"https://arxiv.org/abs/{arxiv_id_full}",
             })
         except Exception as e:
-            print(f"[WARN] Failed to parse entry: {e}")
+            print(f"[WARN] Failed to parse item: {e}")
             continue
 
     return papers
@@ -112,13 +158,30 @@ def deduplicate(papers: list[dict], history: dict) -> list[dict]:
 
 def main():
     keywords = load_keywords()
-    query = build_query(keywords)
-    papers = search_arxiv(query)
+    print(f"[INFO] Keywords: {keywords}")
 
-    print(f"[INFO] Found {len(papers)} papers updated in last 24h")
+    all_papers: list[dict] = []
+    seen_ids: set[str] = set()
+
+    for feed_url in RSS_FEEDS:
+        print(f"[INFO] Fetching {feed_url}...")
+        try:
+            data = fetch_feed(feed_url)
+            print(f"[INFO] Response size: {len(data)} bytes")
+            papers = parse_feed(data, keywords)
+            # Dedup across feeds
+            new = [p for p in papers if p["arxiv_id"] not in seen_ids]
+            seen_ids.update(p["arxiv_id"] for p in new)
+            all_papers.extend(new)
+            print(f"[INFO] Matched {len(new)} papers from this feed")
+        except Exception as e:
+            print(f"[ERROR] Failed to fetch {feed_url}: {e}")
+            continue
+
+    print(f"[INFO] Total matched: {len(all_papers)} papers")
 
     history = load_history()
-    new_papers = deduplicate(papers, history)
+    new_papers = deduplicate(all_papers, history)
     print(f"[INFO] {len(new_papers)} new papers after dedup")
 
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
