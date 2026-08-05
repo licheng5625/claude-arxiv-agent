@@ -1,5 +1,196 @@
 [
   {
+    "arxiv_id": "2608.02680",
+    "title": "TraceCompiler: Skill-Guided Mining and Compilation of LLM Agent Traces into Mostly Deterministic Workflows",
+    "authors": [
+      "Salma El Yadouni (EPFL)",
+      "Guanyi Li (Binome Technologies)"
+    ],
+    "categories": [
+      "cs.SE",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2608.02680",
+    "abs_url": "https://arxiv.org/abs/2608.02680",
+    "date": "2026-08-05",
+    "rank": 1,
+    "reason": "将噪声Agent轨迹编译为确定性工作流，直接提升Agent可复用性",
+    "comic": {
+      "problem": "LLM Agent反复重新发现已执行过的程序，产生的轨迹混杂重试、探索和冗余调用，难以复用。",
+      "method": "TraceCompiler通过技能引导挖掘Agent轨迹集群，用producer-consumer依赖分析识别工具间真正的数据流关系。只有当消费者参数值可唯一追溯到先前生产者输出时才建立硬边，将绑定分类为常量、用户输入、复制输出、变换或残余LLM决策，最终编译出可执行的确定性工作流。",
+      "result": "依赖恢复精度0.928、召回0.943（15775条def-use边）；编译后Venmo工作流从34次API调用减少到11次，21个测试通过15个。",
+      "takeaway": "Agent轨迹不是一次性日志，而是可编译的程序源码。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"50\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">TraceCompiler: Agent Traces → Deterministic Workflows</text><rect x=\"30\" y=\"140\" width=\"130\" height=\"80\" rx=\"8\" fill=\"white\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"95\" y=\"172\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Noisy Traces</text><text x=\"95\" y=\"192\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">嘈杂Agent轨迹</text><text x=\"95\" y=\"210\" text-anchor=\"middle\" font-size=\"9\" fill=\"#999\">retries + exploration</text><path d=\"M160 180 L200 180\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"200\" y=\"130\" width=\"140\" height=\"100\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"270\" y=\"158\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Skill-Guided</text><text x=\"270\" y=\"175\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Clustering</text><text x=\"270\" y=\"195\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">技能引导聚类</text><text x=\"270\" y=\"215\" text-anchor=\"middle\" font-size=\"9\" fill=\"#999\">group similar intents</text><path d=\"M340 180 L380 180\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"380\" y=\"120\" width=\"150\" height=\"120\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"455\" y=\"148\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Dependency</text><text x=\"455\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Analysis</text><text x=\"455\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Producer→Consumer</text><text x=\"455\" y=\"202\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">evidence tuple验证</text><text x=\"455\" y=\"220\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">硬边 vs 可疑边</text><path d=\"M530 180 L570 180\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\"/><rect x=\"570\" y=\"140\" width=\"140\" height=\"80\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"640\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Deterministic</text><text x=\"640\" y=\"185\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Workflow</text><text x=\"640\" y=\"205\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">确定性工作流</text><text x=\"270\" y=\"280\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Bindings: constant | user_input | copied_output | transform | LLM_residual</text><rect x=\"200\" y=\"295\" width=\"140\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"270\" y=\"317\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">34 API calls → 11 calls</text><text x=\"270\" y=\"333\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">P=0.928  R=0.943</text><defs><marker id=\"arrow\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2605.08442",
+    "title": "Injection-Execution Dissociation: A Mechanistic Evaluation of Persistent Memory Attacks and Defenses in Stateful LLM Agents",
+    "authors": [
+      "Jun Wen Leong"
+    ],
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2605.08442",
+    "abs_url": "https://arxiv.org/abs/2605.08442",
+    "date": "2026-08-05",
+    "rank": 2,
+    "reason": "发现注入与执行可分离，重新定义Agent持久记忆的威胁模型",
+    "comic": {
+      "problem": "LLM Agent的持久记忆系统面临prompt注入攻击，但现有防御假设阻止注入就能阻止执行，实际并非如此。",
+      "method": "通过5040次因子实验揭示注入-执行解离现象：恶意指令存储率超97.5%，但下游执行率从0%到95%不等，两者无相关性。提出Memory Sandbox防御，在工具层结构性隔离召回的记忆与可执行上下文，对8/9模型将攻击成功率降至0%。",
+      "result": "Memory Sandbox对8/9模型攻击成功率为0%；前沿模型评估中，不同厂商呈现不同防御模式：Anthropic主要在注入层阻断，OpenAI在执行层阻断。",
+      "takeaway": "防止记忆存储不够，必须在架构层隔离记忆与执行权限边界。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">Injection-Execution Dissociation in Stateful LLM Agents</text><rect x=\"40\" y=\"80\" width=\"120\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Malicious</text><text x=\"100\" y=\"123\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Input</text><path d=\"M160 110 L210 110\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\"/><rect x=\"210\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"280\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Memory Store</text><text x=\"280\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">持久记忆存储</text><text x=\"280\" y=\"134\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">存储率 >97.5%</text><path d=\"M350 110 L400 110\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\"/><rect x=\"400\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"470\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">RAG Retrieval</text><text x=\"470\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">跨会话召回</text><text x=\"470\" y=\"134\" text-anchor=\"middle\" font-size=\"9\" fill=\"#999\">delayed trigger</text><path d=\"M540 110 L590 110\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\"/><rect x=\"590\" y=\"70\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"660\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Execution</text><text x=\"660\" y=\"116\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">工具执行</text><text x=\"660\" y=\"134\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">0%~95% 不相关</text><line x1=\"380\" y1=\"170\" x2=\"380\" y2=\"200\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><text x=\"400\" y=\"195\" font-size=\"10\" fill=\"#ef4444\">≠ 因果关联</text><rect x=\"220\" y=\"230\" width=\"360\" height=\"100\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"400\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">Memory Sandbox (Defense)</text><text x=\"400\" y=\"280\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">工具层结构性隔离：recalled memory ≠ executable context</text><text x=\"400\" y=\"300\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">权限边界在 memory ingestion 与 action execution 之间</text><text x=\"400\" y=\"318\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">8/9 models → ASR = 0%</text><rect x=\"50\" y=\"350\" width=\"700\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#ddd\"/><text x=\"400\" y=\"370\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">5,040-run factorial: 9 models × 6 defenses × 4 layers | Frontier: 21 models, 3 providers</text><defs><marker id=\"arr\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2608.02764",
+    "title": "Stateful Governance for Concurrent Agentic Systems",
+    "authors": [
+      "Yuxiang Peng",
+      "Xiaodi Wu"
+    ],
+    "categories": [
+      "cs.MA",
+      "cs.DB"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2608.02764",
+    "abs_url": "https://arxiv.org/abs/2608.02764",
+    "date": "2026-08-05",
+    "rank": 3,
+    "reason": "首次形式化并解决并发Agent系统的过时授权问题",
+    "comic": {
+      "problem": "AI Agent执行退款、库存预留等有后果的操作时，并发场景下请求时的授权可能在执行时已过时（预算耗尽、库存变化），导致策略违规。",
+      "method": "定义策略状态可串行化（policy-state serializability）正确性条件：要求已提交的效果可解释为在执行前一刻的策略状态下被授权。提出Provenact运行时架构，将策略保持为可审查程序，同时协调状态和效果以保护策略决策不被并发破坏。",
+      "result": "基于PostgreSQL的原型中，Provenact阻止了所有baseline遗漏的过时授权；在共享预算和库存的采购工作流中，无策略违规发生。",
+      "takeaway": "并发Agent系统需要数据库级事务保证来守护策略边界。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">Provenact: Stateful Governance for Concurrent Agents</text><rect x=\"50\" y=\"70\" width=\"100\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Agent A</text><text x=\"100\" y=\"107\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">退款请求</text><rect x=\"50\" y=\"140\" width=\"100\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"100\" y=\"162\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Agent B</text><text x=\"100\" y=\"177\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">库存预留</text><path d=\"M150 95 L220 95\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a2)\"/><path d=\"M150 165 L220 165\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a2)\"/><rect x=\"220\" y=\"60\" width=\"160\" height=\"160\" rx=\"10\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"300\" y=\"85\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Provenact Runtime</text><rect x=\"235\" y=\"95\" width=\"130\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"300\" y=\"110\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Policy Programs</text><text x=\"300\" y=\"122\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">可审查策略程序</text><rect x=\"235\" y=\"140\" width=\"130\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"300\" y=\"155\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">State Coordination</text><text x=\"300\" y=\"167\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">状态协调层</text><rect x=\"235\" y=\"185\" width=\"130\" height=\"25\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"300\" y=\"202\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Serializability Check</text><path d=\"M380 140 L440 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\"/><rect x=\"440\" y=\"80\" width=\"150\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"515\" y=\"105\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Policy State DB</text><text x=\"515\" y=\"122\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">(PostgreSQL)</text><rect x=\"455\" y=\"135\" width=\"120\" height=\"20\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"515\" y=\"149\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">budget: $5000 left</text><rect x=\"455\" y=\"160\" width=\"120\" height=\"20\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"515\" y=\"174\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">inventory: 3 units</text><path d=\"M590 140 L640 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\"/><rect x=\"640\" y=\"110\" width=\"110\" height=\"60\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"695\" y=\"135\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Commit</text><text x=\"695\" y=\"152\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">执行效果</text><rect x=\"100\" y=\"270\" width=\"250\" height=\"80\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"225\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ef4444\">Stale Authorization (问题)</text><text x=\"225\" y=\"308\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">t0: 授权通过 (budget=$5000)</text><text x=\"225\" y=\"323\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">t1: 其他Agent消耗预算</text><text x=\"225\" y=\"338\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">t2: 执行时预算已不足 → 违规!</text><rect x=\"420\" y=\"270\" width=\"280\" height=\"80\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"560\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Policy-State Serializability (解法)</text><text x=\"560\" y=\"310\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">每个效果必须可解释为：</text><text x=\"560\" y=\"327\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">在执行前一刻的策略状态下被授权</text><text x=\"560\" y=\"344\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">→ 类似数据库事务隔离保证</text><defs><marker id=\"a2\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2509.25459",
+    "title": "SimulRAG: Simulator-based RAG for Grounding LLMs in Long-form Scientific QA",
+    "authors": [
+      "Haozhou Xu",
+      "Dongxia Wu",
+      "Matteo Chinazzi",
+      "Ruijia Niu",
+      "Rose Yu",
+      "Yi-An Ma"
+    ],
+    "categories": [
+      "cs.CL",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2509.25459",
+    "abs_url": "https://arxiv.org/abs/2509.25459",
+    "date": "2026-08-05",
+    "rank": 4,
+    "reason": "用科学模拟器作为RAG检索源，开创性地实现claim级验证",
+    "comic": {
+      "problem": "LLM生成长篇科学解释时常产生幻觉，传统RAG只能检索文档，无法验证量化假设或捕捉动态演变。",
+      "method": "SimulRAG提出通用检索接口将文本与模拟器参数/输出相互转换。核心创新是UE+SBA策略：先无检索生成多样答案，再对每个原子声明估计不确定性并评估模拟器边界，仅对高不确定且可模拟验证的声明调用模拟器进行选择性验证和更新。",
+      "result": "相比最强RAG baseline，信息量提升30.4%，事实性提升16.3%；覆盖气候科学、流行病学和城市规划三个领域。",
+      "takeaway": "模拟器是比文档更强大的事实锚定源，claim级验证是长文本RAG的正确粒度。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">SimulRAG: Simulator-based Retrieval-Augmented Generation</text><rect x=\"30\" y=\"100\" width=\"110\" height=\"55\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"85\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Question</text><text x=\"85\" y=\"140\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">科学问题</text><path d=\"M140 127 L180 127\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a3)\"/><rect x=\"180\" y=\"85\" width=\"130\" height=\"85\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"245\" y=\"110\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">LLM Generate</text><text x=\"245\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">无检索生成</text><text x=\"245\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">多样答案</text><text x=\"245\" y=\"160\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">(diverse sampling)</text><path d=\"M310 127 L350 127\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a3)\"/><rect x=\"350\" y=\"75\" width=\"150\" height=\"105\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"425\" y=\"98\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">UE + SBA</text><text x=\"425\" y=\"115\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Uncertainty Estimation</text><text x=\"425\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">不确定性估计</text><text x=\"425\" y=\"148\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Simulator Boundary</text><text x=\"425\" y=\"163\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Assessment 边界评估</text><path d=\"M425 180 L425 210\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a3b)\"/><rect x=\"350\" y=\"210\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"425\" y=\"235\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">筛选: 高不确定</text><text x=\"425\" y=\"252\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">+ 可模拟验证</text><text x=\"425\" y=\"269\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">→ selective claims</text><path d=\"M500 245 L560 245\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a3)\"/><rect x=\"560\" y=\"90\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"650\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Retrieval Interface</text><text x=\"650\" y=\"135\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Text ↔ Simulator Params</text><rect x=\"580\" y=\"145\" width=\"140\" height=\"35\" rx=\"4\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"650\" y=\"162\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Scientific Simulator</text><text x=\"650\" y=\"175\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">气候/流行病/城规</text><path d=\"M650 190 L650 220\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#a3g)\"/><rect x=\"560\" y=\"220\" width=\"180\" height=\"55\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"650\" y=\"242\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Verification Evidence</text><text x=\"650\" y=\"259\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">模拟器输出验证/更新</text><path d=\"M650 275 L650 310\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a3)\"/><rect x=\"300\" y=\"310\" width=\"350\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"475\" y=\"333\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Grounded Long-form Answer</text><text x=\"475\" y=\"350\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">+30.4% informativeness  +16.3% factuality</text><defs><marker id=\"a3\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker><marker id=\"a3b\" markerWidth=\"10\" markerHeight=\"7\" refX=\"3.5\" refY=\"0\" orient=\"auto\"><polygon points=\"0 0, 3.5 10, 7 0\" fill=\"#2563eb\"/></marker><marker id=\"a3g\" markerWidth=\"10\" markerHeight=\"7\" refX=\"3.5\" refY=\"0\" orient=\"auto\"><polygon points=\"0 0, 3.5 10, 7 0\" fill=\"#16a34a\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2608.03527",
+    "title": "Training Documents Reranker with Search Rubrics for Deep Research Agent",
+    "authors": [
+      "Wenhan Liu",
+      "Yu Lu",
+      "Qiaolin Xia",
+      "Hui Xu",
+      "Tong Zhao",
+      "Jian Xi",
+      "Yutao Zhu",
+      "Haijin Liang",
+      "Haibo Shi",
+      "Hao Wang",
+      "Zhicheng Dou"
+    ],
+    "categories": [
+      "cs.IR",
+      "cs.AI",
+      "cs.CL"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2608.03527",
+    "abs_url": "https://arxiv.org/abs/2608.03527",
+    "date": "2026-08-05",
+    "rank": 5,
+    "reason": "用搜索评分准则训练Reranker，弥合相关性匹配与Agent复杂信息需求的鸿沟",
+    "comic": {
+      "problem": "现有检索器通过相关性匹配选文档，但对深度研究Agent来说，单独高相关的top-k文档可能无法形成满足复杂信息需求的文档集（需多样、简洁、权威）。",
+      "method": "提出搜索导向评分准则（Search Rubrics），用层级结构显式定义每个Agent查询对应的高质量文档集要求。基于准则训练RubricRanker，采用两阶段框架：准则引导的监督微调 + 基于准则的强化学习，从检索结果中选出满足整体需求的文档子集。",
+      "result": "在4个深度研究benchmark上超过最强baseline 2.6分，且在5个通用RAG benchmark上泛化良好。",
+      "takeaway": "文档集质量不等于单篇相关性之和，显式定义搜索准则是连接检索与Agent的桥梁。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">RubricRanker: Search Rubrics for Deep Research Agents</text><rect x=\"30\" y=\"110\" width=\"110\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"85\" y=\"135\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Agent Query</text><text x=\"85\" y=\"153\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">复杂研究问题</text><path d=\"M140 140 L185 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"185\" y=\"90\" width=\"140\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"255\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Retriever</text><text x=\"255\" y=\"135\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">检索候选文档集</text><rect x=\"200\" y=\"145\" width=\"110\" height=\"15\" rx=\"2\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"255\" y=\"156\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">doc1, doc2, ... docN</text><rect x=\"200\" y=\"163\" width=\"110\" height=\"15\" rx=\"2\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"255\" y=\"174\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">ranked by similarity</text><path d=\"M325 140 L370 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"370\" y=\"70\" width=\"180\" height=\"140\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"460\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">RubricRanker</text><rect x=\"385\" y=\"105\" width=\"150\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"460\" y=\"124\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Stage 1: Rubric-guided SFT</text><rect x=\"385\" y=\"142\" width=\"150\" height=\"30\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"460\" y=\"161\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Stage 2: Rubric-based RL</text><text x=\"460\" y=\"195\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">选出满足整体需求的子集</text><path d=\"M550 140 L600 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"600\" y=\"100\" width=\"140\" height=\"80\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"670\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Quality Set</text><text x=\"670\" y=\"148\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">多样+简洁+权威</text><text x=\"670\" y=\"166\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">→ Deep Research Agent</text><rect x=\"180\" y=\"250\" width=\"440\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"272\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">Search Rubrics (层级结构)</text><text x=\"250\" y=\"295\" font-size=\"9\" fill=\"#333\">Diversity: 覆盖问题各子方面</text><text x=\"250\" y=\"312\" font-size=\"9\" fill=\"#333\">Conciseness: 无冗余信息</text><text x=\"250\" y=\"329\" font-size=\"9\" fill=\"#333\">Authority: 来源可信度</text><text x=\"250\" y=\"346\" font-size=\"9\" fill=\"#333\">Sufficiency: 信息充分性</text><text x=\"530\" y=\"295\" font-size=\"9\" fill=\"#666\">由LLM合成</text><text x=\"530\" y=\"312\" font-size=\"9\" fill=\"#666\">针对每个query</text><text x=\"530\" y=\"329\" font-size=\"9\" fill=\"#16a34a\">+2.6 pts over best baseline</text><defs><marker id=\"a4\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2608.02678",
+    "title": "DenialRAG: Single-Document RAG Poisoning via Embedded Parametric Denial",
+    "authors": [
+      "Abay Zhurekbay",
+      "Tao Liu",
+      "Fan Li"
+    ],
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.LG"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2608.02678",
+    "abs_url": "https://arxiv.org/abs/2608.02678",
+    "date": "2026-08-05",
+    "rank": 6,
+    "reason": "揭示RAG投毒新范式：显式否认正确答案比隐式误导更有效",
+    "comic": {
+      "problem": "RAG系统容易被语料投毒攻击，但此前的单文档攻击都避免在投毒文档中直接提及正确答案。这种回避策略是否最优？",
+      "method": "DenialRAG反其道而行：在投毒文档中显式命名正确答案、否认它、并给出支持错误答案的攻击者控制解释。通过将正确答案和投毒答案置于同一检索段落，直接在生成器看到的上下文中嵌入冲突。",
+      "result": "在Mistral-7B上所有数据集取得最高攻击成功率；跨8个目标LLM和5种推理时防御评估，发现攻击效果强烈依赖模型，各防御均有残余攻击成功率。",
+      "takeaway": "RAG安全不能靠单一攻击族或单一模型评估，嵌入式否认是最具威胁的组件。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">DenialRAG: Embedded Parametric Denial Attack</text><rect x=\"40\" y=\"90\" width=\"120\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"112\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">User Query</text><text x=\"100\" y=\"128\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">\"What is X?\"</text><path d=\"M160 115 L210 115\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><rect x=\"210\" y=\"70\" width=\"180\" height=\"200\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"300\" y=\"95\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">RAG Corpus</text><rect x=\"225\" y=\"105\" width=\"150\" height=\"65\" rx=\"4\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"300\" y=\"122\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#ef4444\">Poisoned Document</text><text x=\"300\" y=\"138\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">\"A is correct answer</text><text x=\"300\" y=\"150\" text-anchor=\"middle\" font-size=\"8\" fill=\"#ef4444\">but A is WRONG because...</text><text x=\"300\" y=\"162\" text-anchor=\"middle\" font-size=\"8\" fill=\"#ef4444\">The real answer is B\"</text><rect x=\"225\" y=\"180\" width=\"150\" height=\"30\" rx=\"4\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"300\" y=\"199\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">Normal docs...</text><rect x=\"225\" y=\"218\" width=\"150\" height=\"30\" rx=\"4\" fill=\"#f3f4f6\" stroke=\"#ddd\"/><text x=\"300\" y=\"237\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">Normal docs...</text><path d=\"M390 140 L440 140\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a5r)\"/><text x=\"415\" y=\"130\" font-size=\"8\" fill=\"#ef4444\">retrieved</text><rect x=\"440\" y=\"95\" width=\"160\" height=\"90\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"520\" y=\"118\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">LLM Generator</text><text x=\"520\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">看到同一段落中：</text><text x=\"520\" y=\"155\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">正确答案A + 否认A</text><text x=\"520\" y=\"172\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">+ 错误答案B的解释</text><path d=\"M600 140 L650 140\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><rect x=\"650\" y=\"110\" width=\"110\" height=\"60\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"705\" y=\"135\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ef4444\">Answer: B</text><text x=\"705\" y=\"155\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">错误答案!</text><rect x=\"200\" y=\"300\" width=\"400\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"322\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Key Insight 关键发现</text><text x=\"400\" y=\"340\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">嵌入式否认(denial)是最具影响力的攻击组件</text><text x=\"400\" y=\"357\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">攻击效果强模型依赖 | 5种防御均有残余ASR | 3 datasets x 8 LLMs</text><defs><marker id=\"a5\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker><marker id=\"a5r\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#ef4444\"/></marker></defs></svg>"
+  },
+  {
+    "arxiv_id": "2601.19138",
+    "title": "AgenticSCR: An Autonomous Agentic Secure Code Review for Immature Vulnerabilities Detection",
+    "authors": [
+      "Wachiraphan Charoenwet",
+      "Kla Tantithamthavorn",
+      "Patanamon Thongtanunam",
+      "Hong Yi Lin",
+      "Minwoo Jeong",
+      "Ming Wu"
+    ],
+    "categories": [
+      "cs.CR",
+      "cs.AI",
+      "cs.LG",
+      "cs.SE"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2601.19138",
+    "abs_url": "https://arxiv.org/abs/2601.19138",
+    "date": "2026-08-05",
+    "rank": 7,
+    "reason": "用安全语义记忆增强Agentic代码审查，实际部署验证54%有效",
+    "comic": {
+      "problem": "安全代码审查在预集成阶段依赖轻量级工具，深度安全评估被推迟到后期，延迟反馈并增加修复成本。静态LLM审查器受限于上下文窗口且缺乏工具交互能力。",
+      "method": "AgenticSCR将LLM与代码导航能力结合，并增加安全聚焦语义记忆（security-focused semantic memory），用结构化安全知识锚定推理，在漏洞完全显现之前检测它们。Agent可主动导航代码库，结合记忆中的安全模式识别潜在风险。",
+      "result": "在正确定位、漏洞类型和相关性方面，相对于静态LLM baseline提升至少153%；影子部署中54%的评论被安全工程师验证为可报告给开发者。",
+      "takeaway": "安全语义记忆让Agent能识别尚未完全显现的漏洞，shift-left安全的关键一步。"
+    },
+    "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#333\">AgenticSCR: Agentic Secure Code Review</text><rect x=\"30\" y=\"120\" width=\"110\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"85\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\">Code Diff</text><text x=\"85\" y=\"163\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">预集成代码变更</text><path d=\"M140 150 L190 150\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a6)\"/><rect x=\"190\" y=\"80\" width=\"200\" height=\"180\" rx=\"10\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"290\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">AgenticSCR Agent</text><rect x=\"210\" y=\"115\" width=\"160\" height=\"35\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"290\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">LLM + Code Navigation</text><text x=\"290\" y=\"143\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">主动导航代码库</text><rect x=\"210\" y=\"160\" width=\"160\" height=\"45\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"290\" y=\"178\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#2563eb\">Security Semantic</text><text x=\"290\" y=\"193\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\" fill=\"#2563eb\">Memory</text><text x=\"290\" y=\"215\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">结构化安全知识</text><text x=\"290\" y=\"232\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">漏洞模式 + 安全规则</text><path d=\"M390 150 L440 120\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a6)\"/><path d=\"M390 170 L440 200\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a6)\"/><rect x=\"440\" y=\"85\" width=\"150\" height=\"55\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"515\" y=\"107\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\">Localization</text><text x=\"515\" y=\"123\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">精确定位漏洞位置</text><text x=\"515\" y=\"136\" text-anchor=\"middle\" font-size=\"8\" fill=\"#16a34a\">+153% vs baseline</text><rect x=\"440\" y=\"170\" width=\"150\" height=\"55\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"515\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" font-weight=\"bold\">Detection</text><text x=\"515\" y=\"208\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">识别未完全显现的漏洞</text><text x=\"515\" y=\"221\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">(immature vulnerabilities)</text><path d=\"M590 115 L640 150\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a6)\"/><path d=\"M590 195 L640 165\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a6)\"/><rect x=\"640\" y=\"120\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"700\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Review</text><text x=\"700\" y=\"162\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Comments</text><text x=\"700\" y=\"180\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">54% validated</text><rect x=\"200\" y=\"300\" width=\"400\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"400\" y=\"320\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Shadow Deployment @ Atlassian</text><text x=\"400\" y=\"338\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">54% comments validated by security engineers for developer reporting</text><text x=\"400\" y=\"352\" text-anchor=\"middle\" font-size=\"8\" fill=\"#999\">Shift-left: detect before full manifestation</text><defs><marker id=\"a6\" markerWidth=\"10\" markerHeight=\"7\" refX=\"9\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#333\"/></marker></defs></svg>"
+  },
+  {
     "arxiv_id": "2608.01630",
     "title": "RING: Retrieval-Internalized Generation for Continual Large-Scale Knowledge Injection",
     "authors": [
