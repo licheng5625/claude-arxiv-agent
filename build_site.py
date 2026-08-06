@@ -38,7 +38,14 @@ def load_comic_data() -> list[dict]:
 
 
 def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
-    index_map = {p["arxiv_id"]: p for p in existing}
+    # Any date present in this run's output fully replaces that date in the index,
+    # so re-triggering the same day overwrites rather than stacks onto prior results.
+    new_dates = {p.get("date") for p in new_comics if p.get("date")}
+    index_map = {
+        p["arxiv_id"]: p
+        for p in existing
+        if p.get("date") not in new_dates
+    }
     for paper in new_comics:
         index_map[paper["arxiv_id"]] = paper
     all_papers = sorted(index_map.values(), key=lambda p: p.get("date", ""), reverse=True)
@@ -47,8 +54,17 @@ def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
 
 
 def merge_shortlist(existing: list[dict], new_items: list[dict]) -> list[dict]:
-    """Merge shortlist entries by arxiv_id, newest date first, preserving per-day rank order."""
-    index_map = {p["arxiv_id"]: p for p in existing}
+    """Merge shortlist entries by arxiv_id, newest date first, preserving per-day rank order.
+
+    Any date present in this run's output fully replaces that date, so re-triggering
+    the same day overwrites the day's shortlist rather than stacking onto it.
+    """
+    new_dates = {p.get("date") for p in new_items if p.get("date")}
+    index_map = {
+        p["arxiv_id"]: p
+        for p in existing
+        if p.get("date") not in new_dates
+    }
     for item in new_items:
         index_map[item["arxiv_id"]] = item
     all_items = sorted(

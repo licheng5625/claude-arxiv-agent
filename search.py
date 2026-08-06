@@ -172,9 +172,15 @@ def main():
 
     history = load_history()
 
-    # If target date already has papers in history, re-export them (re-run mode)
+    # Re-run mode: if the target date was already processed, re-export ALL of that
+    # day's candidates instead of accumulating only the newly-appeared RSS items.
+    # This makes re-triggering the same day idempotent — Claude re-curates from the
+    # full candidate set rather than a partial delta that stacks on top of prior runs.
+    # Triggered either by an explicit ARXIV_DATE override, or by the date already
+    # existing in history["dates"] (i.e. a same-day re-trigger).
     historical = [p for p in history.get("papers", []) if p.get("published") == target_date or p.get("updated") == target_date]
-    if historical and os.environ.get("ARXIV_DATE", "").strip():
+    already_processed = target_date in history.get("dates", [])
+    if historical and (os.environ.get("ARXIV_DATE", "").strip() or already_processed):
         print(f"[INFO] Re-run mode: found {len(historical)} papers for {target_date} in history, re-exporting.")
         new_papers = historical
         OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
