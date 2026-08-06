@@ -34,8 +34,10 @@ echo "Found $PAPER_COUNT new papers"
 if [ "$PAPER_COUNT" -eq "0" ]; then
   echo "No new papers. Writing empty comic."
   echo "[]" > data/papers_comic.json
+  echo "[]" > data/papers_shortlist.json
 else
   echo "=== [2/4] Claude curates and generates paper-comic ==="
+  cp prompts/comic.md CLAUDE.md
   claude -p "$(cat <<'PROMPT'
 Read CLAUDE.md for full instructions.
 Read data/papers_raw.json — these are today's candidates.
@@ -47,6 +49,22 @@ PROMPT
     --permission-mode bypassPermissions \
     --max-turns 30 \
     --output-format text
+  git checkout -- CLAUDE.md 2>/dev/null || true
+
+  echo "=== [2b/4] Claude generates shortlist (runners-up) ==="
+  cp prompts/shortlist.md CLAUDE.md
+  claude -p "$(cat <<'PROMPT'
+Read CLAUDE.md for full instructions.
+Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
+Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
+Give each a one-line summary and one-line reason.
+Write output to data/papers_shortlist.json, then run: python3 build_site.py
+PROMPT
+  )" \
+    --permission-mode bypassPermissions \
+    --max-turns 20 \
+    --output-format text
+  git checkout -- CLAUDE.md 2>/dev/null || true
 fi
 
 echo "=== [3/4] Validate output ==="

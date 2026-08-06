@@ -52,6 +52,7 @@ jobs:
             exit 0
           fi
           echo "Found $PAPER_COUNT candidates. Claude will curate and select."
+          cp prompts/comic.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
           Read CLAUDE.md for full instructions.
           Read data/papers_raw.json — these are today's candidates.
@@ -63,6 +64,28 @@ jobs:
             --permission-mode bypassPermissions \
             --max-turns 30 \
             --output-format text
+          git checkout -- CLAUDE.md
+
+      - name: Generate shortlist with Claude Code
+        if: env.SKIP_DEPLOY != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          ANTHROPIC_MODEL: claude-opus-4-6
+        run: |
+          cp prompts/shortlist.md CLAUDE.md
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
+          Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
+          Give each a one-line summary and one-line reason.
+          Write output to data/papers_shortlist.json, then run: python3 build_site.py
+          PROMPT
+          )" \
+            --permission-mode bypassPermissions \
+            --max-turns 20 \
+            --output-format text
+          git checkout -- CLAUDE.md
 
       - name: Validate output
         if: env.SKIP_DEPLOY != 'true'
@@ -104,7 +127,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/papers_history.json site/papers/index.json
+          git add data/papers_history.json site/papers/index.json site/papers/shortlist.json
           git diff --cached --quiet || git commit -m "chore: update papers for $(date -u +%Y-%m-%d)"
           git push
 

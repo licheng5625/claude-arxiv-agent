@@ -1,6 +1,7 @@
 (async function() {
     const grid = document.getElementById('papersGrid');
     const dateNav = document.getElementById('dateNav');
+    const shortlistEl = document.getElementById('shortlist');
 
     let papers = [];
     try {
@@ -10,6 +11,15 @@
         grid.innerHTML = '<div class="empty-state">暂无论文数据，等待下一次 GitHub Actions 运行。</div>';
         return;
     }
+
+    let shortlist = [];
+    try {
+        const resp = await fetch('papers/shortlist.json');
+        shortlist = await resp.json();
+    } catch(e) {
+        shortlist = [];
+    }
+    if (!Array.isArray(shortlist)) shortlist = [];
 
     if (!papers.length) {
         grid.innerHTML = '<div class="empty-state">今日无新论文。</div>';
@@ -118,7 +128,41 @@
         currentDate = date;
         buildNav();
         renderPapers(papers.filter(p => p.date === date));
+        renderShortlist(shortlist.filter(p => p.date === date));
         if (updateHash) history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    function renderShortlist(list) {
+        if (!shortlistEl) return;
+        if (!list.length) {
+            shortlistEl.innerHTML = '';
+            return;
+        }
+        const sorted = list.slice().sort((a, b) => (a.rank || 999) - (b.rank || 999));
+        shortlistEl.innerHTML = `
+            <details class="shortlist-box">
+                <summary>
+                    <span class="shortlist-title">📋 也值得一看</span>
+                    <span class="shortlist-count">${sorted.length}</span>
+                    <span class="shortlist-caret">▾</span>
+                </summary>
+                <ol class="shortlist-items">
+                    ${sorted.map(p => `
+                        <li class="shortlist-item">
+                            <div class="shortlist-item-head">
+                                <a href="${esc(p.abs_url)}" target="_blank" class="shortlist-item-title">${esc(p.title)}</a>
+                                <span class="shortlist-links">
+                                    <a href="${esc(p.abs_url)}" target="_blank">arXiv</a>
+                                    <a href="${esc(p.pdf_url)}" target="_blank">PDF</a>
+                                </span>
+                            </div>
+                            ${p.summary ? `<p class="shortlist-summary">${esc(p.summary)}</p>` : ''}
+                            ${p.reason ? `<p class="shortlist-reason">⭐ ${esc(p.reason)}</p>` : ''}
+                        </li>
+                    `).join('')}
+                </ol>
+            </details>
+        `;
     }
 
     function paperAnchor(p) {
