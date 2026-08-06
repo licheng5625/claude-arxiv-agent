@@ -197,6 +197,34 @@ body {
     transform: translateY(-2px);
 }
 
+.paper-comic.highlight {
+    border-color: var(--accent-coral);
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), var(--shadow);
+    animation: pulse-highlight 1s ease-out;
+}
+
+@keyframes pulse-highlight {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5), var(--shadow); }
+    100% { box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.25), var(--shadow); }
+}
+
+.comic-footer .share-btn {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent-purple);
+    background: none;
+    cursor: pointer;
+    padding: 0.4rem 1rem;
+    border: 2px solid var(--accent-purple);
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.comic-footer .share-btn:hover {
+    background: var(--accent-purple);
+    color: white;
+}
+
 .comic-header {
     padding: 1.5rem 2rem 1rem;
     border-bottom: 2px dashed var(--border);

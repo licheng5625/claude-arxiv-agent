@@ -114,15 +114,20 @@
         }
     }
 
-    function filterByDate(date) {
+    function filterByDate(date, updateHash = true) {
         currentDate = date;
         buildNav();
         renderPapers(papers.filter(p => p.date === date));
+        if (updateHash) history.replaceState(null, '', location.pathname + location.search);
+    }
+
+    function paperAnchor(p) {
+        return 'paper-' + String(p.arxiv_id).replace(/[^a-zA-Z0-9.]/g, '-');
     }
 
     function renderPapers(list) {
         grid.innerHTML = list.map((p, i) => `
-            <article class="paper-comic">
+            <article class="paper-comic" id="${paperAnchor(p)}">
                 <div class="comic-header" data-number="#${p.rank || i + 1}">
                     <h2>${esc(p.title)}</h2>
                     <p class="authors">${esc(p.authors.slice(0, 5).join(', '))}${p.authors.length > 5 ? ' et al.' : ''}</p>
@@ -153,10 +158,27 @@
                 <div class="comic-footer">
                     <a href="${esc(p.abs_url)}" target="_blank">arXiv</a>
                     <a href="${esc(p.pdf_url)}" target="_blank">PDF</a>
+                    <button class="share-btn" data-anchor="${paperAnchor(p)}">🔗 分享</button>
                     <span class="date-badge">${esc(p.date)}</span>
                 </div>
             </article>
         `).join('');
+
+        grid.querySelectorAll('.share-btn').forEach(btn => {
+            btn.onclick = () => {
+                const url = location.origin + location.pathname + '#' + btn.dataset.anchor;
+                const done = () => {
+                    const old = btn.textContent;
+                    btn.textContent = '✅ 已复制';
+                    setTimeout(() => { btn.textContent = old; }, 1500);
+                };
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(url).then(done, () => prompt('复制此链接分享：', url));
+                } else {
+                    prompt('复制此链接分享：', url);
+                }
+            };
+        });
     }
 
     function esc(s) {
@@ -166,5 +188,27 @@
         return el.innerHTML;
     }
 
-    filterByDate(dates[0]);
+    function openFromHash() {
+        const hash = location.hash.replace(/^#/, '');
+        if (!hash) return false;
+        const target = papers.find(p => paperAnchor(p) === hash);
+        if (!target) return false;
+        filterByDate(target.date, false);
+        // 等待卡片渲染后滚动并高亮
+        requestAnimationFrame(() => {
+            const el = document.getElementById(hash);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                el.classList.add('highlight');
+                setTimeout(() => el.classList.remove('highlight'), 2000);
+            }
+        });
+        return true;
+    }
+
+    window.addEventListener('hashchange', openFromHash);
+
+    if (!openFromHash()) {
+        filterByDate(dates[0]);
+    }
 })();
