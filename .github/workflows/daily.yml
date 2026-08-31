@@ -43,6 +43,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-6
+          ARXIV_DATE: ${{ github.event.inputs.date }}
         run: |
           PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
           if [ "$PAPER_COUNT" -eq "0" ]; then
@@ -72,6 +73,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-6
+          ARXIV_DATE: ${{ github.event.inputs.date }}
         run: |
           cp prompts/shortlist.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
@@ -120,6 +122,8 @@ jobs:
 
       - name: Build site
         if: env.SKIP_DEPLOY != 'true'
+        env:
+          ARXIV_DATE: ${{ github.event.inputs.date }}
         run: python3 build_site.py
 
       - name: Commit updated data

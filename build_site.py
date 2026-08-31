@@ -5,6 +5,7 @@
 """
 
 import json
+import os
 import shutil
 from datetime import datetime, timezone
 from pathlib import Path
@@ -35,6 +36,19 @@ def load_existing_index() -> list[dict]:
 
 def load_comic_data() -> list[dict]:
     return load_json_list(COMIC_FILE)
+
+
+def resolve_target_date() -> str:
+    """Date this run's papers are filed under.
+
+    Honors ARXIV_DATE (set when re-running a past day) so the date label always
+    matches the day being processed, never the run day. This is authoritative:
+    it overwrites whatever `date` the LLM wrote into the comic/shortlist, which
+    prevents a re-run from mislabeling papers onto the current day and clobbering
+    that day's real entries. Falls back to today (UTC) for normal daily runs.
+    """
+    d = os.environ.get("ARXIV_DATE", "").strip()
+    return d or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
 def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
@@ -83,6 +97,9 @@ def build_shortlist():
             SHORTLIST_OUT.parent.mkdir(parents=True, exist_ok=True)
             SHORTLIST_OUT.write_text("[]", encoding="utf-8")
         return
+    target_date = resolve_target_date()
+    for item in new_items:
+        item["date"] = target_date
     existing = load_json_list(SHORTLIST_OUT)
     merged = merge_shortlist(existing, new_items)
     SHORTLIST_OUT.parent.mkdir(parents=True, exist_ok=True)
@@ -93,6 +110,9 @@ def build_shortlist():
 def main():
     existing = load_existing_index()
     new_comics = load_comic_data()
+    target_date = resolve_target_date()
+    for paper in new_comics:
+        paper["date"] = target_date
 
     if not new_comics:
         print("[INFO] No comic data to merge. Keeping existing index.")
