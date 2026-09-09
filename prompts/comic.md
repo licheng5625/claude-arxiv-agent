@@ -17,7 +17,7 @@ Read `data/papers_raw.json` which contains all papers updated in the last 24h ma
 
 Selection criteria (in order of priority):
 1. **Innovation**: Does it propose a genuinely new method/architecture/insight? (not incremental)
-2. **Impact**: Would an Agent/RAG practitioner benefit from knowing this?
+2. **Impact**: Would an Agent/RAG practitioner benefit from knowing this? **Weight heavily toward work that helps build a production/enterprise agent harness** — orchestration, tool-use reliability, memory & context management, multi-agent coordination, evaluation & guardrails, cost/latency, long-horizon task execution, error recovery. Prefer results that transfer to real deployed systems over academic toy-task gains.
 3. **Substance**: Is there real technical depth? (reject: pure surveys without insight, position papers without experiments, marginal extensions)
 
 Rejection criteria:
