@@ -68,14 +68,17 @@ Read these files for visual style guidance:
 
 ### SVG Diagram Rules
 
-- **Size**: viewBox="0 0 800 400" (landscape)
+> **首要标准：好看、优雅、有设计感。** 这张图是论文的门面，要像顶会论文里精心排版的示意图那样专业耐看 —— 对齐工整、留白舒适、层级分明、配色克制、视觉平衡。宁可多花心思打磨排版，也不要出一张能看但平庸的图。下面的规则是达成"优雅"的手段，不是可以敷衍的清单。
+
+- **Size**: viewBox 宽度固定 800，高度 400-600 —— 模块多时用更高的画布（如 800×550、800×600）避免拥挤；站点按比例自适应，加高不会破版
 - **Style**: paper-figure — clean white/light-gray background, vector modules
 - **Content**: The method's core flow: input → key modules → output
 - **Colors**: Black/dark-gray primary, 1-2 accent colors (blue #2563eb, coral #ef4444, green #16a34a)
 - **Elements**: Rounded rectangles, arrows, short labels
-- **Text**: English technical terms + Chinese annotations
+- **Typography / 字体层级**: 建立清晰的**字号 + 字重**层级，不要所有文字一个大小显得平淡。至少三级：图标题/核心概念（最大、bold）＞ 模块主标签（中等、bold）＞ 注释/次级说明（最小、normal）。各级之间字号要拉开明显差距；创新模块的标签可再加大或加粗强调。具体像素自行把握，保证在 viewBox 内清晰可读。统一字族 `Helvetica, Arial, sans-serif`。中英混排：英文技术术语 + 中文注释
 - **Layout**: Clear left→right or top→bottom flow
-- **Complexity**: 4-8 boxes connected by arrows, no more
+- **Complexity / 复杂度**: **6-8 个核心模块起步，无上限** —— 方法复杂时可以画更多。宁可信息丰富、有细节，也不要过于简单空洞
+- **Detail / 细节**: 展示模块内部结构、数据流、关键数字/公式标注，不要只有几个空方框加箭头
 - **Highlight**: Novel component gets accent color fill or thicker border
 
 ### Text Rules
