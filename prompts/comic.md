@@ -75,6 +75,7 @@ Read these files for visual style guidance:
 - **Content**: The method's core flow: input → key modules → output
 - **Colors**: Black/dark-gray primary, 1-2 accent colors (blue #2563eb, coral #ef4444, green #16a34a)
 - **Elements**: Rounded rectangles, arrows, short labels
+- **箭头/连线（重要）**: 所有用作描边的 `<path>` —— 曲线、反馈回路、以及**多段折线 / L 形 / U 形**连接线 —— **必须显式写 `fill="none"`**。否则 SVG 会把路径隐式闭合并按默认黑色填充，围出的区域变成一大块黑色（单段直线看不出，多段折线或曲线就会露出黑块）。连接线只描边、绝不填充。
 - **Typography / 字体层级**: 建立清晰的**字号 + 字重**层级，不要所有文字一个大小显得平淡。至少三级：图标题/核心概念（最大、bold）＞ 模块主标签（中等、bold）＞ 注释/次级说明（最小、normal）。各级之间字号要拉开明显差距；创新模块的标签可再加大或加粗强调。具体像素自行把握，保证在 viewBox 内清晰可读。统一字族 `Helvetica, Arial, sans-serif`。中英混排：英文技术术语 + 中文注释
 - **Layout**: Clear left→right or top→bottom flow
 - **Complexity / 复杂度**: **6-8 个核心模块起步，无上限** —— 方法复杂时可以画更多。宁可信息丰富、有细节，也不要过于简单空洞
