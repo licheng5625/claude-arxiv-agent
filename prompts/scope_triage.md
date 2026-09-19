@@ -86,12 +86,26 @@ and give a one-line reason **in Chinese (中文)**. Write `/tmp/scope_decisions.
 
 ## Task 2 — keyword reflection (from the KEPT headliners ONLY)
 
-Propose new keywords for `search_keywords.txt` that would have caught the
-**KEEP** papers from Task 1 — nothing else. The point: keyword additions must be
-anchored to the same high-signal, reviewed papers shown in the KEEP/DROP table,
-so every keyword is traceable to a paper a reviewer can see. Walk each KEEP
-paper and ask: "why did our lexical filter miss this, and is there a clean,
-high-precision phrase that would have caught it?"
+**Proposing keywords is NOT required. Zero new keywords is the default, expected
+outcome — most weeks should produce none.** Only propose a keyword when **both**
+of these hold:
+
+- **(a) the side-effect is small enough** — it is a specific, high-precision
+  phrase whose arXiv matches would be almost entirely in-scope agent work (few or
+  no off-topic hits); and
+- **(b) the paper is worth enough** — the KEEP paper it catches is genuinely
+  valuable enough that we'd want to reliably catch this *kind* of paper going
+  forward, not a one-off.
+
+If either is in doubt, propose nothing. A keyword that broadens recall but drags
+in noise is a net loss — it slows and distracts the daily curator. When the two
+conflict, precision wins: skip it.
+
+Consider only the **KEEP** papers from Task 1 — nothing else. Every keyword must
+be anchored to the same high-signal, reviewed papers shown in the KEEP/DROP
+table, so it is traceable to a paper a reviewer can see. Walk each KEEP paper and
+ask: "why did our lexical filter miss this, and is there a clean, high-precision
+phrase that would have caught it — worth the noise it adds?"
 
 Hard rules:
 

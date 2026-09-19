@@ -17,9 +17,14 @@ Nothing here decides scope or edits the keyword list — those are LLM steps.
 This script only does the mechanical fetch + diff.
 
 Env:
-  WEEK_END          end date (YYYY-MM-DD), inclusive. Default: today (UTC).
-  WEEK_DAYS         days to look back. Default: 7.
-  UPVOTE_THRESHOLD  headliner cutoff. Default: 200.
+  WEEK_END          end date (YYYY-MM-DD), inclusive. Default: today (UTC) minus
+                    WEEK_END_OFFSET days.
+  WEEK_END_OFFSET   days before today to end the window, giving HF upvotes time to
+                    accumulate before we judge them. Default: 4. Ignored if
+                    WEEK_END is set explicitly.
+  WEEK_DAYS         days to look back from the end. Default: 8 (so the default
+                    window is 4..11 days ago).
+  UPVOTE_THRESHOLD  headliner cutoff. Default: 50.
 """
 
 import json
@@ -147,10 +152,16 @@ def collect_week(dates: list[str]) -> dict[str, dict]:
 
 
 def main():
-    threshold = int(os.environ.get("UPVOTE_THRESHOLD", "200"))
-    days = int(os.environ.get("WEEK_DAYS", "7"))
-    week_end = os.environ.get("WEEK_END", "").strip() or datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    end_dt = datetime.strptime(week_end, "%Y-%m-%d")
+    threshold = int(os.environ.get("UPVOTE_THRESHOLD", "50"))
+    days = int(os.environ.get("WEEK_DAYS", "8"))
+    end_offset = int(os.environ.get("WEEK_END_OFFSET", "4"))
+    week_end = os.environ.get("WEEK_END", "").strip()
+    if week_end:
+        end_dt = datetime.strptime(week_end, "%Y-%m-%d")
+    else:
+        # Shift the window back so HF upvotes have time to accumulate before we
+        # judge them (fresh papers are still "cold"). Default: end 4 days ago.
+        end_dt = datetime.now(timezone.utc) - timedelta(days=end_offset)
     dates = [(end_dt - timedelta(days=i)).strftime("%Y-%m-%d") for i in range(days)]
     print(f"[INFO] Window {dates[-1]} .. {dates[0]} | upvote threshold {threshold}")
 

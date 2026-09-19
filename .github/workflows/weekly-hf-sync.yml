@@ -20,7 +20,7 @@ on:
       upvote_threshold:
         description: 'Headliner upvote cutoff.'
         required: false
-        default: '200'
+        default: '50'
 
 permissions:
   contents: write
@@ -32,7 +32,7 @@ jobs:
     env:
       WEEKLY_OUT_DIR: /tmp
       WEEK_END: ${{ github.event.inputs.week_end }}
-      UPVOTE_THRESHOLD: ${{ github.event.inputs.upvote_threshold || '200' }}
+      UPVOTE_THRESHOLD: ${{ github.event.inputs.upvote_threshold || '50' }}
     steps:
       - uses: actions/checkout@v4
         with:
