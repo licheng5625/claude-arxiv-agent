@@ -191,6 +191,7 @@
         grid.innerHTML = list.map((p, i) => `
             <article class="paper-comic" id="${paperAnchor(p)}">
                 <div class="comic-header" data-number="#${p.rank || i + 1}">
+                    ${(typeof p.hf_upvotes === 'number' && p.hf_upvotes > 0) ? `<span class="hf-upvotes" title="Hugging Face 社区点赞数">🔥 ${p.hf_upvotes}</span>` : ''}
                     <h2>${esc(p.title)}</h2>
                     <p class="authors">${esc(p.authors.slice(0, 5).join(', '))}${p.authors.length > 5 ? ' et al.' : ''}</p>
                     ${p.reason ? `<p class="recommend-reason">⭐ ${esc(p.reason)}</p>` : ''}

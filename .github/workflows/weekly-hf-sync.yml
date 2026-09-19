@@ -117,6 +117,17 @@ jobs:
       - name: Rebuild per-date shards
         run: python3 build_site.py --reshard-only
 
+      # Tag every indexed paper with its HF community upvotes (🔥 badge on the
+      # card) and promote any high-upvote paper the daily curator under-ranked to
+      # that day's headline. refresh=all keeps counts current week over week.
+      - name: Enrich HF upvotes
+        env:
+          HF_UPVOTES_REFRESH: all
+        run: python3 enrich_hf_upvotes.py
+
+      - name: Promote under-ranked headliners
+        run: python3 promote_underranked.py
+
       - name: Apply keyword additions
         run: python3 append_keywords.py
 
@@ -130,7 +141,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
           # Only these files may change; stage them if present.
-          git add search_keywords.txt data/papers_history.json site/papers/index.json site/papers/manifest.json site/papers/day 2>/dev/null || true
+          git add search_keywords.txt data/papers_history.json data/hf_upvotes.json site/papers/index.json site/papers/manifest.json site/papers/day 2>/dev/null || true
 
           if git diff --cached --quiet; then
             echo "No changes this week (no in-scope headliners, no keyword gaps). Skipping PR."
