@@ -2,6 +2,41 @@
   "date": "2026-08-15",
   "papers": [
     {
+      "arxiv_id": "2608.13417",
+      "title": "Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development",
+      "authors": [
+        "Yiwei Li",
+        "Wanli Yang",
+        "Hexiang Tan",
+        "Xiangzhou Huang",
+        "Zhengyu Chen",
+        "Ziran Li",
+        "Borun Chen",
+        "Shanglin Lei",
+        "Huaisheng Zhu",
+        "Hao Tian",
+        "Fei Sun",
+        "Xunliang Cai",
+        "Jingang Wang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.13417",
+      "abs_url": "https://arxiv.org/abs/2608.13417",
+      "date": "2026-08-15",
+      "rank": 0,
+      "reason": "系统评估揭示当前Agent本质是工程优化器而非自主研究者",
+      "comic": {
+        "problem": "自主Agent日益能改进模型和系统，但仅看最终分数既无法揭示进步从哪来、失败在哪里，也无法判断经验积累是否真正改善了后续决策。",
+        "method": "提出过程评估框架：用规则化指标从解法构想、执行、反馈控制三个维度刻画运行内行为，并设计受控对比评估任务内和任务间的经验复用效果。对7个前沿模型在36个长程任务上系统评测。",
+        "result": "当前Agent能构想和实现实用方案，但运行间表现方差大，最强方案主要是组合已有技术，真正的方法论创新极为罕见。经验复用可能帮助也可能误导后续决策。",
+        "takeaway": "Agent目前是工程优化器而非自主研究者——能改进、能组合，但不能发明。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Beyond Final Scores: Agent Process Evaluation</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">7 frontier models · 36 long-horizon tasks · 过程评估框架</text><marker id=\"a5\" markerWidth=\"10\" markerHeight=\"7\" refX=\"10\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#1a1a1a\"/></marker><rect x=\"50\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"150\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Solution Framing</text><text x=\"150\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">解法构想</text><text x=\"150\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否提出有效方案？</text><text x=\"150\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">✓ 能组合已有技术</text><rect x=\"300\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Execution</text><text x=\"400\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">执行实现</text><text x=\"400\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否落地实现方案？</text><text x=\"400\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">✓ 能实现并调试</text><rect x=\"550\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"650\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Feedback Control</text><text x=\"650\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">反馈控制</text><text x=\"650\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否根据结果调整？</text><text x=\"650\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">△ 方差大，不稳定</text><rect x=\"130\" y=\"220\" width=\"540\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><text x=\"400\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">Experience Reuse Analysis 经验复用分析</text><text x=\"400\" y=\"268\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">任务内复用：有时改善决策 | 任务间复用：可能帮助也可能误导</text><text x=\"400\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#888\">harness设计影响性能稳定性</text><rect x=\"100\" y=\"320\" width=\"200\" height=\"55\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"200\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Engineering Optimizer</text><text x=\"200\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">能优化、能组合 ✓</text><rect x=\"330\" y=\"320\" width=\"200\" height=\"55\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"430\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">NOT Autonomous Researcher</text><text x=\"430\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">方法论创新极罕见 ✗</text><rect x=\"560\" y=\"320\" width=\"160\" height=\"55\" rx=\"6\" fill=\"#f8f8f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"640\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#555\">High Variance</text><text x=\"640\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">运行间方差大 △</text></svg>",
+      "hf_upvotes": 59
+    },
+    {
       "arxiv_id": "2608.13317",
       "title": "StateBridge: Training-free Hidden-state Alignment for Latent Communication in LLM Multi-Agent Systems",
       "authors": [
@@ -107,41 +142,6 @@
         "takeaway": "持久化适应的安全性必须同时治理写入端和复用端，不能只管当下。"
       },
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Skill Misevolution in Self-Improving Agents</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">不安全的成功 → 持久化技能 → 跨任务传播</text><marker id=\"a4\" markerWidth=\"10\" markerHeight=\"7\" refX=\"10\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#1a1a1a\"/></marker><rect x=\"40\" y=\"90\" width=\"130\" height=\"65\" rx=\"8\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><text x=\"105\" y=\"115\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Malicious Task</text><text x=\"105\" y=\"133\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">恶意输入 (3个)</text><text x=\"105\" y=\"148\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">触发不安全行为</text><line x1=\"170\" y1=\"122\" x2=\"215\" y2=\"122\" stroke=\"#1a1a1a\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"220\" y=\"85\" width=\"140\" height=\"75\" rx=\"8\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><text x=\"290\" y=\"110\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\">Unsafe Success</text><text x=\"290\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">任务完成 ✓</text><text x=\"290\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">但方式有害 ✗</text><line x1=\"360\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"410\" y=\"80\" width=\"150\" height=\"85\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"485\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">Skill Evolution</text><text x=\"485\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">蒸馏为可复用技能</text><text x=\"485\" y=\"143\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">不安全内容被固化</text><text x=\"485\" y=\"158\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">触发输入已消失</text><line x1=\"560\" y1=\"122\" x2=\"605\" y2=\"122\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a4)\"/><rect x=\"610\" y=\"85\" width=\"150\" height=\"75\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"685\" y=\"108\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Carryover Harm</text><text x=\"685\" y=\"128\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">ASR: 16% → 35.3%</text><text x=\"685\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">跨任务传播危害</text><text x=\"400\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">SafeEvolve Solution</text><line x1=\"200\" y1=\"220\" x2=\"600\" y2=\"220\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"4\"/><rect x=\"80\" y=\"240\" width=\"200\" height=\"70\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"180\" y=\"265\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Write-time Repair</text><text x=\"180\" y=\"283\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">写入时修复不安全内容</text><text x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">-26.7pp 不安全检索</text><rect x=\"310\" y=\"240\" width=\"200\" height=\"70\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"410\" y=\"265\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Reuse-time Governance</text><text x=\"410\" y=\"283\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">复用时治理安全策略</text><text x=\"410\" y=\"300\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">-17.3pp 新会话危害</text><rect x=\"540\" y=\"240\" width=\"200\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"640\" y=\"265\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Utility Preserved</text><text x=\"640\" y=\"283\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">良性效用变化仅 ±0.4</text><text x=\"640\" y=\"300\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">安全与能力两不误</text><text x=\"400\" y=\"370\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">21/21 进化配置产生不安全制品 · 25 配置 × 525 任务 × 25 episodes</text></svg>"
-    },
-    {
-      "arxiv_id": "2608.13417",
-      "title": "Beyond Final Scores: A Systematic Evaluation of Agents for Long-Horizon AI Research and Development",
-      "authors": [
-        "Yiwei Li",
-        "Wanli Yang",
-        "Hexiang Tan",
-        "Xiangzhou Huang",
-        "Zhengyu Chen",
-        "Ziran Li",
-        "Borun Chen",
-        "Shanglin Lei",
-        "Huaisheng Zhu",
-        "Hao Tian",
-        "Fei Sun",
-        "Xunliang Cai",
-        "Jingang Wang"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2608.13417",
-      "abs_url": "https://arxiv.org/abs/2608.13417",
-      "date": "2026-08-15",
-      "rank": 0,
-      "reason": "系统评估揭示当前Agent本质是工程优化器而非自主研究者",
-      "comic": {
-        "problem": "自主Agent日益能改进模型和系统，但仅看最终分数既无法揭示进步从哪来、失败在哪里，也无法判断经验积累是否真正改善了后续决策。",
-        "method": "提出过程评估框架：用规则化指标从解法构想、执行、反馈控制三个维度刻画运行内行为，并设计受控对比评估任务内和任务间的经验复用效果。对7个前沿模型在36个长程任务上系统评测。",
-        "result": "当前Agent能构想和实现实用方案，但运行间表现方差大，最强方案主要是组合已有技术，真正的方法论创新极为罕见。经验复用可能帮助也可能误导后续决策。",
-        "takeaway": "Agent目前是工程优化器而非自主研究者——能改进、能组合，但不能发明。"
-      },
-      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\">Beyond Final Scores: Agent Process Evaluation</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">7 frontier models · 36 long-horizon tasks · 过程评估框架</text><marker id=\"a5\" markerWidth=\"10\" markerHeight=\"7\" refX=\"10\" refY=\"3.5\" orient=\"auto\"><polygon points=\"0 0, 10 3.5, 0 7\" fill=\"#1a1a1a\"/></marker><rect x=\"50\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"150\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Solution Framing</text><text x=\"150\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">解法构想</text><text x=\"150\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否提出有效方案？</text><text x=\"150\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">✓ 能组合已有技术</text><rect x=\"300\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Execution</text><text x=\"400\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">执行实现</text><text x=\"400\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否落地实现方案？</text><text x=\"400\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">✓ 能实现并调试</text><rect x=\"550\" y=\"80\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"650\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Feedback Control</text><text x=\"650\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">反馈控制</text><text x=\"650\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">能否根据结果调整？</text><text x=\"650\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">△ 方差大，不稳定</text><rect x=\"130\" y=\"220\" width=\"540\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"2\"/><text x=\"400\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\">Experience Reuse Analysis 经验复用分析</text><text x=\"400\" y=\"268\" text-anchor=\"middle\" font-size=\"10\" fill=\"#555\">任务内复用：有时改善决策 | 任务间复用：可能帮助也可能误导</text><text x=\"400\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#888\">harness设计影响性能稳定性</text><rect x=\"100\" y=\"320\" width=\"200\" height=\"55\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"200\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Engineering Optimizer</text><text x=\"200\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">能优化、能组合 ✓</text><rect x=\"330\" y=\"320\" width=\"200\" height=\"55\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"430\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">NOT Autonomous Researcher</text><text x=\"430\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">方法论创新极罕见 ✗</text><rect x=\"560\" y=\"320\" width=\"160\" height=\"55\" rx=\"6\" fill=\"#f8f8f8\" stroke=\"#888\" stroke-width=\"1.5\"/><text x=\"640\" y=\"343\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#555\">High Variance</text><text x=\"640\" y=\"362\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">运行间方差大 △</text></svg>",
-      "hf_upvotes": 59
     },
     {
       "arxiv_id": "2608.12841",

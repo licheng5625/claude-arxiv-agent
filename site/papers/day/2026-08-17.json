@@ -2,6 +2,37 @@
   "date": "2026-08-17",
   "papers": [
     {
+      "arxiv_id": "2608.14036",
+      "title": "Demystifying Agent Skills: Why They Work-Until They Don't",
+      "authors": [
+        "Zhiyuan Jiang",
+        "Fangrui Huang",
+        "Hanwen Xing",
+        "Xander Wu",
+        "Yipeng Gao",
+        "Rui Cao",
+        "Mengdi Wang",
+        "Shilong Liu",
+        "Yijiang Li"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.14036",
+      "abs_url": "https://arxiv.org/abs/2608.14036",
+      "date": "2026-08-17",
+      "rank": 0,
+      "reason": "首次深入解析Agent技能的作用机制：65.7%是程序锚定而非知识注入",
+      "comic": {
+        "problem": "现有评估只衡量技能是否提升聚合任务成功率，对更根本的问题缺乏解答：技能何时有帮助、为什么有效、在哪里失败？",
+        "method": "设计对比研究：归一化8,135条实验记录和238条开放编码标签，通过控制实验隔离技能的表示、结果标注、检索难度和跨框架鲁棒性，建立12种技能使用模式的分类体系。",
+        "result": "程序锚定(Procedural Anchoring)占技能有效案例的65.7%，显式知识注入仅占4.5%。技能池从5增长到100时，实际使用精度从29.6%降至3.3%。精确匹配地面真值技能既非充分也非必要条件。",
+        "takeaway": "技能的核心价值是稳定执行行为（程序锚定），而非注入缺失事实；检索是独立瓶颈。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">Demystifying Agent Skills: How They Actually Work</text><text x=\"400\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">12 Skill-Use Modes → 3 High-Level Categories</text><rect x=\"50\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#2563eb\" fill-opacity=\"0.06\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"160\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Procedural Anchoring</text><text x=\"160\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">程序锚定</text><text x=\"160\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" fill=\"#2563eb\" font-weight=\"bold\">65.7%</text><text x=\"160\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">噪声轨迹 → 稳定执行流程</text><text x=\"160\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills stabilize action</text><rect x=\"290\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Context Adaptation</text><text x=\"400\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">上下文适配</text><text x=\"400\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">~30%</text><text x=\"400\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">调整行为以适应环境</text><text x=\"400\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills guide adaptation</text><rect x=\"530\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"640\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Knowledge Injection</text><text x=\"640\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">知识注入</text><text x=\"640\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">4.5%</text><text x=\"640\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">提供模型缺失的事实</text><text x=\"640\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Rare and limited</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\">Retrieval is a Separate Bottleneck 检索是独立瓶颈</text><rect x=\"100\" y=\"255\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"255\" width=\"178\" height=\"30\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.2\"/><text x=\"189\" y=\"275\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Pool=5: 29.6% precision</text><rect x=\"100\" y=\"295\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"295\" width=\"20\" height=\"30\" rx=\"4\" fill=\"#ef4444\" fill-opacity=\"0.3\"/><text x=\"160\" y=\"315\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Pool=100: 3.3% precision</text><text x=\"400\" y=\"355\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Key Finding: 精确匹配ground-truth技能既非充分也非必要</text><text x=\"400\" y=\"375\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Skills vs Workflow Memory: +6.06 points in matched comparisons</text><text x=\"400\" y=\"395\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">失败模式：脆弱假设、不兼容上下文、适配不足</text></svg>",
+      "hf_upvotes": 79
+    },
+    {
       "arxiv_id": "2608.13667",
       "title": "Second Thought: Reasoning in Parallel as LLM Agents Act and Observe",
       "authors": [
@@ -98,37 +129,6 @@
       },
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">GRASP: Gated Regression-Aware Skill Proposer</text><rect x=\"40\" y=\"60\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Agent Traces</text><text x=\"110\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">失败/成功轨迹</text><path d=\"M180 85 L220 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><rect x=\"220\" y=\"55\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"305\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Contrastive Proposal</text><text x=\"305\" y=\"93\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">对比式技能生成</text><text x=\"305\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">对照现有库生成候选</text><path d=\"M390 85 L430 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><rect x=\"430\" y=\"50\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#ef4444\" fill-opacity=\"0.1\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"520\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#ef4444\" font-weight=\"bold\">Acceptance Gate</text><text x=\"520\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">回归感知验证门</text><text x=\"520\" y=\"104\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Held-out probe测试</text><text x=\"520\" y=\"116\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Net improvement + 硬回归预算</text><path d=\"M610 85 L680 85\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><text x=\"645\" y=\"75\" font-size=\"10\" fill=\"#16a34a\" font-weight=\"bold\">Pass ✓</text><rect x=\"680\" y=\"60\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"725\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Skill</text><text x=\"725\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Library</text><path d=\"M520 120 L520 155\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><rect x=\"430\" y=\"155\" width=\"180\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\"/><text x=\"520\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">Reject ✗ 回退或无净增益</text><text x=\"520\" y=\"186\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">候选被丢弃</text><text x=\"400\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Key Insight: Skill Writing Without Validation = No Skills</text><rect x=\"60\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"160\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Without Gate</text><text x=\"160\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">技能写入无验证</text><text x=\"160\" y=\"302\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">≈ 不用技能</text><rect x=\"300\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Best Baseline</text><text x=\"400\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">最强自改进基线</text><text x=\"400\" y=\"302\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">67.8%</text><rect x=\"540\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"640\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">GRASP</text><text x=\"640\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">门控+对比+回归预算</text><text x=\"640\" y=\"302\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">88.8%</text><text x=\"400\" y=\"340\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">MedAgentBench: gpt-oss-120b 40.6% → 88.8% (+48.2pp)</text><text x=\"400\" y=\"365\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">消融：增益来自对比提案 + 接受门 + 硬回归预算，非技能写入本身</text><text x=\"400\" y=\"388\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">冻结库可跨模型和跨基准迁移（共享工具调用约定时）</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>",
       "hf_upvotes": 1
-    },
-    {
-      "arxiv_id": "2608.14036",
-      "title": "Demystifying Agent Skills: Why They Work-Until They Don't",
-      "authors": [
-        "Zhiyuan Jiang",
-        "Fangrui Huang",
-        "Hanwen Xing",
-        "Xander Wu",
-        "Yipeng Gao",
-        "Rui Cao",
-        "Mengdi Wang",
-        "Shilong Liu",
-        "Yijiang Li"
-      ],
-      "categories": [
-        "cs.AI"
-      ],
-      "pdf_url": "https://arxiv.org/pdf/2608.14036",
-      "abs_url": "https://arxiv.org/abs/2608.14036",
-      "date": "2026-08-17",
-      "rank": 0,
-      "reason": "首次深入解析Agent技能的作用机制：65.7%是程序锚定而非知识注入",
-      "comic": {
-        "problem": "现有评估只衡量技能是否提升聚合任务成功率，对更根本的问题缺乏解答：技能何时有帮助、为什么有效、在哪里失败？",
-        "method": "设计对比研究：归一化8,135条实验记录和238条开放编码标签，通过控制实验隔离技能的表示、结果标注、检索难度和跨框架鲁棒性，建立12种技能使用模式的分类体系。",
-        "result": "程序锚定(Procedural Anchoring)占技能有效案例的65.7%，显式知识注入仅占4.5%。技能池从5增长到100时，实际使用精度从29.6%降至3.3%。精确匹配地面真值技能既非充分也非必要条件。",
-        "takeaway": "技能的核心价值是稳定执行行为（程序锚定），而非注入缺失事实；检索是独立瓶颈。"
-      },
-      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">Demystifying Agent Skills: How They Actually Work</text><text x=\"400\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">12 Skill-Use Modes → 3 High-Level Categories</text><rect x=\"50\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#2563eb\" fill-opacity=\"0.06\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"160\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Procedural Anchoring</text><text x=\"160\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">程序锚定</text><text x=\"160\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" fill=\"#2563eb\" font-weight=\"bold\">65.7%</text><text x=\"160\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">噪声轨迹 → 稳定执行流程</text><text x=\"160\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills stabilize action</text><rect x=\"290\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Context Adaptation</text><text x=\"400\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">上下文适配</text><text x=\"400\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">~30%</text><text x=\"400\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">调整行为以适应环境</text><text x=\"400\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills guide adaptation</text><rect x=\"530\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"640\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Knowledge Injection</text><text x=\"640\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">知识注入</text><text x=\"640\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">4.5%</text><text x=\"640\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">提供模型缺失的事实</text><text x=\"640\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Rare and limited</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\">Retrieval is a Separate Bottleneck 检索是独立瓶颈</text><rect x=\"100\" y=\"255\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"255\" width=\"178\" height=\"30\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.2\"/><text x=\"189\" y=\"275\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Pool=5: 29.6% precision</text><rect x=\"100\" y=\"295\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"295\" width=\"20\" height=\"30\" rx=\"4\" fill=\"#ef4444\" fill-opacity=\"0.3\"/><text x=\"160\" y=\"315\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Pool=100: 3.3% precision</text><text x=\"400\" y=\"355\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Key Finding: 精确匹配ground-truth技能既非充分也非必要</text><text x=\"400\" y=\"375\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Skills vs Workflow Memory: +6.06 points in matched comparisons</text><text x=\"400\" y=\"395\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">失败模式：脆弱假设、不兼容上下文、适配不足</text></svg>",
-      "hf_upvotes": 79
     },
     {
       "arxiv_id": "2604.01413",
