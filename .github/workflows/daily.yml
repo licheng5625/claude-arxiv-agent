@@ -12,8 +12,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
   actions: write
 
 jobs:
@@ -135,25 +133,5 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update papers for $(date -u +%Y-%m-%d)"
           git push
 
-  deploy-pages:
-    needs: search-and-generate
-    runs-on: ["self-hosted", "Linux"]
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Pull latest
-        run: git pull origin main
-
-      - uses: actions/configure-pages@v4
-
-      - uses: actions/upload-pages-artifact@v2
-        with:
-          path: site/
-
-      - id: deployment
-        uses: actions/deploy-pages@v2
+      # Deployment is handled by deploy-pages.yml, which triggers on push to main
+      # (this job's commit above). Kept out of here so there's a single deploy path.
