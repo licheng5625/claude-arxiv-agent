@@ -6,7 +6,6 @@
 
 import json
 import os
-import re
 import shutil
 import sys
 from datetime import datetime, timezone
@@ -40,17 +39,6 @@ def load_existing_index() -> list[dict]:
 
 def load_comic_data() -> list[dict]:
     return load_json_list(COMIC_FILE)
-
-
-def arxiv_yymm(aid: str):
-    """The YYMM prefix of a modern arXiv id (e.g. '2606.18051' -> '2606')."""
-    m = re.match(r"(\d{4})\.", (aid or "").strip())
-    return m.group(1) if m else None
-
-
-def yymm_int(yymm: str) -> int:
-    """Monotonic month index for a YYMM string, for cheap month comparisons."""
-    return (2000 + int(yymm[:2])) * 12 + int(yymm[2:])
 
 
 def resolve_target_date() -> str:
@@ -171,21 +159,8 @@ def main():
     existing = load_existing_index()
     new_comics = load_comic_data()
     target_date = resolve_target_date()
-    tgt_ym = yymm_int(target_date[2:4] + target_date[5:7])
-    kept = []
     for paper in new_comics:
         paper["date"] = target_date
-        # "Miss the date" guard: don't file a months-old arxiv_id under today.
-        # arXiv re-announces replaced / cross-listed old papers with a fresh date,
-        # so a June paper can land under a September day — and every rebuild would
-        # re-add it. Only newly-curated papers are checked; existing history is
-        # left untouched. 1-month slack for month boundaries.
-        yy = arxiv_yymm(paper.get("arxiv_id", ""))
-        if yy is not None and yymm_int(yy) < tgt_ym - 1:
-            print(f"[INFO] Drop resurfaced old paper {paper.get('arxiv_id')} (arxiv {yy} << {target_date})")
-            continue
-        kept.append(paper)
-    new_comics = kept
 
     if not new_comics:
         print("[INFO] No comic data to merge. Keeping existing index.")
