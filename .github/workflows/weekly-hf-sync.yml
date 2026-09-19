@@ -74,6 +74,8 @@ jobs:
           Task 1: for every headliner candidate, decide keep/drop with a one-line reason -> /tmp/scope_decisions.json.
           Task 2: propose at most 5 high-precision keywords, each justified ONLY by a paper you marked KEEP
           (never a dropped or sub-threshold paper); zero is fine -> /tmp/keyword_additions.json.
+          Task 3: for every KEEP paper that no proposed keyword catches, explain why it got no keyword
+          (already covered / idiosyncratic name / too noisy) -> /tmp/keyword_skips.json.
           PROMPT
           )" \
             --permission-mode bypassPermissions \

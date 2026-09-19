@@ -140,7 +140,29 @@ Write `/tmp/keyword_additions.json` (`rationale` and `noise_risk` in Chinese 中
 catches (used to build review links in the PR). They must be `keep` entries in
 `/tmp/scope_decisions.json`.
 
-Consistency check before you finish: for EACH keyword, confirm every paper in
-its `catches` is a `keep` entry in your `/tmp/scope_decisions.json`. If it is
-not, delete the keyword. Do NOT edit `search_keywords.txt` yourself. Write only
-the two JSON files. No git.
+## Task 3 — account for every KEPT paper that got NO keyword
+
+The PR must explain, for each **KEEP** paper that no proposed keyword catches,
+**why** it yielded no keyword — otherwise a reviewer can't tell whether it was a
+considered decision or an oversight. Write `/tmp/keyword_skips.json` (each
+`reason` in Chinese 中文):
+
+```json
+[
+  {"arxiv_id": "2609.04148", "title": "Terminal-Universe: ...",
+   "reason": "已被现有关键词 `terminal agent` 命中。"},
+  {"arxiv_id": "2608.31111", "title": "Aspire: ...",
+   "reason": "仅因名称特异而漏检；没有干净可泛化的短语,任何短语都噪音过大。"}
+]
+```
+
+Every KEEP paper from Task 1 must appear in **exactly one** of the two lists:
+either its arxiv_id is in some keyword's `catches_ids` (Task 2), or it has an
+entry here (Task 3) with a specific reason. Good reasons: "已被现有关键词 `X`
+覆盖"、"名称特异,无可泛化短语"、"任何足以命中它的短语都噪音过大"。Account for all.
+
+Consistency check before you finish: (a) for EACH keyword, every paper in its
+`catches` is a `keep` entry in `/tmp/scope_decisions.json` (delete it otherwise);
+(b) every `keep` paper is covered by either a keyword's `catches_ids` or a
+`keyword_skips.json` entry. Do NOT edit `search_keywords.txt` yourself. Write
+only the three JSON files. No git.

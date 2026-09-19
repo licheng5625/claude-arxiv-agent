@@ -25,6 +25,7 @@ KEYWORDS_FILE = BASE_DIR / "search_keywords.txt"
 OUT_DIR = Path(os.environ.get("WEEKLY_OUT_DIR", "/tmp"))
 ADDITIONS = OUT_DIR / "keyword_additions.json"
 CHANGES_MD = OUT_DIR / "keyword_changes.md"
+SKIPS = OUT_DIR / "keyword_skips.json"
 
 
 def arxiv_search_url(phrase: str) -> str:
@@ -43,17 +44,40 @@ def catches_cell(text: str, ids) -> str:
     return f"{text} ({links})" if text else links
 
 
+def skips_md() -> str:
+    """渲染"保留但未新增关键词"的论文及原因,让 PR 交代每篇 KEEP 论文的去向。"""
+    if not SKIPS.exists():
+        return ""
+    try:
+        items = json.loads(SKIPS.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, ValueError):
+        return ""
+    rows = [it for it in items if isinstance(it, dict) and str(it.get("reason", "")).strip()]
+    if not rows:
+        return ""
+    out = ["", "### 保留但未新增关键词的论文", "",
+           "_下列范围内 KEEP 论文为何没有新增关键词:_", "",
+           "| 论文 | 未新增关键词的原因 |", "|---|---|"]
+    for it in rows:
+        aid = str(it.get("arxiv_id", "")).strip()
+        title = str(it.get("title", "") or aid).replace("|", "\\|")
+        cell = f"[{title}](https://arxiv.org/abs/{aid})" if aid else title
+        reason = str(it.get("reason", "")).replace("|", "\\|")
+        out.append(f"| {cell} | {reason} |")
+    return "\n".join(out) + "\n"
+
+
 def main():
     if not ADDITIONS.exists():
         print("[INFO] No keyword additions proposed.")
-        CHANGES_MD.write_text("_本周无关键词变更。_\n", encoding="utf-8")
+        CHANGES_MD.write_text("_本周无关键词变更。_\n" + skips_md(), encoding="utf-8")
         return
 
     try:
         proposed = json.loads(ADDITIONS.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, ValueError):
         print("[WARN] keyword_additions.json is not valid JSON; skipping.")
-        CHANGES_MD.write_text("_关键词提议格式错误,未应用任何变更。_\n", encoding="utf-8")
+        CHANGES_MD.write_text("_关键词提议格式错误,未应用任何变更。_\n" + skips_md(), encoding="utf-8")
         return
     if not isinstance(proposed, list):
         proposed = []
@@ -92,7 +116,7 @@ def main():
             lines.append(f"| {kw_cell} | {catches_cell(catches, ids)} | {noise} |")
     else:
         lines.append("_本周无(非重复的)新关键词提议。_")
-    CHANGES_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    CHANGES_MD.write_text("\n".join(lines) + "\n" + skips_md(), encoding="utf-8")
 
     print(f"[INFO] Added {len(to_append)} keyword(s): {to_append}")
 
