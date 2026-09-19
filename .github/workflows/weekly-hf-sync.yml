@@ -121,10 +121,9 @@ jobs:
 
       # Tag every indexed paper with its HF community upvotes (🔥 badge on the
       # card) and promote any high-upvote paper the daily curator under-ranked to
-      # that day's headline. refresh=all keeps counts current week over week.
+      # that day's headline. Only the ~200 newest papers are re-fetched (older
+      # upvote counts have stabilized), so this stays cheap.
       - name: Enrich HF upvotes
-        env:
-          HF_UPVOTES_REFRESH: all
         run: python3 enrich_hf_upvotes.py
 
       - name: Promote under-ranked headliners

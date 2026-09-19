@@ -9,14 +9,17 @@ cache and leave `hf_upvotes` unset, so the frontend simply hides the badge for
 them (only papers HF actually indexed show the 🔥 count).
 
 A persistent cache (data/hf_upvotes.json: {arxiv_id: upvotes|null}) keeps this
-cheap: by default we only fetch ids we haven't seen. Set HF_UPVOTES_REFRESH=all
-to re-fetch every id (upvotes grow over time — the weekly run refreshes them).
+cheap: each run re-fetches only the most-recent HF_UPVOTES_REFRESH_RECENT papers
+(their upvotes are still climbing) plus any id we've never seen; older papers
+keep their cached count — they've stabilized, so there's no point re-fetching.
 
 After updating the index we regenerate the per-day shards so the frontend, which
 reads the shards, picks up the counts.
 
 Env:
-  HF_UPVOTES_REFRESH   'all' to re-fetch every id; otherwise only uncached ones.
+  HF_UPVOTES_REFRESH_RECENT  how many of the newest papers (by date) to re-fetch
+                             each run. Default: 200. Older cached papers are left
+                             as-is; papers not yet in the cache are always fetched.
 """
 
 import json
@@ -93,18 +96,22 @@ def main():
         except (json.JSONDecodeError, ValueError):
             cache = {}
 
-    refresh_all = os.environ.get("HF_UPVOTES_REFRESH", "").strip().lower() == "all"
+    refresh_recent = int(os.environ.get("HF_UPVOTES_REFRESH_RECENT", "200"))
 
+    # Newest-first unique ids. Only the most-recent `refresh_recent` papers are
+    # re-fetched each run (their upvotes are still climbing); older papers keep
+    # their cached value, and we still fetch any id we've never seen.
     ids = []
     seen = set()
-    for p in index:
+    for p in sorted(index, key=lambda x: x.get("date", ""), reverse=True):
         aid = clean_id(p.get("arxiv_id", ""))
         if aid and aid not in seen:
             seen.add(aid)
             ids.append(aid)
 
-    to_fetch = [a for a in ids if refresh_all or a not in cache]
-    print(f"[INFO] {len(ids)} unique ids, fetching {len(to_fetch)} (refresh_all={refresh_all})")
+    recent = set(ids[:refresh_recent])
+    to_fetch = [a for a in ids if a in recent or a not in cache]
+    print(f"[INFO] {len(ids)} unique ids, fetching {len(to_fetch)} (recent {refresh_recent} + uncached)")
 
     fetched = 0
     for i, aid in enumerate(to_fetch):
