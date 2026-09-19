@@ -7,6 +7,11 @@ name: Rebuild & Deploy Pages
 on:
   push:
     branches: [main]
+    paths:            # only rebuild when files that affect the published page change
+      - 'site/**'
+      - 'data/papers_comic.json'
+      - 'data/papers_shortlist.json'
+      - 'build_site.py'
   workflow_dispatch:
 
 permissions:
