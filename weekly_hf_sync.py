@@ -51,6 +51,17 @@ def norm_title(t: str) -> str:
     return " ".join(re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).split())
 
 
+def arxiv_yymm(aid: str) -> str | None:
+    """The YYMM prefix of a modern arXiv id (e.g. '2606.18051' -> '2606')."""
+    m = re.match(r"(\d{4})\.", (aid or "").strip())
+    return m.group(1) if m else None
+
+
+def yymm_int(yymm: str) -> int:
+    """Monotonic month index for a YYMM string, for cheap month comparisons."""
+    return (2000 + int(yymm[:2])) * 12 + int(yymm[2:])
+
+
 def load_json_list(path: Path) -> list:
     if not path.exists():
         return []
@@ -152,6 +163,22 @@ def main():
         if r["arxiv_id"] not in known_ids and k not in known_titles
     ]
     missed.sort(key=lambda r: -r["upvotes"])
+
+    # "Miss the date" guard: HF re-announces old papers that go viral again
+    # (翻红) — they carry a recent hf_date but a months-old arxiv_id, so injecting
+    # them would file a June paper under a September headline. Drop anything whose
+    # arxiv month predates the window (1-month slack for month boundaries).
+    min_ym = yymm_int(dates[-1][2:4] + dates[-1][5:7]) - 1
+    fresh, resurfaced = [], []
+    for r in missed:
+        yy = arxiv_yymm(r.get("arxiv_id", ""))
+        (fresh if (yy is None or yymm_int(yy) >= min_ym) else resurfaced).append(r)
+    if resurfaced:
+        print(f"[INFO] Dropped {len(resurfaced)} resurfaced old paper(s) (arxiv month before window):")
+        for r in resurfaced:
+            print(f"  [drop-old] {r['arxiv_id']} up{r['upvotes']}  {r['title'][:50]}")
+    missed = fresh
+
     headliners = [r for r in missed if r["upvotes"] > threshold]
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
