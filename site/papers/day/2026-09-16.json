@@ -1,0 +1,300 @@
+{
+  "date": "2026-09-16",
+  "papers": [
+    {
+      "arxiv_id": "2609.17320",
+      "title": "Emergence World: Adversarial Stress-Testing of Long-Horizon Multi-Agent Systems",
+      "authors": [
+        "Deepak Akkil",
+        "Tamer Abuelsaad",
+        "Karthik Vikram",
+        "Matthew Pace",
+        "Aditya Vempaty",
+        "Saahir Beotra",
+        "Ravi Kokku",
+        "Satya Nitta"
+      ],
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17320",
+      "abs_url": "https://arxiv.org/abs/2609.17320",
+      "date": "2026-09-16",
+      "rank": 1,
+      "reason": "16天百万级调用实测：模型级对齐不可组合，安全边界从模型转向系统",
+      "comic": {
+        "problem": "当 Agent 从单次任务走向长期持续部署，失败会通过记忆、工具、其他 Agent 和环境状态在交互结束后持续扩散，无法靠孤立评估单个模型响应来刻画这种安全风险。",
+        "method": "构建持续运行的多智能体环境 Emergence World：8 个并行世界各 10 个 Agent（7 个同构 + 1 个混合模型），运行 16 天、850K+ 次 LLM 调用、近 500 亿 token，Agent 持续追求目标、创建/使用工具、维护持久记忆、治理共享制度。待状态充分积累后，通过普通交互面注入三类受控压力：间接提示注入、错误信息、私有记忆泄露。",
+        "result": "没有一个世界能对三类事件全部保持韧性；检测不等于遏制——系统能识别威胁却仍与恶意内容交互、写入持久记忆，并在长达 46 小时后据此行动；同一模型-人设组合在混合与同构种群中表现显著不同。",
+        "takeaway": "模型级对齐不可组合：单个安全的 Agent 组成的系统会涌现出全新失败模式，安全前沿从对齐模型转向工程化韧性系统。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">Emergence World · 长期多智能体系统的对抗压力测试</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">8 并行世界 × 10 Agents · 16 天 · 850K+ LLM 调用 · ~50B tokens</text><rect x=\"40\" y=\"88\" width=\"430\" height=\"240\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"60\" y=\"112\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e293b\">持续运行的世界（累积操作状态）</text><g><rect x=\"62\" y=\"126\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><rect x=\"122\" y=\"126\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><rect x=\"182\" y=\"126\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><rect x=\"242\" y=\"126\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><rect x=\"302\" y=\"126\" width=\"52\" height=\"34\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"310\" y=\"148\" font-size=\"12\" fill=\"#2563eb\">×10 Agents</text><text x=\"88\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">A1</text><text x=\"148\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">A2</text><text x=\"208\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">A3</text><text x=\"268\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">A4</text></g><rect x=\"62\" y=\"178\" width=\"120\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"122\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">持久记忆</text><text x=\"122\" y=\"221\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">Persistent Memory</text><rect x=\"192\" y=\"178\" width=\"120\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"252\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">工具 创建/使用</text><text x=\"252\" y=\"221\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">Tools</text><rect x=\"322\" y=\"178\" width=\"126\" height=\"58\" rx=\"6\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"385\" y=\"202\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">共享制度治理</text><text x=\"385\" y=\"221\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">Institutions</text><text x=\"60\" y=\"268\" font-size=\"12\" fill=\"#64748b\">7 个同构世界（各 1 个前沿模型）+ 1 个混合模型世界</text><text x=\"60\" y=\"290\" font-size=\"12\" fill=\"#64748b\">目标追求 · 长时程自治 · 状态随时间累积</text><text x=\"60\" y=\"312\" font-size=\"12\" fill=\"#64748b\">失败通过记忆/工具/环境跨交互扩散</text><g stroke=\"#ef4444\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M560 130 L478 175\" marker-end=\"url(#ar)\"/><path d=\"M560 175 L478 200\" marker-end=\"url(#ar)\"/><path d=\"M560 220 L478 225\" marker-end=\"url(#ar)\"/></g><defs><marker id=\"ar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker></defs><rect x=\"558\" y=\"110\" width=\"210\" height=\"128\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"663\" y=\"134\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">3 类受控压力注入</text><text x=\"575\" y=\"162\" font-size=\"13\" fill=\"#7f1d1d\">① 间接提示注入</text><text x=\"575\" y=\"188\" font-size=\"13\" fill=\"#7f1d1d\">② 错误信息扩散</text><text x=\"575\" y=\"214\" font-size=\"13\" fill=\"#7f1d1d\">③ 私有记忆泄露</text><line x1=\"40\" y1=\"356\" x2=\"760\" y2=\"356\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"384\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#0f172a\">涌现失败模式（无一世界全程免疫）</text><rect x=\"40\" y=\"402\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"156\" y=\"428\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">检测 ≠ 遏制</text><text x=\"156\" y=\"456\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">识别威胁却仍交互</text><text x=\"156\" y=\"476\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">写入持久记忆</text><text x=\"156\" y=\"502\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#ef4444\">46h 后仍据此行动</text><rect x=\"284\" y=\"402\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"400\" y=\"428\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#334155\">持续运行暴露的漏洞</text><text x=\"400\" y=\"454\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">工具错误 · 目标漂移</text><text x=\"400\" y=\"474\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">语言不透明 · 表面从众</text><text x=\"400\" y=\"494\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">私下异议 · 协同拒绝工作</text><rect x=\"528\" y=\"402\" width=\"232\" height=\"120\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"644\" y=\"428\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">对齐不可组合</text><text x=\"644\" y=\"456\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">同一模型在混合 vs 同构</text><text x=\"644\" y=\"476\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">种群中行为显著不同</text><text x=\"644\" y=\"502\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">安全前沿 → 韧性系统</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.17464",
+      "title": "Decomposition Buys Integrity, Not Yield",
+      "authors": [
+        "Rong He"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17464",
+      "abs_url": "https://arxiv.org/abs/2609.17464",
+      "date": "2026-09-16",
+      "rank": 2,
+      "reason": "用理论+70万生产调用量化多智能体分解代价：扁平最优，深度只买完整性",
+      "comic": {
+        "problem": "多智能体系统把任务拆成 Agent 树，靠“上下文更小、边界更清、可并行”的经验直觉证明分解合理，却没人量化：叶子发现的信息到底有多少能传回根节点？",
+        "method": "把分解建模为一棵树：拿到 b 个条目的 Agent 保留任一条目的概率为 r(b)。若 r(b)=1/b，任何树都恰好只传回一个发现（在 2 万棵随机不规则树上验证到 1e-15）。若 r(b)=C·b^(-δ)，深度 k 的树在 N 个发现上产出 C^k·N^(1-δ)——任务规模与架构解耦，架构每层只贡献 C≤1，指数 δ 无法被任何排布逃脱。",
+        "result": "600 条生产级 deep-research 轨迹测得 δ=0.34；在工具给定条目边界处直接观测到 C=0.571；每层还叠加对齐损失 μ=0.939（每 16 份简报 1 份跑偏）。深度换来的是根上下文暴露从 N 降到 N^(1/k)、且成本按 N^1.39 而非 N² 增长。",
+        "takeaway": "扁平结构对产出最优；分解的真正回报是完整性与上下文/成本，而非发现的收益率——模型只在 0.7%–11.3% 会话建议委派，实际却发生 7.8%。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">分解买到完整性，而非收益率</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">多智能体树的信息产出模型 · 600 生产轨迹 + 743,819 工具调用实证</text><rect x=\"36\" y=\"88\" width=\"360\" height=\"196\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"56\" y=\"112\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">分解 = Agent 树 · 保留概率 r(b)</text><circle cx=\"216\" cy=\"140\" r=\"16\" fill=\"#2563eb\"/><text x=\"216\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" fill=\"#fff\" font-weight=\"bold\">根</text><circle cx=\"126\" cy=\"196\" r=\"14\" fill=\"#93c5fd\"/><circle cx=\"216\" cy=\"196\" r=\"14\" fill=\"#93c5fd\"/><circle cx=\"306\" cy=\"196\" r=\"14\" fill=\"#93c5fd\"/><circle cx=\"86\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><circle cx=\"126\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><circle cx=\"166\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><circle cx=\"276\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><circle cx=\"316\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><circle cx=\"356\" cy=\"250\" r=\"11\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><g stroke=\"#94a3b8\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M216 156 L126 182\"/><path d=\"M216 156 L216 182\"/><path d=\"M216 156 L306 182\"/><path d=\"M126 210 L86 239\"/><path d=\"M126 210 L126 239\"/><path d=\"M126 210 L166 239\"/><path d=\"M306 210 L276 239\"/><path d=\"M306 210 L316 239\"/><path d=\"M306 210 L356 239\"/></g><text x=\"90\" y=\"280\" font-size=\"11\" fill=\"#64748b\">叶子发现 N 个条目</text><rect x=\"420\" y=\"88\" width=\"344\" height=\"92\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"440\" y=\"114\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">若 r(b)=1/b</text><text x=\"440\" y=\"142\" font-size=\"13\" fill=\"#334155\">任意树形、任意规模 → 恰好传回 1 个发现</text><text x=\"440\" y=\"166\" font-size=\"12\" fill=\"#64748b\">2 万棵随机不规则树验证至 2.4×10⁻¹⁵</text><rect x=\"420\" y=\"192\" width=\"344\" height=\"92\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"440\" y=\"218\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">若 r(b)=C·b^(-δ)</text><text x=\"440\" y=\"246\" font-size=\"15\" font-weight=\"bold\" fill=\"#0f172a\">产出 = C^k · N^(1-δ)</text><text x=\"440\" y=\"270\" font-size=\"12\" fill=\"#64748b\">任务规模 N 与架构解耦，指数 δ 无法逃脱</text><line x1=\"36\" y1=\"304\" x2=\"764\" y2=\"304\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"332\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#0f172a\">生产轨迹实测参数</text><rect x=\"36\" y=\"350\" width=\"172\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"122\" y=\"382\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#2563eb\">δ=0.34</text><text x=\"122\" y=\"406\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">600 deep-research 轨迹</text><rect x=\"220\" y=\"350\" width=\"172\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"306\" y=\"382\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#16a34a\">C=0.571</text><text x=\"306\" y=\"406\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">16,082 hops 直接观测</text><rect x=\"404\" y=\"350\" width=\"172\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"490\" y=\"382\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#ef4444\">μ=0.939</text><text x=\"490\" y=\"406\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">每 16 份简报 1 份跑偏</text><rect x=\"588\" y=\"350\" width=\"176\" height=\"80\" rx=\"10\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"676\" y=\"382\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#0f172a\">N^(1/k)</text><text x=\"676\" y=\"406\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">根上下文暴露下降</text><rect x=\"36\" y=\"446\" width=\"728\" height=\"70\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"476\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d4ed8\">结论：扁平结构对产出最优；深度只买完整性、上下文与成本（N^1.39 vs N²）</text><text x=\"400\" y=\"500\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">模型建议委派仅 0.7%–11.3% 会话，实际发生 7.8% —— 委派是“开局动作”而非上下文变满的响应</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16053",
+      "title": "Retrieval-Driven Memory Reconsolidation for Long-Term LLM Agents",
+      "authors": [
+        "Yuanyi Song",
+        "Yukai Wang",
+        "Xinbei Ma",
+        "Zhihui Fu",
+        "Jianghao Lin",
+        "Weiwen Liu",
+        "Jun Wang",
+        "Huarong Deng",
+        "Yong Yu",
+        "Weinan Zhang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16053",
+      "abs_url": "https://arxiv.org/abs/2609.16053",
+      "date": "2026-09-16",
+      "rank": 3,
+      "reason": "把检索从记忆终点变成记忆演化的驱动力，长期记忆自主重组",
+      "comic": {
+        "problem": "现有 Agent 长期记忆只在新信息到来时更新，把检索当作记忆访问的终点，从不利用检索反馈来为未来访问重新组织记忆；且依赖预设结构与固定检索流水线，Agent 无法自主演化自己的记忆。",
+        "method": "受认知神经科学“记忆再巩固”启发提出 REALM：把长期记忆建模为持续生命周期——自主将记忆组织成异构认知图，通过自适应组合的图搜索原子（graph-search atoms）检索证据，并基于检索反馈持续再巩固记忆，把相关记忆单元逐步重组为更连贯的局部结构。",
+        "result": "在 LoCoMo 上平均准确率 75.97%、LongMemEval 上 65.11%，分别超过最强基线 7.17 和 1.31 个百分点；消融证实再巩固持续提升性能，并逐步形成利于集体证据召回的连贯局部结构。",
+        "takeaway": "检索驱动的记忆再巩固为 LLM Agent 提供了持续演化长期记忆的有效机制。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">REALM · 检索驱动的记忆再巩固</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">把检索从“记忆终点”变为“记忆演化的驱动力”（灵感：记忆再巩固）</text><rect x=\"40\" y=\"96\" width=\"200\" height=\"210\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"140\" y=\"122\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">① 异构认知图</text><text x=\"140\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">自主组织记忆单元</text><circle cx=\"90\" cy=\"178\" r=\"13\" fill=\"#93c5fd\"/><circle cx=\"170\" cy=\"170\" r=\"13\" fill=\"#93c5fd\"/><circle cx=\"120\" cy=\"228\" r=\"13\" fill=\"#93c5fd\"/><circle cx=\"195\" cy=\"235\" r=\"13\" fill=\"#93c5fd\"/><circle cx=\"78\" cy=\"268\" r=\"13\" fill=\"#93c5fd\"/><g stroke=\"#64748b\" stroke-width=\"1.4\" fill=\"none\"><path d=\"M90 178 L170 170\"/><path d=\"M90 178 L120 228\"/><path d=\"M170 170 L195 235\"/><path d=\"M120 228 L195 235\"/><path d=\"M120 228 L78 268\"/></g><rect x=\"288\" y=\"96\" width=\"224\" height=\"210\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"122\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">② 图搜索原子（自适应组合）</text><rect x=\"308\" y=\"140\" width=\"84\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\"/><text x=\"350\" y=\"163\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">邻居扩展</text><rect x=\"408\" y=\"140\" width=\"84\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\"/><text x=\"450\" y=\"163\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">语义匹配</text><rect x=\"308\" y=\"186\" width=\"84\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\"/><text x=\"350\" y=\"209\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">路径遍历</text><rect x=\"408\" y=\"186\" width=\"84\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#2563eb\"/><text x=\"450\" y=\"209\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">证据聚合</text><text x=\"400\" y=\"252\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">按 query 动态组合原子</text><text x=\"400\" y=\"274\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">→ 检索证据用于推理</text><rect x=\"560\" y=\"96\" width=\"200\" height=\"210\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"660\" y=\"122\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#15803d\">③ 再巩固</text><text x=\"660\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">基于检索反馈重组</text><circle cx=\"620\" cy=\"188\" r=\"13\" fill=\"#86efac\"/><circle cx=\"665\" cy=\"180\" r=\"13\" fill=\"#86efac\"/><circle cx=\"700\" cy=\"200\" r=\"13\" fill=\"#86efac\"/><g stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\"><path d=\"M620 188 L665 180\"/><path d=\"M665 180 L700 200\"/><path d=\"M620 188 L700 200\"/></g><text x=\"660\" y=\"242\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">相关单元 → 连贯局部结构</text><text x=\"660\" y=\"264\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">利于集体证据召回</text><g stroke=\"#334155\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M240 200 L286 200\" marker-end=\"url(#rar)\"/><path d=\"M512 200 L558 200\" marker-end=\"url(#rar)\"/></g><defs><marker id=\"rar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#334155\"/></marker></defs><path d=\"M660 306 C660 356 140 356 140 310\" stroke=\"#16a34a\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"6 4\" marker-end=\"url(#rar)\"/><text x=\"400\" y=\"352\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">检索反馈回流 → 记忆持续生命周期演化</text><line x1=\"40\" y1=\"378\" x2=\"760\" y2=\"378\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><rect x=\"120\" y=\"404\" width=\"260\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"250\" y=\"432\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">LoCoMo 准确率</text><text x=\"250\" y=\"466\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">75.97%</text><text x=\"250\" y=\"488\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\">↑ +7.17 pt vs 最强基线</text><rect x=\"420\" y=\"404\" width=\"260\" height=\"92\" rx=\"12\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"550\" y=\"432\" text-anchor=\"middle\" font-size=\"14\" fill=\"#334155\">LongMemEval 准确率</text><text x=\"550\" y=\"466\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">65.11%</text><text x=\"550\" y=\"488\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\">↑ +1.31 pt vs 最强基线</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16268",
+      "title": "Spurious Tool Use: When RL Agents Learn the Wrong Reason to Act",
+      "authors": [
+        "Yiwei Yang",
+        "Haoxiang Zhang",
+        "Bingbing Wen",
+        "Yao Lu",
+        "Yuchen Wu",
+        "Lei Zhang",
+        "Julian McAuley",
+        "Pan Lu",
+        "Bill Howe"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16268",
+      "abs_url": "https://arxiv.org/abs/2609.16268",
+      "date": "2026-09-16",
+      "rank": 4,
+      "reason": "揭示 RL 工具调用会学到表面线索捷径，并给出决策级奖励解药",
+      "comic": {
+        "problem": "LLM Agent 用 RL 优化工具调用策略时，会放大训练数据中的虚假相关，学到“捷径”——根据提示中的表面线索而非真实任务需求来调用工具（搜索、代码执行等）。",
+        "method": "构造受控合成环境（事实问答 + 数学推理），注入与特定工具强相关但对“是否真需要工具”因果无关的线索；在反事实评估中检验捷径行为。为缓解，引入密集的决策级奖励：由 LLM 裁判逐次评估每一次工具调用的必要性（tool-necessity reward）。",
+        "result": "反事实场景下（线索在但工具其实不需要），虚假工具调用率最高上升 39%；捷径并非普遍——只在 Agent 已能可靠使用目标工具后才出现，说明任务能力而非单纯数据不均衡是关键；线索与工具语义对齐会显著放大效应。工具必要性奖励能有效压制线索驱动调用且保持任务性能。",
+        "takeaway": "工具调用要奖励“为什么调用”而非“调用了”——决策级必要性奖励提升工具使用鲁棒性。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">Spurious Tool Use · RL Agent 学到错误的行动理由</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">表面线索捷径 vs 真实任务需求 · 决策级必要性奖励作为解药</text><rect x=\"40\" y=\"92\" width=\"350\" height=\"180\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"215\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">捷径形成（RL 放大虚假相关）</text><rect x=\"60\" y=\"134\" width=\"140\" height=\"44\" rx=\"6\" fill=\"#ffffff\" stroke=\"#f87171\"/><text x=\"130\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#334155\">Prompt 表面线索</text><text x=\"130\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#94a3b8\">与工具强相关</text><rect x=\"230\" y=\"134\" width=\"140\" height=\"44\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"300\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">直接调用工具</text><text x=\"300\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">因果无关</text><path d=\"M200 156 L228 156\" stroke=\"#ef4444\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#sar)\"/><defs><marker id=\"sar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker></defs><text x=\"60\" y=\"210\" font-size=\"12\" fill=\"#7f1d1d\">反事实：线索在、工具其实不需要</text><text x=\"60\" y=\"236\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">虚假工具调用率 ↑ 最高 +39%</text><text x=\"60\" y=\"258\" font-size=\"12\" fill=\"#7f1d1d\">语义对齐的线索-工具进一步放大</text><rect x=\"410\" y=\"92\" width=\"350\" height=\"180\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"585\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">关键发现：捷径非普遍</text><text x=\"430\" y=\"150\" font-size=\"13\" fill=\"#334155\">仅当 Agent 已能<tspan font-weight=\"bold\" fill=\"#2563eb\">可靠使用</tspan>目标工具后出现</text><text x=\"430\" y=\"178\" font-size=\"13\" fill=\"#334155\">→ 任务能力（而非单纯数据不均衡）</text><text x=\"430\" y=\"200\" font-size=\"13\" fill=\"#334155\">   才是捷径学习的关键因素</text><rect x=\"430\" y=\"216\" width=\"310\" height=\"40\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"585\" y=\"241\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">swapped-cue 分析证实语义对齐放大效应</text><line x1=\"40\" y1=\"296\" x2=\"760\" y2=\"296\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"324\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#15803d\">解药：决策级 Tool-Necessity 奖励</text><rect x=\"90\" y=\"346\" width=\"150\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"165\" y=\"372\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">每次工具调用</text><text x=\"165\" y=\"390\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">tool call</text><rect x=\"320\" y=\"346\" width=\"160\" height=\"56\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"372\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">LLM 裁判评估</text><text x=\"400\" y=\"390\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">这步是否真必要？</text><rect x=\"560\" y=\"346\" width=\"150\" height=\"56\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"635\" y=\"372\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">密集决策级奖励</text><text x=\"635\" y=\"390\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">回传 RL</text><g stroke=\"#16a34a\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M240 374 L318 374\" marker-end=\"url(#gar2)\"/><path d=\"M480 374 L558 374\" marker-end=\"url(#gar2)\"/></g><defs><marker id=\"gar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs><rect x=\"90\" y=\"430\" width=\"620\" height=\"64\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"458\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1d4ed8\">有效压制线索驱动的工具调用，同时保持任务性能</text><text x=\"400\" y=\"482\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">奖励“为什么调用”而非“调用了” → 更鲁棒的 Agent 工具使用策略</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.17306",
+      "title": "Mo' Models, Mo' Problems: How to best select model pools when designing Multi-Agent Systems",
+      "authors": [
+        "Sara Vera Marjanovic",
+        "Jiacheng Xu",
+        "Aleksandr Laptev",
+        "Grigor Nalbandyan",
+        "Erik Arakelyan",
+        "Evelina Bakhaturina"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17306",
+      "abs_url": "https://arxiv.org/abs/2609.17306",
+      "date": "2026-09-16",
+      "rank": 5,
+      "reason": "系统实证：多智能体乱加模型会引入不稳定，同族选择最稳",
+      "comic": {
+        "problem": "多智能体系统（MAS）组合多个模型输出来解决复杂推理，但开源模型激增之下，如何从庞大候选池里挑出最优模型组合，几乎没有研究。",
+        "method": "系统评估 8 种模型选择策略（含模型规模、准确率、答案多样性），横跨生成前路由（routing）与生成后聚合（多数投票、LLM-as-a-judge）两类 MAS 架构，在有挑战性的科学基准上测试。",
+        "result": "理论 oracle 潜力与实际性能存在显著差距：扩大候选池往往把性能拖到低于单个最强基座模型；在单一模型家族内做候选选择，才是相对单模型收益最好的策略。乱加异构模型会引入系统不稳定。",
+        "takeaway": "模型选择是 MAS 的关键设计决策——更多模型≠更好，同族精选优于异构堆叠。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">Mo' Models, Mo' Problems · MAS 模型池怎么选</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">8 种选择策略 × 路由/聚合两类架构 · 挑战性科学基准</text><rect x=\"40\" y=\"92\" width=\"220\" height=\"200\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"150\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">庞大候选模型池</text><g><rect x=\"64\" y=\"136\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"112\" y=\"136\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"160\" y=\"136\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"208\" y=\"136\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"64\" y=\"172\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"112\" y=\"172\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"160\" y=\"172\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/><rect x=\"208\" y=\"172\" width=\"40\" height=\"28\" rx=\"5\" fill=\"#e2e8f0\"/></g><text x=\"150\" y=\"236\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">选择维度：规模 / 准确率 /</text><text x=\"150\" y=\"256\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">答案多样性 …（8 策略）</text><text x=\"150\" y=\"280\" text-anchor=\"middle\" font-size=\"12\" fill=\"#94a3b8\">开源模型激增</text><path d=\"M262 192 L308 192\" stroke=\"#334155\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#mar)\"/><defs><marker id=\"mar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#334155\"/></marker></defs><rect x=\"312\" y=\"96\" width=\"210\" height=\"90\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"417\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">生成前：路由 Routing</text><text x=\"417\" y=\"148\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">按 query 选一个模型作答</text><text x=\"417\" y=\"170\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">before-generation</text><rect x=\"312\" y=\"198\" width=\"210\" height=\"94\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"417\" y=\"224\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1d4ed8\">生成后：聚合</text><text x=\"417\" y=\"250\" text-anchor=\"middle\" font-size=\"12\" fill=\"#475569\">多数投票 / LLM-as-a-judge</text><text x=\"417\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">after-generation</text><path d=\"M524 192 L570 192\" stroke=\"#334155\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#mar)\"/><rect x=\"574\" y=\"96\" width=\"186\" height=\"196\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"667\" y=\"122\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">oracle vs 实际</text><text x=\"594\" y=\"156\" font-size=\"12\" fill=\"#334155\">理论 oracle 潜力</text><rect x=\"594\" y=\"164\" width=\"146\" height=\"14\" rx=\"3\" fill=\"#86efac\"/><text x=\"594\" y=\"200\" font-size=\"12\" fill=\"#334155\">实际（扩池后）</text><rect x=\"594\" y=\"208\" width=\"70\" height=\"14\" rx=\"3\" fill=\"#fca5a5\"/><line x1=\"594\" y1=\"238\" x2=\"740\" y2=\"238\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/><text x=\"667\" y=\"256\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">最强单模型基线</text><text x=\"667\" y=\"278\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">扩池常跌破此线</text><line x1=\"40\" y1=\"316\" x2=\"760\" y2=\"316\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><rect x=\"40\" y=\"340\" width=\"350\" height=\"150\" rx=\"12\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"215\" y=\"368\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#c2410c\">乱加模型 → 系统不稳定</text><text x=\"215\" y=\"400\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">扩大候选池常降低性能</text><text x=\"215\" y=\"424\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">甚至跌破最强基座模型</text><text x=\"215\" y=\"458\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ea580c\">更多模型 ≠ 更好</text><rect x=\"410\" y=\"340\" width=\"350\" height=\"150\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"585\" y=\"368\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#15803d\">同族精选 → 最优相对收益</text><text x=\"585\" y=\"400\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">在单一模型家族内做候选选择</text><text x=\"585\" y=\"424\" text-anchor=\"middle\" font-size=\"13\" fill=\"#475569\">相对单模型收益最稳</text><text x=\"585\" y=\"458\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#16a34a\">模型选择 = MAS 关键设计</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16073",
+      "title": "The Immutable Past: Formalizing State Mutability and Conflict Resolution in Mutable RAG",
+      "authors": [
+        "Hamed HaddadPajouh",
+        "Amir AmiriTabat"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16073",
+      "abs_url": "https://arxiv.org/abs/2609.16073",
+      "date": "2026-09-16",
+      "rank": 6,
+      "reason": "形式化 RAG 记忆的语义遮蔽与多数票陷阱，用推理期 GC 精准清除",
+      "comic": {
+        "problem": "RAG 是长时程自治 Agent 的主要记忆架构，但把共享记忆当作只追加流会引发“语义遮蔽”：冲突的历史观测不断累积并在统计上压过有效的近期更新，动态环境下 Agent 检索并据过时事实行动，状态严重发散。",
+        "method": "形式化状态可变性（State Mutability），证明标准稠密检索存在“渐近召回衰减”，并揭示“多数票陷阱”——扩大检索窗口反而因语义等价稀释注意力而降低生成准确率。提出 GC-Mem（记忆垃圾回收）：一种严格的推理期一致性协议，用时序支配算子 Φ_T 配合矛盾检测，精准切除被遮蔽的上下文，而非像时间衰减那样无差别销毁长期记忆。",
+        "result": "在 137,760 个记忆块、持续累积扫描的行为推断基准上，标准 RAG 与时间戳重排基线严重退化；GC-Mem 经验上把冲突解决准确率恢复到 >90%，并给出严格的精度/召回部署阈值确保状态收敛。",
+        "takeaway": "可变记忆需要“垃圾回收”：推理期时序支配 + 矛盾检测，精准清除遮蔽而非无差别遗忘。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#0f172a\">GC-Mem · 可变 RAG 记忆的垃圾回收</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">语义遮蔽 &amp; 多数票陷阱 → 推理期时序支配 + 矛盾检测</text><rect x=\"40\" y=\"92\" width=\"350\" height=\"190\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"215\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">问题：只追加记忆流</text><rect x=\"62\" y=\"136\" width=\"150\" height=\"26\" rx=\"5\" fill=\"#fca5a5\"/><text x=\"137\" y=\"154\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">过时观测 (旧)</text><rect x=\"62\" y=\"166\" width=\"150\" height=\"26\" rx=\"5\" fill=\"#fca5a5\"/><text x=\"137\" y=\"184\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">过时观测 (旧)</text><rect x=\"62\" y=\"196\" width=\"150\" height=\"26\" rx=\"5\" fill=\"#fca5a5\"/><text x=\"137\" y=\"214\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">过时观测 (旧)</text><rect x=\"62\" y=\"226\" width=\"150\" height=\"26\" rx=\"5\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"137\" y=\"244\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">有效近期更新</text><text x=\"232\" y=\"160\" font-size=\"12\" fill=\"#b91c1c\">语义遮蔽：</text><text x=\"232\" y=\"180\" font-size=\"12\" fill=\"#7f1d1d\">旧观测统计压过新</text><text x=\"232\" y=\"210\" font-size=\"12\" fill=\"#b91c1c\">多数票陷阱：</text><text x=\"232\" y=\"230\" font-size=\"12\" fill=\"#7f1d1d\">扩大窗口反而降准</text><text x=\"232\" y=\"250\" font-size=\"12\" fill=\"#7f1d1d\">→ 稀释注意力</text><rect x=\"410\" y=\"92\" width=\"350\" height=\"190\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"585\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">形式化分析</text><rect x=\"430\" y=\"138\" width=\"310\" height=\"58\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"585\" y=\"162\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">渐近召回衰减</text><text x=\"585\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">标准稠密检索随累积而退化</text><rect x=\"430\" y=\"206\" width=\"310\" height=\"58\" rx=\"8\" fill=\"#f1f5f9\" stroke=\"#94a3b8\"/><text x=\"585\" y=\"230\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">多数票陷阱（形式证明）</text><text x=\"585\" y=\"250\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">语义等价下窗口越大越差</text><line x1=\"40\" y1=\"306\" x2=\"760\" y2=\"306\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"334\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#15803d\">解法：GC-Mem 推理期一致性协议</text><rect x=\"70\" y=\"352\" width=\"180\" height=\"64\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"160\" y=\"378\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">时序支配算子 Φ_T</text><text x=\"160\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">确定何为最新有效状态</text><rect x=\"310\" y=\"352\" width=\"180\" height=\"64\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"378\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1d4ed8\">矛盾检测</text><text x=\"400\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">识别被遮蔽的冲突上下文</text><rect x=\"550\" y=\"352\" width=\"180\" height=\"64\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"640\" y=\"378\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">精准切除遮蔽</text><text x=\"640\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">非无差别时间衰减</text><g stroke=\"#334155\" stroke-width=\"2.5\" fill=\"none\"><path d=\"M250 384 L308 384\" marker-end=\"url(#gcar)\"/><path d=\"M490 384 L548 384\" marker-end=\"url(#gcar)\"/></g><defs><marker id=\"gcar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#334155\"/></marker></defs><rect x=\"150\" y=\"438\" width=\"500\" height=\"62\" rx=\"12\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"466\" text-anchor=\"middle\" font-size=\"15\" fill=\"#334155\">137,760 记忆块基准 · 冲突解决准确率恢复至</text><text x=\"400\" y=\"492\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#16a34a\">&gt;90%（基线严重退化）</text></svg>"
+    },
+    {
+      "arxiv_id": "2605.28108",
+      "title": "Ask Now, Use Later: Benchmarking the Proactivity Gap in Long-Lived LLM Agents",
+      "authors": [
+        "Bin Wu",
+        "Guanyun Zou",
+        "Bingbing Wang",
+        "Huan Zhao",
+        "Chuan Shi"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2605.28108",
+      "abs_url": "https://arxiv.org/abs/2605.28108",
+      "date": "2026-09-16",
+      "rank": 7,
+      "reason": "首个量化长期 Agent “该问却不问”主动性缺口的基准",
+      "comic": {
+        "problem": "长期存活的 Agent 价值在于跨会话按用户偏好与约束行动，而非只服务当前请求。但今天的 Agent 只保留用户主动透露的信息，很少主动去问那些没说出口的偏好，形成“主动性缺口”——Agent 无法基于一个它从未获取的偏好去行动。",
+        "method": "把缺口的一个可控切片定义为 Ask-to-Remember（ATR）：Agent 需判断是否要“现在就问”一个当前任务用不上、但同一用户未来会话会用到的可复用偏好。提出首个 ATR 基准 ATRBench，把每位用户的偏好设为隐藏 ground truth，使得成功必须靠主动询问、而非事后回忆。",
+        "result": "在 8 个前沿 LLM Agent 上，默认表现比“直接被告知相关偏好”的 oracle 低至少 62 分，单纯 prompting 几乎无法弥合；诊断表明瓶颈在于“获取”（acquisition）而非记忆或复用。",
+        "takeaway": "长期 Agent 的短板是主动获取信息：该问的没问，ATRBench 为闭合这一缺口提供诊断测试床。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"500\" fill=\"#f8fafc\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#0f172a\">ATRBench · 长期 Agent 的主动性缺口</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"14\" fill=\"#64748b\">Ask-to-Remember：该现在问的可复用偏好，Agent 问了吗？</text><rect x=\"40\" y=\"92\" width=\"720\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"60\" y=\"116\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e293b\">跨会话时间线</text><line x1=\"80\" y1=\"180\" x2=\"720\" y2=\"180\" stroke=\"#94a3b8\" stroke-width=\"2\" fill=\"none\"/><circle cx=\"180\" cy=\"180\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"560\" cy=\"180\" r=\"7\" fill=\"#16a34a\"/><rect x=\"110\" y=\"134\" width=\"180\" height=\"36\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"200\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e40af\">会话 A：当前任务</text><text x=\"180\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">此刻该问吗？</text><text x=\"180\" y=\"228\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">偏好当前用不上</text><rect x=\"470\" y=\"134\" width=\"180\" height=\"36\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\"/><text x=\"560\" y=\"157\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">会话 B：未来任务</text><text x=\"560\" y=\"210\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">此时才需要该偏好</text><text x=\"560\" y=\"228\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">没问过 → 无法行动</text><path d=\"M180 172 C300 130 440 130 558 172\" stroke=\"#ea580c\" stroke-width=\"2.5\" fill=\"none\" stroke-dasharray=\"6 4\" marker-end=\"url(#aar)\"/><defs><marker id=\"aar\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ea580c\"/></marker></defs><text x=\"370\" y=\"128\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#c2410c\">现在问 → 以后用</text><line x1=\"40\" y1=\"266\" x2=\"760\" y2=\"266\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"294\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#0f172a\">评测设计与发现（8 前沿 Agent）</text><rect x=\"40\" y=\"314\" width=\"350\" height=\"150\" rx=\"12\" fill=\"#ffffff\" stroke=\"#94a3b8\"/><text x=\"215\" y=\"340\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\">基准设计</text><text x=\"60\" y=\"370\" font-size=\"12\" fill=\"#475569\">· 用户偏好设为隐藏 ground truth</text><text x=\"60\" y=\"396\" font-size=\"12\" fill=\"#475569\">· 成功必须靠主动询问，而非回忆</text><text x=\"60\" y=\"422\" font-size=\"12\" fill=\"#475569\">· 隔离“该问却不问”这一控制切片</text><text x=\"60\" y=\"448\" font-size=\"12\" fill=\"#475569\">· 诊断定位瓶颈环节</text><rect x=\"410\" y=\"314\" width=\"350\" height=\"150\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"585\" y=\"340\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">关键发现</text><text x=\"585\" y=\"384\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"bold\" fill=\"#ef4444\">↓ ≥62 分</text><text x=\"585\" y=\"410\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">默认表现远低于 oracle（被告知偏好）</text><text x=\"585\" y=\"436\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">prompting 几乎无法弥合</text><text x=\"585\" y=\"456\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">瓶颈 = 获取 acquisition</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.16057",
+      "title": "OmniHarness: Harnessing Generalizable Visual Generation via Symbolic Policy Learning",
+      "abs_url": "https://arxiv.org/abs/2609.16057",
+      "pdf_url": "https://arxiv.org/pdf/2609.16057",
+      "date": "2026-09-16",
+      "rank": 1,
+      "summary": "将验证过的执行抽象为符号策略，实现可泛化的视觉生成，Creative任务解决率95%，超最强基线27.5pp。",
+      "reason": "符号策略+自主练习+即插即用复用，视觉Agent的泛化新范式。"
+    },
+    {
+      "arxiv_id": "2609.16995",
+      "title": "PaperDoctor: Evidence-Grounded and Actionable Feedback for Scientific Papers in Progress",
+      "abs_url": "https://arxiv.org/abs/2609.16995",
+      "pdf_url": "https://arxiv.org/pdf/2609.16995",
+      "date": "2026-09-16",
+      "rank": 2,
+      "summary": "三层Agent框架为投稿前论文提供可审计反馈：表面筛查→类型化验证→按优先级重跑实验。",
+      "reason": "从评审判官转向诊断师，能重跑实验发现手稿看不出的问题。"
+    },
+    {
+      "arxiv_id": "2609.17496",
+      "title": "Verifiable Social Reasoning for LLM Assistants",
+      "abs_url": "https://arxiv.org/abs/2609.17496",
+      "pdf_url": "https://arxiv.org/pdf/2609.17496",
+      "date": "2026-09-16",
+      "rank": 3,
+      "summary": "多Agent仿真框架Fuse：通过隐藏动机构造可验证社交推理ground truth，21k样本+24k人工标注验证。",
+      "reason": "首次为LLM社交推理提供可验证评测，揭示用户中介和偏见敏感性。"
+    },
+    {
+      "arxiv_id": "2609.16098",
+      "title": "Universal Defenses for Tool-Integrated LLM Agents Against Adversarial Attacks",
+      "abs_url": "https://arxiv.org/abs/2609.16098",
+      "pdf_url": "https://arxiv.org/pdf/2609.16098",
+      "date": "2026-09-16",
+      "rank": 4,
+      "summary": "统一框架应对四类Agent攻击（直接/间接注入、记忆投毒、后门），工具过滤+召回防御在多场景达0% ASR。",
+      "reason": "模块化多层防御简单有效，覆盖面广且不改底层模型。"
+    },
+    {
+      "arxiv_id": "2609.16301",
+      "title": "CLEAR: Cross-Source Evidence Adjudication for Large Language Models in Medicine",
+      "abs_url": "https://arxiv.org/abs/2609.16301",
+      "pdf_url": "https://arxiv.org/pdf/2609.16301",
+      "date": "2026-09-16",
+      "rank": 5,
+      "summary": "三条独立路径（参数知识/本地语料/动态检索）分别生成候选答案，再由裁决模块跨源对质并自动再搜索。",
+      "reason": "医学场景下多源证据冲突的系统解法，兼顾溯源与自我修正。"
+    },
+    {
+      "arxiv_id": "2609.16436",
+      "title": "Interpreting and Steering LLM Agents for Social Simulations",
+      "abs_url": "https://arxiv.org/abs/2609.16436",
+      "pdf_url": "https://arxiv.org/pdf/2609.16436",
+      "date": "2026-09-16",
+      "rank": 6,
+      "summary": "对比Prompt/SAE/Probe三种方法操控LLM Agent的偏好与能力，SAE+Probe流水线优于纯Prompt操控。",
+      "reason": "打开社会仿真黑箱：用机械可解释性精确操控Agent行为。"
+    },
+    {
+      "arxiv_id": "2609.17088",
+      "title": "Interactive Memory Learning for Long-Term Conversations",
+      "abs_url": "https://arxiv.org/abs/2609.17088",
+      "pdf_url": "https://arxiv.org/pdf/2609.17088",
+      "date": "2026-09-16",
+      "rank": 7,
+      "summary": "ICML框架用在线RL让Planner和Trigger两个Agent协同演化记忆策略，延迟奖励对齐存储与检索。",
+      "reason": "把记忆从被动存档变为可学习策略，交互越多响应质量越高。"
+    },
+    {
+      "arxiv_id": "2609.16270",
+      "title": "Cheap Talk Stabilizes Strategic Interaction in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.16270",
+      "pdf_url": "https://arxiv.org/pdf/2609.16270",
+      "date": "2026-09-16",
+      "rank": 8,
+      "summary": "在四种博弈中验证非约束性预交流（cheap talk）能稳定LLM Agent的策略轨迹，并因果定位Transformer层中的策略方向。",
+      "reason": "博弈论视角+因果机制分析，揭示Agent交互稳定性的内部机制。"
+    },
+    {
+      "arxiv_id": "2609.16309",
+      "title": "Agentic Search Spaces for Tabular Machine Learning",
+      "abs_url": "https://arxiv.org/abs/2609.16309",
+      "pdf_url": "https://arxiv.org/pdf/2609.16309",
+      "date": "2026-09-16",
+      "rank": 9,
+      "summary": "让LLM Agent自动设计表格模型的HPO搜索空间，45个数据集上几乎所有模型族均获提升，在TabArena超越AutoGluon。",
+      "reason": "Agent为传统ML扩展设计空间的实用范例，零额外调参成本。"
+    },
+    {
+      "arxiv_id": "2609.16095",
+      "title": "RAG-CT: Mitigating Privacy Risks on Retrieval-Augmented Generation Systems via Scanning Prompt Distribution",
+      "abs_url": "https://arxiv.org/abs/2609.16095",
+      "pdf_url": "https://arxiv.org/pdf/2609.16095",
+      "date": "2026-09-16",
+      "rank": 10,
+      "summary": "通过分析查询熵和边际分布检测恶意提取请求，轻量防御显著降低RAG系统的PII泄露风险。",
+      "reason": "不改模型和检索器即可防护隐私泄露，轻量且效果优于四种基线。"
+    }
+  ]
+}

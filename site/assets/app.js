@@ -3,32 +3,47 @@
     const dateNav = document.getElementById('dateNav');
     const shortlistEl = document.getElementById('shortlist');
 
-    let papers = [];
+    // Lazy-loading model: fetch the lightweight manifest up front, then pull one
+    // day's shard (day/<date>.json) only when that date is viewed. The browser
+    // never downloads the whole corpus, so the index can grow without bound.
+    let manifest;
     try {
-        const resp = await fetch('papers/index.json');
-        papers = await resp.json();
+        const resp = await fetch('papers/manifest.json');
+        manifest = await resp.json();
     } catch(e) {
         grid.innerHTML = '<div class="empty-state">暂无论文数据，等待下一次 GitHub Actions 运行。</div>';
         return;
     }
 
-    let shortlist = [];
-    try {
-        const resp = await fetch('papers/shortlist.json');
-        shortlist = await resp.json();
-    } catch(e) {
-        shortlist = [];
-    }
-    if (!Array.isArray(shortlist)) shortlist = [];
-
-    if (!papers.length) {
+    const dates = (manifest.dates || []).slice();
+    if (!dates.length) {
         grid.innerHTML = '<div class="empty-state">今日无新论文。</div>';
         return;
     }
 
-    const dates = [...new Set(papers.map(p => p.date))].sort().reverse();
     const RECENT_COUNT = 7;
     let currentDate = dates[0];
+
+    // Per-date shard cache: date -> { papers, shortlist }
+    const dayCache = new Map();
+    async function loadDay(date) {
+        if (dayCache.has(date)) return dayCache.get(date);
+        let data = { papers: [], shortlist: [] };
+        try {
+            const resp = await fetch(`papers/day/${date}.json`);
+            const json = await resp.json();
+            data = { papers: json.papers || [], shortlist: json.shortlist || [] };
+        } catch(e) { /* leave empty on failure */ }
+        dayCache.set(date, data);
+        return data;
+    }
+
+    // arxiv_id -> date, sanitized to match paperAnchor(), for resolving deep links
+    // without loading every shard.
+    const anchorToDate = {};
+    Object.entries(manifest.locate || {}).forEach(([id, date]) => {
+        anchorToDate['paper-' + String(id).replace(/[^a-zA-Z0-9.]/g, '-')] = date;
+    });
 
     function fmtLabel(d) {
         // 2026-07-22 -> 7月22日
@@ -124,11 +139,14 @@
         }
     }
 
-    function filterByDate(date, updateHash = true) {
+    async function filterByDate(date, updateHash = true) {
         currentDate = date;
         buildNav();
-        renderPapers(papers.filter(p => p.date === date));
-        renderShortlist(shortlist.filter(p => p.date === date));
+        grid.innerHTML = '<div class="empty-state">加载中…</div>';
+        const day = await loadDay(date);
+        if (currentDate !== date) return; // a newer navigation superseded this load
+        renderPapers(day.papers);
+        renderShortlist(day.shortlist);
         if (updateHash) history.replaceState(null, '', location.pathname + location.search);
     }
 
@@ -232,12 +250,12 @@
         return el.innerHTML;
     }
 
-    function openFromHash() {
+    async function openFromHash() {
         const hash = location.hash.replace(/^#/, '');
         if (!hash) return false;
-        const target = papers.find(p => paperAnchor(p) === hash);
-        if (!target) return false;
-        filterByDate(target.date, false);
+        const date = anchorToDate[hash];
+        if (!date) return false;
+        await filterByDate(date, false);
         // 等待卡片渲染后滚动并高亮
         requestAnimationFrame(() => {
             const el = document.getElementById(hash);
@@ -252,7 +270,7 @@
 
     window.addEventListener('hashchange', openFromHash);
 
-    if (!openFromHash()) {
+    if (!(await openFromHash())) {
         filterByDate(dates[0]);
     }
 })();

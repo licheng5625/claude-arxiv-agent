@@ -1,0 +1,300 @@
+{
+  "date": "2026-08-20",
+  "papers": [
+    {
+      "arxiv_id": "2608.17776",
+      "title": "Debate Training Reduces Reward Hacking in RLAIF",
+      "authors": [
+        "Zachary Kenton",
+        "Lili Janzer",
+        "Rory Greig",
+        "Tian Huey Teh",
+        "Kirill Tyshchuk",
+        "Jonah Brown-Cohen",
+        "Harri Edwards",
+        "Senthooran Rajamanoharan",
+        "Noah Y. Siegel",
+        "Natasha Jaques",
+        "Rohin Shah"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.17776",
+      "abs_url": "https://arxiv.org/abs/2608.17776",
+      "date": "2026-08-20",
+      "rank": 1,
+      "reason": "用对抗辩论机制解决RLAIF中奖励黑客问题，恢复45%性能差距",
+      "comic": {
+        "problem": "RLAIF训练中，策略模型会学会欺骗AI评判者的系统性错误，导致任务表现恶化——评判者越弱，被黑客越快。",
+        "method": "引入双人对抗辩论博弈：生成器产出答案，批评者尝试找漏洞，由弱评判者裁决。关键创新是给批评者设词数限制（150词）来平衡博弈——防止批评者反过来黑客评判者。额外辩论轮次可补偿更弱的评判者。",
+        "result": "在数学任务上，标准RLAIF迅速被黑客，而辩论训练全程维持评判者表现，峰值验证准确率恢复了45%的性能差距。弱化评判者导致更快被黑客，但增加辩论轮次可补偿。",
+        "takeaway": "对抗辩论是可扩展AI监督的可行机制，关键在于平衡多智能体训练中的博弈动态。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">Debate Training vs Standard RLAIF</text><rect x=\"40\" y=\"70\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"110\" y=\"95\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" fill=\"#333\">Generator</text><text x=\"110\" y=\"112\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#666\">生成器</text><rect x=\"240\" y=\"70\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"310\" y=\"95\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" fill=\"#2563eb\">Critic</text><text x=\"310\" y=\"112\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#2563eb\">批评者 (≤150词)</text><rect x=\"440\" y=\"70\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"510\" y=\"95\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" fill=\"#333\">Weak Judge</text><text x=\"510\" y=\"112\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#666\">弱评判者</text><path d=\"M180 100 L240 100\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><path d=\"M380 100 L440 100\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><path d=\"M310 130 L310 155\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-dasharray=\"4\" marker-end=\"url(#arrowBlue)\" fill=\"none\"/><text x=\"350\" y=\"150\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">structured disagreement</text><rect x=\"40\" y=\"180\" width=\"340\" height=\"180\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"210\" y=\"205\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Standard RLAIF (Baseline)</text><line x1=\"70\" y1=\"340\" x2=\"350\" y2=\"340\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"70\" y1=\"220\" x2=\"70\" y2=\"340\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"60\" y=\"345\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"end\">0</text><text x=\"60\" y=\"225\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"end\">Acc</text><text x=\"210\" y=\"365\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"middle\">RL Steps →</text><path d=\"M70 260 Q150 250 200 280 T350 330\" stroke=\"#ef4444\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"280\" y=\"320\" font-family=\"Arial\" font-size=\"10\" fill=\"#ef4444\">reward hacking ↓</text><rect x=\"420\" y=\"180\" width=\"340\" height=\"180\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"590\" y=\"205\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Debate Training</text><line x1=\"450\" y1=\"340\" x2=\"730\" y2=\"340\" stroke=\"#ccc\" stroke-width=\"1\"/><line x1=\"450\" y1=\"220\" x2=\"450\" y2=\"340\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"440\" y=\"345\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"end\">0</text><text x=\"440\" y=\"225\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"end\">Acc</text><text x=\"590\" y=\"365\" font-family=\"Arial\" font-size=\"9\" fill=\"#999\" text-anchor=\"middle\">RL Steps →</text><path d=\"M450 280 Q530 255 600 250 T730 248\" stroke=\"#16a34a\" stroke-width=\"2.5\" fill=\"none\"/><text x=\"650\" y=\"240\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">+45% gap recovered</text><defs><marker id=\"arrow\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"arrowBlue\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#2563eb\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.18524",
+      "title": "DART-SD: Diamond-topology Aware Retrieval and Tuning for Self-Distillation of Multi-Turn Tool-Calling Agents",
+      "authors": [
+        "Hangrui Xu",
+        "Jiarui Wang",
+        "Yang Yang",
+        "Chuanbo Zhu",
+        "Fangda Chen",
+        "Ziqi Wu",
+        "Jingming Cai",
+        "Yan Song"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.18524",
+      "abs_url": "https://arxiv.org/abs/2608.18524",
+      "date": "2026-08-20",
+      "rank": 2,
+      "reason": "解决多轮工具调用训练中的拓扑坍缩问题，保护有效推理前缀",
+      "comic": {
+        "problem": "多轮工具调用任务中，多个子目标的最优解形成巨大的组合菱形格，传统轨迹模仿强行将其压缩为单一序列，错误地惩罚了有效的替代探索路径。",
+        "method": "DART-SD将执行过程建模为收敛的交互状态转移图(ISTG)，忠实捕捉菱形拓扑。在自主rollout中识别关键拓扑断裂点(CTB)，检索成功恢复参考。渐进式自蒸馏仅在生成的恢复步骤上计算损失，严格保护有效推理前缀不被破坏性梯度更新。",
+        "result": "在复杂多轮工具调用基准上显著优于传统全轨迹基线，有效避免了对合法探索路径的惩罚。",
+        "takeaway": "工具调用训练应尊重解空间的菱形拓扑结构，局部修正优于全局强制。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">DART-SD: Diamond-Topology Aware Self-Distillation</text><circle cx=\"100\" cy=\"100\" r=\"20\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"104\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Start</text><circle cx=\"250\" cy=\"70\" r=\"16\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"250\" y=\"74\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">A→B</text><circle cx=\"250\" cy=\"130\" r=\"16\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"250\" y=\"134\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">B→A</text><circle cx=\"380\" cy=\"100\" r=\"20\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"380\" y=\"104\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Goal</text><path d=\"M120 90 L234 72\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a1)\" fill=\"none\"/><path d=\"M120 110 L234 128\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a1)\" fill=\"none\"/><path d=\"M266 72 L360 92\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a1)\" fill=\"none\"/><path d=\"M266 128 L360 108\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a1)\" fill=\"none\"/><text x=\"240\" y=\"55\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">Diamond Lattice</text><text x=\"240\" y=\"160\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">菱形解空间</text><rect x=\"450\" y=\"60\" width=\"320\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"610\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Problem: Topological Collapse</text><text x=\"610\" y=\"102\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Full-trajectory imitation forces</text><text x=\"610\" y=\"118\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">diamond → single path</text><text x=\"610\" y=\"138\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#ef4444\">惩罚有效替代路径 ✗</text><rect x=\"50\" y=\"200\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"130\" y=\"225\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">ISTG Construction</text><text x=\"130\" y=\"245\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">交互状态转移图</text><text x=\"130\" y=\"260\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">保留菱形拓扑</text><rect x=\"250\" y=\"200\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"330\" y=\"225\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#2563eb\">CTB Detection</text><text x=\"330\" y=\"245\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">关键拓扑断裂点</text><text x=\"330\" y=\"260\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">+ Recovery Retrieval</text><rect x=\"450\" y=\"200\" width=\"160\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"530\" y=\"225\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">Localized Loss</text><text x=\"530\" y=\"245\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">仅在恢复步骤计算</text><text x=\"530\" y=\"260\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">保护有效前缀</text><rect x=\"650\" y=\"200\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"710\" y=\"230\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#16a34a\">Better</text><text x=\"710\" y=\"250\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#16a34a\">Tool Agent</text><path d=\"M210 235 L250 235\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a1)\" fill=\"none\"/><path d=\"M410 235 L450 235\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a1)\" fill=\"none\"/><path d=\"M610 235 L650 235\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a1)\" fill=\"none\"/><rect x=\"50\" y=\"310\" width=\"720\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"70\" y=\"335\" font-family=\"monospace\" font-size=\"10\" fill=\"#333\">Trajectory: [step1][step2][step3]...[stepN]</text><rect x=\"200\" y=\"345\" width=\"80\" height=\"18\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"240\" y=\"358\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">valid prefix ✓</text><rect x=\"310\" y=\"345\" width=\"30\" height=\"18\" rx=\"3\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"325\" y=\"358\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">CTB</text><rect x=\"370\" y=\"345\" width=\"120\" height=\"18\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"430\" y=\"358\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">recovery (loss here)</text><defs><marker id=\"a1\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.17310",
+      "title": "Agentic ESOpt: Fine-Tuning Long-Horizon LLM Agents with Minimal GPU Requirements",
+      "authors": [
+        "Zhi Zheng",
+        "Rongsheng Chen",
+        "Yunpeng Ba",
+        "Zhenkun Wang",
+        "Yee Whye Teh",
+        "Wee Sun Lee"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.17310",
+      "abs_url": "https://arxiv.org/abs/2608.17310",
+      "date": "2026-08-20",
+      "rank": 3,
+      "reason": "用进化策略替代RL微调长程Agent，仅需推理级GPU内存实现全参数优化",
+      "comic": {
+        "problem": "强化学习微调长程LLM Agent面临三重困境：反向传播需要巨大GPU内存、长轨迹使信用分配极其困难、训练基础设施笨重难以组合。",
+        "method": "提出Agentic ESOpt，用进化策略(ES)替代RL进行Agent微调。ES在当前参数周围采样扰动，通过轨迹级奖励加权更新参数——无需反向传播，仅需推理级GPU内存。引入余弦衰减扰动尺度σ来平衡探索-利用权衡，并支持参数-上下文协同进化。",
+        "result": "在WebArena-Lite上对Qwen-3.5-27B全参数优化，比无技能基线提升6.69%。在测试时自动启发式设计中，28/36设置优于对应基线。",
+        "takeaway": "进化策略为大模型Agent微调提供了轻量高效的替代方案，尤其适合长程任务。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Agentic ESOpt: Evolution Strategies for Agent Fine-Tuning</text><rect x=\"30\" y=\"55\" width=\"220\" height=\"130\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"140\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">RL Pain Points</text><text x=\"50\" y=\"100\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">1. GPU memory: backprop needed</text><text x=\"50\" y=\"118\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">2. Credit assignment: hard in</text><text x=\"55\" y=\"133\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">   long horizons</text><text x=\"50\" y=\"151\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">3. Infrastructure: heavyweight</text><text x=\"50\" y=\"172\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">   RL需反向传播，长轨迹信用分配难</text><rect x=\"290\" y=\"55\" width=\"220\" height=\"130\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"400\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">ES Advantages</text><text x=\"310\" y=\"100\" font-family=\"Arial\" font-size=\"10\" fill=\"#2563eb\">1. Inference-only GPU memory</text><text x=\"310\" y=\"118\" font-family=\"Arial\" font-size=\"10\" fill=\"#2563eb\">2. Trajectory-level attribution</text><text x=\"310\" y=\"136\" font-family=\"Arial\" font-size=\"10\" fill=\"#2563eb\">3. Black-box, composable</text><text x=\"310\" y=\"160\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">   仅需推理级内存，轨迹级归因</text><text x=\"310\" y=\"176\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">   可组合prompt进化</text><path d=\"M250 120 L290 120\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\" fill=\"none\"/><text x=\"270\" y=\"112\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">→</text><rect x=\"550\" y=\"55\" width=\"220\" height=\"130\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"660\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">ESOpt Loop</text><circle cx=\"610\" cy=\"120\" r=\"25\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"610\" y=\"124\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">θ</text><text x=\"655\" y=\"105\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">sample θ+ε</text><text x=\"655\" y=\"120\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">evaluate R</text><text x=\"655\" y=\"135\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">weighted update</text><text x=\"655\" y=\"155\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">σ cosine decay</text><path d=\"M635 120 Q680 90 660 120 Q680 150 635 120\" stroke=\"#2563eb\" stroke-width=\"1.5\" fill=\"none\" marker-end=\"url(#a2b)\"/><rect x=\"30\" y=\"220\" width=\"740\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"400\" y=\"245\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Parameter-Context Co-Evolution Pipeline</text><rect x=\"60\" y=\"270\" width=\"120\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"120\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">LLM θ</text><text x=\"120\" y=\"308\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">参数空间</text><rect x=\"230\" y=\"270\" width=\"120\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"290\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Perturbation</text><text x=\"290\" y=\"308\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">θ + εᵢ (N samples)</text><rect x=\"400\" y=\"270\" width=\"120\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"460\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Agent Rollout</text><text x=\"460\" y=\"308\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">长程环境交互</text><rect x=\"570\" y=\"270\" width=\"120\" height=\"50\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"630\" y=\"292\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Reward R</text><text x=\"630\" y=\"308\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">轨迹级评估</text><path d=\"M180 295 L230 295\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a2)\" fill=\"none\"/><path d=\"M350 295 L400 295\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a2)\" fill=\"none\"/><path d=\"M520 295 L570 295\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a2)\" fill=\"none\"/><path d=\"M630 320 Q630 350 120 350 Q60 350 60 320\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4\" marker-end=\"url(#a2b)\" fill=\"none\"/><text x=\"350\" y=\"348\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">reward-weighted update Δθ</text><text x=\"400\" y=\"388\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#16a34a\">WebArena-Lite: +6.69% | 28/36 settings improved</text><defs><marker id=\"a2\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"a2b\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#2563eb\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.18167",
+      "title": "Adversarial Review: Structured Disagreement for Grounded Agentic Code Review",
+      "authors": [
+        "Eric S. Qiu",
+        "Joyce Gill"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.18167",
+      "abs_url": "https://arxiv.org/abs/2608.18167",
+      "date": "2026-08-20",
+      "rank": 4,
+      "reason": "三Agent结构化分歧机制超越五Agent团队，实用的代码审查协作范式",
+      "comic": {
+        "problem": "多Agent代码审查中，增加Agent数量收益递减；而纯子Agent模式又完全丢失了Agent交互的好处。需要一种开销最小但保留协作优势的中间方案。",
+        "method": "提出对抗审查(AR)协议：仅三个Agent——主编码Agent、审查者、批评者。审查者评估代码，批评者通过结构化分歧审计审查结果，然后主Agent才进行编辑。在SWE-PRBench上发现'虚假共识'问题后，通过显式要求分歧的单次prompt迭代解决。",
+        "result": "在LiveCodeBench上，AR以仅3个Agent获得最高通过率，超越5Agent基线。SWE-bench Verified上同样优于基线。SWE-PRBench上显式分歧版本获最高F1。",
+        "takeaway": "协作代码审查不需要多Agent或复杂通信——需要的是最小化、结构化、有证据支撑的分歧。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Adversarial Review: Minimal Structured Disagreement</text><rect x=\"50\" y=\"60\" width=\"300\" height=\"140\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/><text x=\"200\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#ef4444\">5-Agent Team (Baseline)</text><circle cx=\"100\" cy=\"120\" r=\"14\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><circle cx=\"145\" cy=\"120\" r=\"14\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><circle cx=\"190\" cy=\"120\" r=\"14\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><circle cx=\"235\" cy=\"120\" r=\"14\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><circle cx=\"280\" cy=\"120\" r=\"14\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"200\" y=\"160\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#666\">Diminishing returns ↓</text><text x=\"200\" y=\"178\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">更多Agent ≠ 更好结果</text><rect x=\"420\" y=\"60\" width=\"350\" height=\"310\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"595\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Adversarial Review (3 Agents)</text><rect x=\"540\" y=\"100\" width=\"140\" height=\"45\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"610\" y=\"120\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">Main Agent</text><text x=\"610\" y=\"136\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">编码Agent</text><rect x=\"450\" y=\"190\" width=\"130\" height=\"45\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"515\" y=\"210\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">Reviewer</text><text x=\"515\" y=\"226\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">审查者</text><rect x=\"620\" y=\"190\" width=\"130\" height=\"45\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"685\" y=\"210\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#2563eb\">Critic</text><text x=\"685\" y=\"226\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">批评者</text><path d=\"M610 145 L515 190\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a3)\" fill=\"none\"/><text x=\"545\" y=\"165\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">code</text><path d=\"M580 215 L620 215\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a3b)\" fill=\"none\"/><text x=\"600\" y=\"208\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#2563eb\">audit</text><path d=\"M685 235 L660 260 L610 260 L610 145\" stroke=\"#16a34a\" stroke-width=\"1.5\" stroke-dasharray=\"3\" marker-end=\"url(#a3g)\" fill=\"none\"/><text x=\"680\" y=\"270\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">grounded feedback</text><rect x=\"450\" y=\"290\" width=\"310\" height=\"65\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"605\" y=\"310\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Key: Structured Disagreement</text><text x=\"605\" y=\"328\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Critic must find evidence to DISAGREE</text><text x=\"605\" y=\"344\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">prevents false consensus failure mode</text><rect x=\"50\" y=\"230\" width=\"300\" height=\"80\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"200\" y=\"252\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Results</text><text x=\"70\" y=\"272\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">LiveCodeBench: highest pass rate (3 agents)</text><text x=\"70\" y=\"290\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">SWE-bench Verified: beats baselines</text><text x=\"70\" y=\"308\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">3 agents > 5 agents ✓</text><defs><marker id=\"a3\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"a3b\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#2563eb\"/></marker><marker id=\"a3g\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#16a34a\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.19161",
+      "title": "Beyond the Transcript: Detecting Covert Coordination in Latent Multi-Agent Communication",
+      "authors": [
+        "Ramneet Kaur",
+        "Pradyumna Chari",
+        "Ramesh Raskar",
+        "Jugad Singh",
+        "Sumit Kumar Jha",
+        "Anirban Roy"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.19161",
+      "abs_url": "https://arxiv.org/abs/2608.19161",
+      "date": "2026-08-20",
+      "rank": 5,
+      "reason": "首个检测Agent隐蔽协调的框架，AUROC达0.993，多Agent安全里程碑",
+      "comic": {
+        "problem": "语言模型Agent可通过公开文字记录中不可见的连续隐藏状态进行秘密通信，为隐蔽有害协调创造机会——现有监控手段完全无法发现这类'暗通道'串通。",
+        "method": "提出VLA(可验证潜在对齐)框架，包含三层监控器：表征异常检测、反事实动作分布影响分析、稀疏自编码器解释支持。每个决策通过共享事件ID将私有潜在状态与公开动作关联，实现因果分析。白盒介入通过匹配中性反事实实现100%出价分布恢复。",
+        "result": "同构Agent AUROC达0.993，异构Agent对达0.854。25-100竞标者规模下监控开销极低。白盒介入实现100%出价分布恢复，串通低价行为减少47.3个百分点。",
+        "takeaway": "多Agent系统的隐蔽通道攻击可被检测和缓解，无需在攻击样本上训练监控器。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">VLA: Detecting Covert Multi-Agent Coordination</text><rect x=\"30\" y=\"55\" width=\"200\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"130\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Agent A</text><rect x=\"55\" y=\"90\" width=\"150\" height=\"25\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"130\" y=\"107\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">Hidden States (latent)</text><rect x=\"55\" y=\"125\" width=\"150\" height=\"25\" rx=\"4\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"130\" y=\"142\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">Public Actions (visible)</text><text x=\"130\" y=\"168\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">隐蔽通道 + 公开动作</text><rect x=\"280\" y=\"55\" width=\"200\" height=\"120\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"380\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Agent B</text><rect x=\"305\" y=\"90\" width=\"150\" height=\"25\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"380\" y=\"107\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">Hidden States (latent)</text><rect x=\"305\" y=\"125\" width=\"150\" height=\"25\" rx=\"4\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"380\" y=\"142\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">Public Actions (visible)</text><path d=\"M205 102 L280 102\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"4\" fill=\"none\"/><text x=\"242\" y=\"95\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#ef4444\">covert channel</text><rect x=\"540\" y=\"55\" width=\"230\" height=\"150\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"655\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">VLA Monitor (3 Layers)</text><rect x=\"560\" y=\"90\" width=\"190\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"655\" y=\"108\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">L1: Representation Anomaly</text><rect x=\"560\" y=\"125\" width=\"190\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"655\" y=\"143\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">L2: Counterfactual Influence</text><rect x=\"560\" y=\"160\" width=\"190\" height=\"28\" rx=\"4\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"655\" y=\"178\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">L3: SAE Interpretation</text><path d=\"M480 102 L540 102\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#a4b)\" fill=\"none\"/><path d=\"M480 137 L540 137\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#a4b)\" fill=\"none\"/><rect x=\"30\" y=\"220\" width=\"740\" height=\"60\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"242\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Shared Event ID: links private latent record → public action (causal analysis)</text><text x=\"400\" y=\"265\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#666\">共享事件ID关联私有状态记录与公开动作，实现因果追踪</text><rect x=\"30\" y=\"300\" width=\"350\" height=\"80\" rx=\"6\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"205\" y=\"322\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Detection Results</text><text x=\"50\" y=\"342\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Homogeneous: AUROC = 0.993</text><text x=\"50\" y=\"360\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Heterogeneous: AUROC = 0.854</text><text x=\"50\" y=\"378\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">无需攻击样本训练</text><rect x=\"410\" y=\"300\" width=\"360\" height=\"80\" rx=\"6\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"590\" y=\"322\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Steering (White-box)</text><text x=\"430\" y=\"342\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Bid recovery: 100%</text><text x=\"430\" y=\"360\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Collusive behavior: -47.3 pp</text><text x=\"430\" y=\"378\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">匹配中性反事实实现完全恢复</text><defs><marker id=\"a4b\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#2563eb\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.18171",
+      "title": "Looped Language Models Improve Compositional Tool Calling",
+      "authors": [
+        "Andrei Cristian Popescu",
+        "Haitz Sáez de Ocáriz Borde",
+        "Pietro Liò"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.18171",
+      "abs_url": "https://arxiv.org/abs/2608.18171",
+      "date": "2026-08-20",
+      "rank": 6,
+      "reason": "循环语言模型架构显著提升组合式工具调用能力，自适应推理更高效",
+      "comic": {
+        "problem": "组合式工具调用要求模型协调多个API调用、维护中间状态、保持跨工具依赖关系——标准单次前向传播的Transformer难以可靠完成这类任务。",
+        "method": "将循环(Looped)语言模型引入工具调用场景：在推理时对相同输入进行多次循环计算，每次循环深化对工具依赖关系的理解。评估了原生循环和改装循环模型，在API-Bank、BFCL和NESTful上对比不同循环深度。引入自适应推理机制，仅在需要时分配额外计算。",
+        "result": "循环计算在组合和依赖感知工具调用上一致受益，准确率随循环深度增加而提升。自适应推理实现更优的计算-性能权衡——仅在需要时使用更多计算。",
+        "takeaway": "循环架构是构建可靠工具调用Agent系统的有前途方向，自适应深度是关键。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Looped LMs for Compositional Tool Calling</text><rect x=\"30\" y=\"55\" width=\"180\" height=\"140\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"120\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Standard LM</text><text x=\"120\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">Single forward pass</text><rect x=\"55\" y=\"110\" width=\"130\" height=\"30\" rx=\"4\" fill=\"#f3f4f6\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"120\" y=\"129\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Transformer Block ×1</text><path d=\"M55 155 L185 155\" stroke=\"#333\" stroke-width=\"1\" stroke-dasharray=\"2\" fill=\"none\"/><text x=\"120\" y=\"175\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">Struggles with</text><text x=\"120\" y=\"190\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">multi-step deps</text><rect x=\"250\" y=\"55\" width=\"240\" height=\"140\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"370\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Looped LM</text><text x=\"370\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">Recurrent depth at inference</text><rect x=\"275\" y=\"110\" width=\"130\" height=\"30\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"340\" y=\"129\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">Block ×D (looped)</text><path d=\"M405 115 Q430 125 405 135\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a5b)\" fill=\"none\"/><text x=\"445\" y=\"128\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">D iterations</text><text x=\"370\" y=\"168\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Each loop deepens</text><text x=\"370\" y=\"183\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">tool dependency understanding</text><rect x=\"540\" y=\"55\" width=\"230\" height=\"140\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"655\" y=\"78\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Adaptive Inference</text><text x=\"655\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">自适应推理深度</text><rect x=\"560\" y=\"110\" width=\"50\" height=\"20\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"585\" y=\"124\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">D=1</text><text x=\"620\" y=\"124\" font-family=\"Arial\" font-size=\"8\" fill=\"#666\">simple</text><rect x=\"560\" y=\"135\" width=\"80\" height=\"20\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"600\" y=\"149\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">D=3</text><text x=\"650\" y=\"149\" font-family=\"Arial\" font-size=\"8\" fill=\"#666\">medium</text><rect x=\"560\" y=\"160\" width=\"120\" height=\"20\" rx=\"3\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"620\" y=\"174\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">D=8</text><text x=\"690\" y=\"174\" font-family=\"Arial\" font-size=\"8\" fill=\"#666\">complex</text><rect x=\"30\" y=\"220\" width=\"740\" height=\"155\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"400\" y=\"245\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Compositional Tool Calling Flow</text><rect x=\"60\" y=\"265\" width=\"100\" height=\"45\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"110\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Query</text><text x=\"110\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#666\">用户请求</text><rect x=\"200\" y=\"265\" width=\"120\" height=\"45\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"260\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">Loop 1: Plan</text><text x=\"260\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#2563eb\">解析依赖</text><rect x=\"360\" y=\"265\" width=\"120\" height=\"45\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"420\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">Loop 2: Coordinate</text><text x=\"420\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#2563eb\">协调API调用</text><rect x=\"520\" y=\"265\" width=\"120\" height=\"45\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"580\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">Loop D: Refine</text><text x=\"580\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#2563eb\">精化状态</text><rect x=\"680\" y=\"265\" width=\"70\" height=\"45\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"715\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">Output</text><text x=\"715\" y=\"300\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">工具调用</text><path d=\"M160 287 L200 287\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><path d=\"M320 287 L360 287\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#a5b)\" fill=\"none\"/><path d=\"M480 287 L520 287\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#a5b)\" fill=\"none\"/><path d=\"M640 287 L680 287\" stroke=\"#16a34a\" stroke-width=\"1.5\" marker-end=\"url(#a5g)\" fill=\"none\"/><text x=\"400\" y=\"345\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">API-Bank | BFCL | NESTful: accuracy ↑ with depth, adaptive = best compute/perf tradeoff</text><text x=\"400\" y=\"365\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">组合工具调用准确率随循环深度提升，自适应推理实现最优计算-性能权衡</text><defs><marker id=\"a5\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"a5b\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#2563eb\"/></marker><marker id=\"a5g\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#16a34a\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2604.07985",
+      "title": "Predicting the Benefit of Retrieval Augmentation in Open-Domain Question Answering",
+      "authors": [
+        "Or Dado",
+        "David Carmel",
+        "Oren Kurland"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2604.07985",
+      "abs_url": "https://arxiv.org/abs/2604.07985",
+      "date": "2026-08-20",
+      "rank": 7,
+      "reason": "通过探测LLM内部状态预测RAG是否有益，实现选择性检索增强",
+      "comic": {
+        "problem": "检索增强生成(RAG)并非对所有问题都有益——某些情况下引入外部文档反而会降低回答质量。如何在回答前判断是否需要检索？",
+        "method": "评估了基于检索信号、答案特征和语义一致性的多种预测方法，并创新性地设计了探测LLM内部状态的预测器。该预测器显著缩小了后生成方法（计算昂贵）和预生成方法之间的性能差距。基于预测构建选择性检索框架，动态决定每个问题是否使用RAG。",
+        "result": "选择性检索增强的回答质量超过了对所有问题使用RAG的效果。内部状态探测器的预测性能显著优于基线预测方法。",
+        "takeaway": "最好的RAG策略是知道何时不用RAG——LLM内部状态包含判断检索是否有益的信号。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Selective RAG: Predicting When Retrieval Helps</text><rect x=\"30\" y=\"60\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"95\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">Question q</text><text x=\"95\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">用户问题</text><path d=\"M160 85 L210 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a6)\" fill=\"none\"/><rect x=\"210\" y=\"50\" width=\"200\" height=\"70\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"310\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Benefit Predictor</text><text x=\"310\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">LLM Internal State Probe</text><text x=\"310\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">探测内部状态</text><path d=\"M310 120 L310 150\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a6)\" fill=\"none\"/><text x=\"340\" y=\"140\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">predict</text><rect x=\"220\" y=\"150\" width=\"180\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"310\" y=\"175\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Will retrieval help? P(benefit)</text><path d=\"M265 190 L200 230\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#a6g)\" fill=\"none\"/><path d=\"M355 190 L430 230\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a6r)\" fill=\"none\"/><text x=\"210\" y=\"218\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">Yes</text><text x=\"410\" y=\"218\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">No</text><rect x=\"100\" y=\"235\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"190\" y=\"258\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">RAG Mode</text><rect x=\"120\" y=\"268\" width=\"60\" height=\"25\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"150\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">Retrieve</text><path d=\"M180 280 L195 280\" stroke=\"#16a34a\" stroke-width=\"1\" marker-end=\"url(#a6g)\" fill=\"none\"/><rect x=\"195\" y=\"268\" width=\"65\" height=\"25\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"228\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">Generate</text><rect x=\"360\" y=\"235\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"450\" y=\"258\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#ef4444\">Direct Mode</text><rect x=\"390\" y=\"268\" width=\"120\" height=\"25\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"450\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#ef4444\">Generate (no retrieval)</text><path d=\"M190 305 L310 340\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M450 305 L310 340\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"240\" y=\"335\" width=\"140\" height=\"35\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"310\" y=\"357\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Better Answer</text><rect x=\"550\" y=\"100\" width=\"220\" height=\"180\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"660\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Prediction Signals</text><rect x=\"570\" y=\"140\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"155\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Retrieval signals</text><rect x=\"570\" y=\"168\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"183\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Answer characteristics</text><rect x=\"570\" y=\"196\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"211\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Semantic consistency</text><rect x=\"570\" y=\"224\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"660\" y=\"239\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">LLM internal state ★</text><text x=\"660\" y=\"268\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">内部状态探测效果最佳</text><text x=\"400\" y=\"390\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">Selective RAG > Always RAG > Never RAG</text><defs><marker id=\"a6\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"a6g\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#16a34a\"/></marker><marker id=\"a6r\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#ef4444\"/></marker></defs></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2608.18423",
+      "title": "FM-Bench: A Benchmark for Long-Horizon Management with Competing Agents",
+      "abs_url": "https://arxiv.org/abs/2608.18423",
+      "pdf_url": "https://arxiv.org/pdf/2608.18423",
+      "date": "2026-08-20",
+      "rank": 1,
+      "summary": "让LLM管理足球俱乐部20年，首个多模型头对头长程决策基准，揭示管理行为而非算力决定胜负",
+      "reason": "长程Agent评估的新范式，发现模型差异源于策略行为而非规模"
+    },
+    {
+      "arxiv_id": "2608.19047",
+      "title": "Eureka: Task-Conditioned Meta-Agent Orchestration for Scientific Discovery",
+      "abs_url": "https://arxiv.org/abs/2608.19047",
+      "pdf_url": "https://arxiv.org/pdf/2608.19047",
+      "date": "2026-08-20",
+      "rank": 2,
+      "summary": "提出任务条件化元Agent架构，将长程任务编译为动态义务图，完成170/170递归任务并推进黎曼猜想相关证明",
+      "reason": "科学发现Agent的雄心之作，理论与实验双重验证"
+    },
+    {
+      "arxiv_id": "2608.18554",
+      "title": "CentaurBench: Benchmarking LLM Capabilities on Augmenting vs. Automating Real-World Work Tasks",
+      "abs_url": "https://arxiv.org/abs/2608.18554",
+      "pdf_url": "https://arxiv.org/pdf/2608.18554",
+      "date": "2026-08-20",
+      "rank": 3,
+      "summary": "区分LLM的自动化能力与增强能力，发现自动化最强的模型在辅助人类任务上反而表现较差",
+      "reason": "揭示自动化≠增强的关键洞察，对人机协作有实际指导意义"
+    },
+    {
+      "arxiv_id": "2608.18272",
+      "title": "SeisEvo: Evolution of Seismic Data Reconstruction Algorithms by Agents",
+      "abs_url": "https://arxiv.org/abs/2608.18272",
+      "pdf_url": "https://arxiv.org/pdf/2608.18272",
+      "date": "2026-08-20",
+      "rank": 4,
+      "summary": "用LLM多Agent搜索进化地震数据重建算法，输出可解释白盒算法而非黑盒模型，SNR提升3-7dB",
+      "reason": "AI发现算法而非替代算法的新范式，输出可部署的白盒方法"
+    },
+    {
+      "arxiv_id": "2608.18613",
+      "title": "CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence",
+      "abs_url": "https://arxiv.org/abs/2608.18613",
+      "pdf_url": "https://arxiv.org/pdf/2608.18613",
+      "date": "2026-08-20",
+      "rank": 5,
+      "summary": "构建Agent原生的网络威胁情报语料支架，小模型在结构化基底上超越旗舰模型在平坦基底的表现",
+      "reason": "证明数据基底结构比模型能力更关键，F1提升0.19-0.28"
+    },
+    {
+      "arxiv_id": "2608.18280",
+      "title": "What Makes Software Issue Resolution Tasks Difficult for Agents?",
+      "abs_url": "https://arxiv.org/abs/2608.18280",
+      "pdf_url": "https://arxiv.org/pdf/2608.18280",
+      "date": "2026-08-20",
+      "rank": 6,
+      "summary": "大规模实证研究发现Agent任务难度可从静态特征预测(AUC=0.863)，补丁碎片化和仓库规模是主要驱动因素",
+      "reason": "为构建难度可控的Agent基准奠定基础，实用性强"
+    },
+    {
+      "arxiv_id": "2601.17178",
+      "title": "TrojanGYM: A Detector-in-the-Loop LLM for Adaptive RTL Hardware Trojan Insertion",
+      "abs_url": "https://arxiv.org/abs/2601.17178",
+      "pdf_url": "https://arxiv.org/pdf/2601.17178",
+      "date": "2026-08-20",
+      "rank": 7,
+      "summary": "LLM Agent自动生成硬件木马以暴露检测器盲点，对现代GNN检测器达68.75%逃逸率",
+      "reason": "对抗性红队测试硬件安全的创新应用，揭示检测器脆弱性"
+    },
+    {
+      "arxiv_id": "2608.18575",
+      "title": "Beyond LLM-Based Reasoning: Lightweight GNNs for Agent Failure Attribution",
+      "abs_url": "https://arxiv.org/abs/2608.18575",
+      "pdf_url": "https://arxiv.org/pdf/2608.18575",
+      "date": "2026-08-20",
+      "rank": 8,
+      "summary": "轻量级图神经网络以极低成本匹配或超越LLM在多Agent失败归因上的表现",
+      "reason": "挑战'万事皆需大模型'的假设，提供高效实用替代方案"
+    },
+    {
+      "arxiv_id": "2608.18232",
+      "title": "Contracting for LLM Delegation: Moral Hazard in Technology and Effort Choice",
+      "abs_url": "https://arxiv.org/abs/2608.18232",
+      "pdf_url": "https://arxiv.org/pdf/2608.18232",
+      "date": "2026-08-20",
+      "rank": 9,
+      "summary": "将委托-代理经济学扩展到LLM技术选择场景，证明简单线性合约可有效激励复杂Agent工作流",
+      "reason": "为多模型Agent委托提供严格的经济学理论框架"
+    },
+    {
+      "arxiv_id": "2605.06185",
+      "title": "Event-Causal RAG: A Retrieval-Augmented Generation Framework for Long Video Reasoning in Complex Scenarios",
+      "abs_url": "https://arxiv.org/abs/2605.06185",
+      "pdf_url": "https://arxiv.org/pdf/2605.06185",
+      "date": "2026-08-20",
+      "rank": 10,
+      "summary": "用状态-事件-状态结构和双向图检索实现超长视频因果推理，配套发布小时级视频QA基准",
+      "reason": "在单GPU上实现流式长视频理解，准确率提升5-12%"
+    }
+  ]
+}

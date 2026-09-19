@@ -7,6 +7,7 @@
 import json
 import os
 import shutil
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -15,6 +16,8 @@ DATA_DIR = BASE_DIR / "data"
 SITE_DIR = BASE_DIR / "site"
 PAPERS_OUT = SITE_DIR / "papers" / "index.json"
 SHORTLIST_OUT = SITE_DIR / "papers" / "shortlist.json"
+DAY_DIR = SITE_DIR / "papers" / "day"
+MANIFEST_OUT = SITE_DIR / "papers" / "manifest.json"
 COMIC_FILE = DATA_DIR / "papers_comic.json"
 SHORTLIST_FILE = DATA_DIR / "papers_shortlist.json"
 HISTORY_FILE = DATA_DIR / "papers_history.json"
@@ -62,9 +65,10 @@ def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
     }
     for paper in new_comics:
         index_map[paper["arxiv_id"]] = paper
-    all_papers = sorted(index_map.values(), key=lambda p: p.get("date", ""), reverse=True)
-    # Keep last 30 days max
-    return all_papers[:200]
+    # No cap: index.json is the canonical full store for other scripts
+    # (inject_headliners.py / weekly_hf_sync.py). The frontend never downloads
+    # it whole — it lazy-loads per-date shards written by write_shards().
+    return sorted(index_map.values(), key=lambda p: p.get("date", ""), reverse=True)
 
 
 def merge_shortlist(existing: list[dict], new_items: list[dict]) -> list[dict]:
@@ -89,14 +93,14 @@ def merge_shortlist(existing: list[dict], new_items: list[dict]) -> list[dict]:
     return all_items[:400]
 
 
-def build_shortlist():
+def build_shortlist() -> list[dict]:
     new_items = load_json_list(SHORTLIST_FILE)
     if not new_items:
         print("[INFO] No shortlist data to merge. Keeping existing shortlist.")
         if not SHORTLIST_OUT.exists():
             SHORTLIST_OUT.parent.mkdir(parents=True, exist_ok=True)
             SHORTLIST_OUT.write_text("[]", encoding="utf-8")
-        return
+        return load_json_list(SHORTLIST_OUT)
     target_date = resolve_target_date()
     for item in new_items:
         item["date"] = target_date
@@ -105,6 +109,50 @@ def build_shortlist():
     SHORTLIST_OUT.parent.mkdir(parents=True, exist_ok=True)
     SHORTLIST_OUT.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[INFO] Shortlist updated: {len(merged)} items total, {len(new_items)} new today")
+    return merged
+
+
+def write_shards(papers: list[dict], shortlist: list[dict]) -> None:
+    """Split the full index into per-date shards + a lightweight manifest.
+
+    The frontend fetches manifest.json (dates + counts + an arxiv_id→date map
+    for deep links) and then lazy-loads day/<date>.json only when a date is
+    viewed, so the browser never downloads the whole corpus.
+    """
+    # Navigation is driven by comic dates only (mirrors the old frontend, which
+    # derived dates from comic papers). A shortlist entry only attaches to a date
+    # that already has comics; shortlist-only dates never become blank nav pages.
+    by_date: dict[str, dict] = {}
+    for p in papers:
+        d = p.get("date")
+        if not d:
+            continue
+        by_date.setdefault(d, {"date": d, "papers": [], "shortlist": []})["papers"].append(p)
+    for s in shortlist:
+        d = s.get("date")
+        if d in by_date:
+            by_date[d]["shortlist"].append(s)
+
+    DAY_DIR.mkdir(parents=True, exist_ok=True)
+    # Drop stale shards for dates no longer present so the dir mirrors the data.
+    for old in DAY_DIR.glob("*.json"):
+        if old.stem not in by_date:
+            old.unlink()
+
+    for d, payload in by_date.items():
+        payload["shortlist"].sort(key=lambda p: p.get("rank", 999))
+        (DAY_DIR / f"{d}.json").write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    dates = sorted(by_date.keys(), reverse=True)
+    manifest = {
+        "dates": dates,
+        "days": {d: {"papers": len(by_date[d]["papers"]), "shortlist": len(by_date[d]["shortlist"])} for d in dates},
+        "locate": {p["arxiv_id"]: p["date"] for p in papers if p.get("arxiv_id") and p.get("date")},
+    }
+    MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"[INFO] Shards written: {len(dates)} days, {len(papers)} papers total")
 
 
 def main():
@@ -119,14 +167,29 @@ def main():
         if not PAPERS_OUT.exists():
             PAPERS_OUT.parent.mkdir(parents=True, exist_ok=True)
             PAPERS_OUT.write_text("[]", encoding="utf-8")
+        merged = existing
     else:
         merged = merge_papers(existing, new_comics)
         PAPERS_OUT.parent.mkdir(parents=True, exist_ok=True)
         PAPERS_OUT.write_text(json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"[INFO] Site index updated: {len(merged)} papers total, {len(new_comics)} new today")
 
-    build_shortlist()
+    merged_shortlist = build_shortlist()
+    write_shards(merged, merged_shortlist)
+
+
+def reshard_only():
+    """Rebuild shards + manifest from the committed index/shortlist, no merging.
+
+    For flows that mutate site/papers/index.json directly (inject_headliners.py,
+    weekly_hf_sync.py) and just need the per-date shards brought back in sync,
+    without re-running the date-relabeling merge.
+    """
+    write_shards(load_existing_index(), load_json_list(SHORTLIST_OUT))
 
 
 if __name__ == "__main__":
-    main()
+    if "--reshard-only" in sys.argv:
+        reshard_only()
+    else:
+        main()
