@@ -200,18 +200,13 @@ def main():
     lines = [
         f"## 每周 HF 对齐 — {dates[-1]} .. {dates[0]}",
         "",
+        "_从 Hugging Face Daily Papers 同步的热门论文(我们自己的流水线漏掉的)。"
+        "保留了哪些见下方 scope 决策。_",
+        "",
         f"- 本周 HF 论文(去重): **{len(week)}**",
         f"- 我们的 DB 未收录: **{len(missed)}**",
         f"- 头条候选(upvotes > {threshold}): **{len(headliners)}**",
-        "",
-        f"### 头条候选(scope 过滤前,upvotes > {threshold})",
-        "",
     ]
-    if headliners:
-        for r in headliners:
-            lines.append(f"- **[{r['upvotes']}]** [{r['title']}]({r['abs_url']}) `{r['arxiv_id']}` ({r['hf_date']})")
-    else:
-        lines.append("_本周无。_")
     REPORT_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"[INFO] missed={len(missed)} headliners={len(headliners)} -> {OUT_DIR}")
