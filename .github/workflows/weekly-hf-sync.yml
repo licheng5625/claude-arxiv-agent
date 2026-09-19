@@ -1,0 +1,163 @@
+name: Weekly HF Sync
+
+# Weekly cross-check against Hugging Face Daily Papers.
+# Uses HF community upvotes (an orthogonal signal to our keyword prefilter) to
+# catch high-attention agent papers we missed. A single triage step is the scope
+# authority: it decides KEEP/DROP for the headliner candidates AND proposes
+# keyword additions from the SAME in-scope set, so the two never contradict.
+# Injects kept headliners as headline comics, applies keywords, opens a PR
+# (with the KEEP/DROP table) for human review — never auto-pushes.
+
+on:
+  schedule:
+    - cron: '57 18 * * *'   # TEMP test run ~27min out (2026-09-19 18:57 UTC); revert to '0 6 * * 0' (weekly Sunday) after testing
+  workflow_dispatch:
+    inputs:
+      week_end:
+        description: 'Week end date (YYYY-MM-DD), inclusive. Default: today (UTC).'
+        required: false
+        default: ''
+      upvote_threshold:
+        description: 'Headliner upvote cutoff.'
+        required: false
+        default: '200'
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  hf-sync:
+    runs-on: ["self-hosted", "Linux"]
+    env:
+      WEEKLY_OUT_DIR: /tmp
+      WEEK_END: ${{ github.event.inputs.week_end }}
+      UPVOTE_THRESHOLD: ${{ github.event.inputs.upvote_threshold || '200' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          clean: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Sync against HF Daily Papers
+        id: sync
+        run: |
+          python3 weekly_hf_sync.py
+          HEADLINERS=$(python3 -c "import json; print(len(json.load(open('/tmp/weekly_hf_headliners.json'))))")
+          echo "headliner_count=$HEADLINERS" >> "$GITHUB_OUTPUT"
+          echo "Headliner candidates (>threshold): $HEADLINERS"
+
+      # Single scope authority: decides KEEP/DROP for the headliner candidates
+      # AND proposes keywords drawn ONLY from the KEPT headliners, so the two
+      # never contradict (writes scope_decisions.json + keyword_additions.json).
+      - name: Triage scope + keywords
+        if: steps.sync.outputs.headliner_count != '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          ANTHROPIC_MODEL: claude-opus-4-8
+        run: |
+          cp prompts/scope_triage.md CLAUDE.md
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read /tmp/weekly_hf_headliners.json and search_keywords.txt (do NOT read the full missed list).
+          Task 1: for every headliner candidate, decide keep/drop with a one-line reason -> /tmp/scope_decisions.json.
+          Task 2: propose at most 5 high-precision keywords, each justified ONLY by a paper you marked KEEP
+          (never a dropped or sub-threshold paper); zero is fine -> /tmp/keyword_additions.json.
+          PROMPT
+          )" \
+            --permission-mode bypassPermissions \
+            --max-turns 40 \
+            --output-format text
+          git checkout -- CLAUDE.md
+
+      - name: Select kept headliners
+        id: select
+        if: steps.sync.outputs.headliner_count != '0'
+        run: |
+          python3 select_headliners.py
+          KEPT=$(python3 -c "import json; print(len(json.load(open('/tmp/headliners_kept.json'))))")
+          echo "kept_count=$KEPT" >> "$GITHUB_OUTPUT"
+          echo "Kept headliners: $KEPT"
+
+      - name: Generate headliner comics
+        if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          ANTHROPIC_MODEL: claude-opus-4-8
+        run: |
+          cp prompts/hf_headline_comic.md CLAUDE.md
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read /tmp/headliners_kept.json — scope-approved high-upvote papers our daily pipeline missed.
+          Generate a headline paper-comic (analysis + SVG) for each, following the skill rules.
+          Write the array to /tmp/headliner_comics.json.
+          PROMPT
+          )" \
+            --permission-mode bypassPermissions \
+            --max-turns 50 \
+            --output-format text
+          git checkout -- CLAUDE.md
+
+      - name: Inject headliner comics
+        if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
+        run: python3 inject_headliners.py
+
+      - name: Rebuild per-date shards
+        run: python3 build_site.py --reshard-only
+
+      - name: Apply keyword additions
+        run: python3 append_keywords.py
+
+      - name: Open pull request
+        env:
+          GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+          GH_ENTERPRISE_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          # Only these files may change; stage them if present.
+          git add search_keywords.txt data/papers_history.json site/papers/index.json site/papers/manifest.json site/papers/day 2>/dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "No changes this week (no in-scope headliners, no keyword gaps). Skipping PR."
+            exit 0
+          fi
+
+          DATE=$(date -u +%Y-%m-%d)
+          BRANCH="weekly-hf-sync/$DATE"
+          git checkout -b "$BRANCH"
+          git commit -m "chore: weekly HF sync for $DATE"
+          git push -u origin "$BRANCH" --force-with-lease
+
+          # Assemble PR body: summary + KEEP/DROP table + keyword changes.
+          {
+            cat /tmp/weekly_hf_report.md 2>/dev/null || echo "## Weekly HF sync"
+            echo
+            cat /tmp/scope_table.md 2>/dev/null || true
+            echo
+            cat /tmp/keyword_changes.md 2>/dev/null || true
+            echo
+            echo "---"
+            echo "_Auto-generated by the Weekly HF Sync workflow. Review the KEEP/DROP decisions, injected headline comics, and keyword additions before merging._"
+          } > /tmp/pr_body.md
+
+          gh pr create \
+            --title "Weekly HF sync — $DATE" \
+            --body-file /tmp/pr_body.md \
+            --base main \
+            --head "$BRANCH" \
+            --label "hf-sync" || echo "::warning::gh pr create failed (branch pushed; open the PR manually)."
