@@ -83,6 +83,12 @@ def parse_abstract(description: str) -> str:
     return text.strip().replace("\n", " ")
 
 
+def parse_announce_type(description: str) -> str:
+    """Extract the arXiv RSS 'Announce Type' (new / cross / replace / replace-cross)."""
+    m = re.search(r"Announce Type:\s*([\w-]+)", description or "", re.IGNORECASE)
+    return m.group(1).strip().lower() if m else ""
+
+
 def parse_feed(data: bytes, keywords: list[str]) -> list[dict]:
     root = ET.fromstring(data)
     papers = []
@@ -103,6 +109,14 @@ def parse_feed(data: bytes, keywords: list[str]) -> list[dict]:
 
             title = item.findtext("title", "").strip()
             desc = item.findtext("description", "")
+
+            # Drop resurfaced old papers at the source: arXiv re-announces replaced
+            # (v2) and cross-listed papers with a fresh pubDate, so months-old work
+            # leaks in as "today's" and the curator wastes attention on it. Only
+            # genuinely new announcements ("new") count.
+            if parse_announce_type(desc) in ("replace", "replace-cross", "cross"):
+                continue
+
             abstract = parse_abstract(desc)
             authors_text = item.findtext(f"{{{DC}}}creator", "").strip()
             authors = [a.strip() for a in authors_text.split(",") if a.strip()]
