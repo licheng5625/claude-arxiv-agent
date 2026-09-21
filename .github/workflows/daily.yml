@@ -13,6 +13,8 @@ on:
 permissions:
   contents: write
   actions: write
+  pages: write
+  id-token: write
 
 jobs:
   search-and-generate:
@@ -133,5 +135,33 @@ jobs:
           git diff --cached --quiet || git commit -m "chore: update papers for $(date -u +%Y-%m-%d)"
           git push
 
-      # Deployment is handled by deploy-pages.yml, which triggers on push to main
-      # (this job's commit above). Kept out of here so there's a single deploy path.
+  # A push made with the default GITHUB_TOKEN (the commit above) does NOT trigger
+  # deploy-pages.yml's push event, so we deploy here directly instead of relying on it.
+  deploy-pages:
+    needs: search-and-generate
+    if: needs.search-and-generate.result == 'success'
+    runs-on: ["self-hosted", "Linux"]
+    # Share the 'pages' group with deploy-pages.yml so a concurrent human-push deploy
+    # doesn't clobber this one (and vice versa).
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Pull latest
+        run: git pull origin main
+
+      - uses: actions/configure-pages@v4
+
+      - uses: actions/upload-pages-artifact@v2
+        with:
+          path: site/
+
+      - id: deployment
+        uses: actions/deploy-pages@v2
