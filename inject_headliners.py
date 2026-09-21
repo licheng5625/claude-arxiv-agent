@@ -29,7 +29,6 @@ HISTORY_FILE = DATA_DIR / "papers_history.json"
 
 OUT_DIR = Path(os.environ.get("WEEKLY_OUT_DIR", "/tmp"))
 HEADLINER_COMICS = OUT_DIR / "headliner_comics.json"
-HEADLINERS_META = OUT_DIR / "weekly_hf_headliners.json"
 
 REQUIRED = ["arxiv_id", "title", "date", "reason", "comic", "svg"]
 
@@ -53,8 +52,6 @@ def main():
     if not comics:
         print("[INFO] No headliner comics to inject. Nothing to do.")
         return
-
-    meta = {clean_id(m.get("arxiv_id", "")): m for m in load_list(HEADLINERS_META)}
 
     valid = []
     for c in comics:
@@ -101,18 +98,10 @@ def main():
     for c in valid:
         if c["arxiv_id"] in have:
             continue
-        m = meta.get(c["arxiv_id"], {})
+        # Slim dedup record — only arxiv_id + title are ever read back.
         history["papers"].append({
             "arxiv_id": c["arxiv_id"],
             "title": c["title"],
-            "authors": c.get("authors", []),
-            "summary": m.get("summary", ""),
-            "published": c["date"],
-            "updated": c["date"],
-            "categories": c.get("categories", []),
-            "pdf_url": c.get("pdf_url") or m.get("pdf_url", ""),
-            "abs_url": c.get("abs_url") or m.get("abs_url", ""),
-            "source": "hf-weekly-sync",
         })
         added += 1
     HISTORY_FILE.write_text(json.dumps(history, ensure_ascii=False, indent=2), encoding="utf-8")

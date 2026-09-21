@@ -228,7 +228,9 @@ def main():
     OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT_FILE.write_text(json.dumps(new_papers, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    history["papers"].extend(new_papers)
+    # History is only a dedup ledger — search/weekly/inject read just arxiv_id + title.
+    # Store nothing else so the file stays small (no summaries/authors/urls).
+    history["papers"].extend({"arxiv_id": p["arxiv_id"], "title": p["title"]} for p in new_papers)
     if target_date not in history.get("dates", []):
         history.setdefault("dates", []).append(target_date)
     save_history(history)

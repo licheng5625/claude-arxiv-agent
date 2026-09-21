@@ -20,7 +20,6 @@ DAY_DIR = SITE_DIR / "papers" / "day"
 MANIFEST_OUT = SITE_DIR / "papers" / "manifest.json"
 COMIC_FILE = DATA_DIR / "papers_comic.json"
 SHORTLIST_FILE = DATA_DIR / "papers_shortlist.json"
-HISTORY_FILE = DATA_DIR / "papers_history.json"
 
 
 def load_json_list(path: Path) -> list[dict]:
