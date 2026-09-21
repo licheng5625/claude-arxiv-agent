@@ -10,7 +10,7 @@ name: Weekly HF Sync
 
 on:
   schedule:
-    - cron: '57 18 * * *'   # TEMP test run ~27min out (2026-09-19 18:57 UTC); revert to '0 6 * * 0' (weekly Sunday) after testing
+    - cron: '30 5 * * 0'   # Every Sunday UTC 05:30 (before the digest at 09:00)
   workflow_dispatch:
     inputs:
       week_end:
