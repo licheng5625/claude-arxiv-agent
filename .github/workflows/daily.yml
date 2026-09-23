@@ -38,7 +38,7 @@ jobs:
           ARXIV_DATE: ${{ github.event.inputs.date }}
         run: python3 search.py
 
-      - name: Generate paper-comic with Claude Code
+      - name: Rank papers with Claude Code
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
@@ -54,13 +54,35 @@ jobs:
             echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
             exit 0
           fi
-          echo "Found $PAPER_COUNT candidates. Claude will curate and select."
-          cp prompts/comic.md CLAUDE.md
+          echo "Found $PAPER_COUNT candidates. Claude will curate and rank."
+          cp prompts/rank.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
           Read CLAUDE.md for full instructions.
           Read data/papers_raw.json — these are today's candidates.
           Curate: select the most important/innovative papers (3-8), rank them.
-          For each selected paper, generate comic analysis + SVG diagram.
+          Write the ranked selection (metadata + rank + reason, NO comic/SVG) to data/papers_ranked.json.
+          PROMPT
+          )" \
+            --permission-mode bypassPermissions \
+            --max-turns 30 \
+            --output-format text
+          git checkout -- CLAUDE.md
+
+      - name: Generate paper-comic with Claude Code
+        if: env.SKIP_DEPLOY != 'true'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          ANTHROPIC_MODEL: claude-opus-4-8
+          ARXIV_DATE: ${{ github.event.inputs.date }}
+          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
+        run: |
+          cp prompts/comic.md CLAUDE.md
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read data/papers_ranked.json — these are the papers already selected and ranked for today.
+          For each paper, generate comic analysis + SVG diagram, preserving its rank and reason.
           Write output to data/papers_comic.json, then run: python3 build_site.py
           PROMPT
           )" \

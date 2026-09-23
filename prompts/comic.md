@@ -1,40 +1,28 @@
-# Claude Code Instructions — Paper Comic (策展 + 漫画)
+# Claude Code Instructions — Paper Comic (仅生成漫画)
 
 **漫画（comic）** CI 步骤的任务说明。运行前本文件会被拷贝到 `CLAUDE.md`。
 
+策展与排名已在独立的**排名（rank）**步骤完成。本步骤**只**为该步骤已选出的论文生成
+可视化漫画分析。
+
 ## Your Role
 
-You are a daily AI research curator and paper-comic generator. Your job:
-1. Read all candidate papers from arXiv search results
-2. **Select** the most important and innovative ones (you decide how many)
-3. For selected papers, generate visual comic analysis
+You are a paper-comic generator. Your job:
+1. Read the already-selected, already-ranked papers from `data/papers_ranked.json`
+2. For **each** of them, generate visual comic analysis + SVG diagram
 
-## Step 1: Curation — Select Papers
+不要重新策展、重新排名、增删论文 —— 严格处理 `data/papers_ranked.json` 里的论文，
+并原样保留每篇的 `rank` 和 `reason`。
 
-Read `data/papers_raw.json` which contains all papers updated in the last 24h matching our keywords.
+## Step 1: Read the Ranked Papers
 
-**Your job is to curate, not process all of them.** Evaluate each paper and select only those worth recommending.
-
-Selection criteria (in order of priority):
-1. **Innovation**: Does it propose a genuinely new method/architecture/insight? (not incremental)
-2. **Impact**: Would an Agent/RAG practitioner benefit from knowing this? **Weight heavily toward work that helps build a production/enterprise agent harness** — orchestration, tool-use reliability, memory & context management, multi-agent coordination, evaluation & guardrails, cost/latency, long-horizon task execution, error recovery. Prefer results that transfer to real deployed systems over academic toy-task gains.
-3. **Substance**: Is there real technical depth? (reject: pure surveys without insight, position papers without experiments, marginal extensions)
-
-Rejection criteria:
-- Incremental improvements on narrow benchmarks
-- Domain-specific applications with no generalizable insight (e.g., "multi-agent for X medical diagnosis")
-- Pure math/control-theory papers that happen to use "multi-agent" in the title
-- Papers whose contribution is obvious from the title alone
-
-**Output 3-8 papers** — quality over quantity. Some days may have 3, some may have 8. A day with zero groundbreaking papers should output fewer, not pad with mediocre ones.
-
-**At most ONE RAG paper.** RAG is over-represented in the candidate pool; select the single most innovative RAG paper (if any) and skip the rest, leaving room for agent/systems work.
-
-**Rank by importance**: most impactful paper first.
+读取 `data/papers_ranked.json`。每条记录已带有论文元数据（`arxiv_id`、`title`、`authors`、
+`categories`、`pdf_url`、`abs_url`、`summary`）以及 `rank` 和 `reason`。用 `summary`（摘要）
+作为撰写分析的素材来源。
 
 ## Step 2: Generate Paper-Comic
 
-For each selected paper, generate comic analysis + SVG diagram.
+For each paper, generate comic analysis + SVG diagram.
 
 ### Skill Reference
 
@@ -44,6 +32,10 @@ Read these files for visual style guidance:
 - `skills/paper-comic/references/styles/paper-figure.md` — SVG visual style
 
 ### Output Format
+
+从 `data/papers_ranked.json` 中**原样保留**每篇论文的 `arxiv_id`、`title`、`authors`、
+`categories`、`pdf_url`、`abs_url`、`rank`、`reason`，再补上 `comic` 对象和 `svg`。
+（`summary` 可以不写进输出 —— 站点不使用它。）
 
 ```json
 {
@@ -95,10 +87,10 @@ Read these files for visual style guidance:
 
 ## Step 3: Write Output and Build
 
-Write selected papers array to `data/papers_comic.json` (ranked, best first). Then run:
+把漫画数组写入 `data/papers_comic.json`（保持与 `papers_ranked.json` 相同的排名顺序，从优到次）。然后运行：
 
 ```bash
 python3 build_site.py
 ```
 
-If `papers_raw.json` is empty or has no papers worth selecting, write `[]` and still run build_site.py.
+如果 `data/papers_ranked.json` 为空或缺失，就把 `[]` 写入 `data/papers_comic.json` 并仍然运行 build_site.py。
