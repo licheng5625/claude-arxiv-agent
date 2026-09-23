@@ -44,6 +44,8 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-8
           ARXIV_DATE: ${{ github.event.inputs.date }}
+          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
         run: |
           PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
           if [ "$PAPER_COUNT" -eq "0" ]; then
@@ -74,6 +76,8 @@ jobs:
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-6
           ARXIV_DATE: ${{ github.event.inputs.date }}
+          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
         run: |
           cp prompts/shortlist.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
