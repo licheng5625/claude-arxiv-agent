@@ -1,5 +1,105 @@
 [
   {
+    "arxiv_id": "2609.36800",
+    "title": "AI as a Compiler: Compiling Triton kernels without the Triton compiler",
+    "abs_url": "https://arxiv.org/abs/2609.36800",
+    "pdf_url": "https://arxiv.org/pdf/2609.36800",
+    "date": "2026-09-30",
+    "rank": 1,
+    "summary": "用LLM智能体直接把Triton核函数翻译成PTX，绕过传统编译器后端，多个核函数性能达到自动调优Triton的0.83x-3.34x。",
+    "reason": "范式性突破：AI替代编译器后端，能做出传统流水线做不到的优化。"
+  },
+  {
+    "arxiv_id": "2609.36576",
+    "title": "Divide and Inject: Can Agents Reconstruct an Indirect Prompt Injection from Fragments?",
+    "abs_url": "https://arxiv.org/abs/2609.36576",
+    "pdf_url": "https://arxiv.org/pdf/2609.36576",
+    "date": "2026-09-30",
+    "rank": 2,
+    "summary": "将恶意指令拆成不完整片段分散在长上下文中，智能体能自行重组执行，攻击成功率达61.4%。",
+    "reason": "揭示了分片式间接注入这一新攻击面，对智能体安全评估很重要。"
+  },
+  {
+    "arxiv_id": "2609.36159",
+    "title": "Principled Thoughts for Latent Recursive LLM Systems",
+    "abs_url": "https://arxiv.org/abs/2609.36159",
+    "pdf_url": "https://arxiv.org/pdf/2609.36159",
+    "date": "2026-09-30",
+    "rank": 3,
+    "summary": "提出REST训练目标，将因果性、最小性等四条有效思维表示的性质变成可微损失，无需改架构即提升潜在推理准确率最多7.5个百分点。",
+    "reason": "为潜在空间推理的训练提供了理论驱动的可操作方案。"
+  },
+  {
+    "arxiv_id": "2609.36746",
+    "title": "EASE: Behavior-Adaptive Skill Curation for Self-Evolving Agents",
+    "abs_url": "https://arxiv.org/abs/2609.36746",
+    "pdf_url": "https://arxiv.org/pdf/2609.36746",
+    "date": "2026-09-30",
+    "rank": 4,
+    "summary": "发现技能策展高度依赖执行器行为，训练单一策展器根据执行器行为画像自适应决策，跨模型泛化且技能库缩减34-41%。",
+    "reason": "首次揭示技能策展的执行器依赖性，实用性强且跨模型泛化。"
+  },
+  {
+    "arxiv_id": "2609.36505",
+    "title": "BRIDGE: Bilevel Retrieval-Credit-Aware Agentic Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2609.36505",
+    "pdf_url": "https://arxiv.org/pdf/2609.36505",
+    "date": "2026-09-30",
+    "rank": 5,
+    "summary": "将检索增强智能体RL建模为双层优化，先调检索器再优化策略，多跳QA平均提升9.6个EM点。",
+    "reason": "理清了检索与策略的顺序敏感性，大幅提升知识密集型任务表现。"
+  },
+  {
+    "arxiv_id": "2609.37834",
+    "title": "Mixture of Self-Improving Branches For Agent Harness Optimization",
+    "abs_url": "https://arxiv.org/abs/2609.37834",
+    "pdf_url": "https://arxiv.org/pdf/2609.37834",
+    "date": "2026-09-30",
+    "rank": 6,
+    "summary": "将自改进搜索组织为多分支演化，各分支维护不同开发子集和提议策略，再用路由器组合互补的harness。",
+    "reason": "让自改进过程本身可适应，奥赛数学相对提升34.8%。"
+  },
+  {
+    "arxiv_id": "2609.37590",
+    "title": "FOCUS: Training-Free Decision-Preserving Context Compression for LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2609.37590",
+    "pdf_url": "https://arxiv.org/pdf/2609.37590",
+    "date": "2026-09-30",
+    "rank": 7,
+    "summary": "将上下文压缩重新定义为因果决策保留问题，无需训练即可在测试时削减48%上下文并提升任务成功率最多8.9个百分点。",
+    "reason": "免训练、架构无关，可直接插入闭源API模型使用。"
+  },
+  {
+    "arxiv_id": "2609.36580",
+    "title": "SafeCoEvo: Co-Evolving Safety Harnesses and Guards for LLM Agents at Test-Time",
+    "abs_url": "https://arxiv.org/abs/2609.36580",
+    "pdf_url": "https://arxiv.org/pdf/2609.36580",
+    "date": "2026-09-30",
+    "rank": 8,
+    "summary": "在测试时让安全知识库（短期）和参数化风险判断（长期）协同演化，不安全率降10%的同时任务成功率升12%。",
+    "reason": "同时提升安全性与任务效用，解决了通常二者对立的难题。"
+  },
+  {
+    "arxiv_id": "2609.35928",
+    "title": "Prompted Identity Degrades Cooperation in Multi-Agent LLM Systems",
+    "abs_url": "https://arxiv.org/abs/2609.35928",
+    "pdf_url": "https://arxiv.org/pdf/2609.35928",
+    "date": "2026-09-30",
+    "rank": 9,
+    "summary": "暴露模型身份标签会导致多智能体系统出现派系化，合作成功率从96%降至81%，隐藏标签即可消除。",
+    "reason": "简单却重要的发现，对混合模型部署有直接实践指导。"
+  },
+  {
+    "arxiv_id": "2609.37267",
+    "title": "Foundations of Proactive Agents: Principles, Technical Layers, and Proactivity-Gym",
+    "abs_url": "https://arxiv.org/abs/2609.37267",
+    "pdf_url": "https://arxiv.org/pdf/2609.37267",
+    "date": "2026-09-30",
+    "rank": 10,
+    "summary": "提出主动式智能体的3T原则（任务能力、时机分配、信任），配套仿真评测平台和人类实验验证信任演化。",
+    "reason": "为主动式智能体建立了首个系统性设计与评估框架。"
+  },
+  {
     "arxiv_id": "2609.34924",
     "title": "Audit the Scaffold, Not the Checkpoint: A Stationarity Dichotomy for Recursive Self-Improvement in Agentic Coding",
     "abs_url": "https://arxiv.org/abs/2609.34924",
@@ -3898,65 +3998,5 @@
     "rank": 4,
     "summary": "提出六类\"金丝雀工具\"诊断框架，将工具选错从单一结果拆解为多维推理弱点画像，8640次实验验证",
     "reason": "从诊断\"为什么选错\"入手，填补了agent评估的空白"
-  },
-  {
-    "arxiv_id": "2608.04934",
-    "title": "State2State: Environment-Derived Mid-Training for LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.04934",
-    "pdf_url": "https://arxiv.org/pdf/2608.04934",
-    "date": "2026-08-06",
-    "rank": 5,
-    "summary": "将环境探索中发现的状态转化为训练目标，无需外部任务定义或专家监督即可训练agent交互能力",
-    "reason": "突破了agent训练对人工任务设计的依赖"
-  },
-  {
-    "arxiv_id": "2608.05013",
-    "title": "OneDayAgent: Towards a Long-Horizon Harness for Autonomous Agents",
-    "abs_url": "https://arxiv.org/abs/2608.05013",
-    "pdf_url": "https://arxiv.org/pdf/2608.05013",
-    "date": "2026-08-06",
-    "rank": 6,
-    "summary": "统一解决目标漂移、状态丢失和上下文溢出的长时程agent框架，在AgentIF-OneDay上达到SOTA 0.821",
-    "reason": "同时解决多个长时程agent痛点且跨后端通用"
-  },
-  {
-    "arxiv_id": "2605.13438",
-    "title": "CogniFold: Always-On Proactive Memory via Cognitive Folding",
-    "abs_url": "https://arxiv.org/abs/2605.13438",
-    "pdf_url": "https://arxiv.org/pdf/2605.13438",
-    "date": "2026-08-06",
-    "rank": 7,
-    "summary": "受脑科学启发的主动式agent记忆，将事件流持续折叠为自涌现认知结构，扩展互补学习系统理论至三层",
-    "reason": "从被动检索走向主动认知组织，理论扎实"
-  },
-  {
-    "arxiv_id": "2608.04756",
-    "title": "PURPOSE: Poisoning Conflict Resolution in RAG via Proxy-Fact-Grounded Updates",
-    "abs_url": "https://arxiv.org/abs/2608.04756",
-    "pdf_url": "https://arxiv.org/pdf/2608.04756",
-    "date": "2026-08-06",
-    "rank": 8,
-    "summary": "将RAG毒化伪装为事实更新而非矛盾对抗，绕过冲突解决机制，35/45设置中攻击成功率最高",
-    "reason": "揭示了RAG冲突解决的根本盲区"
-  },
-  {
-    "arxiv_id": "2603.03589",
-    "title": "stratum: A System Infrastructure for Massive Agent-Centric ML Workloads",
-    "abs_url": "https://arxiv.org/abs/2603.03589",
-    "pdf_url": "https://arxiv.org/pdf/2603.03589",
-    "date": "2026-08-06",
-    "rank": 9,
-    "summary": "为大规模agent驱动的ML流水线搜索设计的系统基础设施，将执行与规划解耦，实现16.6倍加速",
-    "reason": "解决agent规模化执行的系统瓶颈问题"
-  },
-  {
-    "arxiv_id": "2608.03223",
-    "title": "Agentic Reinforcement Learning with Self-Distilled Reward Shaping",
-    "abs_url": "https://arxiv.org/abs/2608.03223",
-    "pdf_url": "https://arxiv.org/pdf/2608.03223",
-    "date": "2026-08-06",
-    "rank": 10,
-    "summary": "用特权技能自蒸馏出token级信用分配信号，解决多轮agent中稀疏轨迹奖励的归因难题",
-    "reason": "优雅解决agent RL中的信用分配瓶颈"
   }
 ]
