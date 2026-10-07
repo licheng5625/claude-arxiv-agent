@@ -1,0 +1,338 @@
+{
+  "date": "2026-10-07",
+  "papers": [
+    {
+      "arxiv_id": "2610.07625",
+      "title": "Stateless Language Agents: Scaling Long-Horizon Automated Research",
+      "authors": [
+        "Qizheng Zhang",
+        "Changxiu Ji",
+        "Isaac Sun",
+        "Yuetai Li",
+        "Shubhangi Upasani",
+        "Sherry Ruan",
+        "Boyuan Ma",
+        "Fenglu Hong",
+        "Vamsidhar Kamanuru",
+        "Yoonho Lee",
+        "Yuzhen Mao",
+        "Genghan Zhang",
+        "Rulin Shao",
+        "Qiuyang Mang",
+        "Andy Dimnaku",
+        "Changran Hu",
+        "Radha Poovendran",
+        "Kunle Olukotun"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.07625",
+      "abs_url": "https://arxiv.org/abs/2610.07625",
+      "date": "2026-10-07",
+      "rank": 1,
+      "reason": "无状态智能体+harness持状态，长程编排省84%token",
+      "comic": {
+        "problem": "长程自动研究中，智能体不断重放膨胀的历史、重复彼此工作或停止探索，更多推理却换不来更多进展。",
+        "method": "提出无状态语言智能体（SLA）：没有智能体跨调用携带对话历史，改由harness持有研究状态（候选解与实测结果），并为每次调用重建全新、角色专属的上下文。无状态Advisor读取被摘要过的跨方向证据，把具体实验分配给并行Workers。",
+        "result": "在软件工程、kernel优化、算法设计三类任务、最高十亿token预算下均取得最佳最终结果，用超84%更少token即达到最强kernel基线水平；Advisor仅消耗不到0.6%的token。",
+        "takeaway": "把持久研究状态移出智能体对话，才能在长程下让更多推理真正转化为进展。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='520' fill='#ffffff'/><defs><marker id='sb' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#2563eb'/></marker><marker id='sg' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#16a34a'/></marker><marker id='sk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>SLA：有状态搜索 × 无状态智能体</text><rect x='250' y='58' width='300' height='96' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='400' y='84' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e3a8a'>Harness State 持久研究状态</text><rect x='268' y='100' width='128' height='38' rx='8' fill='#ffffff' stroke='#93c5fd' stroke-width='1.5'/><text x='332' y='124' text-anchor='middle' font-size='12.5' fill='#1e3a8a'>候选解方案</text><rect x='404' y='100' width='128' height='38' rx='8' fill='#ffffff' stroke='#93c5fd' stroke-width='1.5'/><text x='468' y='124' text-anchor='middle' font-size='12.5' fill='#1e3a8a'>实测结果</text><rect x='68' y='262' width='204' height='104' rx='12' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='170' y='290' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Advisor（无状态）</text><text x='170' y='312' text-anchor='middle' font-size='12' fill='#475569'>读取摘要证据</text><text x='170' y='331' text-anchor='middle' font-size='12' fill='#475569'>决定下一步实验</text><rect x='110' y='342' width='120' height='18' rx='9' fill='#dbeafe'/><text x='170' y='355' text-anchor='middle' font-size='11' font-weight='bold' fill='#2563eb'>&lt;0.6% tokens</text><rect x='300' y='408' width='140' height='84' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='370' y='438' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Worker 1</text><text x='370' y='460' text-anchor='middle' font-size='11.5' fill='#475569'>并行实验</text><rect x='460' y='408' width='140' height='84' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='530' y='438' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Worker 2</text><text x='530' y='460' text-anchor='middle' font-size='11.5' fill='#475569'>并行实验</text><rect x='620' y='408' width='140' height='84' rx='10' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='690' y='438' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Worker 3</text><text x='690' y='460' text-anchor='middle' font-size='11.5' fill='#475569'>并行实验</text><path d='M258,130 C180,160 160,210 164,262' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#sb)'/><text x='120' y='218' font-size='12' font-weight='bold' fill='#2563eb'>摘要证据</text><path d='M170,366 L170,390 L690,390 L690,408' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#sk)'/><path d='M370,390 L370,408' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#sk)'/><path d='M530,390 L530,408' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#sk)'/><text x='210' y='383' font-size='12' font-weight='bold' fill='#475569'>分配具体实验</text><path d='M745,408 C790,330 650,200 540,150' fill='none' stroke='#16a34a' stroke-width='2.2' marker-end='url(#sg)'/><text x='660' y='300' font-size='12' font-weight='bold' fill='#16a34a'>回写实测结果</text><text x='400' y='510' text-anchor='middle' font-size='12.5' fill='#334155'>每次调用重建角色专属上下文 · 无智能体跨调用携带历史</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.07863",
+      "title": "ReFold: Training-Free Reversible Inter-Turn Context Folding for Long-Horizon Agents",
+      "authors": [
+        "Yupeng Su",
+        "Jiayi Tian",
+        "Zheng Zhang",
+        "Souvik Kundu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.07863",
+      "abs_url": "https://arxiv.org/abs/2610.07863",
+      "date": "2026-10-07",
+      "rank": 2,
+      "reason": "免训练可逆上下文折叠，即插即用省2.5倍token",
+      "comic": {
+        "problem": "长程智能体的交互历史只增不减地在每步被重新发送给模型，上下文和成本随步数增长直至超出窗口。",
+        "method": "ReFold是免训练的渲染层：保留底层交互历史不变，只压缩模型看到的渲染上下文。它无需辅助预测器就移除两类轮间冗余——早先轮已显示的内容用占位桩替换，智能体自报完成的轮折叠成一行摘要。两种操作都用分块渲染每隔几步才改写一次缓存前缀，且每次移除都严格可逆。",
+        "result": "跨五个长程基准与两个前沿模型，token消耗最多降2.5倍、单会话KV-cache内存减半且不损任务成功率；受限预算下避免最多92%的强制压缩，并发服务下排队延迟最多降100%、推理加速1.7倍、成本降3.4倍。",
+        "takeaway": "在渲染层做可逆折叠，即插即用地给ReAct式harness省下大量token与显存。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='540' fill='#ffffff'/><defs><marker id='rg' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#16a34a'/></marker><marker id='rk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker><marker id='ro' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#ea580c'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>ReFold：渲染层上的可逆上下文折叠</text><text x='160' y='70' text-anchor='middle' font-size='14' font-weight='bold' fill='#334155'>底层交互历史（保留不变）</text><rect x='60' y='84' width='200' height='40' rx='6' fill='#f1f5f9' stroke='#94a3b8'/><text x='160' y='109' text-anchor='middle' font-size='12.5' fill='#334155'>Turn 1：含长工具输出</text><rect x='60' y='130' width='200' height='40' rx='6' fill='#f1f5f9' stroke='#94a3b8'/><text x='160' y='155' text-anchor='middle' font-size='12.5' fill='#334155'>Turn 2：子任务 已完成</text><rect x='60' y='176' width='200' height='40' rx='6' fill='#f1f5f9' stroke='#94a3b8'/><text x='160' y='201' text-anchor='middle' font-size='12.5' fill='#334155'>Turn 3：重复显示内容</text><rect x='60' y='222' width='200' height='40' rx='6' fill='#f1f5f9' stroke='#94a3b8'/><text x='160' y='247' text-anchor='middle' font-size='12.5' fill='#334155'>Turn 4：当前步 …</text><rect x='300' y='120' width='200' height='300' rx='14' fill='#f0fdf4' stroke='#16a34a' stroke-width='2.5'/><text x='400' y='150' text-anchor='middle' font-size='15' font-weight='bold' fill='#15803d'>ReFold 渲染层</text><text x='400' y='170' text-anchor='middle' font-size='11.5' fill='#166534'>免训练 · 分块渲染</text><rect x='320' y='188' width='160' height='88' rx='10' fill='#ffffff' stroke='#16a34a' stroke-width='1.5'/><text x='400' y='212' text-anchor='middle' font-size='13' font-weight='bold' fill='#15803d'>操作一：桩替换</text><text x='400' y='233' text-anchor='middle' font-size='11.5' fill='#166534'>已显示内容</text><text x='400' y='251' text-anchor='middle' font-size='11.5' fill='#166534'>→ 占位 stub</text><text x='400' y='268' text-anchor='middle' font-size='10.5' fill='#64748b'>每隔几步改写缓存</text><rect x='320' y='292' width='160' height='88' rx='10' fill='#ffffff' stroke='#16a34a' stroke-width='1.5'/><text x='400' y='316' text-anchor='middle' font-size='13' font-weight='bold' fill='#15803d'>操作二：完成折叠</text><text x='400' y='337' text-anchor='middle' font-size='11.5' fill='#166534'>自报完成的轮</text><text x='400' y='355' text-anchor='middle' font-size='11.5' fill='#166534'>→ 一行摘要</text><text x='400' y='372' text-anchor='middle' font-size='10.5' fill='#64748b'>保留前缀缓存</text><rect x='540' y='150' width='200' height='170' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='640' y='178' text-anchor='middle' font-size='14' font-weight='bold' fill='#1e3a8a'>渲染上下文（压缩后）</text><rect x='558' y='196' width='164' height='26' rx='5' fill='#dbeafe'/><text x='640' y='214' text-anchor='middle' font-size='11.5' fill='#1e3a8a'>Turn1 [stub 占位]</text><rect x='558' y='228' width='164' height='26' rx='5' fill='#dbeafe'/><text x='640' y='246' text-anchor='middle' font-size='11.5' fill='#1e3a8a'>Turn2 ✓ 一行note</text><rect x='558' y='260' width='164' height='26' rx='5' fill='#dbeafe'/><text x='640' y='278' text-anchor='middle' font-size='11.5' fill='#1e3a8a'>Turn3 [stub 占位]</text><rect x='558' y='292' width='164' height='26' rx='5' fill='#ffffff' stroke='#2563eb'/><text x='640' y='310' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#1e3a8a'>Turn4 完整当前步</text><path d='M260,190 L300,210' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#rk)'/><path d='M500,230 L540,230' fill='none' stroke='#16a34a' stroke-width='2.2' marker-end='url(#rg)'/><path d='M640,320 C640,360 500,380 480,352' fill='none' stroke='#ea580c' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#ro)'/><text x='560' y='378' font-size='12' font-weight='bold' fill='#ea580c'>严格可逆：一次 restore 复原</text><rect x='250' y='470' width='300' height='46' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='400' y='489' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#15803d'>token↓2.5× · KV-cache减半 · 加速1.7×</text><text x='400' y='507' text-anchor='middle' font-size='11.5' fill='#166534'>任务成功率不降 · 即插即用于 ReAct harness</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.07335",
+      "title": "Selective Critique for Cost-Aware LLM Agents in Long-Horizon Decision Making",
+      "authors": [
+        "Heewon Park",
+        "Somin Im",
+        "Minhae Kwon"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.07335",
+      "abs_url": "https://arxiv.org/abs/2610.07335",
+      "date": "2026-10-07",
+      "rank": 3,
+      "reason": "按信息价值门控批判，低成本大幅提升长程可靠性",
+      "comic": {
+        "problem": "长程决策中早期错误会沿轨迹传播引发连锁失败，但每一步都调用外部批判会大幅增加token与延迟。",
+        "method": "提出SAG：把批判调用建模为逐步决策问题，用免训练的轻量门控机制从可行动作上的全局熵与局部top-2间隔估计批判的效用，近似信息价值（VoI），仅在预期收益大于成本时才调用昂贵反馈。并引入在线自举自改进，让actor逐步内化批判辅助行为、减少对批判的依赖。",
+        "result": "在ALFWorld上把任务成功率从24.6%提升到78.4%，token预算与ReAct相当，归一化token效率提升3.1倍；一个7B actor搭配轻量3B critic即可媲美无批判的14B actor。",
+        "takeaway": "只在该出手时才批判——用极小成本挽回绝大部分深思熟虑带来的可靠性收益。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#ffffff'/><defs><marker id='ck' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker><marker id='cr' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#ef4444'/></marker><marker id='cg' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#16a34a'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>SAG：按信息价值门控的选择性批判</text><rect x='40' y='200' width='150' height='96' rx='12' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='115' y='242' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Actor</text><text x='115' y='264' text-anchor='middle' font-size='12' fill='#475569'>当前步可行动作</text><rect x='255' y='170' width='210' height='158' rx='14' fill='#fef2f2' stroke='#ef4444' stroke-width='2.5'/><text x='360' y='197' text-anchor='middle' font-size='15' font-weight='bold' fill='#b91c1c'>门控 Gating（免训练）</text><text x='360' y='217' text-anchor='middle' font-size='11.5' fill='#991b1b'>估计批判的信息价值 VoI</text><rect x='273' y='230' width='174' height='40' rx='8' fill='#ffffff' stroke='#f87171' stroke-width='1.5'/><text x='360' y='248' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#b91c1c'>全局熵 (entropy)</text><text x='360' y='264' text-anchor='middle' font-size='10.5' fill='#991b1b'>动作分布有多发散</text><rect x='273' y='278' width='174' height='40' rx='8' fill='#ffffff' stroke='#f87171' stroke-width='1.5'/><text x='360' y='296' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#b91c1c'>top-2 间隔 (margin)</text><text x='360' y='312' text-anchor='middle' font-size='10.5' fill='#991b1b'>前两名有多接近</text><rect x='560' y='100' width='200' height='84' rx='12' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='660' y='132' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>跳过批判</text><text x='660' y='154' text-anchor='middle' font-size='11.5' fill='#475569'>低模糊度 → 省token</text><text x='660' y='171' text-anchor='middle' font-size='11.5' fill='#475569'>直接执行动作</text><rect x='560' y='316' width='200' height='96' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='660' y='346' text-anchor='middle' font-size='14' font-weight='bold' fill='#15803d'>调用 Critic</text><text x='660' y='368' text-anchor='middle' font-size='11.5' fill='#166534'>高模糊度 → 值得花钱</text><text x='660' y='386' text-anchor='middle' font-size='11.5' fill='#166534'>轻量 3B critic 纠偏</text><path d='M190,248 L255,248' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#ck)'/><path d='M465,210 C510,180 525,160 560,145' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#ck)'/><text x='495' y='168' font-size='11.5' font-weight='bold' fill='#475569'>收益&lt;成本</text><path d='M465,290 C510,330 525,345 560,355' fill='none' stroke='#ef4444' stroke-width='2.2' marker-end='url(#cr)'/><text x='480' y='348' font-size='11.5' font-weight='bold' fill='#ef4444'>收益&gt;成本</text><path d='M660,316 C660,250 400,160 190,220' fill='none' stroke='#16a34a' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#cg)'/><text x='300' y='150' font-size='11.5' font-weight='bold' fill='#16a34a'>在线自举：actor 内化批判行为，逐步减少依赖</text><rect x='255' y='438' width='290' height='44' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='400' y='457' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>ALFWorld 成功率 24.6% → 78.4%</text><text x='400' y='474' text-anchor='middle' font-size='11.5' fill='#991b1b'>token 效率 ×3.1 · 7B+3B 媲美 14B</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.08155",
+      "title": "Token-Efficient Multi-Agent Collaboration via System One-Guided Computational Division of Labor",
+      "authors": [
+        "Zihan Zhou",
+        "Xinzhe Hu",
+        "Hanxu Yang",
+        "Liangjian Wen",
+        "Zhao Kang"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.08155",
+      "abs_url": "https://arxiv.org/abs/2610.08155",
+      "date": "2026-10-07",
+      "rank": 4,
+      "reason": "用轻量模型承担协调决策，多智能体省token达97%",
+      "comic": {
+        "problem": "多智能体系统把任务推理与协调操作（任务选择、角色分配、消息路由、上下文管理）紧耦合，用强LLM做这些有界控制决策带来巨大token与延迟开销。",
+        "method": "提出S1-MAS：按System One引导的计算分工，把有界协调决策交给轻量System One模型，把开放式推理留给能干的LLM worker。轻量controller负责选择检查条件、决定后续任务与终止，紧凑reader从授权来源检索条件相关证据；通过决策-证据回路，选中的任务动态决定worker角色与来源访问，无需任务特定训练。",
+        "result": "七个基准上精度更优且显著降本：相较AgentVerse、DyLAN、SelfOrg，GPT-4o的token消耗减少44.9%–97.2%，端到端延迟降低37.8%–93.0%。",
+        "takeaway": "把廉价的协调决策从昂贵推理里解耦出来，多智能体协作可又好又省。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='520' fill='#ffffff'/><defs><marker id='mp' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#7c3aed'/></marker><marker id='mo' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#ea580c'/></marker><marker id='mk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#7c3aed'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>S1-MAS：System One 引导的计算分工</text><rect x='40' y='70' width='340' height='250' rx='14' fill='#faf5ff' stroke='#7c3aed' stroke-width='2.5'/><text x='210' y='98' text-anchor='middle' font-size='15' font-weight='bold' fill='#6d28d9'>System One（轻量 · 承担协调）</text><rect x='64' y='118' width='292' height='86' rx='10' fill='#ffffff' stroke='#a78bfa' stroke-width='1.5'/><text x='210' y='142' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#6d28d9'>Controller 控制器</text><text x='210' y='163' text-anchor='middle' font-size='11.5' fill='#5b21b6'>选检查条件 · 选下一任务</text><text x='210' y='181' text-anchor='middle' font-size='11.5' fill='#5b21b6'>判断终止</text><text x='210' y='197' text-anchor='middle' font-size='10.5' fill='#8b5cf6'>有界控制决策</text><rect x='64' y='216' width='292' height='86' rx='10' fill='#ffffff' stroke='#a78bfa' stroke-width='1.5'/><text x='210' y='240' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#6d28d9'>Reader 读取器（紧凑）</text><text x='210' y='261' text-anchor='middle' font-size='11.5' fill='#5b21b6'>从授权来源检索</text><text x='210' y='279' text-anchor='middle' font-size='11.5' fill='#5b21b6'>条件相关证据</text><text x='210' y='295' text-anchor='middle' font-size='10.5' fill='#8b5cf6'>支撑协调决策</text><rect x='460' y='70' width='300' height='250' rx='14' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='610' y='98' text-anchor='middle' font-size='15' font-weight='bold' fill='#c2410c'>LLM Workers（能干 · 专做推理）</text><rect x='484' y='120' width='252' height='54' rx='9' fill='#ffffff' stroke='#fb923c' stroke-width='1.5'/><text x='610' y='143' text-anchor='middle' font-size='13' font-weight='bold' fill='#c2410c'>Worker A · 开放式推理</text><text x='610' y='162' text-anchor='middle' font-size='11' fill='#9a3412'>角色/来源由选中任务动态决定</text><rect x='484' y='186' width='252' height='54' rx='9' fill='#ffffff' stroke='#fb923c' stroke-width='1.5'/><text x='610' y='209' text-anchor='middle' font-size='13' font-weight='bold' fill='#c2410c'>Worker B · 开放式推理</text><text x='610' y='228' text-anchor='middle' font-size='11' fill='#9a3412'>无需任务特定训练</text><rect x='484' y='252' width='252' height='54' rx='9' fill='#ffffff' stroke='#fb923c' stroke-width='1.5'/><text x='610' y='275' text-anchor='middle' font-size='13' font-weight='bold' fill='#c2410c'>Worker C · 开放式推理</text><text x='610' y='294' text-anchor='middle' font-size='11' fill='#9a3412'>仅在需要时激活</text><path d='M380,150 L460,145' fill='none' stroke='#7c3aed' stroke-width='2.2' marker-end='url(#mp)'/><text x='392' y='135' font-size='11.5' font-weight='bold' fill='#7c3aed'>分配任务/角色</text><path d='M460,275 C410,275 400,210 380,200' fill='none' stroke='#ea580c' stroke-width='2.2' marker-end='url(#mo)'/><text x='392' y='245' font-size='11.5' font-weight='bold' fill='#ea580c'>回传推理结果</text><rect x='110' y='360' width='200' height='40' rx='9' fill='#f3e8ff' stroke='#7c3aed' stroke-width='1.5'/><text x='210' y='385' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#6d28d9'>决策-证据回路</text><path d='M210,320 L210,360' fill='none' stroke='#7c3aed' stroke-width='2' marker-end='url(#mp)'/><path d='M110,380 C60,380 60,160 60,160' fill='none' stroke='#7c3aed' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#mp)'/><rect x='340' y='352' width='340' height='56' rx='10' fill='#f1f5f9' stroke='#94a3b8' stroke-width='1.5'/><text x='510' y='375' text-anchor='middle' font-size='12' font-weight='bold' fill='#334155'>协调与推理解耦</text><text x='510' y='394' text-anchor='middle' font-size='10.5' fill='#64748b'>有界决策用小模型 · 开放推理留给大模型</text><rect x='250' y='440' width='300' height='48' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='400' y='462' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#c2410c'>token ↓44.9%–97.2%</text><text x='400' y='480' text-anchor='middle' font-size='11.5' fill='#9a3412'>端到端延迟 ↓37.8%–93.0% · 7 基准精度更优</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.07086",
+      "title": "SchemaFill: Efficient LLM Tool Calling via Slot-Parallel Speculative Decoding",
+      "authors": [
+        "Zhi-Kai Chen",
+        "Song-Yan Li",
+        "De-Chuan Zhan",
+        "Han-Jia Ye"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.07086",
+      "abs_url": "https://arxiv.org/abs/2610.07086",
+      "date": "2026-10-07",
+      "rank": 5,
+      "reason": "利用工具schema做槽位并行投机解码，调用提速4倍",
+      "comic": {
+        "problem": "LLM逐token自回归生成结构化工具调用，面对多调用或多参数字段的请求会产生大量延迟。",
+        "method": "提出SchemaFill：槽位并行投机解码框架。它无需预先知道实际调用序列或参数值，就并发地把未来各槽位的值作为候选生成；跨多字段、多调用的候选被拼接起来，在真实输出前缀下交由目标模型统一验证，只提交被验证通过的token，候选不一致时由目标模型给出纠正。",
+        "result": "在Glaive与BFCL上，端到端吞吐相较自回归解码最高提升4.05倍。",
+        "takeaway": "工具调用的显式参数结构本身就是并行化的机会——投机填槽让调用快数倍。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#ffffff'/><defs><marker id='fp' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#0d9488'/></marker><marker id='fk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>SchemaFill：槽位并行投机解码</text><rect x='40' y='70' width='170' height='120' rx='12' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='125' y='96' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>工具 Schema</text><rect x='58' y='108' width='134' height='24' rx='5' fill='#ccfbf1'/><text x='125' y='125' text-anchor='middle' font-size='11.5' fill='#0f766e'>tool · arg: name</text><rect x='58' y='136' width='134' height='24' rx='5' fill='#ccfbf1'/><text x='125' y='153' text-anchor='middle' font-size='11.5' fill='#0f766e'>arg: city, date</text><rect x='58' y='164' width='134' height='24' rx='5' fill='#ccfbf1'/><text x='125' y='181' text-anchor='middle' font-size='11.5' fill='#0f766e'>多调用 call_1..k</text><rect x='285' y='56' width='230' height='170' rx='14' fill='#f0fdfa' stroke='#0d9488' stroke-width='2.5'/><text x='400' y='82' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f766e'>槽位并行生成候选</text><text x='400' y='101' text-anchor='middle' font-size='11' fill='#115e59'>不需预知调用序列/值</text><rect x='303' y='112' width='94' height='46' rx='8' fill='#ffffff' stroke='#14b8a6' stroke-width='1.5'/><text x='350' y='132' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#0f766e'>slot 1</text><text x='350' y='149' text-anchor='middle' font-size='10' fill='#115e59'>候选并发</text><rect x='403' y='112' width='94' height='46' rx='8' fill='#ffffff' stroke='#14b8a6' stroke-width='1.5'/><text x='450' y='132' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#0f766e'>slot 2</text><text x='450' y='149' text-anchor='middle' font-size='10' fill='#115e59'>候选并发</text><rect x='303' y='166' width='94' height='46' rx='8' fill='#ffffff' stroke='#14b8a6' stroke-width='1.5'/><text x='350' y='186' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#0f766e'>slot 3</text><text x='350' y='203' text-anchor='middle' font-size='10' fill='#115e59'>候选并发</text><rect x='403' y='166' width='94' height='46' rx='8' fill='#ffffff' stroke='#14b8a6' stroke-width='1.5'/><text x='450' y='186' text-anchor='middle' font-size='11.5' font-weight='bold' fill='#0f766e'>slot 4</text><text x='450' y='203' text-anchor='middle' font-size='10' fill='#115e59'>候选并发</text><rect x='585' y='70' width='175' height='120' rx='12' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='672' y='98' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>目标模型验证</text><text x='672' y='122' text-anchor='middle' font-size='11.5' fill='#475569'>拼接候选→真实前缀下</text><text x='672' y='139' text-anchor='middle' font-size='11.5' fill='#475569'>统一校验</text><text x='672' y='163' text-anchor='middle' font-size='11.5' fill='#475569'>只提交验证通过者</text><text x='672' y='180' text-anchor='middle' font-size='11.5' fill='#475569'>不一致则纠正</text><path d='M210,130 L285,130' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#fk)'/><path d='M515,130 L585,130' fill='none' stroke='#0d9488' stroke-width='2.2' marker-end='url(#fp)'/><text x='525' y='120' font-size='11' font-weight='bold' fill='#0d9488'>拼接</text><rect x='120' y='270' width='560' height='120' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><text x='400' y='296' text-anchor='middle' font-size='13.5' font-weight='bold' fill='#334155'>自回归 vs 槽位并行</text><text x='150' y='326' font-size='12' fill='#64748b'>自回归：</text><rect x='220' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='254' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='288' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='322' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='356' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='390' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='424' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><rect x='458' y='314' width='30' height='18' rx='3' fill='#e2e8f0'/><text x='620' y='328' font-size='11' fill='#94a3b8'>逐token · 慢</text><text x='150' y='364' font-size='12' fill='#0f766e'>并行填槽：</text><rect x='220' y='352' width='64' height='18' rx='3' fill='#5eead4'/><rect x='288' y='352' width='64' height='18' rx='3' fill='#5eead4'/><rect x='356' y='352' width='64' height='18' rx='3' fill='#5eead4'/><text x='620' y='366' font-size='11' font-weight='bold' fill='#0d9488'>并发 · 一次验证</text><rect x='250' y='428' width='300' height='48' rx='10' fill='#f0fdfa' stroke='#0d9488' stroke-width='2'/><text x='400' y='450' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f766e'>端到端吞吐最高 ×4.05</text><text x='400' y='468' text-anchor='middle' font-size='11.5' fill='#115e59'>Glaive · BFCL · 输出与目标模型一致</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.07792",
+      "title": "ServeLearnBench: How Well Can Agents Self-Improve from Serving Experience?",
+      "authors": [
+        "Haizhong Zheng",
+        "Yizhuo Di",
+        "Ranajoy Sadhukhan",
+        "Shuowei Jin",
+        "Beidi Chen"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.07792",
+      "abs_url": "https://arxiv.org/abs/2610.07792",
+      "date": "2026-10-07",
+      "rank": 6,
+      "reason": "演化环境基准，系统评测智能体从服务经验持续自改进",
+      "comic": {
+        "problem": "真实环境中正确行为所需的知识往往隐式、未公开且随时间变化，现有基准覆盖不全：要么直接给出知识、要么假设静态环境、要么规模与知识多样性有限。",
+        "method": "形式化演化环境流式数据集（EESD）：隐藏策略持续变化，智能体必须从交互与结果反馈中推断、应用并修正潜在环境知识。基于此提出ServeLearnBench，覆盖零售支持、银行、销售话术生成三域，含53个环境窗口、7718个任务，评测RAG、Mem0、SkillOpt、Continual Harness、Prime五种学习harness与六个模型共28组配对、252次学习运行。",
+        "result": "三大发现：任务能力与从经验学习之间仍存显著鸿沟；持续适应代价高昂且可能破坏已正确的行为；探索不足是有效适应的关键瓶颈。",
+        "takeaway": "一个受控测试台，用于诊断并追踪智能体从服务经验持续可靠自改进的进展。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='540' fill='#ffffff'/><defs><marker id='ba' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#d97706'/></marker><marker id='bk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>ServeLearnBench：演化环境中的持续自改进</text><text x='60' y='74' font-size='13.5' font-weight='bold' fill='#334155'>EESD 流式环境窗口（隐藏策略随时间演化）</text><rect x='60' y='86' width='150' height='70' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='1.5'/><text x='135' y='112' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>窗口 t</text><text x='135' y='132' text-anchor='middle' font-size='11' fill='#92400e'>隐藏策略 A</text><text x='135' y='148' text-anchor='middle' font-size='10' fill='#a16207'>任务流入</text><rect x='255' y='86' width='150' height='70' rx='10' fill='#fef3c7' stroke='#d97706' stroke-width='1.5'/><text x='330' y='112' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>窗口 t+1</text><text x='330' y='132' text-anchor='middle' font-size='11' fill='#92400e'>策略 A→B 漂移</text><text x='330' y='148' text-anchor='middle' font-size='10' fill='#a16207'>知识需修正</text><rect x='450' y='86' width='150' height='70' rx='10' fill='#fde68a' stroke='#d97706' stroke-width='1.5'/><text x='525' y='112' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>窗口 t+2</text><text x='525' y='132' text-anchor='middle' font-size='11' fill='#92400e'>隐藏策略 C</text><text x='525' y='148' text-anchor='middle' font-size='10' fill='#a16207'>再次演化</text><rect x='645' y='86' width='95' height='70' rx='10' fill='#fffbeb' stroke='#d97706' stroke-width='1.5' stroke-dasharray='4 3'/><text x='692' y='118' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>…53 窗口</text><text x='692' y='138' text-anchor='middle' font-size='10' fill='#a16207'>7718 任务</text><path d='M210,121 L255,121' fill='none' stroke='#d97706' stroke-width='2' marker-end='url(#ba)'/><path d='M405,121 L450,121' fill='none' stroke='#d97706' stroke-width='2' marker-end='url(#ba)'/><path d='M600,121 L645,121' fill='none' stroke='#d97706' stroke-width='2' marker-end='url(#ba)'/><rect x='230' y='210' width='340' height='120' rx='14' fill='#f8fafc' stroke='#334155' stroke-width='2.5'/><text x='400' y='236' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Agent 的学习回路</text><rect x='250' y='250' width='96' height='62' rx='9' fill='#ffffff' stroke='#64748b' stroke-width='1.5'/><text x='298' y='277' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#334155'>推断</text><text x='298' y='296' text-anchor='middle' font-size='10' fill='#64748b'>infer</text><rect x='352' y='250' width='96' height='62' rx='9' fill='#ffffff' stroke='#64748b' stroke-width='1.5'/><text x='400' y='277' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#334155'>应用</text><text x='400' y='296' text-anchor='middle' font-size='10' fill='#64748b'>apply</text><rect x='454' y='250' width='96' height='62' rx='9' fill='#ffffff' stroke='#64748b' stroke-width='1.5'/><text x='502' y='277' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#334155'>修正</text><text x='502' y='296' text-anchor='middle' font-size='10' fill='#64748b'>revise</text><path d='M346,281 L352,281' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#bk)'/><path d='M448,281 L454,281' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#bk)'/><path d='M400,156 L400,210' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#bk)'/><text x='412' y='186' font-size='11' fill='#475569'>交互+结果反馈</text><text x='95' y='390' font-size='13.5' font-weight='bold' fill='#334155'>评测矩阵：5 harness × 6 models = 28 对 · 252 次运行</text><rect x='95' y='404' width='135' height='34' rx='7' fill='#eef2ff' stroke='#6366f1'/><text x='162' y='426' text-anchor='middle' font-size='11.5' fill='#4338ca'>RAG · Mem0</text><rect x='240' y='404' width='170' height='34' rx='7' fill='#eef2ff' stroke='#6366f1'/><text x='325' y='426' text-anchor='middle' font-size='11.5' fill='#4338ca'>SkillOpt · Continual</text><rect x='420' y='404' width='110' height='34' rx='7' fill='#eef2ff' stroke='#6366f1'/><text x='475' y='426' text-anchor='middle' font-size='11.5' fill='#4338ca'>Prime</text><rect x='540' y='404' width='165' height='34' rx='7' fill='#f1f5f9' stroke='#94a3b8'/><text x='622' y='426' text-anchor='middle' font-size='11' fill='#475569'>零售/银行/销售 三域</text><rect x='95' y='456' width='610' height='64' rx='12' fill='#fffbeb' stroke='#d97706' stroke-width='2'/><text x='400' y='480' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>三大发现</text><text x='400' y='500' text-anchor='middle' font-size='11' fill='#92400e'>① 能力与从经验学习存在鸿沟  ② 持续适应代价高且可能破坏已正确行为  ③ 探索不足是瓶颈</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.08402",
+      "title": "VETTA: Coordinating Turn- and Token-Level Credit Assignment for Multi-Turn LLM Agents",
+      "authors": [
+        "Jiaju Chen",
+        "Min Yang",
+        "Jinghua Piao",
+        "Xiaochong Lan",
+        "Xu Xia",
+        "Xiangnan He",
+        "Yong Li"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.08402",
+      "abs_url": "https://arxiv.org/abs/2610.08402",
+      "date": "2026-10-07",
+      "rank": 7,
+      "reason": "轮级与token级信用协同分配，多轮智能体RL训练更高效",
+      "comic": {
+        "problem": "多轮智能体在数次交互后才拿到稀疏反馈、又逐token生成每个回复，带来两个信用分配问题：哪些回复有贡献、以及回复内哪些生成决策重要？",
+        "method": "提出VETTA：在一个共享的轻量critic上用两个独立头同时学习轮级与token级价值。它沿两条时间序列计算优势，把每个轮级优势与回复内居中的token残差结合用于PPO更新；为降低价值学习成本，critic只保留初始化actor所用预训练检查点的前几层Transformer块。",
+        "result": "在ALFWorld与WebShop上，用Qwen2.5-1.5B-Instruct相较PPO成功率分别提升37.5%与22.3%；用Qwen2.5-7B-Instruct分别达到95.5%与76.0%，且critic侧计算量大幅降低。",
+        "takeaway": "一个紧凑的共享critic即可协同轮级与token级信用，兼顾智能体性能与价值估计效率。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='520' fill='#ffffff'/><defs><marker id='vb' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#2563eb'/></marker><marker id='vc' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#ef4444'/></marker><marker id='vk' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#475569'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>VETTA：轮级 + token级 信用协同分配</text><text x='60' y='70' font-size='13' font-weight='bold' fill='#334155'>多轮轨迹（稀疏反馈）</text><rect x='60' y='80' width='120' height='54' rx='9' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='120' y='104' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>Turn 1</text><text x='120' y='122' text-anchor='middle' font-size='10.5' fill='#64748b'>回复=token串</text><rect x='210' y='80' width='120' height='54' rx='9' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='270' y='104' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>Turn 2</text><text x='270' y='122' text-anchor='middle' font-size='10.5' fill='#64748b'>回复=token串</text><rect x='360' y='80' width='120' height='54' rx='9' fill='#f8fafc' stroke='#64748b' stroke-width='1.5'/><text x='420' y='104' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>Turn 3</text><text x='420' y='122' text-anchor='middle' font-size='10.5' fill='#64748b'>回复=token串</text><rect x='510' y='80' width='120' height='54' rx='9' fill='#fef2f2' stroke='#ef4444' stroke-width='1.5'/><text x='570' y='104' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>Turn T</text><text x='570' y='122' text-anchor='middle' font-size='10.5' fill='#991b1b'>最终稀疏奖励</text><path d='M180,107 L210,107' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#vk)'/><path d='M330,107 L360,107' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#vk)'/><path d='M480,107 L510,107' fill='none' stroke='#475569' stroke-width='2' marker-end='url(#vk)'/><rect x='250' y='188' width='300' height='120' rx='14' fill='#f1f5f9' stroke='#334155' stroke-width='2.5'/><text x='400' y='214' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>共享轻量 Critic</text><text x='400' y='233' text-anchor='middle' font-size='10.5' fill='#64748b'>仅保留预训练前几层 Transformer 块</text><rect x='268' y='244' width='128' height='54' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='332' y='267' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#1e3a8a'>轮级价值头</text><text x='332' y='285' text-anchor='middle' font-size='10' fill='#1e40af'>哪个回复有贡献</text><rect x='404' y='244' width='128' height='54' rx='9' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='468' y='267' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#b91c1c'>token级价值头</text><text x='468' y='285' text-anchor='middle' font-size='10' fill='#991b1b'>哪个决策重要</text><path d='M300,134 C320,160 360,175 390,188' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#vb)'/><path d='M560,134 C540,160 440,175 410,188' fill='none' stroke='#ef4444' stroke-width='2' marker-end='url(#vc)'/><rect x='230' y='360' width='340' height='78' rx='12' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='400' y='386' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>PPO 更新</text><text x='400' y='408' text-anchor='middle' font-size='11.5' fill='#334155'>轮级优势 ⊕ 回复内居中 token 残差</text><text x='400' y='426' text-anchor='middle' font-size='10.5' fill='#64748b'>两条时间序列优势协同到单次策略更新</text><path d='M332,298 C332,330 370,345 390,360' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#vb)'/><path d='M468,298 C468,330 430,345 410,360' fill='none' stroke='#ef4444' stroke-width='2' marker-end='url(#vc)'/><rect x='120' y='462' width='560' height='46' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='400' y='484' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e3a8a'>相较 PPO：ALFWorld +37.5% · WebShop +22.3%</text><text x='400' y='501' text-anchor='middle' font-size='11' fill='#1e40af'>7B 模型达 95.5% / 76.0% · critic 计算量大幅降低</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.08463",
+      "title": "UNREAL: Unifying Retrieval and Long-Context with a Single Model",
+      "authors": [
+        "Edan Kinderman",
+        "Elad Hoffer",
+        "Yochai Blau",
+        "Brian Chmiel",
+        "Ron Banner",
+        "Daniel Soudry",
+        "Boris Ginsburg"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.08463",
+      "abs_url": "https://arxiv.org/abs/2610.08463",
+      "date": "2026-10-07",
+      "rank": 8,
+      "reason": "用模型内部表示统一检索与长上下文，单机制跨尺度选证据",
+      "comic": {
+        "problem": "长上下文推理与RAG在截然不同的尺度上做证据选择——从单条长提示到整个语料库，能否用同一个模型内部机制覆盖这一范围？",
+        "method": "提出UNREAL：模型原生的证据选择框架，统一语料检索与长上下文推理。它用冻结LLM的内部表示直接编码文本块并派生检索查询，仅新增不到50万可训练参数、骨干不变；同一选择机制既能从海量语料检索，也能在生成前先剔除长上下文中的干扰项。",
+        "result": "在3B-token、2100万块的Wikipedia索引上四个骨干全面超越SOTA检索-重排系统，HotpotQA召回49.1%→73.2%；长上下文上把NoLiMa在128K时精度从1.0%提到24.83%，并从约32K起降低FLOPs与首token时延。",
+        "takeaway": "模型内部的证据选择可作为语料检索与证据稀疏长上下文推理的共同基础。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='520' fill='#ffffff'/><defs><marker id='ui' markerWidth='9' markerHeight='9' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#4f46e5'/></marker></defs><text x='400' y='32' text-anchor='middle' font-size='22' font-weight='bold' fill='#0f172a'>UNREAL：单模型统一检索与长上下文</text><rect x='300' y='56' width='200' height='110' rx='14' fill='#eef2ff' stroke='#4f46e5' stroke-width='2.5'/><text x='400' y='82' text-anchor='middle' font-size='14.5' font-weight='bold' fill='#3730a3'>冻结 LLM 内部表示</text><text x='400' y='103' text-anchor='middle' font-size='11' fill='#4338ca'>骨干不变</text><rect x='318' y='114' width='164' height='40' rx='8' fill='#ffffff' stroke='#6366f1' stroke-width='1.5'/><text x='400' y='132' text-anchor='middle' font-size='12' font-weight='bold' fill='#3730a3'>+ &lt;500K 可训练参数</text><text x='400' y='148' text-anchor='middle' font-size='10' fill='#4338ca'>编码块 · 派生检索查询</text><rect x='120' y='230' width='230' height='150' rx='14' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='235' y='256' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>尺度一：语料检索</text><text x='235' y='275' text-anchor='middle' font-size='10.5' fill='#64748b'>3B token · 21M 块索引</text><rect x='140' y='288' width='40' height='24' rx='4' fill='#e0e7ff'/><rect x='186' y='288' width='40' height='24' rx='4' fill='#c7d2fe'/><rect x='232' y='288' width='40' height='24' rx='4' fill='#e0e7ff'/><rect x='278' y='288' width='40' height='24' rx='4' fill='#a5b4fc'/><text x='235' y='336' text-anchor='middle' font-size='11.5' fill='#334155'>从海量块中召回证据</text><text x='235' y='356' text-anchor='middle' font-size='11' font-weight='bold' fill='#4f46e5'>超越检索-重排 SOTA</text><rect x='450' y='230' width='230' height='150' rx='14' fill='#f8fafc' stroke='#334155' stroke-width='2'/><text x='565' y='256' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>尺度二：长上下文</text><text x='565' y='275' text-anchor='middle' font-size='10.5' fill='#64748b'>单条长提示 128K–256K</text><rect x='470' y='288' width='28' height='24' rx='3' fill='#c7d2fe'/><rect x='502' y='288' width='28' height='24' rx='3' fill='#fecaca'/><rect x='534' y='288' width='28' height='24' rx='3' fill='#c7d2fe'/><rect x='566' y='288' width='28' height='24' rx='3' fill='#fecaca'/><rect x='598' y='288' width='28' height='24' rx='3' fill='#c7d2fe'/><rect x='630' y='288' width='28' height='24' rx='3' fill='#fecaca'/><text x='565' y='336' text-anchor='middle' font-size='11.5' fill='#334155'>生成前剔除干扰项(红)</text><text x='565' y='356' text-anchor='middle' font-size='11' font-weight='bold' fill='#4f46e5'>降 FLOPs 与首token时延</text><path d='M360,150 C300,185 265,205 250,230' fill='none' stroke='#4f46e5' stroke-width='2.2' marker-end='url(#ui)'/><path d='M440,150 C500,185 535,205 550,230' fill='none' stroke='#4f46e5' stroke-width='2.2' marker-end='url(#ui)'/><text x='248' y='205' text-anchor='middle' font-size='11' font-weight='bold' fill='#4f46e5'>同一选择机制</text><text x='560' y='205' text-anchor='middle' font-size='11' font-weight='bold' fill='#4f46e5'>同一选择机制</text><rect x='150' y='420' width='500' height='74' rx='12' fill='#eef2ff' stroke='#4f46e5' stroke-width='2'/><text x='400' y='446' text-anchor='middle' font-size='13' font-weight='bold' fill='#3730a3'>模型内部证据选择 = 跨尺度共同基础</text><text x='400' y='468' text-anchor='middle' font-size='11' fill='#4338ca'>HotpotQA 召回 49.1%→73.2% · NoLiMa@128K 1.0%→24.83%</text><text x='400' y='485' text-anchor='middle' font-size='10.5' fill='#6366f1'>2WikiMultiHop 31.7%→60.1% · MuSiQue 8.8%→14.4%</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2610.07332",
+      "title": "Structuring MoE Expert Selection for Agentic Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2610.07332",
+      "pdf_url": "https://arxiv.org/pdf/2610.07332",
+      "date": "2026-10-07",
+      "rank": 1,
+      "summary": "发现MoE专家路由天然与智能体操作对齐，提出层次化路由控制框架，成功率提升超10个百分点。",
+      "reason": "首次揭示MoE路由与智能体行为的结构关联并加以利用。"
+    },
+    {
+      "arxiv_id": "2610.07587",
+      "title": "Large Language Model Orchestration under Heterogeneous Preferences via Explicit Persona Inference",
+      "abs_url": "https://arxiv.org/abs/2610.07587",
+      "pdf_url": "https://arxiv.org/pdf/2610.07587",
+      "date": "2026-10-07",
+      "rank": 2,
+      "summary": "用贝叶斯后验显式推断各智能体隐藏偏好，将信念从提示中解耦，实现有理论保证的多智能体编排。",
+      "reason": "把偏好推断形式化为贝叶斯问题，理论与实验俱佳。"
+    },
+    {
+      "arxiv_id": "2610.08452",
+      "title": "Agentic AutoRAG: RAG Pipeline Optimization through Reasoning-Driven Agents",
+      "abs_url": "https://arxiv.org/abs/2610.08452",
+      "pdf_url": "https://arxiv.org/pdf/2610.08452",
+      "date": "2026-10-07",
+      "rank": 3,
+      "summary": "用LLM智能体做RAG超参优化，自动归因检索与生成失败，10轮即追平统计基线30轮效果。",
+      "reason": "将失败归因引入RAG调优，实用且高效。"
+    },
+    {
+      "arxiv_id": "2610.07967",
+      "title": "DecepEval: A Benchmark for Evaluating Deception in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2610.07967",
+      "pdf_url": "https://arxiv.org/pdf/2610.07967",
+      "date": "2026-10-07",
+      "rank": 4,
+      "summary": "基于经典欺诈理论提出LLM欺骗钻石框架，构建1532实例基准系统评估前沿模型的欺骗倾向。",
+      "reason": "为智能体欺骗行为提供首个系统化评测框架。"
+    },
+    {
+      "arxiv_id": "2610.07362",
+      "title": "Dynamic Budget Allocation for LLM Evaluation under Hard Resource Constraints",
+      "abs_url": "https://arxiv.org/abs/2610.07362",
+      "pdf_url": "https://arxiv.org/pdf/2610.07362",
+      "date": "2026-10-07",
+      "rank": 5,
+      "summary": "提出HARP算法，在严格预算硬约束下自适应分配评估资源，保证有限样本覆盖率与无偏估计。",
+      "reason": "解决LLM评估中预算不可超的实际难题，理论严谨。"
+    },
+    {
+      "arxiv_id": "2610.08630",
+      "title": "Towards In-Parameter Memory Augmentation for Large Language Models",
+      "abs_url": "https://arxiv.org/abs/2610.08630",
+      "pdf_url": "https://arxiv.org/pdf/2610.08630",
+      "date": "2026-10-07",
+      "rank": 6,
+      "summary": "系统综述参数内记忆增强方法，按参数放置层与获取时间两轴组织，梳理与上下文学习的互补关系。",
+      "reason": "为快速发展的参数记忆领域提供清晰全景地图。"
+    },
+    {
+      "arxiv_id": "2610.07663",
+      "title": "Joint Workflow and Prompt Optimization for User Behavior Simulation",
+      "abs_url": "https://arxiv.org/abs/2610.07663",
+      "pdf_url": "https://arxiv.org/pdf/2610.07663",
+      "date": "2026-10-07",
+      "rank": 7,
+      "summary": "SWORD框架仅凭标量指标联合优化多智能体工作流拓扑与提示词，自动发现领域信号。",
+      "reason": "无需领域初始化即可端到端优化智能体工作流。"
+    },
+    {
+      "arxiv_id": "2610.07491",
+      "title": "Who Bears the Burden? Learning Responsibility for Shared Constraints in Multi-Agent Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2610.07491",
+      "pdf_url": "https://arxiv.org/pdf/2610.07491",
+      "date": "2026-10-07",
+      "rank": 8,
+      "summary": "提出LiRA学习各智能体对共享约束的责任份额，优化社会福利，最高提升29%。",
+      "reason": "用可学习的责任分配替代均匀惩罚，思路新颖。"
+    },
+    {
+      "arxiv_id": "2610.07535",
+      "title": "Disentangling Models from Personas in Heterogeneous LLM Simulations",
+      "abs_url": "https://arxiv.org/abs/2610.07535",
+      "pdf_url": "https://arxiv.org/pdf/2610.07535",
+      "date": "2026-10-07",
+      "rank": 9,
+      "summary": "在异构多模型社交网络模拟中发现，智能体获得的互动量更多取决于底座模型而非分配的角色。",
+      "reason": "揭示底座模型对模拟动力学的支配性影响，警示单模型假设。"
+    },
+    {
+      "arxiv_id": "2610.07704",
+      "title": "Independent Multi-Agent Reinforcement Learning with Counterfactual Semantic-Social World Models",
+      "abs_url": "https://arxiv.org/abs/2610.07704",
+      "pdf_url": "https://arxiv.org/pdf/2610.07704",
+      "date": "2026-10-07",
+      "rank": 10,
+      "summary": "CASTLE用反事实世界模型预测候选动作的任务与社交后果，为完全去中心化MARL提供局部决策指导。",
+      "reason": "反事实推演替代回顾归因，去中心化场景下效果显著。"
+    }
+  ]
+}
