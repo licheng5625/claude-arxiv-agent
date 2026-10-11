@@ -60,7 +60,7 @@ jobs:
       # Single scope authority: decides KEEP/DROP for the headliner candidates
       # AND proposes keywords drawn ONLY from the KEPT headliners, so the two
       # never contradict (writes scope_decisions.json + keyword_additions.json).
-      - name: Triage scope + keywords
+      - name: Triage scope (keep/drop)
         if: steps.sync.outputs.headliner_count != '0'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
@@ -73,6 +73,25 @@ jobs:
           Read CLAUDE.md for full instructions.
           Read /tmp/weekly_hf_headliners.json and search_keywords.txt (do NOT read the full missed list).
           Task 1: for every headliner candidate, decide keep/drop with a one-line reason -> /tmp/scope_decisions.json.
+          PROMPT
+          )" \
+            --permission-mode bypassPermissions \
+            --max-turns 20 \
+            --output-format text
+          git checkout -- CLAUDE.md
+
+      - name: Triage keywords
+        if: steps.sync.outputs.headliner_count != '0'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+          ANTHROPIC_MODEL: claude-opus-4-8
+          API_TIMEOUT_MS: 120000
+        run: |
+          cp prompts/scope_triage.md CLAUDE.md
+          claude -p "$(cat <<'PROMPT'
+          Read CLAUDE.md for full instructions.
+          Read /tmp/scope_decisions.json and search_keywords.txt.
           Task 2: propose at most 5 high-precision keywords, each justified ONLY by a paper you marked KEEP
           (never a dropped or sub-threshold paper); zero is fine -> /tmp/keyword_additions.json.
           Task 3: for every KEEP paper that no proposed keyword catches, explain why it got no keyword
@@ -80,7 +99,7 @@ jobs:
           PROMPT
           )" \
             --permission-mode bypassPermissions \
-            --max-turns 40 \
+            --max-turns 20 \
             --output-format text
           git checkout -- CLAUDE.md
 
