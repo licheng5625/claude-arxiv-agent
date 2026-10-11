@@ -66,6 +66,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-8
+          API_TIMEOUT_MS: 120000
         run: |
           cp prompts/scope_triage.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
@@ -98,6 +99,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
           ANTHROPIC_MODEL: claude-opus-4-8
+          API_TIMEOUT_MS: 120000
         run: |
           cp prompts/hf_headline_comic.md CLAUDE.md
           claude -p "$(cat <<'PROMPT'
