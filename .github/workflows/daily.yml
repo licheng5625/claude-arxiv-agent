@@ -96,7 +96,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ANTHROPIC_MODEL: claude-opus-4-6
+          ANTHROPIC_MODEL: claude-sonnet-4-8
           ARXIV_DATE: ${{ github.event.inputs.date }}
           CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
           API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
