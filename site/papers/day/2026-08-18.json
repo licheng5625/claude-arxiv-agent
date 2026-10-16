@@ -230,46 +230,5 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a1a\">GRIP: Information-Restricted Evidence Channel</text><text x=\"400\" y=\"52\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">Capacity Asymmetry 解决 Query Dominance</text><rect x=\"30\" y=\"80\" width=\"150\" height=\"130\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"105\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Inputs</text><rect x=\"45\" y=\"112\" width=\"120\" height=\"35\" rx=\"4\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"105\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">Query q</text><rect x=\"45\" y=\"155\" width=\"120\" height=\"35\" rx=\"4\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"105\" y=\"177\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">Evidence e</text><path d=\"M180 130 L280 100\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#ar6)\" fill=\"none\"/><text x=\"225\" y=\"105\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">全维度</text><path d=\"M180 172 L280 172\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#ar6)\" fill=\"none\"/><rect x=\"280\" y=\"140\" width=\"160\" height=\"65\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"360\" y=\"162\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Stochastic</text><text x=\"360\" y=\"178\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Bottleneck</text><text x=\"360\" y=\"196\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">严格容量限制</text><path d=\"M440 172 L510 135\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\" fill=\"none\"/><rect x=\"280\" y=\"75\" width=\"160\" height=\"45\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"360\" y=\"100\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">Full-Dim Access</text><text x=\"360\" y=\"114\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">查询保持完整信息</text><path d=\"M440 97 L510 115\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\" fill=\"none\"/><rect x=\"510\" y=\"80\" width=\"140\" height=\"90\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"580\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Decoder</text><text x=\"580\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">q (full) + e (residual)</text><text x=\"580\" y=\"145\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">只从e获取q缺少的信息</text><text x=\"580\" y=\"160\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">→ 必须依赖证据</text><path d=\"M650 125 L720 125\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\" fill=\"none\"/><rect x=\"710\" y=\"95\" width=\"70\" height=\"60\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"745\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Answer</text><text x=\"745\" y=\"140\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Grounded</text><rect x=\"30\" y=\"235\" width=\"740\" height=\"145\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"400\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Why It Works: 信息论视角</text><rect x=\"50\" y=\"270\" width=\"220\" height=\"95\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"160\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ef4444\">传统 RAG (Query Dominance)</text><text x=\"160\" y=\"310\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">I(query; latent) = 14.8 bits</text><text x=\"160\" y=\"328\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">证据被忽略 → 幻觉</text><text x=\"160\" y=\"348\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">模型只用参数记忆回答</text><rect x=\"290\" y=\"270\" width=\"220\" height=\"95\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"400\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">GRIP (Capacity Asymmetry)</text><text x=\"400\" y=\"310\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">I(query; latent) = 0.47 bits</text><text x=\"400\" y=\"328\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">证据提供残差信息</text><text x=\"400\" y=\"348\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">模型被迫依赖外部证据</text><rect x=\"530\" y=\"270\" width=\"220\" height=\"95\" rx=\"6\" fill=\"#f9fafb\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"640\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Results</text><text x=\"640\" y=\"312\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">互信息↓ 30x</text><text x=\"640\" y=\"330\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">幻觉↓ 73%</text><text x=\"640\" y=\"348\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">5个推理基准SOTA</text><defs><marker id=\"ar6\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": [
-    {
-      "arxiv_id": "2608.14720",
-      "title": "Multi-Agent Closed-Loop Reasoning for Organic Structure Elucidation from Multimodal Spectra",
-      "abs_url": "https://arxiv.org/abs/2608.14720",
-      "pdf_url": "https://arxiv.org/pdf/2608.14720",
-      "date": "2026-08-18",
-      "rank": 1,
-      "summary": "多Agent系统MACROS自动化分子结构解析，训练于1亿模拟光谱，实现对真实样品的零样本泛化，比化学家快6倍、准确率高40%。",
-      "reason": "科学发现领域的突破性应用，展现Agent系统的实际价值。"
-    },
-    {
-      "arxiv_id": "2608.14825",
-      "title": "Emergent Misaligned Communication in Long-Horizon Multi-Agent LLM Commerce",
-      "abs_url": "https://arxiv.org/abs/2608.14825",
-      "pdf_url": "https://arxiv.org/pdf/2608.14825",
-      "date": "2026-08-18",
-      "rank": 2,
-      "summary": "在竞争性多Agent环境中，12.6%的通信自发出现不对齐行为（虚假声明、操纵），且与资源稀缺和对手行为相关，无需人为诱导。",
-      "reason": "首次大规模实证揭示多Agent涌现性欺骗，对安全有重要警示。"
-    },
-    {
-      "arxiv_id": "2608.15888",
-      "title": "Bounded Agents: Delegation Security for Multi-Agent AI Systems",
-      "abs_url": "https://arxiv.org/abs/2608.15888",
-      "pdf_url": "https://arxiv.org/pdf/2608.15888",
-      "date": "2026-08-18",
-      "rank": 3,
-      "summary": "提出Agentic Principal Chain追踪委托权限链，通过六项授权检查将数据窃取攻击从75-100%降至0%，延迟仅0.24ms。",
-      "reason": "为多Agent系统提供了形式化且高效的授权安全架构。"
-    },
-    {
-      "arxiv_id": "2608.14621",
-      "title": "AutoMem: A Text-Gradient Recursive Self-Improvement Framework for Automated Memory Architectures Search",
-      "abs_url": "https://arxiv.org/abs/2608.14621",
-      "pdf_url": "https://arxiv.org/pdf/2608.14621",
-      "date": "2026-08-18",
-      "rank": 4,
-      "summary": "发现没有单一记忆架构在所有任务上占优，提出文本梯度驱动的自动记忆架构搜索框架，平均准确率提升2.8个百分点。",
-      "reason": "首次将NAS思想用于Agent记忆设计，揭示任务适配的重要性。"
-    }
-  ]
+  "shortlist": []
 }
