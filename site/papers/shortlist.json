@@ -1,5 +1,105 @@
 [
   {
+    "arxiv_id": "2610.25920",
+    "title": "Maestro: Agentic Formal Proof Development by Coordination",
+    "abs_url": "https://arxiv.org/abs/2610.25920",
+    "pdf_url": "https://arxiv.org/pdf/2610.25920",
+    "date": "2026-10-20",
+    "rank": 1,
+    "summary": "Lean 证明 harness 让分解出的子目标报告「失败原因」，由全局协调器纠正假引理、回退重规划，而非盲目继续分解。",
+    "reason": "横扫多项基准：PutnamBench 669/672、IMO 2026 全解，证明协调优于纯分解。"
+  },
+  {
+    "arxiv_id": "2610.24061",
+    "title": "World of SWECraft: Agent Collaboration at Scale via Simulated Software Worlds",
+    "abs_url": "https://arxiv.org/abs/2610.24061",
+    "pdf_url": "https://arxiv.org/pdf/2610.24061",
+    "date": "2026-10-20",
+    "rank": 2,
+    "summary": "构建相互依赖的 Python 包「软件世界」，让多智能体自由发现任务并协作提效，以隐藏下游包的加速衡量集体成果。",
+    "reason": "逾万小时、八模型大规模实验，系统研究智能体协作如何随算力扩展。"
+  },
+  {
+    "arxiv_id": "2610.26845",
+    "title": "Train An Imaginative Agent",
+    "abs_url": "https://arxiv.org/abs/2610.26845",
+    "pdf_url": "https://arxiv.org/pdf/2610.26845",
+    "date": "2026-10-20",
+    "rank": 3,
+    "summary": "训练单一 omni 模型在行动前「想象」：提议动作、生成结果图像、对想象的未来推理再决定执行，用 SFT+RL 学会按需前瞻。",
+    "reason": "仅在两箱 Sokoban 训练即泛化到四箱解 40%（对照 2%），让「先想后动」可学。"
+  },
+  {
+    "arxiv_id": "2610.24873",
+    "title": "The One-Pixel of Reasoning: One Truthful Relation Is Enough to Mislead LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2610.24873",
+    "pdf_url": "https://arxiv.org/pdf/2610.24873",
+    "date": "2026-10-20",
+    "rank": 4,
+    "summary": "提出单关系攻击 ORA：只用一句有出处的话限定连接证据与结论的隐含前提，就能把智能体的正确判断扭转为错误。",
+    "reason": "18 模型上翻转率达 54.9%~80%，还能过溯源检查、经多智能体辩论放大。"
+  },
+  {
+    "arxiv_id": "2610.26828",
+    "title": "Agent World Model in the Wild: Computer-Use Agent Environment Synthesis",
+    "abs_url": "https://arxiv.org/abs/2610.26828",
+    "pdf_url": "https://arxiv.org/pdf/2610.26828",
+    "date": "2026-10-20",
+    "rank": 5,
+    "summary": "WildAWM 用开源模型合成同时支持 GUI、MCP、命令行的可执行环境与任务，以执行级质量门控保证可解、够难、验证可靠。",
+    "reason": "纯开源造训练世界，训练后模型在 8 个分布外基准普遍提升。"
+  },
+  {
+    "arxiv_id": "2610.23946",
+    "title": "How Data Scales in Agentic Reinforcement Learning: Laws and Synthesis Strategies",
+    "abs_url": "https://arxiv.org/abs/2610.23946",
+    "pdf_url": "https://arxiv.org/pdf/2610.23946",
+    "date": "2026-10-20",
+    "rank": 6,
+    "summary": "把智能体 RL 数据拆成任务、环境、轨迹三条基数轴，分别拟合缩放律，发现指数排序环境>任务>轨迹，并给出算力最优配比。",
+    "reason": "把「该扩哪条轴」变成可度量的缩放问题，较纯扩轨迹提效 1.7 倍。"
+  },
+  {
+    "arxiv_id": "2610.25064",
+    "title": "One Skill Takes Over: Clashing Agent Skills and a One-File Fix",
+    "abs_url": "https://arxiv.org/abs/2610.25064",
+    "pdf_url": "https://arxiv.org/pdf/2610.25064",
+    "date": "2026-10-20",
+    "rank": 7,
+    "summary": "研究同一职责的两个 Skill 同时加载时，模型多是「接管」——只守一个、丢弃另一个；罪魁是各自的示例，统一一个合规示例即可化解。",
+    "reason": "揭示 Skill 冲突机制并给出一文件修复，规则遵守从 61% 回到 96%+。"
+  },
+  {
+    "arxiv_id": "2610.25707",
+    "title": "Whose Credential Is It? How Owner Attribution in Agent Memory Shapes Cross-User Account Misuse",
+    "abs_url": "https://arxiv.org/abs/2610.25707",
+    "pdf_url": "https://arxiv.org/pdf/2610.25707",
+    "date": "2026-10-20",
+    "rank": 8,
+    "summary": "三阶段审计区分「凭据进上下文/智能体动用/受害账户被改」，发现共享记忆缺自身凭据时智能体 80~94% 会误用他人凭据。",
+    "reason": "在凭据行标注归属者使误用从 92/305 降到 1，给出简单可落地的防线。"
+  },
+  {
+    "arxiv_id": "2610.24048",
+    "title": "The Window Is in the Reasoning: When LLM Agents Decide to Follow Prompt Injections",
+    "abs_url": "https://arxiv.org/abs/2610.24048",
+    "pdf_url": "https://arxiv.org/pdf/2610.24048",
+    "date": "2026-10-20",
+    "rank": 9,
+    "summary": "用分支重放把注入攻击的结果方差拆成「读取时已定」与「之后才定」两部分，发现开启思考会让决定更多在推理中逐步形成。",
+    "reason": "推翻「读到注入即定胜负」的假设，并说明单次评测为何需重复多跑。"
+  },
+  {
+    "arxiv_id": "2610.24087",
+    "title": "OR-License: Evaluating LLM Agents as Real-World Operations Research Practitioners",
+    "abs_url": "https://arxiv.org/abs/2610.24087",
+    "pdf_url": "https://arxiv.org/pdf/2610.24087",
+    "date": "2026-10-20",
+    "rank": 10,
+    "summary": "用总额 368 万美元的真实运筹付费项目做端到端基准，保留原始客户材料，配客户模拟器，考察智能体从原始需求交付专家级方案。",
+    "reason": "最强配置严格可行 88%、质量 DAQ 0.87 仍不及专家，暴露真实落地差距。"
+  },
+  {
     "arxiv_id": "2610.23344",
     "title": "Language Models Learn to Improve Language Models",
     "abs_url": "https://arxiv.org/abs/2610.23344",
@@ -3898,105 +3998,5 @@
     "rank": 4,
     "summary": "从分组rollout中发现里程碑和陷阱，用可靠性校准和进度对比校准解决长程Agent的信用分配问题",
     "reason": "无需辅助模型即达SOTA，OOD泛化差距小"
-  },
-  {
-    "arxiv_id": "2608.19621",
-    "title": "Mitigating Identity Essentialism in LLM Agents with Longitudinal Life Trajectories",
-    "abs_url": "https://arxiv.org/abs/2608.19621",
-    "pdf_url": "https://arxiv.org/pdf/2608.19621",
-    "date": "2026-08-21",
-    "rank": 5,
-    "summary": "揭示静态档案Agent存在身份本质主义问题，提出LifeMem纵向记忆框架使社会模拟Agent更贴近真实人类多样性",
-    "reason": "对LLM社会模拟的系统性偏差提出新颖诊断与解法"
-  },
-  {
-    "arxiv_id": "2604.13731",
-    "title": "Doc-V*: Coarse-to-Fine Interactive Visual Reasoning for Multi-Page Document VQA",
-    "abs_url": "https://arxiv.org/abs/2604.13731",
-    "pdf_url": "https://arxiv.org/pdf/2604.13731",
-    "date": "2026-08-21",
-    "rank": 6,
-    "summary": "OCR-free Agent框架将多页文档VQA转化为顺序证据聚合，缩略图概览+主动导航+结构化工作记忆",
-    "reason": "跨域性能比RAG基线高47.9%，用模仿学习+GRPO训练Agent策略"
-  },
-  {
-    "arxiv_id": "2608.19964",
-    "title": "G-MARK: Grounded Multi-Agent Reasoning for Cooperative Driving via Knowledge Graphs",
-    "abs_url": "https://arxiv.org/abs/2608.19964",
-    "pdf_url": "https://arxiv.org/pdf/2608.19964",
-    "date": "2026-08-21",
-    "rank": 7,
-    "summary": "将多车协作感知转化为带溯源的知识图谱，保留每个观测的来源归属、可见性和冲突信息",
-    "reason": "遮挡推理提升42.2%且通信负载缩小25.6倍，可解释性强"
-  },
-  {
-    "arxiv_id": "2608.19557",
-    "title": "When Do LLM Agents Help? Deadline-Aware Mixed-Criticality Task Scheduling at the Autonomous-Vehicle Edge",
-    "abs_url": "https://arxiv.org/abs/2608.19557",
-    "pdf_url": "https://arxiv.org/pdf/2608.19557",
-    "date": "2026-08-21",
-    "rank": 8,
-    "summary": "严格对照实验表明LLM调度Agent仅在负载非平稳突变时优于启发式，平稳负载下无额外收益",
-    "reason": "为'何时该用LLM Agent'提供清晰的实证边界"
-  },
-  {
-    "arxiv_id": "2608.20099",
-    "title": "Reward-Guided Autoregressive Graph Generation for Efficient Multi-Agent Communication Topology Design",
-    "abs_url": "https://arxiv.org/abs/2608.20099",
-    "pdf_url": "https://arxiv.org/pdf/2608.20099",
-    "date": "2026-08-21",
-    "rank": 9,
-    "summary": "用RLHF思路训练奖励模型联合优化任务正确性和拓扑紧凑性，在保持准确率的同时减少20.5%token消耗",
-    "reason": "将RLHF范式创造性地应用于多Agent通信结构优化"
-  },
-  {
-    "arxiv_id": "2608.19564",
-    "title": "Remember, Verify, or Ask? Cross-Family Evaluation of Memory Commitment in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.19564",
-    "pdf_url": "https://arxiv.org/pdf/2608.19564",
-    "date": "2026-08-21",
-    "rank": 10,
-    "summary": "评估LLM Agent的记忆-澄清边界：模型擅长验证变化事实但极少主动向用户澄清歧义",
-    "reason": "揭示Agent持久化记忆的隐性风险，对Agent设计有直接启示"
-  },
-  {
-    "arxiv_id": "2608.18423",
-    "title": "FM-Bench: A Benchmark for Long-Horizon Management with Competing Agents",
-    "abs_url": "https://arxiv.org/abs/2608.18423",
-    "pdf_url": "https://arxiv.org/pdf/2608.18423",
-    "date": "2026-08-20",
-    "rank": 1,
-    "summary": "让LLM管理足球俱乐部20年，首个多模型头对头长程决策基准，揭示管理行为而非算力决定胜负",
-    "reason": "长程Agent评估的新范式，发现模型差异源于策略行为而非规模"
-  },
-  {
-    "arxiv_id": "2608.19047",
-    "title": "Eureka: Task-Conditioned Meta-Agent Orchestration for Scientific Discovery",
-    "abs_url": "https://arxiv.org/abs/2608.19047",
-    "pdf_url": "https://arxiv.org/pdf/2608.19047",
-    "date": "2026-08-20",
-    "rank": 2,
-    "summary": "提出任务条件化元Agent架构，将长程任务编译为动态义务图，完成170/170递归任务并推进黎曼猜想相关证明",
-    "reason": "科学发现Agent的雄心之作，理论与实验双重验证"
-  },
-  {
-    "arxiv_id": "2608.18554",
-    "title": "CentaurBench: Benchmarking LLM Capabilities on Augmenting vs. Automating Real-World Work Tasks",
-    "abs_url": "https://arxiv.org/abs/2608.18554",
-    "pdf_url": "https://arxiv.org/pdf/2608.18554",
-    "date": "2026-08-20",
-    "rank": 3,
-    "summary": "区分LLM的自动化能力与增强能力，发现自动化最强的模型在辅助人类任务上反而表现较差",
-    "reason": "揭示自动化≠增强的关键洞察，对人机协作有实际指导意义"
-  },
-  {
-    "arxiv_id": "2608.18272",
-    "title": "SeisEvo: Evolution of Seismic Data Reconstruction Algorithms by Agents",
-    "abs_url": "https://arxiv.org/abs/2608.18272",
-    "pdf_url": "https://arxiv.org/pdf/2608.18272",
-    "date": "2026-08-20",
-    "rank": 4,
-    "summary": "用LLM多Agent搜索进化地震数据重建算法，输出可解释白盒算法而非黑盒模型，SNR提升3-7dB",
-    "reason": "AI发现算法而非替代算法的新范式，输出可部署的白盒方法"
   }
 ]
