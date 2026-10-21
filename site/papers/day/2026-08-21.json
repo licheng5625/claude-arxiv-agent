@@ -206,46 +206,5 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Arial, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"28\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">LODESTAR: RL-Trained Prompt Polarizer for Robust RAG</text><rect x=\"30\" y=\"55\" width=\"220\" height=\"110\" rx=\"8\" fill=\"#fff3f3\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"140\" y=\"75\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Problem: Entropy Failure</text><rect x=\"50\" y=\"88\" width=\"80\" height=\"25\" rx=\"4\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"90\" y=\"105\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">Good passage</text><text x=\"145\" y=\"105\" font-size=\"9\" fill=\"#666\">→ low H ✓</text><rect x=\"50\" y=\"120\" width=\"80\" height=\"25\" rx=\"4\" fill=\"#fecaca\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"90\" y=\"137\" text-anchor=\"middle\" font-size=\"8\" fill=\"#ef4444\">Misleading!</text><text x=\"145\" y=\"137\" font-size=\"9\" fill=\"#ef4444\">→ low H ✗</text><text x=\"140\" y=\"158\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">自信地犯错=熵也低</text><path d=\"M250 110 L290 110\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\" fill=\"none\"/><text x=\"270\" y=\"100\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">fix</text><rect x=\"290\" y=\"50\" width=\"280\" height=\"125\" rx=\"10\" fill=\"#e8f4fd\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"430\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">LODESTAR Solution</text><rect x=\"310\" y=\"85\" width=\"240\" height=\"35\" rx=\"6\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"430\" y=\"100\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Polarizer: RL训练的固定prompt字符串</text><text x=\"430\" y=\"113\" text-anchor=\"middle\" font-size=\"8\" fill=\"#2563eb\">插入响应LLM prompt，不改权重</text><text x=\"310\" y=\"140\" font-size=\"9\" fill=\"#333\">Training: GRPO (offline, one-time)</text><text x=\"310\" y=\"157\" font-size=\"9\" fill=\"#333\">目标: 引导熵↑对误导, 熵↓对正确</text><text x=\"310\" y=\"170\" font-size=\"8\" fill=\"#666\">= 用文本干预控制不确定性分布</text><rect x=\"600\" y=\"50\" width=\"170\" height=\"125\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"685\" y=\"72\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Frozen LLM</text><text x=\"685\" y=\"90\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">响应模型(不修改)</text><rect x=\"620\" y=\"100\" width=\"130\" height=\"20\" rx=\"4\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"685\" y=\"114\" text-anchor=\"middle\" font-size=\"8\" fill=\"#2563eb\">[Polarizer] + passage</text><path d=\"M685 120 L685 140\" stroke=\"#333\" stroke-width=\"1\" marker-end=\"url(#a5)\" fill=\"none\"/><text x=\"685\" y=\"155\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">→ Answer + H(answer)</text><text x=\"685\" y=\"170\" text-anchor=\"middle\" font-size=\"8\" fill=\"#16a34a\">熵信号现在可靠了</text><path d=\"M570 112 L600 112\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><rect x=\"30\" y=\"195\" width=\"740\" height=\"80\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"215\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Inference Pipeline 推理流程</text><rect x=\"60\" y=\"230\" width=\"90\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"105\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Question</text><path d=\"M150 245 L180 245\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><rect x=\"180\" y=\"230\" width=\"100\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"230\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Retriever</text><path d=\"M280 245 L310 245\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><rect x=\"310\" y=\"230\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"375\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">+Polarizer prompt</text><path d=\"M440 245 L470 245\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><rect x=\"470\" y=\"230\" width=\"110\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"525\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Frozen LLM×N</text><path d=\"M580 245 L610 245\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a5)\" fill=\"none\"/><rect x=\"610\" y=\"230\" width=\"130\" height=\"30\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"675\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Select min-H</text><rect x=\"30\" y=\"295\" width=\"740\" height=\"85\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"400\" y=\"317\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">Results (5008 questions, all inference-ready selectors)</text><rect x=\"60\" y=\"332\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"135\" y=\"350\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">F1: 0.5339</text><text x=\"135\" y=\"363\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">最高 (wins 70/70 cells)</text><rect x=\"240\" y=\"332\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"315\" y=\"350\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">EM: 0.4136</text><text x=\"315\" y=\"363\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">macro exact match</text><rect x=\"420\" y=\"332\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#d1fae5\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"495\" y=\"350\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">误导率: 26.0%</text><text x=\"495\" y=\"363\" text-anchor=\"middle\" font-size=\"8\" fill=\"#666\">vs 30.3% (无极化器)</text><text x=\"610\" y=\"350\" font-size=\"9\" fill=\"#666\">域内+域外5个QA</text><text x=\"610\" y=\"365\" font-size=\"9\" fill=\"#666\">数据集均有效</text><defs><marker id=\"a5\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": [
-    {
-      "arxiv_id": "2608.19760",
-      "title": "Credit Without Ground Truth: Auditing Step-Level Credit Assignment in LLM Agents Against Executed Replay",
-      "abs_url": "https://arxiv.org/abs/2608.19760",
-      "pdf_url": "https://arxiv.org/pdf/2608.19760",
-      "date": "2026-08-21",
-      "rank": 1,
-      "summary": "用因果重放审计发现，现有所有步级信用分配信号（LLM评判、对数概率比、模型置信度）识别关键步骤的能力不优于随机",
-      "reason": "对Agent训练的核心假设提出严格实证挑战，预注册实验设计令人信服"
-    },
-    {
-      "arxiv_id": "2608.20274",
-      "title": "Break It Down, Pass It On: Cross-Task Skill Transfer in LLM Agents",
-      "abs_url": "https://arxiv.org/abs/2608.20274",
-      "pdf_url": "https://arxiv.org/pdf/2608.20274",
-      "date": "2026-08-21",
-      "rank": 2,
-      "summary": "系统研究Agent技能迁移：子任务级技能优于任务级，文本格式优于代码格式，提出不需执行的技能效用评分",
-      "reason": "为Agent记忆系统设计提供可操作的实证指导"
-    },
-    {
-      "arxiv_id": "2608.20169",
-      "title": "Task-CoEvolve: Efficient Harness Optimization via Adaptive Validation Task Selection",
-      "abs_url": "https://arxiv.org/abs/2608.20169",
-      "pdf_url": "https://arxiv.org/pdf/2608.20169",
-      "date": "2026-08-21",
-      "rank": 3,
-      "summary": "让验证任务与Agent脚手架协同进化，基于方差加权采样聚焦能力边界，评估量减少80%而性能不降",
-      "reason": "大幅降低Agent迭代开发成本的实用方法"
-    },
-    {
-      "arxiv_id": "2608.19803",
-      "title": "MileGPO: Milestone Inference with Local Evidence for Graph-Based Policy Optimization of Long-Horizon LLM Agents",
-      "abs_url": "https://arxiv.org/abs/2608.19803",
-      "pdf_url": "https://arxiv.org/pdf/2608.19803",
-      "date": "2026-08-21",
-      "rank": 4,
-      "summary": "从分组rollout中发现里程碑和陷阱，用可靠性校准和进度对比校准解决长程Agent的信用分配问题",
-      "reason": "无需辅助模型即达SOTA，OOD泛化差距小"
-    }
-  ]
+  "shortlist": []
 }
