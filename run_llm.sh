@@ -2,9 +2,10 @@
 # run_llm.sh — 可被 source 的共享 helper，封装 LLM 调用的跨模型/引擎降级链。
 #
 # 降级链（每档只跑一次，不做同模型重试）：
-#   1. gpt-5.6-sol  + codex   (SAP proxy, Responses API)
-#   2. gpt-5.5      + codex   (SAP proxy, Responses API)
-#   3. claude-opus-4-8 + claude (SAP proxy, Anthropic API) —— 兜底，保持生产质量
+#   1. claude-opus-4-8  + claude  —— 主模型（生产默认）
+#   2. gpt-5.6-sol      + codex   (SAP proxy, Responses API)
+#   3. gpt-5.5          + codex   (SAP proxy, Responses API)
+#   4. claude-opus-4-6  + claude  —— 兜底
 #
 # 凭证从环境变量读取（与现有 CI 一致）：
 #   ANTHROPIC_BASE_URL  proxy 根地址（不含 /v1；claude 会自己补 /v1/messages）
@@ -73,12 +74,12 @@ _llm_try_codex() {
     "$prompt" </dev/null
 }
 
-# 档 3：claude + claude-opus-4-8，走 SAP proxy 的 Anthropic API（兜底）。
+# claude 档：走 SAP proxy 的 Anthropic API。模型由调用方指定（primary=opus-4-8，兜底=opus-4-6）。
 _llm_try_claude() {
-  local prompt="$1" max_turns="$2"
+  local model="$1" prompt="$2" max_turns="$3"
   command -v claude >/dev/null 2>&1 || { echo "[run_llm] claude not installed"; return 1; }
-  echo "[run_llm] tier claude/claude-opus-4-8"
-  ANTHROPIC_MODEL=claude-opus-4-8 \
+  echo "[run_llm] tier claude/$model"
+  ANTHROPIC_MODEL="$model" \
   claude -p "$prompt" \
     --permission-mode bypassPermissions \
     --max-turns "$max_turns" \
@@ -101,21 +102,29 @@ run_llm_step() {
   # 清掉上一档可能留下的半成品产物，确保成功判定只认本档输出。
   [ -n "$expect" ] && rm -f "$expect"
 
-  local tier model
-  for tier in "codex:gpt-5.6-sol" "codex:gpt-5.5" "claude:"; do
-    local engine="${tier%%:*}" model="${tier#*:}"
+  # 降级链（每档只跑一次，不做同模型重试）：
+  #   1. claude-opus-4-8  (claude)  —— 主模型
+  #   2. gpt-5.6-sol      (codex)
+  #   3. gpt-5.5          (codex)
+  #   4. claude-opus-4-6  (claude)  —— 兜底
+  local tier engine model
+  for tier in "claude:claude-opus-4-8" "codex:gpt-5.6-sol" "codex:gpt-5.5" "claude:claude-opus-4-6"; do
+    engine="${tier%%:*}"; model="${tier#*:}"
     [ -n "$expect" ] && rm -f "$expect"
     if [ "$engine" = "codex" ]; then
       _llm_try_codex "$model" "$prompt" "$reasoning"
     else
-      _llm_try_claude "$prompt" "$max_turns"
+      _llm_try_claude "$model" "$prompt" "$max_turns"
     fi
     local rc=$?
     if [ $rc -eq 0 ] && _llm_output_ok "$expect"; then
-      echo "[run_llm] tier ${engine}${model:+/}$model succeeded"
+      echo "[run_llm] tier $engine/$model succeeded"
+      # 记录胜出模型，供 build_site.py 在每日页面标注 "generated model"。
+      export LLM_MODEL_USED="$model"
+      printf '%s' "$model" > "${LLM_MODEL_FILE:-data/.generated_model}" 2>/dev/null || true
       return 0
     fi
-    echo "[run_llm] tier ${engine}${model:+/}$model failed (rc=$rc), falling back..."
+    echo "[run_llm] tier $engine/$model failed (rc=$rc), falling back..."
   done
 
   echo "[run_llm] all tiers failed" >&2

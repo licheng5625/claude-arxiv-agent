@@ -53,6 +53,23 @@ def resolve_target_date() -> str:
     return d or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
+def resolve_generated_model() -> str:
+    """Which model/engine tier produced this run's comics, for the per-day label.
+
+    run_llm.sh writes the winning tier's model id both to $GENERATED_MODEL (CI passes
+    it through) and to a sidecar file (data/.generated_model). Env wins; falls back to
+    the sidecar; empty string when neither is set (e.g. legacy runs) so the field is
+    simply omitted.
+    """
+    m = os.environ.get("GENERATED_MODEL", "").strip()
+    if m:
+        return m
+    sidecar = DATA_DIR / ".generated_model"
+    if sidecar.exists():
+        return sidecar.read_text(encoding="utf-8").strip()
+    return ""
+
+
 def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
     # Any date present in this run's output fully replaces that date in the index,
     # so re-triggering the same day overwrites rather than stacks onto prior results.
@@ -126,7 +143,10 @@ def write_shards(papers: list[dict], shortlist: list[dict]) -> None:
         d = p.get("date")
         if not d:
             continue
-        by_date.setdefault(d, {"date": d, "papers": [], "shortlist": []})["papers"].append(p)
+        bucket = by_date.setdefault(d, {"date": d, "papers": [], "shortlist": []})
+        bucket["papers"].append(p)
+        if p.get("generated_model") and "generated_model" not in bucket:
+            bucket["generated_model"] = p["generated_model"]
     for s in shortlist:
         d = s.get("date")
         if d in by_date:
@@ -158,8 +178,11 @@ def main():
     existing = load_existing_index()
     new_comics = load_comic_data()
     target_date = resolve_target_date()
+    gen_model = resolve_generated_model()
     for paper in new_comics:
         paper["date"] = target_date
+        if gen_model:
+            paper["generated_model"] = gen_model
 
     if not new_comics:
         print("[INFO] No comic data to merge. Keeping existing index.")
