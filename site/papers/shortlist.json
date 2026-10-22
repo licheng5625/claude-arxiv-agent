@@ -1,5 +1,105 @@
 [
   {
+    "arxiv_id": "2610.29932",
+    "title": "FrontierCS 2: A Benchmark for Computer Science R&D",
+    "abs_url": "https://arxiv.org/abs/2610.29932",
+    "pdf_url": "https://arxiv.org/pdf/2610.29932",
+    "date": "2026-10-22",
+    "rank": 1,
+    "summary": "删掉论文的核心贡献，让 Agent 在真实研究仓库里补回代码，48 个开放式任务以作者代码为标尺。",
+    "reason": "把前沿 CS 研究能力做成可验证基准，设计巧妙、野心很大。"
+  },
+  {
+    "arxiv_id": "2610.28909",
+    "title": "DiffResearch: Accelerating Deep Research with Diffusion Language Models",
+    "abs_url": "https://arxiv.org/abs/2610.28909",
+    "pdf_url": "https://arxiv.org/pdf/2610.28909",
+    "date": "2026-10-22",
+    "rank": 2,
+    "summary": "把扩散语言模型放进深度研究的每个环节，固定其余脚手架只换骨干，端到端提速约 6 倍且质量不降。",
+    "reason": "首次系统验证扩散骨干能大幅压低深度研究延迟，且开源。"
+  },
+  {
+    "arxiv_id": "2610.29934",
+    "title": "ToM2Vec: Continuous Theory-of-Mind Tokens for Multi-Agent Coordination",
+    "abs_url": "https://arxiv.org/abs/2610.29934",
+    "pdf_url": "https://arxiv.org/pdf/2610.29934",
+    "date": "2026-10-22",
+    "rank": 3,
+    "summary": "用固定预算的连续推理 token 在潜空间构建心智理论，由伙伴真实想法监督，多个协作/竞争环境一致提升。",
+    "reason": "心智理论放进潜空间而非文本，还能迁移到未见模型族。"
+  },
+  {
+    "arxiv_id": "2610.28905",
+    "title": "Hidden Messages Between Diffusion Language Model Agents: Causal Evidence for Latent Communication",
+    "abs_url": "https://arxiv.org/abs/2610.28905",
+    "pdf_url": "https://arxiv.org/pdf/2610.28905",
+    "date": "2026-10-22",
+    "rank": 4,
+    "summary": "让一个扩散 Agent 把去噪状态压成向量传给另一个，用删除/替换实验证明接收方真的在用其内容。",
+    "reason": "为扩散 Agent 间潜在通信给出因果证据，还发现时机比次数更重要。"
+  },
+  {
+    "arxiv_id": "2610.30014",
+    "title": "Agent Behavior Maps: Locating Agents by What They Would Do, Without Running Them",
+    "abs_url": "https://arxiv.org/abs/2610.30014",
+    "pdf_url": "https://arxiv.org/pdf/2610.30014",
+    "date": "2026-10-22",
+    "rank": 5,
+    "summary": "用共享参考轨迹上的中心化动作对数似然为 Agent-harness 组合画坐标，无需新 rollout 即可定位与比较行为。",
+    "reason": "不跑环境就能刻画 Agent 行为相似性，便宜可扩展。"
+  },
+  {
+    "arxiv_id": "2610.28787",
+    "title": "Is Anyone Enforcing the Cartel? What Reinforcement Learning Teaches LLM Agents in Markets",
+    "abs_url": "https://arxiv.org/abs/2610.28787",
+    "pdf_url": "https://arxiv.org/pdf/2610.28787",
+    "date": "2026-10-22",
+    "rank": 6,
+    "summary": "用反事实副本强制一方「作弊」来检验卡特尔是否真有惩罚执行，审计 RL 到底教会定价 Agent 什么。",
+    "reason": "把「合谋」还原为可检验的执行行为，戳穿表面结论。"
+  },
+  {
+    "arxiv_id": "2610.29331",
+    "title": "From Prompts to Posteriors: Can LLM Agents Perform Bayesian Inference in Context?",
+    "abs_url": "https://arxiv.org/abs/2610.29331",
+    "pdf_url": "https://arxiv.org/pdf/2610.29331",
+    "date": "2026-10-22",
+    "rank": 7,
+    "summary": "系统评测 LLM 的贝叶斯信念更新：纯语境下普遍违反贝叶斯律，但配上推理与代码执行后能逼近难解后验。",
+    "reason": "挑战「LLM 不能做贝叶斯更新」的成见，关乎科学发现落地。"
+  },
+  {
+    "arxiv_id": "2610.29812",
+    "title": "Real PMIDs, Wrong Papers: Harness Design for Biomedical Claim-Verification Agents",
+    "abs_url": "https://arxiv.org/abs/2610.29812",
+    "pdf_url": "https://arxiv.org/pdf/2610.29812",
+    "date": "2026-10-22",
+    "rank": 8,
+    "summary": "在 SciFact 上以 PubMed 为唯一工具做受控消融：检索而非推理才是瓶颈，闭卷引用几乎都存在却几乎都不相关。",
+    "reason": "揭示「PMID 存在」不等于相关，存在性检查远不够。"
+  },
+  {
+    "arxiv_id": "2610.30103",
+    "title": "Did the Problem Actually Get Harder? Testing LLMs on Paired P and NP-Complete Problems",
+    "abs_url": "https://arxiv.org/abs/2610.30103",
+    "pdf_url": "https://arxiv.org/pdf/2610.30103",
+    "date": "2026-10-22",
+    "rank": 9,
+    "summary": "构建 P 与 NP-完全成对题目同表述的基准，用对抗多智能体改写去掉课本线索，检验模型是推理还是背诵。",
+    "reason": "用复杂度类配对巧妙分离「真推理」与「记忆」。"
+  },
+  {
+    "arxiv_id": "2610.29577",
+    "title": "The Reflexivity Threshold: A Phase Transition for Multi-Agent Performative Prediction",
+    "abs_url": "https://arxiv.org/abs/2610.29577",
+    "pdf_url": "https://arxiv.org/pdf/2610.29577",
+    "date": "2026-10-22",
+    "rank": 10,
+    "summary": "为多智能体表演性预测引入反身性矩阵，找到区分稳定学习与最坏学习阻滞的谱阈值相变。",
+    "reason": "超越标量收缩常数，刻画网络结构决定的稳定性相变。"
+  },
+  {
     "arxiv_id": "2610.27735",
     "title": "RSI Control: Can AI Models Perform Covert Sabotage in the Self-Improvement Process?",
     "abs_url": "https://arxiv.org/abs/2610.27735",
@@ -3898,105 +3998,5 @@
     "rank": 4,
     "summary": "发现技能模仿陷阱——仅从成功轨迹提取技能反而在相似但不同任务上增加错误工具调用置信度47%",
     "reason": "为技能记忆增加边界条件，AppWorld成功率提升23.8%"
-  },
-  {
-    "arxiv_id": "2608.22077",
-    "title": "Spine-Branch Coordination for Multi-agent Computer Use",
-    "abs_url": "https://arxiv.org/abs/2608.22077",
-    "pdf_url": "https://arxiv.org/pdf/2608.22077",
-    "date": "2026-08-25",
-    "rank": 5,
-    "summary": "提出脊柱-分支图分解多Agent计算机操作任务，避免VM状态合并这一物理瓶颈",
-    "reason": "成功率提升6-16.5%且成本降低34-70%，实用价值高"
-  },
-  {
-    "arxiv_id": "2608.23471",
-    "title": "InjecMEM: Memory Injection Attack on LLM Agent Memory Systems",
-    "abs_url": "https://arxiv.org/abs/2608.23471",
-    "pdf_url": "https://arxiv.org/pdf/2608.23471",
-    "date": "2026-08-25",
-    "rank": 6,
-    "summary": "仅需一次交互即可向Agent记忆系统注入持久性恶意记录，后续相关查询被可靠劫持",
-    "reason": "首次揭示Agent记忆系统的新攻击面，敲响安全警钟"
-  },
-  {
-    "arxiv_id": "2608.22444",
-    "title": "Aligned Alone, Misaligned Together: Forecasting Adversarial Capture in LLM Agent Populations",
-    "abs_url": "https://arxiv.org/abs/2608.22444",
-    "pdf_url": "https://arxiv.org/pdf/2608.22444",
-    "date": "2026-08-25",
-    "rank": 7,
-    "summary": "单独对齐良好的Agent在群体中可被少数恶意Agent拉偏，且这种集体行为可从良性运行中提前预测",
-    "reason": "将对齐研究从单模型扩展到群体层面，视角新颖"
-  },
-  {
-    "arxiv_id": "2608.22152",
-    "title": "The Collaboration Tax: How Much LLM Multi-Agent Systems Pay to Coordinate",
-    "abs_url": "https://arxiv.org/abs/2608.22152",
-    "pdf_url": "https://arxiv.org/pdf/2608.22152",
-    "date": "2026-08-25",
-    "rank": 8,
-    "summary": "形式化定义并量化LLM多Agent协作的性能损失，发现其沿能力和类别两个轴结构化分布",
-    "reason": "将协作代价变为可测量、可预测、可缓解的工程量"
-  },
-  {
-    "arxiv_id": "2604.08169",
-    "title": "Activation Steering for Aligned Open-ended Generation without Sacrificing Coherence",
-    "abs_url": "https://arxiv.org/abs/2604.08169",
-    "pdf_url": "https://arxiv.org/pdf/2604.08169",
-    "date": "2026-08-25",
-    "rank": 9,
-    "summary": "提出投影感知激活引导方法，单一诚实方向即可抑制多Agent欺骗并将隐藏行为发现率翻倍",
-    "reason": "轻量运行时防御泛化到分布外场景，实用性强"
-  },
-  {
-    "arxiv_id": "2608.22472",
-    "title": "Small Reasoning Models are Instruction Followers in Function Calling",
-    "abs_url": "https://arxiv.org/abs/2608.22472",
-    "pdf_url": "https://arxiv.org/pdf/2608.22472",
-    "date": "2026-08-25",
-    "rank": 10,
-    "summary": "发现LLM在指令跟随模式下函数调用准确率显著优于原生工具调用模式，提出IFFC解耦框架",
-    "reason": "为边缘设备高效可靠函数调用开辟新范式"
-  },
-  {
-    "arxiv_id": "2608.20711",
-    "title": "AsmEvo: Agentic Assembly-Level Optimization of AMD GPU Kernels with Functional Equivalence Verification",
-    "abs_url": "https://arxiv.org/abs/2608.20711",
-    "pdf_url": "https://arxiv.org/pdf/2608.20711",
-    "date": "2026-08-24",
-    "rank": 1,
-    "summary": "用LLM智能体直接优化已编译的AMD GPU二进制代码，在MI308X上实现1.35倍几何均值加速，同时通过差分验证保证功能等价。",
-    "reason": "首次在汇编层面用智能体优化GPU内核，实用性和创新性兼备。"
-  },
-  {
-    "arxiv_id": "2608.21101",
-    "title": "ClawSentry: A Progressive Multi-Tier Security Monitor for Safeguarding Autonomous LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.21101",
-    "pdf_url": "https://arxiv.org/pdf/2608.21101",
-    "date": "2026-08-24",
-    "rank": 2,
-    "summary": "提出渐进式多层安全网关，将LLM智能体被劫持后的攻击成功率从39.55%降至2.61%，同时保持98.7%的正常任务通过率。",
-    "reason": "解决智能体运行时安全的关键痛点，效果显著且框架无关。"
-  },
-  {
-    "arxiv_id": "2608.20756",
-    "title": "Vis-Poison: Poisoning Visual Knowledge in Multimodal Retrieval-Augmented Generation",
-    "abs_url": "https://arxiv.org/abs/2608.20756",
-    "pdf_url": "https://arxiv.org/pdf/2608.20756",
-    "date": "2026-08-24",
-    "rank": 3,
-    "summary": "首个纯视觉知识投毒攻击：不修改文本元数据，仅通过构造视觉上合理的毒化图像即可在黑盒设置下达到40-65%攻击成功率。",
-    "reason": "揭示多模态RAG中被忽视的视觉攻击面，安全意义重大。"
-  },
-  {
-    "arxiv_id": "2504.09772",
-    "title": "Two Heads are Better Than One: Test-time Scaling of Multi-agent Collaborative Reasoning",
-    "abs_url": "https://arxiv.org/abs/2504.09772",
-    "pdf_url": "https://arxiv.org/pdf/2504.09772",
-    "date": "2026-08-24",
-    "rank": 4,
-    "summary": "用多智能体协作推理解决单智能体测试时扩展的可扩展性瓶颈，提出M500数据集和自适应CEO调度策略，显著提升开源模型表现。",
-    "reason": "为测试时计算扩展提供结构性升级方案，思路清晰。"
   }
 ]
