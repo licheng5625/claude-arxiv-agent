@@ -1,0 +1,123 @@
+#!/bin/bash
+# run_llm.sh — 可被 source 的共享 helper，封装 LLM 调用的跨模型/引擎降级链。
+#
+# 降级链（每档只跑一次，不做同模型重试）：
+#   1. gpt-5.6-sol  + codex   (SAP proxy, Responses API)
+#   2. gpt-5.5      + codex   (SAP proxy, Responses API)
+#   3. claude-opus-4-8 + claude (SAP proxy, Anthropic API) —— 兜底，保持生产质量
+#
+# 凭证从环境变量读取（与现有 CI 一致）：
+#   ANTHROPIC_BASE_URL  proxy 根地址（不含 /v1；claude 会自己补 /v1/messages）
+#   ANTHROPIC_API_KEY   同一把 key 对本 proxy 的 OpenAI 和 Anthropic 端点都有效
+#
+# 用法：
+#   source ./run_llm.sh
+#   run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json [--reasoning medium]
+#
+# 返回 0 表示某一档成功（产物文件存在、非空、且是合法 JSON）；三档全败返回 1。
+
+# 校验产物：存在、非空、合法 JSON。供「成功判定」使用。
+_llm_output_ok() {
+  local f="$1"
+  [ -n "$f" ] || return 0            # 未指定 --expect 时只看退出码
+  python3 - "$f" <<'PY'
+import json, sys
+p = sys.argv[1]
+try:
+    with open(p) as fh:
+        data = json.load(fh)
+except Exception as e:
+    print(f"[run_llm] expected output {p} missing/invalid: {e}", file=sys.stderr)
+    sys.exit(1)
+# 空列表/空对象视为失败（模型没真正产出）
+if data in ([], {}, None, ""):
+    print(f"[run_llm] expected output {p} is empty", file=sys.stderr)
+    sys.exit(1)
+PY
+}
+
+# 档 1/2：codex + 指定 gpt 模型，走 SAP proxy 的 Responses API。
+_llm_try_codex() {
+  local model="$1" prompt="$2" reasoning="$3"
+  local key="${ANTHROPIC_API_KEY:-${ANTHROPIC_AUTH_TOKEN:-}}"
+  command -v codex >/dev/null 2>&1 || { echo "[run_llm] codex not installed, skip $model"; return 1; }
+  [ -n "${ANTHROPIC_BASE_URL:-}" ] && [ -n "$key" ] || {
+    echo "[run_llm] ANTHROPIC_BASE_URL/key unset, skip $model"; return 1; }
+
+  local base="${ANTHROPIC_BASE_URL%/}/v1"
+  local codex_home="${CODEX_HOME:-$PWD/.codex-ci}"
+  mkdir -p "$codex_home"   # codex 要求 CODEX_HOME 目录已存在
+  echo "[run_llm] tier codex/$model → $base"
+
+  # timeout 包装：Linux 用 timeout，mac(coreutils) 用 gtimeout，都没有则不包装。
+  local timeout_cmd=""
+  if command -v timeout >/dev/null 2>&1; then
+    timeout_cmd="timeout ${LLM_CODEX_TIMEOUT:-1200}"
+  elif command -v gtimeout >/dev/null 2>&1; then
+    timeout_cmd="gtimeout ${LLM_CODEX_TIMEOUT:-1200}"
+  fi
+
+  CODEX_HOME="$codex_home" \
+  SAP_API_KEY="$key" \
+  $timeout_cmd codex exec \
+    --skip-git-repo-check \
+    -s danger-full-access \
+    -c approval_policy='"never"' \
+    -c model_provider='"sap"' \
+    -c model="\"$model\"" \
+    -c model_reasoning_effort="\"$reasoning\"" \
+    -c model_providers.sap.name='"SAP AI Proxy"' \
+    -c model_providers.sap.base_url="\"$base\"" \
+    -c model_providers.sap.env_key='"SAP_API_KEY"' \
+    -c model_providers.sap.wire_api='"responses"' \
+    "$prompt" </dev/null
+}
+
+# 档 3：claude + claude-opus-4-8，走 SAP proxy 的 Anthropic API（兜底）。
+_llm_try_claude() {
+  local prompt="$1" max_turns="$2"
+  command -v claude >/dev/null 2>&1 || { echo "[run_llm] claude not installed"; return 1; }
+  echo "[run_llm] tier claude/claude-opus-4-8"
+  ANTHROPIC_MODEL=claude-opus-4-8 \
+  claude -p "$prompt" \
+    --permission-mode bypassPermissions \
+    --max-turns "$max_turns" \
+    --output-format text
+}
+
+run_llm_step() {
+  local prompt="" max_turns="50" expect="" reasoning="medium"
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --prompt)     prompt="$2"; shift 2 ;;
+      --max-turns)  max_turns="$2"; shift 2 ;;
+      --expect)     expect="$2"; shift 2 ;;
+      --reasoning)  reasoning="$2"; shift 2 ;;
+      *) echo "[run_llm] unknown arg: $1" >&2; return 2 ;;
+    esac
+  done
+  [ -n "$prompt" ] || { echo "[run_llm] --prompt is required" >&2; return 2; }
+
+  # 清掉上一档可能留下的半成品产物，确保成功判定只认本档输出。
+  [ -n "$expect" ] && rm -f "$expect"
+
+  local tier model
+  for tier in "codex:gpt-5.6-sol" "codex:gpt-5.5" "claude:"; do
+    local engine="${tier%%:*}" model="${tier#*:}"
+    [ -n "$expect" ] && rm -f "$expect"
+    if [ "$engine" = "codex" ]; then
+      _llm_try_codex "$model" "$prompt" "$reasoning"
+    else
+      _llm_try_claude "$prompt" "$max_turns"
+    fi
+    local rc=$?
+    if [ $rc -eq 0 ] && _llm_output_ok "$expect"; then
+      echo "[run_llm] tier ${engine}${model:+/}$model succeeded"
+      return 0
+    fi
+    echo "[run_llm] tier ${engine}${model:+/}$model failed (rc=$rc), falling back..."
+  done
+
+  echo "[run_llm] all tiers failed" >&2
+  return 1
+}

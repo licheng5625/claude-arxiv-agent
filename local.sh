@@ -36,39 +36,36 @@ if [ "$PAPER_COUNT" -eq "0" ]; then
   echo "[]" > data/papers_comic.json
   echo "[]" > data/papers_shortlist.json
 else
-  echo "=== [2/4] Claude curates and generates paper-comic ==="
+  echo "=== [2/4] Curate + generate paper-comic (fallback chain) ==="
+  source ./run_llm.sh
   cp prompts/comic.md CLAUDE.md
-  claude -p "$(cat <<'PROMPT'
+  cp prompts/comic.md AGENTS.md
+  IFS= read -r -d '' PROMPT <<'PROMPT' || true
 Read CLAUDE.md for full instructions.
 Read data/papers_raw.json — these are today's candidates.
 Curate: select the most important/innovative papers (3-8), rank them.
 For each selected paper, generate comic analysis + SVG diagram.
 Write output to data/papers_comic.json, then run: python3 build_site.py
 PROMPT
-  )" \
-    --permission-mode bypassPermissions \
-    --max-turns 30 \
-    --output-format text
-  git checkout -- CLAUDE.md 2>/dev/null || true
+  run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_comic.json
+  git checkout -- CLAUDE.md AGENTS.md 2>/dev/null || true
 
-  echo "=== [2b/4] Claude generates shortlist (runners-up) ==="
+  echo "=== [2b/4] Generate shortlist (runners-up) ==="
   cp prompts/shortlist.md CLAUDE.md
-  claude -p "$(cat <<'PROMPT'
+  cp prompts/shortlist.md AGENTS.md
+  IFS= read -r -d '' PROMPT <<'PROMPT' || true
 Read CLAUDE.md for full instructions.
 Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
 Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
 Give each a one-line summary and one-line reason.
 Write output to data/papers_shortlist.json, then run: python3 build_site.py
 PROMPT
-  )" \
-    --permission-mode bypassPermissions \
-    --max-turns 20 \
-    --output-format text
-  git checkout -- CLAUDE.md 2>/dev/null || true
+  run_llm_step --prompt "$PROMPT" --max-turns 20 --expect data/papers_shortlist.json
+  git checkout -- CLAUDE.md AGENTS.md 2>/dev/null || true
 fi
 
 echo "=== [3/4] Validate output ==="
-python3 -c "
+python3 - <<'PY'
 import json, sys
 data = json.load(open('data/papers_comic.json'))
 if not isinstance(data, list):
@@ -76,10 +73,10 @@ if not isinstance(data, list):
     sys.exit(1)
 for p in data:
     if 'comic' not in p:
-        print(f'ERROR: Missing comic field in paper {p.get(\"arxiv_id\", \"unknown\")}')
+        print(f"ERROR: Missing comic field in paper {p.get('arxiv_id', 'unknown')}")
         sys.exit(1)
 print(f'OK: {len(data)} papers with comic data')
-"
+PY
 
 echo "=== [4/4] Build site ==="
 python3 build_site.py

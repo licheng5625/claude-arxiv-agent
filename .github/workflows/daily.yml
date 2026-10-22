@@ -30,22 +30,20 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
+      - name: Install Claude Code and Codex
+        run: npm install -g @anthropic-ai/claude-code @openai/codex
 
       - name: Search arXiv papers
         env:
           ARXIV_DATE: ${{ github.event.inputs.date }}
         run: python3 search.py
 
-      - name: Rank papers with Claude Code
+      - name: Rank papers
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ANTHROPIC_MODEL: claude-opus-4-8
           ARXIV_DATE: ${{ github.event.inputs.date }}
-          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
         run: |
           PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
           if [ "$PAPER_COUNT" -eq "0" ]; then
@@ -54,66 +52,68 @@ jobs:
             echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
             exit 0
           fi
-          echo "Found $PAPER_COUNT candidates. Claude will curate and rank."
+          echo "Found $PAPER_COUNT candidates. Curating and ranking."
+          source ./run_llm.sh
           cp prompts/rank.md CLAUDE.md
-          claude -p "$(cat <<'PROMPT'
+          cp prompts/rank.md AGENTS.md
+          PROMPT="$(cat <<'PROMPT'
           Read CLAUDE.md for full instructions.
           Read data/papers_raw.json — these are today's candidates.
           Curate: select the most important/innovative papers (3-8), rank them.
           Write the ranked selection (metadata + rank + reason, NO comic/SVG) to data/papers_ranked.json.
           PROMPT
-          )" \
-            --permission-mode bypassPermissions \
-            --max-turns 30 \
-            --output-format text
-          git checkout -- CLAUDE.md
+          )"
+          run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_ranked.json
+          rc=$?
+          git checkout -- CLAUDE.md AGENTS.md
+          exit $rc
 
-      - name: Generate paper-comic with Claude Code
+      - name: Generate paper-comic
         if: env.SKIP_DEPLOY != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ANTHROPIC_MODEL: claude-opus-4-8
           ARXIV_DATE: ${{ github.event.inputs.date }}
-          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
         run: |
+          source ./run_llm.sh
           cp prompts/comic.md CLAUDE.md
-          claude -p "$(cat <<'PROMPT'
+          cp prompts/comic.md AGENTS.md
+          PROMPT="$(cat <<'PROMPT'
           Read CLAUDE.md for full instructions.
           Read data/papers_ranked.json — these are the papers already selected and ranked for today.
           For each paper, generate comic analysis + SVG diagram, preserving its rank and reason.
           Write output to data/papers_comic.json, then run: python3 build_site.py
           PROMPT
-          )" \
-            --permission-mode bypassPermissions \
-            --max-turns 50 \
-            --output-format text
-          git checkout -- CLAUDE.md
+          )"
+          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json
+          rc=$?
+          git checkout -- CLAUDE.md AGENTS.md
+          exit $rc
 
-      - name: Generate shortlist with Claude Code
+      - name: Generate shortlist
         if: env.SKIP_DEPLOY != 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ANTHROPIC_MODEL: claude-opus-4-8
           ARXIV_DATE: ${{ github.event.inputs.date }}
-          CLAUDE_CODE_RETRY_WATCHDOG: "1"   # CI resilience: retry capacity errors indefinitely
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout
+          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
         run: |
+          source ./run_llm.sh
           cp prompts/shortlist.md CLAUDE.md
-          claude -p "$(cat <<'PROMPT'
+          cp prompts/shortlist.md AGENTS.md
+          PROMPT="$(cat <<'PROMPT'
           Read CLAUDE.md for full instructions.
           Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
           Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
           Give each a one-line summary and one-line reason.
           Write output to data/papers_shortlist.json, then run: python3 build_site.py
           PROMPT
-          )" \
-            --permission-mode bypassPermissions \
-            --max-turns 50 \
-            --output-format text
-          git checkout -- CLAUDE.md
+          )"
+          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_shortlist.json
+          rc=$?
+          git checkout -- CLAUDE.md AGENTS.md
+          exit $rc
 
       - name: Validate output
         if: env.SKIP_DEPLOY != 'true'
