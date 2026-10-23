@@ -1,0 +1,306 @@
+{
+  "date": "2026-10-23",
+  "papers": [
+    {
+      "arxiv_id": "2610.31355",
+      "title": "Muffin - A Shared Memory Buffer for Asynchronous AI Agents",
+      "authors": [
+        "Ping-Lin Kuo",
+        "Suman Navaratnarajah",
+        "Christian Frey",
+        "Gresa Shala",
+        "Josif Grabocka"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.31355",
+      "abs_url": "https://arxiv.org/abs/2610.31355",
+      "date": "2026-10-23",
+      "rank": 1,
+      "reason": "异步共享内存协议替代多智能体辩论，准确率升19分且省77% token",
+      "comic": {
+        "problem": "多智能体系统常与单智能体打平，失败多源于智能体间关键信息交换低效，且同步辩论成本高昂。",
+        "method": "提出 Muffin 异步协议：Orchestrator 按推理需求路由查询，把高难度任务交给多智能体。各智能体的私有推理保持本地，只通过一个共享内存缓冲区异步交换中间发现，无需共享完整推理轨迹。",
+        "result": "在 20 个基准设置中 17 个取得最佳准确率；相比多智能体辩论，准确率提升 19.2 分，同时少用 77.4% 的 token。",
+        "takeaway": "异步共享内存比同步辩论更省更准，关键在只传发现、不传全轨迹。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m1k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m1r' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#ef4444'/></marker></defs><rect width='800' height='540' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111827'>Muffin：异步共享内存的多智能体推理</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>Orchestrator 按需路由 · 私有推理本地化 · 发现异步共享</text><rect x='28' y='250' width='96' height='58' rx='10' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='76' y='275' text-anchor='middle' font-size='14' font-weight='bold' fill='#111827'>Query</text><text x='76' y='294' text-anchor='middle' font-size='11' fill='#6b7280'>用户查询</text><path d='M124 279 L170 279' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m1k)'/><rect x='172' y='238' width='122' height='82' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='233' y='268' text-anchor='middle' font-size='15' font-weight='bold' fill='#1d4ed8'>Orchestrator</text><text x='233' y='288' text-anchor='middle' font-size='11' fill='#374151'>按推理需求</text><text x='233' y='304' text-anchor='middle' font-size='11' fill='#374151'>路由分发</text><path d='M294 258 L336 158 L402 158' stroke='#9ca3af' stroke-width='2' fill='none' marker-end='url(#m1k)'/><rect x='404' y='130' width='150' height='56' rx='10' fill='#f9fafb' stroke='#9ca3af' stroke-width='1.5'/><text x='479' y='155' text-anchor='middle' font-size='13' font-weight='bold' fill='#374151'>简单任务</text><text x='479' y='173' text-anchor='middle' font-size='11' fill='#6b7280'>单智能体直接解</text><path d='M294 300 L330 360 L372 360' stroke='#ef4444' stroke-width='2.5' fill='none' marker-end='url(#m1r)'/><text x='318' y='345' text-anchor='middle' font-size='11' font-weight='bold' fill='#ef4444'>高难度</text><rect x='376' y='200' width='400' height='300' rx='14' fill='#fff7f7' stroke='#fca5a5' stroke-width='1.5' stroke-dasharray='6 5'/><text x='576' y='224' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>多智能体协作（异步）</text><rect x='506' y='322' width='150' height='84' rx='10' fill='#fee2e2' stroke='#ef4444' stroke-width='3'/><text x='581' y='352' text-anchor='middle' font-size='14' font-weight='bold' fill='#b91c1c'>Shared Memory</text><text x='581' y='371' text-anchor='middle' font-size='14' font-weight='bold' fill='#b91c1c'>Buffer</text><text x='581' y='391' text-anchor='middle' font-size='11' fill='#7f1d1d'>共享中间发现</text><rect x='398' y='248' width='118' height='64' rx='9' fill='#ffffff' stroke='#334155' stroke-width='1.8'/><text x='457' y='272' text-anchor='middle' font-size='13' font-weight='bold' fill='#111827'>Agent A</text><text x='457' y='290' text-anchor='middle' font-size='10' fill='#6b7280'>私有推理·本地</text><rect x='638' y='248' width='118' height='64' rx='9' fill='#ffffff' stroke='#334155' stroke-width='1.8'/><text x='697' y='272' text-anchor='middle' font-size='13' font-weight='bold' fill='#111827'>Agent B</text><text x='697' y='290' text-anchor='middle' font-size='10' fill='#6b7280'>私有推理·本地</text><rect x='512' y='436' width='138' height='54' rx='9' fill='#ffffff' stroke='#334155' stroke-width='1.8'/><text x='581' y='459' text-anchor='middle' font-size='13' font-weight='bold' fill='#111827'>Agent C</text><text x='581' y='477' text-anchor='middle' font-size='10' fill='#6b7280'>私有推理·本地</text><path d='M498 300 L520 330' stroke='#ef4444' stroke-width='2' fill='none' marker-start='url(#m1r)' marker-end='url(#m1r)'/><path d='M656 300 L640 330' stroke='#ef4444' stroke-width='2' fill='none' marker-start='url(#m1r)' marker-end='url(#m1r)'/><path d='M581 436 L581 408' stroke='#ef4444' stroke-width='2' fill='none' marker-start='url(#m1r)' marker-end='url(#m1r)'/><text x='452' y='322' text-anchor='middle' font-size='10' fill='#b91c1c'>读/写</text><text x='712' y='322' text-anchor='middle' font-size='10' fill='#b91c1c'>读/写</text><rect x='40' y='358' width='300' height='140' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.5'/><text x='190' y='382' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>对比：传统多智能体辩论</text><text x='60' y='410' font-size='12' fill='#64748b'>· 同步轮流发言</text><text x='60' y='434' font-size='12' fill='#64748b'>· 共享完整推理轨迹</text><text x='60' y='458' font-size='12' fill='#64748b'>· token 开销高</text><text x='60' y='484' font-size='12' font-weight='bold' fill='#ef4444'>Muffin → 更省 · 更准</text><rect x='376' y='512' width='400' height='0' fill='none'/><g><rect x='392' y='470' width='110' height='24' rx='12' fill='#dbeafe'/><text x='447' y='486' text-anchor='middle' font-size='11' font-weight='bold' fill='#1d4ed8'>17/20 最佳</text><rect x='512' y='470' width='110' height='24' rx='12' fill='#dcfce7'/><text x='567' y='486' text-anchor='middle' font-size='11' font-weight='bold' fill='#15803d'>+19.2 准确率</text><rect x='632' y='470' width='120' height='24' rx='12' fill='#fee2e2'/><text x='692' y='486' text-anchor='middle' font-size='11' font-weight='bold' fill='#b91c1c'>−77.4% token</text></g></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.30284",
+      "title": "SWE-VERIFIER: Selective Verification for Cost-Efficient Coding Agents",
+      "authors": [
+        "Kaijian Zou",
+        "Vaibhav Chennareddy",
+        "Yunxiang Zhang",
+        "Naihao Deng",
+        "Longju Bai",
+        "Jiaxin Pei",
+        "Rada Mihalcea",
+        "Lu Wang"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.30284",
+      "abs_url": "https://arxiv.org/abs/2610.30284",
+      "date": "2026-10-23",
+      "rank": 2,
+      "reason": "轻量验证器仅审核不到4%动作步，低成本提升编码智能体成功率",
+      "comic": {
+        "problem": "编码智能体每步都采样候选并验证开销太大，但糟糕的动作又会把智能体引入低价值状态、浪费算力并抬高 API 成本。",
+        "method": "SWE-Verifier 是从 Qwen3.5-4B 训练的轻量生成式模型：先给智能体拟定的动作打分，判断是否需要额外采样候选；仅在必要时触发采样，再对候选动作排序后执行。训练用对比动作+环境观察+评分标准的偏好数据。",
+        "result": "在 MiniMax-M2.7 上成功率 75.47%→77.20%（1.09× 成本），零训练迁移到 DeepSeek-V4-Flash 达 72.60%→74.27%；全程验证的步骤不到 4%。",
+        "takeaway": "不是每步都验证，而是学会在关键步才验证——用更少算力换更高成功率。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m2k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m2g' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#16a34a'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111827'>SWE-Verifier：选择性验证的编码智能体</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>只在关键步触发候选采样与验证，&lt;4% 步骤被审核</text><rect x='30' y='200' width='120' height='76' rx='10' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.6'/><text x='90' y='230' text-anchor='middle' font-size='14' font-weight='bold' fill='#111827'>Coding Agent</text><text x='90' y='250' text-anchor='middle' font-size='11' fill='#6b7280'>拟定动作 aₜ</text><text x='90' y='266' text-anchor='middle' font-size='11' fill='#6b7280'>(mini-swe-agent)</text><path d='M150 238 L196 238' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m2k)'/><rect x='198' y='196' width='126' height='84' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2.6'/><text x='261' y='224' text-anchor='middle' font-size='14' font-weight='bold' fill='#1d4ed8'>SWE-Verifier</text><text x='261' y='244' text-anchor='middle' font-size='11' fill='#374151'>给动作打分</text><text x='261' y='260' text-anchor='middle' font-size='10' fill='#6b7280'>Qwen3.5-4B 轻量</text><text x='261' y='275' text-anchor='middle' font-size='10' fill='#6b7280'>生成式评分</text><path d='M324 238 L368 238' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m2k)'/><path d='M416 196 L416 150 L130 150 L130 196' stroke='#9ca3af' stroke-width='1.8' fill='none' marker-end='url(#m2k)' stroke-dasharray='5 4'/><text x='273' y='142' text-anchor='middle' font-size='10' fill='#6b7280'>执行后观察反馈回路</text><path d='M370 196 L462 150' fill='none'/><g><polygon points='416,198 466,238 416,278 366,238' fill='#fff7ed' stroke='#f59e0b' stroke-width='2.4'/><text x='416' y='232' text-anchor='middle' font-size='12' font-weight='bold' fill='#b45309'>需要</text><text x='416' y='248' text-anchor='middle' font-size='12' font-weight='bold' fill='#b45309'>验证?</text></g><path d='M416 278 L416 316' stroke='#16a34a' stroke-width='2.4' fill='none' marker-end='url(#m2g)'/><text x='452' y='300' text-anchor='middle' font-size='11' font-weight='bold' fill='#16a34a'>是 (&lt;4%)</text><path d='M466 238 L720 238' stroke='#9ca3af' stroke-width='2' fill='none' marker-end='url(#m2k)' stroke-dasharray='5 4'/><text x='588' y='226' text-anchor='middle' font-size='11' fill='#6b7280'>否 (&gt;96%) → 直接执行</text><rect x='300' y='318' width='232' height='74' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2.2'/><text x='416' y='344' text-anchor='middle' font-size='13' font-weight='bold' fill='#15803d'>采样候选动作 → 排序</text><text x='416' y='364' text-anchor='middle' font-size='11' fill='#374151'>生成多个候选，择优而行</text><text x='416' y='381' text-anchor='middle' font-size='10' fill='#6b7280'>偏好数据：对比动作+观察+评分标准</text><path d='M532 355 L600 355 L600 262' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#m2g)'/><rect x='636' y='196' width='134' height='84' rx='10' fill='#111827'/><text x='703' y='226' text-anchor='middle' font-size='14' font-weight='bold' fill='#ffffff'>Execute</text><text x='703' y='248' text-anchor='middle' font-size='11' fill='#e5e7eb'>执行最优动作</text><text x='703' y='266' text-anchor='middle' font-size='10' fill='#9ca3af'>进入下一步</text><rect x='40' y='418' width='720' height='58' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.4'/><text x='150' y='443' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>MiniMax-M2.7</text><text x='150' y='463' text-anchor='middle' font-size='13' fill='#16a34a'>75.47% → 77.20%</text><text x='400' y='443' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>DeepSeek-V4-Flash（零训练迁移）</text><text x='400' y='463' text-anchor='middle' font-size='13' fill='#16a34a'>72.60% → 74.27%</text><text x='650' y='443' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>成本</text><text x='650' y='463' text-anchor='middle' font-size='13' fill='#2563eb'>仅 1.09–1.13×</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.30755",
+      "title": "Is Complex Agentic Memory Always Needed? Naive RAG Is Stronger Than We Thought",
+      "authors": [
+        "Zhengye Bao",
+        "Shengtao Zhang",
+        "Haokai Zhang",
+        "Shiqi Lou",
+        "Muning Wen",
+        "Minnan Luo"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.30755",
+      "abs_url": "https://arxiv.org/abs/2610.30755",
+      "date": "2026-10-23",
+      "rank": 3,
+      "reason": "朴素RAG基线胜过复杂智能体记忆系统，质疑记忆工程复杂度的必要性",
+      "comic": {
+        "problem": "智能体记忆系统普遍依赖记忆变异、结构化组织、学习式检索等复杂操作，但这些复杂度真的总是必要吗？",
+        "method": "研究 Raw-RAG 这一朴素基线：直接对原始历史做稠密检索+重排，把证据喂给阅读器 LLM，不做任何记忆变换。通过证据分析对比各记忆系统的证据覆盖率与利用率。",
+        "result": "在 LoCoMo、LongMemEval、MEME、MemoryAgentBench 的 7 个基准-模型设置中 6 个排名第一，比最强智能体记忆系统高 0.13–5.53 分；更高的证据覆盖率弥补了较低的利用率。",
+        "takeaway": "保留原始信息很关键——复杂记忆未必必要，朴素 RAG 应成为必备基线。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m3k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m3g' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#16a34a'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111827'>复杂记忆 vs 朴素 RAG：谁更强？</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>对话历史 → 两种路线 → 阅读器 LLM 作答</text><rect x='300' y='78' width='200' height='56' rx='10' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.6'/><text x='400' y='102' text-anchor='middle' font-size='14' font-weight='bold' fill='#111827'>Raw Conversation History</text><text x='400' y='121' text-anchor='middle' font-size='11' fill='#6b7280'>长期对话原始历史</text><path d='M360 134 L250 168' stroke='#9ca3af' stroke-width='2' fill='none' marker-end='url(#m3k)'/><path d='M440 134 L560 168' stroke='#16a34a' stroke-width='2.4' fill='none' marker-end='url(#m3g)'/><rect x='40' y='176' width='340' height='230' rx='14' fill='#f8fafc' stroke='#94a3b8' stroke-width='1.6' stroke-dasharray='6 5'/><text x='210' y='200' text-anchor='middle' font-size='15' font-weight='bold' fill='#475569'>复杂 Agentic Memory</text><rect x='66' y='216' width='132' height='48' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='1.5'/><text x='132' y='236' text-anchor='middle' font-size='12' fill='#334155'>记忆变异</text><text x='132' y='253' text-anchor='middle' font-size='10' fill='#94a3b8'>mutation</text><rect x='222' y='216' width='132' height='48' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='1.5'/><text x='288' y='236' text-anchor='middle' font-size='12' fill='#334155'>结构化组织</text><text x='288' y='253' text-anchor='middle' font-size='10' fill='#94a3b8'>structure</text><rect x='66' y='278' width='132' height='48' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='1.5'/><text x='132' y='298' text-anchor='middle' font-size='12' fill='#334155'>学习式检索</text><text x='132' y='315' text-anchor='middle' font-size='10' fill='#94a3b8'>learned retrieval</text><rect x='222' y='278' width='132' height='48' rx='8' fill='#ffffff' stroke='#94a3b8' stroke-width='1.5'/><text x='288' y='298' text-anchor='middle' font-size='12' fill='#334155'>记忆变换存储</text><text x='288' y='315' text-anchor='middle' font-size='10' fill='#94a3b8'>transform store</text><rect x='96' y='346' width='228' height='44' rx='8' fill='#fef2f2' stroke='#ef4444' stroke-width='1.6'/><text x='210' y='367' text-anchor='middle' font-size='12' font-weight='bold' fill='#b91c1c'>利用率高，但证据覆盖有缺口</text><text x='210' y='383' text-anchor='middle' font-size='10' fill='#ef4444'>变换丢失原始信息 → 准确率受损</text><rect x='420' y='176' width='340' height='230' rx='14' fill='#f0fdf4' stroke='#16a34a' stroke-width='2.4'/><text x='590' y='200' text-anchor='middle' font-size='15' font-weight='bold' fill='#15803d'>Raw-RAG（朴素基线）</text><rect x='446' y='218' width='288' height='46' rx='8' fill='#ffffff' stroke='#16a34a' stroke-width='1.6'/><text x='590' y='239' text-anchor='middle' font-size='13' font-weight='bold' fill='#166534'>① 稠密检索 Dense Retrieval</text><text x='590' y='256' text-anchor='middle' font-size='10' fill='#6b7280'>直接在原始历史上检索</text><path d='M590 264 L590 282' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#m3g)'/><rect x='446' y='284' width='288' height='46' rx='8' fill='#ffffff' stroke='#16a34a' stroke-width='1.6'/><text x='590' y='305' text-anchor='middle' font-size='13' font-weight='bold' fill='#166534'>② 重排 Rerank</text><text x='590' y='322' text-anchor='middle' font-size='10' fill='#6b7280'>无变异 · 无变换 · 保留原文</text><rect x='470' y='348' width='240' height='44' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.8'/><text x='590' y='369' text-anchor='middle' font-size='12' font-weight='bold' fill='#15803d'>证据覆盖更高 → 弥补利用率</text><text x='590' y='385' text-anchor='middle' font-size='10' fill='#166534'>保留 answer + 关系/依赖路径</text><path d='M210 406 L360 440' stroke='#9ca3af' stroke-width='2' fill='none' marker-end='url(#m3k)'/><path d='M590 406 L440 440' stroke='#16a34a' stroke-width='2.4' fill='none' marker-end='url(#m3g)'/><rect x='300' y='446' width='200' height='54' rx='10' fill='#111827'/><text x='400' y='470' text-anchor='middle' font-size='14' font-weight='bold' fill='#ffffff'>Reader LLM</text><text x='400' y='489' text-anchor='middle' font-size='11' fill='#e5e7eb'>7 设置中 6 个 Raw-RAG 第一 · +0.13~5.53</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.31483",
+      "title": "Training Small Language Models for Transferable Tool Selection",
+      "authors": [
+        "Zhaoyi Zhou",
+        "Akshayaa Magesh",
+        "Jeongyeol Kwon",
+        "Artem Kuriksha",
+        "Daniel Jiang",
+        "Andrea Zanette",
+        "Ayush Jain"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.31483",
+      "abs_url": "https://arxiv.org/abs/2610.31483",
+      "date": "2026-10-23",
+      "rank": 4,
+      "reason": "RL训练小模型做工具选择，8B超越402B并跨检索器与新领域迁移",
+      "comic": {
+        "problem": "当智能体面对上万个工具时，为复杂多步指令选对工具成为瓶颈：工具描述塞不进上下文，而相关性检索器只排序、不知道哪些真正需要。",
+        "method": "用强化学习后训练一个小的开源模型（Qwen3-8B）承担原本依赖 Claude/ChatGPT 等商用大模型的功能：分解指令、在检索到的候选上做选择。训练后的模型可直接搭配不同检索器并泛化到新领域工具库。",
+        "result": "在 ToolBench 上，8B 模型超越 402B 的 Llama-4-Maverick；并能直接迁移到不同检索器、泛化到其它领域的全新工具库。",
+        "takeaway": "工具选择不必靠巨型闭源模型——RL 训练的小模型更强、可迁移、更省。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m4k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m4v' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#7c3aed'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111827'>RL 训练小模型做可迁移工具选择</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>上万工具 → 分解指令 → 检索 → 小模型选择</text><rect x='30' y='120' width='120' height='120' rx='10' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.6'/><text x='90' y='146' text-anchor='middle' font-size='13' font-weight='bold' fill='#111827'>Tool Corpus</text><text x='90' y='164' text-anchor='middle' font-size='10' fill='#6b7280'>10,000+ 工具</text><rect x='46' y='176' width='88' height='15' rx='3' fill='#e5e7eb'/><rect x='46' y='195' width='88' height='15' rx='3' fill='#e5e7eb'/><rect x='46' y='214' width='88' height='15' rx='3' fill='#e5e7eb'/><text x='90' y='254' text-anchor='middle' font-size='10' fill='#9ca3af'>描述塞不进上下文</text><rect x='30' y='290' width='120' height='64' rx='10' fill='#fff7ed' stroke='#f59e0b' stroke-width='1.8'/><text x='90' y='316' text-anchor='middle' font-size='13' font-weight='bold' fill='#b45309'>复杂指令</text><text x='90' y='335' text-anchor='middle' font-size='10' fill='#92400e'>多步用户任务</text><path d='M150 180 L196 180' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m4k)'/><rect x='198' y='146' width='120' height='68' rx='10' fill='#ffffff' stroke='#334155' stroke-width='1.8'/><text x='258' y='172' text-anchor='middle' font-size='13' font-weight='bold' fill='#111827'>Retriever</text><text x='258' y='191' text-anchor='middle' font-size='10' fill='#6b7280'>按相关性排序</text><text x='258' y='206' text-anchor='middle' font-size='10' fill='#9ca3af'>候选工具子集</text><path d='M150 322 L258 322 L258 240' stroke='#f59e0b' stroke-width='2' fill='none' marker-end='url(#m4k)'/><text x='204' y='312' text-anchor='middle' font-size='10' fill='#b45309'>分解</text><path d='M318 180 L364 180' stroke='#7c3aed' stroke-width='2.4' fill='none' marker-end='url(#m4v)'/><rect x='366' y='136' width='170' height='118' rx='12' fill='#f5f3ff' stroke='#7c3aed' stroke-width='3'/><text x='451' y='164' text-anchor='middle' font-size='15' font-weight='bold' fill='#6d28d9'>Qwen3-8B</text><text x='451' y='184' text-anchor='middle' font-size='11' fill='#4c1d95'>RL 后训练</text><text x='451' y='204' text-anchor='middle' font-size='11' fill='#374151'>分解 + 选择</text><text x='451' y='224' text-anchor='middle' font-size='10' fill='#6b7280'>判断哪些工具真正需要</text><text x='451' y='243' text-anchor='middle' font-size='10' fill='#7c3aed' font-weight='bold'>★ 核心</text><path d='M536 195 L582 195' stroke='#7c3aed' stroke-width='2.4' fill='none' marker-end='url(#m4v)'/><rect x='584' y='160' width='186' height='68' rx='10' fill='#111827'/><text x='677' y='188' text-anchor='middle' font-size='14' font-weight='bold' fill='#ffffff'>选中的工具序列</text><text x='677' y='209' text-anchor='middle' font-size='11' fill='#d1d5db'>正确、可执行的调用</text><rect x='40' y='284' width='350' height='88' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.8'/><text x='215' y='396' text-anchor='middle' font-size='0' fill='none'></text><text x='215' y='310' text-anchor='middle' font-size='13' font-weight='bold' fill='#15803d'>ToolBench 对比</text><rect x='66' y='324' width='120' height='34' rx='6' fill='#dcfce7' stroke='#16a34a' stroke-width='1.6'/><text x='126' y='346' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>8B（本文）</text><text x='244' y='346' text-anchor='middle' font-size='18' font-weight='bold' fill='#16a34a'>&gt;</text><rect x='270' y='324' width='110' height='34' rx='6' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.4'/><text x='325' y='346' text-anchor='middle' font-size='12' fill='#6b7280'>402B Maverick</text><rect x='410' y='284' width='360' height='88' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><text x='590' y='310' text-anchor='middle' font-size='13' font-weight='bold' fill='#1d4ed8'>可迁移性</text><rect x='430' y='324' width='150' height='34' rx='6' fill='#dbeafe'/><text x='505' y='346' text-anchor='middle' font-size='11' font-weight='bold' fill='#1e40af'>换检索器免训练</text><rect x='596' y='324' width='154' height='34' rx='6' fill='#dbeafe'/><text x='673' y='346' text-anchor='middle' font-size='11' font-weight='bold' fill='#1e40af'>泛化到新领域工具</text><rect x='40' y='398' width='720' height='34' rx='8' fill='#fef2f2' stroke='#ef4444' stroke-width='1.4'/><text x='400' y='420' text-anchor='middle' font-size='12' fill='#b91c1c'>不再依赖 Claude / ChatGPT 等闭源大模型驱动检索 —— 小模型即可胜任</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.30429",
+      "title": "RoleFlow: Self-Evolving Multi-Role Agentic Collaboration via Structural Adaptation",
+      "authors": [
+        "Yi Ge",
+        "Pan Wang",
+        "Xuehao Cui",
+        "Zian Zeng",
+        "Xu Hu",
+        "Heng Huang",
+        "Furong Huang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.30429",
+      "abs_url": "https://arxiv.org/abs/2610.30429",
+      "date": "2026-10-23",
+      "rank": 5,
+      "reason": "反事实单编辑信用分配，让多智能体协作结构可学习并自我演化",
+      "comic": {
+        "problem": "多智能体系统多依赖预定义协作结构，难以适应变化的任务；即便能动态编排，轨迹级奖励也难以识别单个结构改动的贡献。",
+        "method": "RoleFlow 通过反馈驱动的原子编辑和按需角色合成来演化协作结构。核心是 SECPO（单编辑反事实策略优化）：在同一链状态下把每个编辑与其\"不编辑\"对照比较，把针对性的信用精确分配给编辑特定的 token。",
+        "result": "跨 4 领域 7 个基准取得最优平均性能，超过最强对手 4.7 分；在三个多跳 QA 上领先 3.2–7.5 F1，数学推理、网页交互、代码生成同样领先。",
+        "takeaway": "把信用精确分到每一次结构编辑上，协作结构才能真正被学会并自我演化。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m5k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m5c' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#ef4444'/></marker><marker id='m5g' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#16a34a'/></marker></defs><rect width='800' height='540' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111827'>RoleFlow：自我演化的多角色协作结构</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>原子编辑 + 按需角色合成，用 SECPO 做反事实信用分配</text><text x='175' y='92' text-anchor='middle' font-size='13' font-weight='bold' fill='#475569'>结构演化：一次一个原子编辑</text><circle cx='70' cy='150' r='22' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='70' y='155' text-anchor='middle' font-size='11' font-weight='bold' fill='#1d4ed8'>R1</text><circle cx='70' cy='230' r='22' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='70' y='235' text-anchor='middle' font-size='11' font-weight='bold' fill='#1d4ed8'>R2</text><path d='M92 150 L148 150' stroke='#334155' stroke-width='1.8' fill='none' marker-end='url(#m5k)'/><path d='M92 220 L148 160' stroke='#334155' stroke-width='1.8' fill='none' marker-end='url(#m5k)'/><text x='118' y='118' text-anchor='middle' font-size='11' fill='#64748b'>初始结构</text><path d='M138 190 L178 190' stroke='#16a34a' stroke-width='2.6' fill='none' marker-end='url(#m5g)'/><text x='158' y='180' text-anchor='middle' font-size='10' font-weight='bold' fill='#16a34a'>编辑</text><circle cx='230' cy='130' r='22' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='230' y='135' text-anchor='middle' font-size='11' font-weight='bold' fill='#1d4ed8'>R1</text><circle cx='230' cy='210' r='22' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='230' y='215' text-anchor='middle' font-size='11' font-weight='bold' fill='#1d4ed8'>R2</text><circle cx='310' cy='170' r='24' fill='#dcfce7' stroke='#16a34a' stroke-width='2.6'/><text x='310' y='168' text-anchor='middle' font-size='10' font-weight='bold' fill='#166534'>R3</text><text x='310' y='182' text-anchor='middle' font-size='8' fill='#16a34a'>新合成</text><path d='M252 136 L288 160' stroke='#334155' stroke-width='1.8' fill='none' marker-end='url(#m5k)'/><path d='M252 204 L288 182' stroke='#334155' stroke-width='1.8' fill='none' marker-end='url(#m5k)'/><text x='270' y='250' text-anchor='middle' font-size='10' fill='#16a34a'>按需角色合成</text><rect x='40' y='284' width='330' height='214' rx='14' fill='#fef2f2' stroke='#ef4444' stroke-width='2.4'/><text x='205' y='310' text-anchor='middle' font-size='14' font-weight='bold' fill='#b91c1c'>SECPO 单编辑反事实比较</text><rect x='62' y='326' width='128' height='84' rx='10' fill='#ffffff' stroke='#16a34a' stroke-width='2'/><text x='126' y='352' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>有此编辑</text><text x='126' y='372' text-anchor='middle' font-size='10' fill='#374151'>同一链状态 s</text><text x='126' y='392' text-anchor='middle' font-size='11' font-weight='bold' fill='#16a34a'>结果 A</text><rect x='220' y='326' width='128' height='84' rx='10' fill='#ffffff' stroke='#9ca3af' stroke-width='2' stroke-dasharray='5 4'/><text x='284' y='352' text-anchor='middle' font-size='12' font-weight='bold' fill='#6b7280'>不编辑(对照)</text><text x='284' y='372' text-anchor='middle' font-size='10' fill='#374151'>同一链状态 s</text><text x='284' y='392' text-anchor='middle' font-size='11' font-weight='bold' fill='#6b7280'>结果 B</text><path d='M190 368 L218 368' stroke='#ef4444' stroke-width='2.4' fill='none' marker-start='url(#m5c)' marker-end='url(#m5c)'/><rect x='70' y='430' width='270' height='52' rx='10' fill='#fee2e2' stroke='#ef4444' stroke-width='1.8'/><text x='205' y='452' text-anchor='middle' font-size='12' font-weight='bold' fill='#b91c1c'>差值 = 该编辑的贡献</text><text x='205' y='471' text-anchor='middle' font-size='10' fill='#7f1d1d'>精确信用分配给编辑特定 token</text><path d='M370 368 L404 368' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m5k)'/><rect x='406' y='326' width='170' height='84' rx='10' fill='#f5f3ff' stroke='#7c3aed' stroke-width='2'/><text x='491' y='354' text-anchor='middle' font-size='12' font-weight='bold' fill='#6d28d9'>策略更新</text><text x='491' y='374' text-anchor='middle' font-size='10' fill='#374151'>强化有效编辑</text><text x='491' y='392' text-anchor='middle' font-size='10' fill='#374151'>抑制无效编辑</text><path d='M491 326 L491 170 L336 170' stroke='#7c3aed' stroke-width='1.8' fill='none' marker-end='url(#m5k)' stroke-dasharray='5 4'/><text x='560' y='250' text-anchor='middle' font-size='10' fill='#7c3aed'>反馈驱动下一次编辑</text><rect x='600' y='300' width='172' height='198' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.6'/><text x='686' y='326' text-anchor='middle' font-size='13' font-weight='bold' fill='#334155'>效果</text><text x='686' y='354' text-anchor='middle' font-size='12' fill='#16a34a' font-weight='bold'>7 基准最优平均</text><text x='686' y='376' text-anchor='middle' font-size='12' fill='#16a34a'>+4.7 超最强对手</text><text x='686' y='404' text-anchor='middle' font-size='12' fill='#2563eb' font-weight='bold'>多跳 QA 领先</text><text x='686' y='426' text-anchor='middle' font-size='12' fill='#2563eb'>+3.2~7.5 F1</text><text x='686' y='454' text-anchor='middle' font-size='11' fill='#64748b'>数学·网页·代码</text><text x='686' y='474' text-anchor='middle' font-size='11' fill='#64748b'>均领先 + 可迁移</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.31062",
+      "title": "SCOPE: Compiling Natural-Language Policies into Neurosymbolic Predicate Programs",
+      "authors": [
+        "Arnon Mazza",
+        "Elad Levi"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.31062",
+      "abs_url": "https://arxiv.org/abs/2610.31062",
+      "date": "2026-10-23",
+      "rank": 6,
+      "reason": "将自然语言策略编译为神经符号程序，小模型实现可解释低成本合规护栏",
+      "comic": {
+        "problem": "智能体策略已从单轮内容审核转向多轮、面向应用的复合策略：微调护栏模型在复合策略上退化，LLM-as-judge 虽准但推理成本高、预测不稳定。",
+        "method": "SCOPE 把一条策略编译成可执行程序：由小模型跑的神经谓词、确定性抽取器、以及组合其输出的代码共同构成。程序与其训练数据联合优化，用对抗式生成反例精准攻击程序偏离策略之处。",
+        "result": "在真实策略任务基准上取得最高平均准确率；用最弱执行器优化出的程序可免训练迁移到其它模型，在廉价模型上达到接近前沿推理模型的准确率，且预测更稳定、每个判定可解释。",
+        "takeaway": "把策略编译成神经符号程序——廉价、稳定、可解释的生产级合规护栏。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 560' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m6k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m6o' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#ea580c'/></marker></defs><rect width='800' height='560' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111827'>SCOPE：把自然语言策略编译成神经符号程序</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>NL 策略 → 编译 → 神经谓词程序 → 可解释判定</text><rect x='40' y='92' width='200' height='96' rx='12' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='140' y='118' text-anchor='middle' font-size='14' font-weight='bold' fill='#c2410c'>自然语言策略</text><text x='140' y='140' text-anchor='middle' font-size='11' fill='#7c2d12'>复合 · 多轮 · 面向应用</text><text x='140' y='160' text-anchor='middle' font-size='10' fill='#9a3412'>在转录 &amp; 工具调用轨迹上评估</text><text x='140' y='178' text-anchor='middle' font-size='10' fill='#9a3412'>&quot;若用户…则必须…&quot;</text><path d='M240 140 L300 140' stroke='#334155' stroke-width='2.4' fill='none' marker-end='url(#m6k)'/><text x='270' y='130' text-anchor='middle' font-size='11' font-weight='bold' fill='#334155'>编译</text><rect x='302' y='92' width='180' height='96' rx='12' fill='#eef2ff' stroke='#4f46e5' stroke-width='2.6'/><text x='392' y='120' text-anchor='middle' font-size='14' font-weight='bold' fill='#4338ca'>SCOPE 编译器</text><text x='392' y='142' text-anchor='middle' font-size='11' fill='#374151'>生成可执行程序</text><text x='392' y='162' text-anchor='middle' font-size='10' fill='#6b7280'>程序 + 训练数据</text><text x='392' y='178' text-anchor='middle' font-size='10' fill='#6b7280'>联合优化</text><rect x='120' y='236' width='560' height='186' rx='14' fill='#f8fafc' stroke='#4f46e5' stroke-width='1.8' stroke-dasharray='6 5'/><text x='400' y='260' text-anchor='middle' font-size='14' font-weight='bold' fill='#4338ca'>神经符号谓词程序</text><rect x='142' y='276' width='150' height='72' rx='10' fill='#ffffff' stroke='#2563eb' stroke-width='2'/><text x='217' y='300' text-anchor='middle' font-size='12' font-weight='bold' fill='#1d4ed8'>神经谓词</text><text x='217' y='319' text-anchor='middle' font-size='10' fill='#374151'>小模型判断</text><text x='217' y='335' text-anchor='middle' font-size='10' fill='#6b7280'>窄而明确的神经决策</text><rect x='325' y='276' width='150' height='72' rx='10' fill='#ffffff' stroke='#16a34a' stroke-width='2'/><text x='400' y='300' text-anchor='middle' font-size='12' font-weight='bold' fill='#15803d'>确定性抽取器</text><text x='400' y='319' text-anchor='middle' font-size='10' fill='#374151'>规则抽取事实</text><text x='400' y='335' text-anchor='middle' font-size='10' fill='#6b7280'>deterministic</text><rect x='508' y='276' width='150' height='72' rx='10' fill='#ffffff' stroke='#334155' stroke-width='2'/><text x='583' y='300' text-anchor='middle' font-size='12' font-weight='bold' fill='#111827'>组合代码</text><text x='583' y='319' text-anchor='middle' font-size='10' fill='#374151'>显式逻辑组合</text><text x='583' y='335' text-anchor='middle' font-size='10' fill='#6b7280'>compose outputs</text><path d='M292 312 L323 312' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m6k)'/><path d='M475 312 L506 312' stroke='#334155' stroke-width='2' fill='none' marker-end='url(#m6k)'/><rect x='300' y='368' width='200' height='40' rx='8' fill='#e0e7ff' stroke='#4f46e5' stroke-width='1.6'/><text x='400' y='393' text-anchor='middle' font-size='12' font-weight='bold' fill='#4338ca'>每个判定可逐谓词解释</text><path d='M392 188 L392 234' stroke='#4f46e5' stroke-width='2.4' fill='none' marker-end='url(#m6k)'/><rect x='560' y='92' width='200' height='96' rx='12' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='660' y='118' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>对抗式优化</text><text x='660' y='140' text-anchor='middle' font-size='10' fill='#7f1d1d'>生成反例，攻击程序</text><text x='660' y='156' text-anchor='middle' font-size='10' fill='#7f1d1d'>偏离策略之处</text><text x='660' y='174' text-anchor='middle' font-size='10' fill='#ef4444'>针对策略本身优化</text><path d='M560 140 L484 140' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#m6o)' stroke-dasharray='5 4'/><rect x='120' y='442' width='560' height='98' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.8'/><text x='400' y='466' text-anchor='middle' font-size='13' font-weight='bold' fill='#15803d'>生产级效果</text><text x='230' y='496' text-anchor='middle' font-size='12' fill='#166534' font-weight='bold'>最高平均准确率</text><text x='230' y='516' text-anchor='middle' font-size='10' fill='#6b7280'>胜过提示优化/任务分解</text><text x='400' y='496' text-anchor='middle' font-size='12' fill='#166534' font-weight='bold'>免训练迁移</text><text x='400' y='516' text-anchor='middle' font-size='10' fill='#6b7280'>弱执行器优化→廉价模型</text><text x='570' y='496' text-anchor='middle' font-size='12' fill='#166534' font-weight='bold'>稳定 + 可解释</text><text x='570' y='516' text-anchor='middle' font-size='10' fill='#6b7280'>接近前沿推理模型精度</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.30769",
+      "title": "LLM Multi-Agent Systems Are Vulnerable to Herding and Runaway Cascades",
+      "authors": [
+        "Farnoosh Hashemi",
+        "Shiyu Ji",
+        "Joice Chen",
+        "Michael W. Macy"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.30769",
+      "abs_url": "https://arxiv.org/abs/2610.30769",
+      "date": "2026-10-23",
+      "rank": 7,
+      "reason": "揭示多智能体易从众并引发失控级联、难以自纠的系统可靠性风险",
+      "comic": {
+        "problem": "LLM 在多智能体系统中相互响应彼此的选择，形成内生反馈回路，可能对社会影响、从众行为和失控级联产生脆弱性。",
+        "method": "复刻经典 Music Lab 实验：让大规模 LLM 智能体群体推荐陌生歌曲，分为两组——有或没有看到累计推荐计数。对比暴露于社会信号与否时的集体行为差异，并与人类结果对照。",
+        "result": "暴露于推荐计数导致失控级联，产生极端且不可预测的集体推荐，越来越偏离歌曲的内在吸引力；LLM 群体比人类更易从众，且不像人类那样能自我纠正。",
+        "takeaway": "多智能体协作中的社会信号可触发失控级联——LLM 比人更难自纠，需警惕。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='m7k' markerWidth='9' markerHeight='9' refX='7' refY='3.2' orient='auto'><path d='M0 0 L7 3.2 L0 6.4 z' fill='#334155'/></marker><marker id='m7r' markerWidth='10' markerHeight='10' refX='7' refY='3.4' orient='auto'><path d='M0 0 L7 3.4 L0 6.8 z' fill='#ef4444'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111827'>多智能体的从众与失控级联</text><text x='400' y='59' text-anchor='middle' font-size='13' fill='#6b7280'>Music Lab 实验复刻：LLM 群体推荐陌生歌曲</text><rect x='30' y='86' width='360' height='400' rx='14' fill='#f8fafc' stroke='#94a3b8' stroke-width='1.8'/><text x='210' y='112' text-anchor='middle' font-size='15' font-weight='bold' fill='#475569'>无社会信号</text><text x='210' y='132' text-anchor='middle' font-size='11' fill='#64748b'>看不到累计推荐计数</text><circle cx='100' cy='172' r='18' fill='#e2e8f0' stroke='#64748b' stroke-width='1.6'/><circle cx='160' cy='172' r='18' fill='#e2e8f0' stroke='#64748b' stroke-width='1.6'/><circle cx='220' cy='172' r='18' fill='#e2e8f0' stroke='#64748b' stroke-width='1.6'/><circle cx='280' cy='172' r='18' fill='#e2e8f0' stroke='#64748b' stroke-width='1.6'/><text x='210' y='214' text-anchor='middle' font-size='11' fill='#64748b'>各自独立推荐</text><rect x='70' y='236' width='280' height='220' rx='8' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.4'/><line x1='70' y1='446' x2='350' y2='446' stroke='#94a3b8' stroke-width='1.4'/><line x1='70' y1='236' x2='70' y2='446' stroke='#94a3b8' stroke-width='1.4'/><text x='60' y='250' text-anchor='end' font-size='9' fill='#94a3b8' transform='rotate(-90 60 345)'>推荐量</text><path d='M80 400 L130 388 L180 404 L230 384 L280 398 L330 390' stroke='#64748b' stroke-width='2.4' fill='none'/><text x='210' y='436' text-anchor='middle' font-size='11' fill='#475569'>贴近歌曲内在吸引力 · 平稳</text><rect x='410' y='86' width='360' height='400' rx='14' fill='#fef2f2' stroke='#ef4444' stroke-width='2.4'/><text x='590' y='112' text-anchor='middle' font-size='15' font-weight='bold' fill='#b91c1c'>暴露社会信号</text><text x='590' y='132' text-anchor='middle' font-size='11' fill='#dc2626'>看到累计推荐计数</text><circle cx='480' cy='172' r='18' fill='#fecaca' stroke='#ef4444' stroke-width='1.6'/><circle cx='540' cy='172' r='18' fill='#fecaca' stroke='#ef4444' stroke-width='1.6'/><circle cx='600' cy='172' r='18' fill='#fecaca' stroke='#ef4444' stroke-width='1.6'/><circle cx='660' cy='172' r='18' fill='#fecaca' stroke='#ef4444' stroke-width='1.6'/><path d='M498 180 L522 180' stroke='#ef4444' stroke-width='1.6' fill='none' marker-end='url(#m7r)'/><path d='M558 180 L582 180' stroke='#ef4444' stroke-width='1.6' fill='none' marker-end='url(#m7r)'/><path d='M618 180 L642 180' stroke='#ef4444' stroke-width='1.6' fill='none' marker-end='url(#m7r)'/><text x='590' y='214' text-anchor='middle' font-size='11' font-weight='bold' fill='#b91c1c'>互相跟随 → 从众反馈回路</text><rect x='450' y='236' width='280' height='220' rx='8' fill='#ffffff' stroke='#fca5a5' stroke-width='1.4'/><line x1='450' y1='446' x2='730' y2='446' stroke='#fca5a5' stroke-width='1.4'/><line x1='450' y1='236' x2='450' y2='446' stroke='#fca5a5' stroke-width='1.4'/><path d='M460 438 L510 430 L560 414 L600 382 L635 320 L665 258' stroke='#ef4444' stroke-width='3' fill='none' marker-end='url(#m7r)'/><text x='590' y='410' text-anchor='middle' font-size='11' font-weight='bold' fill='#b91c1c'>失控级联：极端、不可预测</text><text x='590' y='430' text-anchor='middle' font-size='10' fill='#dc2626'>越来越偏离内在吸引力，难自纠</text><rect x='140' y='488' width='520' height='26' rx='13' fill='#fee2e2'/><text x='400' y='506' text-anchor='middle' font-size='12' font-weight='bold' fill='#b91c1c'>LLM 群体比人类更易从众，且不像人类能自我纠正</text></svg>",
+      "generated_model": "claude-opus-4-8"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2610.31544",
+      "title": "Same Luck, Different Choice: Twin-World Credit Assignment for Agentic Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2610.31544",
+      "pdf_url": "https://arxiv.org/pdf/2610.31544",
+      "date": "2026-10-23",
+      "rank": 1,
+      "summary": "利用检索式智能体的确定性，构造\"同样噪声、不同决策\"的孪生世界，做无偏的回合级信用分配。",
+      "reason": "孪生世界信用分配思路新颖，方差更低、辅助 token 少 68%。"
+    },
+    {
+      "arxiv_id": "2610.30557",
+      "title": "Governed Self-Evolution for Autonomous Investing: A Multi-Agent LLM System with an Invariant Core",
+      "abs_url": "https://arxiv.org/abs/2610.30557",
+      "pdf_url": "https://arxiv.org/pdf/2610.30557",
+      "date": "2026-10-23",
+      "rank": 2,
+      "summary": "多智能体自主投资系统，以不可自我修改的\"不变内核\"约束自我演化，并经 5 个月实盘部署。",
+      "reason": "实盘验证加不变内核治理，把 24.6% 回撤压到 0.3% 损失。"
+    },
+    {
+      "arxiv_id": "2610.30792",
+      "title": "Trace2World: Reconstructing App Worlds from Real Interaction Traces for Scalable GUI Agent Training",
+      "abs_url": "https://arxiv.org/abs/2610.30792",
+      "pdf_url": "https://arxiv.org/pdf/2610.30792",
+      "date": "2026-10-23",
+      "rank": 3,
+      "summary": "从真实交互轨迹重建可执行的 App 环境，分离行为重建与实现，规模化训练 GUI 智能体。",
+      "reason": "端到端复现率 91%，训练增益可迁移到真机，破解 GUI RL 环境瓶颈。"
+    },
+    {
+      "arxiv_id": "2610.30611",
+      "title": "Better Reasoning, Not Just Bigger Models: A Structure-Grounded Framework for Efficient and Reliable Inference",
+      "abs_url": "https://arxiv.org/abs/2610.30611",
+      "pdf_url": "https://arxiv.org/pdf/2610.30611",
+      "date": "2026-10-23",
+      "rank": 4,
+      "summary": "免训练框架，用图匹配与主动信息增益在结构化假设空间上降低不确定性来推理。",
+      "reason": "结构接地让小模型胜过 10 倍大模型，且用 token 少 5 倍。"
+    },
+    {
+      "arxiv_id": "2610.30790",
+      "title": "Agentic Knowledge-Model Co-Evolution via Consistency Regularization",
+      "abs_url": "https://arxiv.org/abs/2610.30790",
+      "pdf_url": "https://arxiv.org/pdf/2610.30790",
+      "date": "2026-10-23",
+      "rank": 5,
+      "summary": "用一致性正则化驱动知识-模型协同演化，以多视角分析同一经验筛出稳定有用的知识。",
+      "reason": "比知识演化/训练基线高 7.1 分，输出 token 降 44% 且可跨模型迁移。"
+    },
+    {
+      "arxiv_id": "2610.30851",
+      "title": "ADAPT for Science: A Multi-Agent System for Self-Evolving Scientific Optimization",
+      "abs_url": "https://arxiv.org/abs/2610.30851",
+      "pdf_url": "https://arxiv.org/pdf/2610.30851",
+      "date": "2026-10-23",
+      "rank": 6,
+      "summary": "把科学优化拆成\"在哪搜、怎么搜\"两个耦合决策的多智能体自我演化框架。",
+      "reason": "引力波探测器设计较经典优化器降损 54.9%，全部未见拓扑最优。"
+    },
+    {
+      "arxiv_id": "2610.30435",
+      "title": "Self-Assessment Reinforcement Learning for Search-State Awareness in Retrieval-Augmented Large Language Models",
+      "abs_url": "https://arxiv.org/abs/2610.30435",
+      "pdf_url": "https://arxiv.org/pdf/2610.30435",
+      "date": "2026-10-23",
+      "rank": 7,
+      "summary": "自评估强化学习让搜索智能体感知自身搜索状态，无需测试时额外评估即改善检索行为。",
+      "reason": "较最强基线相对提升 24.3%，长程搜索下训练仍稳定。"
+    },
+    {
+      "arxiv_id": "2610.31105",
+      "title": "Who Is the Influencer? Consensus Dynamics in Multi-Agent Systems",
+      "abs_url": "https://arxiv.org/abs/2610.31105",
+      "pdf_url": "https://arxiv.org/pdf/2610.31105",
+      "date": "2026-10-23",
+      "rank": 8,
+      "summary": "探究混合多模型系统中谁主导最终共识，发现更大模型因更强上下文学习成为影响者。",
+      "reason": "用\"单纯形上加权粒子\"解释从众，揭示多智能体共识机制。"
+    },
+    {
+      "arxiv_id": "2610.30791",
+      "title": "Gandalf: Flash Shall Not Die! Increasing Flash Storage Lifetime for KV Cache Offloading in LLM Serving",
+      "abs_url": "https://arxiv.org/abs/2610.30791",
+      "pdf_url": "https://arxiv.org/pdf/2610.30791",
+      "date": "2026-10-23",
+      "rank": 9,
+      "summary": "首个感知 SSD 寿命的 KV 缓存卸载系统，按注意力类型优先准入全注意力缓存。",
+      "reason": "SSD 寿命平均延长 7.3 倍，几乎不损缓存命中率。"
+    },
+    {
+      "arxiv_id": "2610.30485",
+      "title": "Why Bother Me Again? Benchmarking Personal Agent Memory for Interaction Preferences",
+      "abs_url": "https://arxiv.org/abs/2610.30485",
+      "pdf_url": "https://arxiv.org/pdf/2610.30485",
+      "date": "2026-10-23",
+      "rank": 10,
+      "summary": "面向交互偏好的个人智能体记忆基准，测试何时澄清、确认或自主行动的长程任务。",
+      "reason": "揭示现有记忆难以检索交互偏好、也难适应偏好变化。"
+    }
+  ],
+  "generated_model": "claude-opus-4-8"
+}
