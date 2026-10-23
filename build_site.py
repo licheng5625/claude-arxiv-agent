@@ -53,21 +53,26 @@ def resolve_target_date() -> str:
     return d or datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
 
-def resolve_generated_model() -> str:
-    """Which model/engine tier produced this run's comics, for the per-day label.
-
-    run_llm.sh writes the winning tier's model id both to $GENERATED_MODEL (CI passes
-    it through) and to a sidecar file (data/.generated_model). Env wins; falls back to
-    the sidecar; empty string when neither is set (e.g. legacy runs) so the field is
-    simply omitted.
-    """
-    m = os.environ.get("GENERATED_MODEL", "").strip()
-    if m:
-        return m
-    sidecar = DATA_DIR / ".generated_model"
+def _read_model_sidecar(label: str) -> str:
+    """Model id that won the given run_llm.sh step (`--label`), from data/.model_<label>."""
+    sidecar = DATA_DIR / f".model_{label}"
     if sidecar.exists():
         return sidecar.read_text(encoding="utf-8").strip()
     return ""
+
+
+def resolve_step_models() -> tuple[str, str]:
+    """(rank_model, draw_model) for the per-day "rank by" / "draw by" labels.
+
+    run_llm.sh records each step's winning tier to data/.model_<label> (rank / comic).
+    Empty strings when a step didn't run or is legacy, so the field is simply omitted.
+    """
+    rank_model = _read_model_sidecar("rank")
+    draw_model = _read_model_sidecar("comic")
+    # local.sh combines curate+comic into one step; fall back so rank mirrors draw.
+    if not rank_model:
+        rank_model = draw_model
+    return rank_model, draw_model
 
 
 def merge_papers(existing: list[dict], new_comics: list[dict]) -> list[dict]:
@@ -145,8 +150,11 @@ def write_shards(papers: list[dict], shortlist: list[dict]) -> None:
             continue
         bucket = by_date.setdefault(d, {"date": d, "papers": [], "shortlist": []})
         bucket["papers"].append(p)
-        if p.get("generated_model") and "generated_model" not in bucket:
-            bucket["generated_model"] = p["generated_model"]
+        # Surface the generating models at the day level (first paper that carries them).
+        if p.get("rank_model") and "rank_model" not in bucket:
+            bucket["rank_model"] = p["rank_model"]
+        if p.get("draw_model") and "draw_model" not in bucket:
+            bucket["draw_model"] = p["draw_model"]
     for s in shortlist:
         d = s.get("date")
         if d in by_date:
@@ -178,11 +186,13 @@ def main():
     existing = load_existing_index()
     new_comics = load_comic_data()
     target_date = resolve_target_date()
-    gen_model = resolve_generated_model()
+    rank_model, draw_model = resolve_step_models()
     for paper in new_comics:
         paper["date"] = target_date
-        if gen_model:
-            paper["generated_model"] = gen_model
+        if rank_model:
+            paper["rank_model"] = rank_model
+        if draw_model:
+            paper["draw_model"] = draw_model
 
     if not new_comics:
         print("[INFO] No comic data to merge. Keeping existing index.")

@@ -37,6 +37,16 @@ if data in ([], {}, None, ""):
 PY
 }
 
+# 硬 wall-clock 超时前缀：Linux 用 timeout，mac(coreutils) 用 gtimeout，都没有则不包装。
+_llm_timeout_prefix() {
+  local secs="$1"
+  if command -v timeout >/dev/null 2>&1; then
+    echo "timeout $secs"
+  elif command -v gtimeout >/dev/null 2>&1; then
+    echo "gtimeout $secs"
+  fi
+}
+
 # 档 1/2：codex + 指定 gpt 模型，走 SAP proxy 的 Responses API。
 _llm_try_codex() {
   local model="$1" prompt="$2" reasoning="$3"
@@ -50,13 +60,8 @@ _llm_try_codex() {
   mkdir -p "$codex_home"   # codex 要求 CODEX_HOME 目录已存在
   echo "[run_llm] tier codex/$model → $base"
 
-  # timeout 包装：Linux 用 timeout，mac(coreutils) 用 gtimeout，都没有则不包装。
-  local timeout_cmd=""
-  if command -v timeout >/dev/null 2>&1; then
-    timeout_cmd="timeout ${LLM_CODEX_TIMEOUT:-1200}"
-  elif command -v gtimeout >/dev/null 2>&1; then
-    timeout_cmd="gtimeout ${LLM_CODEX_TIMEOUT:-1200}"
-  fi
+  local timeout_cmd
+  timeout_cmd="$(_llm_timeout_prefix "${LLM_CODEX_TIMEOUT:-1200}")"
 
   CODEX_HOME="$codex_home" \
   SAP_API_KEY="$key" \
@@ -75,25 +80,30 @@ _llm_try_codex() {
 }
 
 # claude 档：走 SAP proxy 的 Anthropic API。模型由调用方指定（primary=opus-4-8，兜底=opus-4-6）。
+# 硬封顶 6 分钟（LLM_CLAUDE_TIMEOUT 默认 360s）：Anthropic 过载时 claude CLI 会内部狂重试，
+# 不封顶可拖到 20+ 分钟；封顶后超时即失败，快速降级到 codex/gpt。
 _llm_try_claude() {
   local model="$1" prompt="$2" max_turns="$3"
   command -v claude >/dev/null 2>&1 || { echo "[run_llm] claude not installed"; return 1; }
   echo "[run_llm] tier claude/$model"
+  local timeout_cmd
+  timeout_cmd="$(_llm_timeout_prefix "${LLM_CLAUDE_TIMEOUT:-360}")"
   ANTHROPIC_MODEL="$model" \
-  claude -p "$prompt" \
+  $timeout_cmd claude -p "$prompt" \
     --permission-mode bypassPermissions \
     --max-turns "$max_turns" \
     --output-format text
 }
 
 run_llm_step() {
-  local prompt="" max_turns="50" expect="" reasoning="medium"
+  local prompt="" max_turns="50" expect="" reasoning="medium" label="generated"
   while [ $# -gt 0 ]; do
     case "$1" in
       --prompt)     prompt="$2"; shift 2 ;;
       --max-turns)  max_turns="$2"; shift 2 ;;
       --expect)     expect="$2"; shift 2 ;;
       --reasoning)  reasoning="$2"; shift 2 ;;
+      --label)      label="$2"; shift 2 ;;
       *) echo "[run_llm] unknown arg: $1" >&2; return 2 ;;
     esac
   done
@@ -107,21 +117,25 @@ run_llm_step() {
   #   2. gpt-5.6-sol      (codex)
   #   3. gpt-5.5          (codex)
   #   4. claude-opus-4-6  (claude)  —— 兜底
-  local tier engine model
+  local tier engine model rc
   for tier in "claude:claude-opus-4-8" "codex:gpt-5.6-sol" "codex:gpt-5.5" "claude:claude-opus-4-6"; do
     engine="${tier%%:*}"; model="${tier#*:}"
     [ -n "$expect" ] && rm -f "$expect"
+    # `|| rc=$?` keeps the call in a tested context so GitHub Actions' default
+    # `set -e` (errexit) does NOT abort the step on a tier failure — we must stay
+    # alive to fall through to the next tier.
+    rc=0
     if [ "$engine" = "codex" ]; then
-      _llm_try_codex "$model" "$prompt" "$reasoning"
+      _llm_try_codex "$model" "$prompt" "$reasoning" || rc=$?
     else
-      _llm_try_claude "$model" "$prompt" "$max_turns"
+      _llm_try_claude "$model" "$prompt" "$max_turns" || rc=$?
     fi
-    local rc=$?
-    if [ $rc -eq 0 ] && _llm_output_ok "$expect"; then
+    if [ "$rc" -eq 0 ] && _llm_output_ok "$expect"; then
       echo "[run_llm] tier $engine/$model succeeded"
-      # 记录胜出模型，供 build_site.py 在每日页面标注 "generated model"。
+      # 记录本步（--label，如 rank / comic）胜出的模型，供 build_site.py 在每日页面
+      # 分别标注 "rank by" / "draw by"。
       export LLM_MODEL_USED="$model"
-      printf '%s' "$model" > "${LLM_MODEL_FILE:-data/.generated_model}" 2>/dev/null || true
+      printf '%s' "$model" > "data/.model_${label}" 2>/dev/null || true
       return 0
     fi
     echo "[run_llm] tier $engine/$model failed (rc=$rc), falling back..."

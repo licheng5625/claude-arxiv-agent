@@ -63,7 +63,7 @@ jobs:
           Write the ranked selection (metadata + rank + reason, NO comic/SVG) to data/papers_ranked.json.
           PROMPT
           )"
-          run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_ranked.json
+          run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_ranked.json --label rank
           rc=$?
           git checkout -- CLAUDE.md AGENTS.md
           exit $rc
@@ -86,7 +86,7 @@ jobs:
           Write output to data/papers_comic.json, then run: python3 build_site.py
           PROMPT
           )"
-          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json
+          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json --label comic
           rc=$?
           git checkout -- CLAUDE.md AGENTS.md
           exit $rc

@@ -47,7 +47,7 @@ Curate: select the most important/innovative papers (3-8), rank them.
 For each selected paper, generate comic analysis + SVG diagram.
 Write output to data/papers_comic.json, then run: python3 build_site.py
 PROMPT
-  run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_comic.json
+  run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_comic.json --label comic
   git checkout -- CLAUDE.md AGENTS.md 2>/dev/null || true
 
   echo "=== [2b/4] Generate shortlist (runners-up) ==="
