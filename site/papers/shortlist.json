@@ -1,5 +1,105 @@
 [
   {
+    "arxiv_id": "2610.31810",
+    "title": "PaperFormalizer: Author-in-the-Loop Autoformalization of Research Papers in Lean",
+    "abs_url": "https://arxiv.org/abs/2610.31810",
+    "pdf_url": "https://arxiv.org/pdf/2610.31810",
+    "date": "2026-10-26",
+    "rank": 1,
+    "summary": "作者在环的Lean流水线：把论文转成命题依赖图，逐条审查并在Mathlib上证明，帮作者找出并补上证明漏洞。",
+    "reason": "把同行评审级的形式化验证带给论文作者本人。"
+  },
+  {
+    "arxiv_id": "2610.31882",
+    "title": "TACS-RF: Tool-driven Agentic Circuit Synthesis of RF and mmWave Modules",
+    "abs_url": "https://arxiv.org/abs/2610.31882",
+    "pdf_url": "https://arxiv.org/pdf/2610.31882",
+    "date": "2026-10-26",
+    "rank": 2,
+    "summary": "让Claude Opus 4.8直接驱动Cadence/HFSS等工业EDA工具，半自主设计出240-251GHz的sub-THz发射机。",
+    "reason": "LLM agent真刀真枪跑工业EDA、做出真实射频芯片。"
+  },
+  {
+    "arxiv_id": "2610.32045",
+    "title": "Do AI-for-Science Agents Preserve Model Safety?",
+    "abs_url": "https://arxiv.org/abs/2610.32045",
+    "pdf_url": "https://arxiv.org/pdf/2610.32045",
+    "date": "2026-10-26",
+    "rank": 3,
+    "summary": "在50个有害化学请求上评测5种科研agent harness，发现把模型装进科研harness后其安全防护被削弱。",
+    "reason": "科研agent可能悄悄绕过模型原有的安全对齐。"
+  },
+  {
+    "arxiv_id": "2610.32060",
+    "title": "Understanding Communication Failures in Multi-Agent LLM Systems",
+    "abs_url": "https://arxiv.org/abs/2610.32060",
+    "pdf_url": "https://arxiv.org/pdf/2610.32060",
+    "date": "2026-10-26",
+    "rank": 4,
+    "summary": "基于3211条失败的多轮轨迹，建立多agent通信失败的taxonomy，刻画过早收敛、忽视异议、压制正确少数等模式。",
+    "reason": "用大规模真实失败轨迹解释最终准确率看不到的坑。"
+  },
+  {
+    "arxiv_id": "2610.32380",
+    "title": "DealsFlow: An Evidence-Gated Agentic Harness for Venture Capital Deal Triage",
+    "abs_url": "https://arxiv.org/abs/2610.32380",
+    "pdf_url": "https://arxiv.org/pdf/2610.32380",
+    "date": "2026-10-26",
+    "rank": 5,
+    "summary": "部署于英国早期基金的VC尽调harness：LLM只凭证据打分，代码设上限且只降不升，再加一个只能压低分数的怀疑者复核。",
+    "reason": "用工程约束压住LLM打分虚高，真实落地且可审计。"
+  },
+  {
+    "arxiv_id": "2610.32151",
+    "title": "The LLENS Platform for On-Premises Large Language Model Agents in a Japanese University Hospital",
+    "abs_url": "https://arxiv.org/abs/2610.32151",
+    "pdf_url": "https://arxiv.org/pdf/2610.32151",
+    "date": "2026-10-26",
+    "rank": 6,
+    "summary": "在北海道大学医院封闭内网部署的临床agent平台：单机8张H200跑开源Kimi K2.6，用10个组件处理病历与文书。",
+    "reason": "完全本地化的医院级agent部署样本，附真实评测。"
+  },
+  {
+    "arxiv_id": "2610.31918",
+    "title": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+    "abs_url": "https://arxiv.org/abs/2610.31918",
+    "pdf_url": "https://arxiv.org/pdf/2610.31918",
+    "date": "2026-10-26",
+    "rank": 7,
+    "summary": "指出agent蒸馏的on/off-policy其实是分层的：交互历史与当前动作前缀可由不同策略产生，给出可控的分层蒸馏框架。",
+    "reason": "把agent蒸馏的策略选择拆成更细、更可控的维度。"
+  },
+  {
+    "arxiv_id": "2610.32322",
+    "title": "Beyond Gain: Measuring Skill Internalization for Agent Skill Retirement",
+    "abs_url": "https://arxiv.org/abs/2610.32322",
+    "pdf_url": "https://arxiv.org/pdf/2610.32322",
+    "date": "2026-10-26",
+    "rank": 8,
+    "summary": "提出用'扣留技能后模型仍能完成任务'来可靠度量技能内化，从而为特定模型退役hub里它已掌握的技能。",
+    "reason": "首次把'何时该下架一个技能'做成可靠度量。"
+  },
+  {
+    "arxiv_id": "2610.32305",
+    "title": "DMAIC-Bench: From Self-Reflection to Self-Restraint for Agents in Multi-Stage Analytical Tasks",
+    "abs_url": "https://arxiv.org/abs/2610.32305",
+    "pdf_url": "https://arxiv.org/pdf/2610.32305",
+    "date": "2026-10-26",
+    "rank": 9,
+    "summary": "提出self-restraint（证据是否真的改变下一步动作）这一被忽视的能力，用97个六西格玛种子任务的反事实配对来测。",
+    "reason": "区分'会反思'与'会据证据收手'，补上评测空白。"
+  },
+  {
+    "arxiv_id": "2610.32871",
+    "title": "J-Comm: Jacobian-Guided Latent Communication between LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2610.32871",
+    "pdf_url": "https://arxiv.org/pdf/2610.32871",
+    "date": "2026-10-26",
+    "rank": 10,
+    "summary": "agent间的latent通信框架：训练-free的GEAR按几何共识重加权候选token，H+J接口给接收方隐藏态与Jacobian两种视角。",
+    "reason": "为agent间潜空间通信提出新颖的Jacobian接口。"
+  },
+  {
     "arxiv_id": "2610.31544",
     "title": "Same Luck, Different Choice: Twin-World Credit Assignment for Agentic Reinforcement Learning",
     "abs_url": "https://arxiv.org/abs/2610.31544",
@@ -3898,105 +3998,5 @@
     "rank": 4,
     "summary": "KOPE用经验图记忆记录硬件优化轨迹，主动检索相关经验指导后续优化，通过率从55.2%升至84.6%，token消耗降低14倍。",
     "reason": "将智能体经验积累应用于硬件内核优化，效率和效果提升显著。"
-  },
-  {
-    "arxiv_id": "2604.21725",
-    "title": "AEL: Evolving Agent Harness in Open-Ended Environments",
-    "abs_url": "https://arxiv.org/abs/2604.21725",
-    "pdf_url": "https://arxiv.org/pdf/2604.21725",
-    "date": "2026-08-27",
-    "rank": 5,
-    "summary": "AEL用双时间尺度框架演化智能体Harness：快速Thompson Sampling选择记忆检索策略，慢速LLM反思诊断后注入新策略。",
-    "reason": "将Harness演化建模为在线策略选择，因果分析证明增益来源明确。"
-  },
-  {
-    "arxiv_id": "2608.25937",
-    "title": "Candidate supply and answer selection shape the value of LLM judging in multi-agent systems",
-    "abs_url": "https://arxiv.org/abs/2608.25937",
-    "pdf_url": "https://arxiv.org/pdf/2608.25937",
-    "date": "2026-08-27",
-    "rank": 6,
-    "summary": "分析81,390个候选池发现多智能体系统常已生成正确答案但在共识中丢失，结合频率与评判信号可将准确率从63.8%提升至70.9%。",
-    "reason": "揭示多智能体共识中正确答案被淹没的现象，提供实用修复方案。"
-  },
-  {
-    "arxiv_id": "2509.21054",
-    "title": "Reasoning or Rambling? Exploring the Effect of Thinking on Agent Persuasion",
-    "abs_url": "https://arxiv.org/abs/2509.21054",
-    "pdf_url": "https://arxiv.org/pdf/2509.21054",
-    "date": "2026-08-27",
-    "rank": 7,
-    "summary": "发现说服力二元性：推理增强智能体的说服力同时提高抗说服能力，但说服力往往源于回复长度和重复而非逻辑有效性。",
-    "reason": "对智能体安全有重要警示：看似理性的说服可能只是表面线索在起作用。"
-  },
-  {
-    "arxiv_id": "2608.26008",
-    "title": "A Self-Evolving Multi-Agent Framework Defense against LLM Jailbreak Attacks",
-    "abs_url": "https://arxiv.org/abs/2608.26008",
-    "pdf_url": "https://arxiv.org/pdf/2608.26008",
-    "date": "2026-08-27",
-    "rank": 8,
-    "summary": "通过持久化跨交互规则记忆实现自演化越狱防御，将攻击失败抽象为方法级规则，单条规则可泛化到整个攻击家族。",
-    "reason": "防御不再是静态的——规则记忆让系统从每次攻击中学习并泛化。"
-  },
-  {
-    "arxiv_id": "2608.25735",
-    "title": "Pointing the Way, Hiding the Destination: Practical Private Dense Retrieval at Scale",
-    "abs_url": "https://arxiv.org/abs/2608.25735",
-    "pdf_url": "https://arxiv.org/pdf/2608.25735",
-    "date": "2026-08-27",
-    "rank": 9,
-    "summary": "用学习型深度哈希作为隐私过滤器，在268万段落语料上仅增加0.73秒即可实现满足差分隐私的稠密检索。",
-    "reason": "让隐私保护RAG在大规模场景下变得实用，开销极低。"
-  },
-  {
-    "arxiv_id": "2605.25981",
-    "title": "AgentDiff: Meaning-Bearing Rewrites Trigger Deeper Divergence than Presentation Changes in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2605.25981",
-    "pdf_url": "https://arxiv.org/pdf/2605.25981",
-    "date": "2026-08-27",
-    "rank": 10,
-    "summary": "发现LLM智能体的隐性发散：语义改写保留首步动作但从第2步起轨迹持续偏离，不一致率比格式变化高19.7个百分点。",
-    "reason": "揭示智能体鲁棒性的隐藏盲区——表面相同的起点可导致完全不同的轨迹。"
-  },
-  {
-    "arxiv_id": "2608.24876",
-    "title": "Recursive Experiential-Working Memory Evolution for Long-Horizon Agent Harnesses",
-    "abs_url": "https://arxiv.org/abs/2608.24876",
-    "pdf_url": "https://arxiv.org/pdf/2608.24876",
-    "date": "2026-08-26",
-    "rank": 1,
-    "summary": "递归经验-工作记忆架构，通过记忆进化循环让长程Agent持续自改进，在tau-bench上将Opus 5提升至87.9%",
-    "reason": "跨10个模型35/37组合均有提升，长程任务增益达+32.2分"
-  },
-  {
-    "arxiv_id": "2607.08010",
-    "title": "Tool-Making and Self-Evolving LLM Agents in Low-Latency Systems",
-    "abs_url": "https://arxiv.org/abs/2607.08010",
-    "pdf_url": "https://arxiv.org/pdf/2607.08010",
-    "date": "2026-08-26",
-    "rank": 2,
-    "summary": "Agent将重复SOP步骤编译为经过验证的工具库，运行时直接调用而非每次重新生成代码",
-    "reason": "已部署生产，延迟降低42%，错误率降低53%"
-  },
-  {
-    "arxiv_id": "2608.24004",
-    "title": "AgentSpec: Speculative Decoding for Batch Inference of LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.24004",
-    "pdf_url": "https://arxiv.org/pdf/2608.24004",
-    "date": "2026-08-26",
-    "rank": 3,
-    "summary": "针对Agent工作流的推测解码算法，通过结构隔离起草和冗余感知预算分配解决大批量退化问题",
-    "reason": "解决Agent推理效率的核心瓶颈，在vLLM上实测优于现有方法"
-  },
-  {
-    "arxiv_id": "2608.24087",
-    "title": "Knowing When to Ask for Help: Bayesian Self-Escalation in Hierarchical LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.24087",
-    "pdf_url": "https://arxiv.org/pdf/2608.24087",
-    "date": "2026-08-26",
-    "rank": 4,
-    "summary": "将Agent推理中途升级到更强模型建模为贝叶斯最优停止问题，推导出闭式升级阈值",
-    "reason": "理论优雅且有实验验证，优于事后路由方案"
   }
 ]
