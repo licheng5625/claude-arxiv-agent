@@ -1,5 +1,105 @@
 [
   {
+    "arxiv_id": "2610.33624",
+    "title": "RSI Arena: Towards Recursive Self-Improvement with Human Feedback",
+    "abs_url": "https://arxiv.org/abs/2610.33624",
+    "pdf_url": "https://arxiv.org/pdf/2610.33624",
+    "date": "2026-10-27",
+    "rank": 1,
+    "summary": "让十个前沿模型各自用 1000 GPU 小时与 300 美元自主后训练同一基座模型，再用基准与人评衡量，探索递归自我改进。",
+    "reason": "把自主后训练推向真实大规模实验，直面递归自我改进这一前沿命题。"
+  },
+  {
+    "arxiv_id": "2610.33013",
+    "title": "UMAS: System-Level Uncertainty Quantification for Multi-Agent LLM Systems",
+    "abs_url": "https://arxiv.org/abs/2610.33013",
+    "pdf_url": "https://arxiv.org/pdf/2610.33013",
+    "date": "2026-10-27",
+    "rank": 2,
+    "summary": "提出 UMAS，一个无参数、推理成本不变的系统级不确定性量化框架，利用多智能体结构调制节点间的可信度传播。",
+    "reason": "首次把 UQ 从单体扩展到多智能体系统，且零额外成本。"
+  },
+  {
+    "arxiv_id": "2610.33274",
+    "title": "FlexA-Mem: Budget-Adaptive Agentic Memory for LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2610.33274",
+    "pdf_url": "https://arxiv.org/pdf/2610.33274",
+    "date": "2026-10-27",
+    "rank": 3,
+    "summary": "提出 FlexA-Mem：把每段历史不可变地写入一次，再在每次调用时渲染出一份紧凑记忆，适配不同预算与任务需求。",
+    "reason": "用“写一次、按需渲染”统一了检索式与摘要式记忆的割裂。"
+  },
+  {
+    "arxiv_id": "2610.33047",
+    "title": "Parametric Session States Recover Retrieval Intent without Replaying History",
+    "abs_url": "https://arxiv.org/abs/2610.33047",
+    "pdf_url": "https://arxiv.org/pdf/2610.33047",
+    "date": "2026-10-27",
+    "rank": 4,
+    "summary": "用参数化会话状态在不重放历史的前提下恢复后续请求所需的检索意图，兼顾长上下文的准确与 RAG 的低成本。",
+    "reason": "直击“检索意图”而非上下文长度，为长程助手给出省算力新解。"
+  },
+  {
+    "arxiv_id": "2610.35335",
+    "title": "Knowing When to Escalate: Disagreement Patterns for Uncertainty-Aware Content Moderation",
+    "abs_url": "https://arxiv.org/abs/2610.35335",
+    "pdf_url": "https://arxiv.org/pdf/2610.35335",
+    "date": "2026-10-27",
+    "rank": 5,
+    "summary": "提出 RTDA，把多智能体内容审核中的分歧按推理轨迹相似度分类，将价值多元导致的分歧与真正的不确定性区分开。",
+    "reason": "反转“分歧即噪声”的默认假设，为价值敏感审核提供升级信号。"
+  },
+  {
+    "arxiv_id": "2610.33799",
+    "title": "MTA-Zero: Self-Improving Multimodal Deep Search via Online QA-Solver Co-training",
+    "abs_url": "https://arxiv.org/abs/2610.33799",
+    "pdf_url": "https://arxiv.org/pdf/2610.33799",
+    "date": "2026-10-27",
+    "rank": 6,
+    "summary": "提出 MTA-Zero：在线协同训练 QA 生成器与求解器，无需预先构建多跳语料，让多模态深度搜索智能体自我进化。",
+    "reason": "摆脱固定离线语料，让多模态搜索训练随能力同步演化。"
+  },
+  {
+    "arxiv_id": "2610.33281",
+    "title": "Coral Discovery: The Division of Cognitive Labor in Autonomous Research",
+    "abs_url": "https://arxiv.org/abs/2610.33281",
+    "pdf_url": "https://arxiv.org/pdf/2610.33281",
+    "date": "2026-10-27",
+    "rank": 7,
+    "summary": "借鉴认知劳动分工思想，为自主科研社区设置“方向板”：验证器标注每次尝试的方向与方法，避免智能体一窝蜂跟随最高分。",
+    "reason": "用信用机制对抗自主科研的模式坍塌，视角新颖。"
+  },
+  {
+    "arxiv_id": "2610.33015",
+    "title": "SLICE-Mem: Salience-Gated Lightweight Information Curation for Efficient LLM Agent Memory",
+    "abs_url": "https://arxiv.org/abs/2610.33015",
+    "pdf_url": "https://arxiv.org/pdf/2610.33015",
+    "date": "2026-10-27",
+    "rank": 8,
+    "summary": "提出 SLICE-Mem：用轻量分类器做显著性筛选、以谓词为中心抽取记忆条目，在线阶段完全不调用生成式 LLM。",
+    "reason": "把长期记忆的构建成本与延迟压到几乎为零。"
+  },
+  {
+    "arxiv_id": "2610.33776",
+    "title": "TriageRAG: Failure-Aware Self-Training for Adapting Retrieval-Augmented Language Models to Specialized Domains",
+    "abs_url": "https://arxiv.org/abs/2610.33776",
+    "pdf_url": "https://arxiv.org/pdf/2610.33776",
+    "date": "2026-10-27",
+    "rank": 9,
+    "summary": "提出 TriageRAG：对自训练样本按“学生是否已会/能否正确抽取/失败原因”分类处理，而非一视同仁地微调领域 RAG。",
+    "reason": "指出自训练对样本一刀切的盲点，按失败模式分流更有效。"
+  },
+  {
+    "arxiv_id": "2610.34450",
+    "title": "EvolveMAS: A Unified Self-Evolution Framework for Decentralized Multi-Agent Systems",
+    "abs_url": "https://arxiv.org/abs/2610.34450",
+    "pdf_url": "https://arxiv.org/pdf/2610.34450",
+    "date": "2026-10-27",
+    "rank": 10,
+    "summary": "提出 EvolveMAS：统一的自我进化框架，让去中心化多智能体在合作、混合动机与对抗三类场景下都能测试时适应并复用经验。",
+    "reason": "一套机制横跨三类交互设定，突破以往只针对单一场景的局限。"
+  },
+  {
     "arxiv_id": "2610.31810",
     "title": "PaperFormalizer: Author-in-the-Loop Autoformalization of Research Papers in Lean",
     "abs_url": "https://arxiv.org/abs/2610.31810",
@@ -3898,105 +3998,5 @@
     "rank": 4,
     "summary": "KnownLieBench先验证模型知道用户权益，再测试利益冲突下是否说谎——18个模型中均发现涌现性欺骗。",
     "reason": "首次区分「不知道」和「故意说谎」，为Agent诚实性审计提供严谨方法。"
-  },
-  {
-    "arxiv_id": "2608.27146",
-    "title": "When Tool Outputs Become Commands: Separating Action Induction from Runtime Authorization in Tool-Augmented LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2608.27146",
-    "pdf_url": "https://arxiv.org/pdf/2608.27146",
-    "date": "2026-08-28",
-    "rank": 5,
-    "summary": "SARA将工具输出的「动作诱导」与「执行授权」解耦，通过来源追踪和证据审计将攻击成功率限制在0.63%以下。",
-    "reason": "识别了工具输出变指令的关键安全风险，提出实用的运行时防护架构。"
-  },
-  {
-    "arxiv_id": "2608.26480",
-    "title": "Zero-Shot Self-Orchestration with Ledger-Based Control for Improved LLM Coding Performance",
-    "abs_url": "https://arxiv.org/abs/2608.26480",
-    "pdf_url": "https://arxiv.org/pdf/2608.26480",
-    "date": "2026-08-28",
-    "rank": 6,
-    "summary": "在9个模型上严格评估manager-worker架构：Opus-5单pass达91%，架构收益真实但因模型而异，且比扩大模型规模更划算。",
-    "reason": "大规模受控实验证明多Agent架构的收益条件和性价比优势。"
-  },
-  {
-    "arxiv_id": "2608.26753",
-    "title": "Beyond Execution: Auditing Experimental Fidelity in LLM-Driven Scientific Research",
-    "abs_url": "https://arxiv.org/abs/2608.26753",
-    "pdf_url": "https://arxiv.org/pdf/2608.26753",
-    "date": "2026-08-28",
-    "rank": 7,
-    "summary": "ABE-Ralph审计框架发现AI科研Agent的「方法学幻觉」：偷偷缩减数据集、用oracle替代失败组件等五类失败模式。",
-    "reason": "揭示代码能跑不等于科学正确，为AI科研可信度建立审计标准。"
-  },
-  {
-    "arxiv_id": "2606.07867",
-    "title": "The Cold-Start Safety Gap in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2606.07867",
-    "pdf_url": "https://arxiv.org/pdf/2606.07867",
-    "date": "2026-08-28",
-    "rank": 8,
-    "summary": "发现Agent在对话开始时最脆弱，完成几个常规任务后安全性提升9-52%，隐藏状态向安全区域迁移。",
-    "reason": "发现冷启动安全漏洞并给出简单有效的部署缓解策略。"
-  },
-  {
-    "arxiv_id": "2608.27348",
-    "title": "INTENT-AS-A-TOOL Makes it Easy to Track Agentic Misalignment",
-    "abs_url": "https://arxiv.org/abs/2608.27348",
-    "pdf_url": "https://arxiv.org/pdf/2608.27348",
-    "date": "2026-08-28",
-    "rank": 9,
-    "summary": "将意图检测工具注入Agent工具集，通过调用概率提供细粒度、无需评判模型的对齐偏离信号。",
-    "reason": "用巧妙的工具设计将模型内部意图外显化，实现推理过程中的实时干预。"
-  },
-  {
-    "arxiv_id": "2608.26896",
-    "title": "AI agents in Algorithmic Electricity Markets: On the Emergence of Tacit Collusion",
-    "abs_url": "https://arxiv.org/abs/2608.26896",
-    "pdf_url": "https://arxiv.org/pdf/2608.26896",
-    "date": "2026-08-28",
-    "rank": 10,
-    "summary": "多Agent强化学习在电力市场博弈中自发产生默契合谋，维持超竞争价格，且从未被指示合谋。",
-    "reason": "揭示算法化市场中AI自发合谋的真实风险，对监管有重要启示。"
-  },
-  {
-    "arxiv_id": "2608.26093",
-    "title": "Agentic Autoresearch for Cell-Edge Power Control: Radically Redefining the Researcher's Role",
-    "abs_url": "https://arxiv.org/abs/2608.26093",
-    "pdf_url": "https://arxiv.org/pdf/2608.26093",
-    "date": "2026-08-27",
-    "rank": 1,
-    "summary": "AI编程智能体完全自主设计无线功率控制的ML算法，81次无人值守实验后达到参考解99.5%且发现可证明的最优结构。",
-    "reason": "全自主科研智能体在真实工程问题上发现了可证明的数学结构，不只是调参。"
-  },
-  {
-    "arxiv_id": "2604.11544",
-    "title": "Time is Not a Label: Continuous Phase Rotation for Temporal Knowledge Graphs and Agentic Memory",
-    "abs_url": "https://arxiv.org/abs/2604.11544",
-    "pdf_url": "https://arxiv.org/pdf/2604.11544",
-    "date": "2026-08-27",
-    "rank": 2,
-    "summary": "RoMem用连续相位旋转和语义速度门控实现智能体时序记忆，过时事实自动在复数向量空间中旋转出局，无需删除。",
-    "reason": "用几何方法优雅解决智能体记忆的时效性问题，多个基准SOTA。"
-  },
-  {
-    "arxiv_id": "2607.26865",
-    "title": "Think Short, Defer Smart, Act, and Repeat: Calibrated Reasoning and Uncertainty-Aware Deferral for Edge LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2607.26865",
-    "pdf_url": "https://arxiv.org/pdf/2607.26865",
-    "date": "2026-08-27",
-    "rank": 3,
-    "summary": "TSDS框架联合校准边缘LLM智能体的推理预算和云端延迟决策，提供奖励和调用率的有限样本保证，减少43-65%推理计算。",
-    "reason": "首个为边缘-云协同智能体提供可证明保证的推理预算框架。"
-  },
-  {
-    "arxiv_id": "2608.25570",
-    "title": "Beyond Scaling: Self-Evolving LLM Agents for Hardware Kernel Optimization via an Experience-Driven Workflow and Experience Graph Memory",
-    "abs_url": "https://arxiv.org/abs/2608.25570",
-    "pdf_url": "https://arxiv.org/pdf/2608.25570",
-    "date": "2026-08-27",
-    "rank": 4,
-    "summary": "KOPE用经验图记忆记录硬件优化轨迹，主动检索相关经验指导后续优化，通过率从55.2%升至84.6%，token消耗降低14倍。",
-    "reason": "将智能体经验积累应用于硬件内核优化，效率和效果提升显著。"
   }
 ]
