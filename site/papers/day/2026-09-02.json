@@ -214,46 +214,5 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"32\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a1a\">ISO-RAG: Isoperimetric Noise Control</text><text x=\"400\" y=\"52\" text-anchor=\"middle\" font-size=\"12\" fill=\"#666\">双曲几何剪枝 → 局部化子图检索</text><g transform=\"translate(30,75)\"><rect x=\"0\" y=\"0\" width=\"210\" height=\"140\" rx=\"10\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"2\"/><text x=\"105\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#222\">Knowledge Graph</text><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">知识图谱</text><circle cx=\"60\" cy=\"70\" r=\"12\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"1.5\"/><text x=\"60\" y=\"74\" text-anchor=\"middle\" font-size=\"8\" fill=\"#fff\">q</text><circle cx=\"120\" cy=\"55\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#aaa\"/><circle cx=\"160\" cy=\"80\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#aaa\"/><circle cx=\"100\" cy=\"100\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#aaa\"/><circle cx=\"155\" cy=\"115\" r=\"10\" fill=\"#fecaca\" stroke=\"#ef4444\"/><circle cx=\"60\" cy=\"120\" r=\"10\" fill=\"#e5e7eb\" stroke=\"#aaa\"/><line x1=\"72\" y1=\"70\" x2=\"110\" y2=\"58\" stroke=\"#999\" stroke-width=\"1.5\"/><line x1=\"72\" y1=\"70\" x2=\"90\" y2=\"98\" stroke=\"#999\" stroke-width=\"1.5\"/><line x1=\"130\" y1=\"55\" x2=\"150\" y2=\"78\" stroke=\"#999\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"100\" x2=\"145\" y2=\"113\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><line x1=\"70\" y1=\"78\" x2=\"55\" y2=\"112\" stroke=\"#999\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"90\" x2=\"157\" y2=\"105\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><text x=\"160\" y=\"135\" font-size=\"8\" fill=\"#ef4444\">noisy edges</text></g><line x1=\"240\" y1=\"145\" x2=\"280\" y2=\"145\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><text x=\"260\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">project</text><g transform=\"translate(290,75)\"><rect x=\"0\" y=\"0\" width=\"210\" height=\"140\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"105\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Poincare Ball</text><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">双曲空间投影</text><circle cx=\"105\" cy=\"95\" r=\"50\" fill=\"none\" stroke=\"#93c5fd\" stroke-width=\"1.5\"/><circle cx=\"90\" cy=\"85\" r=\"8\" fill=\"#2563eb\" stroke=\"#1e40af\" stroke-width=\"1.5\"/><text x=\"90\" y=\"89\" text-anchor=\"middle\" font-size=\"7\" fill=\"#fff\">q</text><circle cx=\"115\" cy=\"75\" r=\"6\" fill=\"#bfdbfe\" stroke=\"#60a5fa\"/><circle cx=\"130\" cy=\"95\" r=\"6\" fill=\"#bfdbfe\" stroke=\"#60a5fa\"/><circle cx=\"100\" cy=\"110\" r=\"6\" fill=\"#bfdbfe\" stroke=\"#60a5fa\"/><line x1=\"97\" y1=\"83\" x2=\"110\" y2=\"77\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"96\" y1=\"91\" x2=\"95\" y2=\"105\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><line x1=\"120\" y1=\"77\" x2=\"126\" y2=\"90\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><ellipse cx=\"108\" cy=\"90\" rx=\"38\" ry=\"32\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1\" stroke-dasharray=\"3,2\"/><text x=\"105\" y=\"135\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">isoperimetric boundary</text></g><line x1=\"500\" y1=\"145\" x2=\"540\" y2=\"145\" stroke=\"#222\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><text x=\"520\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">PPR</text><g transform=\"translate(550,75)\"><rect x=\"0\" y=\"0\" width=\"210\" height=\"140\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"105\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">Purified Subgraph</text><text x=\"105\" y=\"38\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">净化后的局部子图</text><circle cx=\"70\" cy=\"80\" r=\"10\" fill=\"#16a34a\" stroke=\"#166534\" stroke-width=\"1.5\"/><text x=\"70\" y=\"84\" text-anchor=\"middle\" font-size=\"7\" fill=\"#fff\">q</text><circle cx=\"120\" cy=\"70\" r=\"8\" fill=\"#86efac\" stroke=\"#22c55e\"/><circle cx=\"145\" cy=\"95\" r=\"8\" fill=\"#86efac\" stroke=\"#22c55e\"/><circle cx=\"105\" cy=\"105\" r=\"8\" fill=\"#86efac\" stroke=\"#22c55e\"/><line x1=\"80\" y1=\"78\" x2=\"112\" y2=\"72\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"78\" y1=\"87\" x2=\"98\" y2=\"101\" stroke=\"#16a34a\" stroke-width=\"2\"/><line x1=\"127\" y1=\"73\" x2=\"139\" y2=\"90\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"105\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">no noise · low latency</text></g><g transform=\"translate(100,260)\"><rect x=\"0\" y=\"0\" width=\"600\" height=\"110\" rx=\"10\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1.5\"/><text x=\"300\" y=\"22\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#333\">Pipeline: Query → Poincare → ISO Pruning → PPR → LLM</text><g transform=\"translate(30,40)\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"55\" rx=\"6\" fill=\"#f5f5f5\" stroke=\"#aaa\"/><text x=\"55\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Multi-hop Q</text><text x=\"55\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">多跳问题</text></g><line x1=\"140\" y1=\"67\" x2=\"170\" y2=\"67\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#a5)\"/><g transform=\"translate(175,40)\"><rect x=\"0\" y=\"0\" width=\"120\" height=\"55\" rx=\"6\" fill=\"#e8f0fe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"60\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">ISO Pruning</text><text x=\"60\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#1e40af\">等周剖面裁剪</text></g><line x1=\"295\" y1=\"67\" x2=\"325\" y2=\"67\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#a5)\"/><g transform=\"translate(330,40)\"><rect x=\"0\" y=\"0\" width=\"100\" height=\"55\" rx=\"6\" fill=\"#f5f5f5\" stroke=\"#aaa\"/><text x=\"50\" y=\"22\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">PPR</text><text x=\"50\" y=\"40\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">局部扩散</text></g><line x1=\"430\" y1=\"67\" x2=\"460\" y2=\"67\" stroke=\"#222\" stroke-width=\"1.5\" marker-end=\"url(#a5)\"/><g transform=\"translate(465,40)\"><rect x=\"0\" y=\"0\" width=\"110\" height=\"55\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"55\" y=\"18\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#166534\">+10% Recall</text><text x=\"55\" y=\"36\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#166534\">+4.3% EM</text><text x=\"55\" y=\"50\" text-anchor=\"middle\" font-size=\"9\" fill=\"#166534\">low latency</text></g></g><defs><marker id=\"a5\" viewBox=\"0 0 10 7\" refX=\"10\" refY=\"3.5\" markerWidth=\"8\" markerHeight=\"6\" orient=\"auto\"><path d=\"M0,0 L10,3.5 L0,7\" fill=\"#222\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": [
-    {
-      "arxiv_id": "2609.00275",
-      "title": "The Irreversibility Budget: Fleet-Level Risk Accounting and Admission Control for Agent Operating Systems",
-      "abs_url": "https://arxiv.org/abs/2609.00275",
-      "pdf_url": "https://arxiv.org/pdf/2609.00275",
-      "date": "2026-09-02",
-      "rank": 1,
-      "summary": "提出不可逆预算，将Agent舰队的残余风险当作一等资源进行累积记账和准入控制",
-      "reason": "首次将不可逆性建模为可耗尽资源，揭示逐效果门控可被超支48倍的系统性盲区"
-    },
-    {
-      "arxiv_id": "2609.01491",
-      "title": "GlossoGen: Emergent Language in Complex Multi-Agent LLM Interactions",
-      "abs_url": "https://arxiv.org/abs/2609.01491",
-      "pdf_url": "https://arxiv.org/pdf/2609.01491",
-      "date": "2026-09-02",
-      "rank": 2,
-      "summary": "发现多LLM Agent在压力沟通中自发演化出人类无法理解的组合性语言",
-      "reason": "首次在LLM中观察到累积文化演化现象，对安全和可监控性有重要警示"
-    },
-    {
-      "arxiv_id": "2609.00865",
-      "title": "MemoryWalker: Stop Training Agents on Contexts They Never Saw",
-      "abs_url": "https://arxiv.org/abs/2609.00865",
-      "pdf_url": "https://arxiv.org/pdf/2609.00865",
-      "date": "2026-09-02",
-      "rank": 3,
-      "summary": "诊断Agent训练中上下文压缩导致的分支历史问题，提出精确修正和实用近似方案SDCC",
-      "reason": "解决生产Agent训练框架的根本性条件化缺陷，适用于黑盒和白盒场景"
-    },
-    {
-      "arxiv_id": "2609.00032",
-      "title": "EULER: Exploring Underused Links with Evidence-Checked Return for Multi-Agent Mathematical Discovery",
-      "abs_url": "https://arxiv.org/abs/2609.00032",
-      "pdf_url": "https://arxiv.org/pdf/2609.00032",
-      "date": "2026-09-02",
-      "rank": 4,
-      "summary": "多Agent系统以跨域桥接为搜索单元，在120个新猜想上产出10个证明和3个反驳",
-      "reason": "将跨数学领域迁移形式化为可验证的桥接操作，实现真实数学发现"
-    }
-  ]
+  "shortlist": []
 }
