@@ -2,9 +2,9 @@
 # run_llm.sh — 可被 source 的共享 helper，封装 LLM 调用的跨模型/引擎降级链。
 #
 # 降级链（每档只跑一次，不做同模型重试）：
-#   1. claude-opus-4-8  + claude  —— 主模型（生产默认）
-#   2. gpt-5.6-sol      + codex   (SAP proxy, Responses API)
-#   3. gpt-5.5          + codex   (SAP proxy, Responses API)
+#   1. gpt-6-astra      + codex   (SAP proxy, Responses API) —— 主模型（生产默认）
+#   2. gpt-6.1-sol      + codex   (SAP proxy, Responses API)
+#   3. claude-opus-4-8  + claude
 #   4. claude-opus-4-6  + claude  —— 兜底
 #
 # 凭证从环境变量读取（与现有 CI 一致）：
@@ -113,12 +113,12 @@ run_llm_step() {
   [ -n "$expect" ] && rm -f "$expect"
 
   # 降级链（每档只跑一次，不做同模型重试）：
-  #   1. claude-opus-4-8  (claude)  —— 主模型
-  #   2. gpt-5.6-sol      (codex)
-  #   3. gpt-5.5          (codex)
+  #   1. gpt-6-astra      (codex)   —— 主模型
+  #   2. gpt-6.1-sol      (codex)
+  #   3. claude-opus-4-8  (claude)
   #   4. claude-opus-4-6  (claude)  —— 兜底
   local tier engine model rc
-  for tier in "claude:claude-opus-4-8" "codex:gpt-5.6-sol" "codex:gpt-5.5" "claude:claude-opus-4-6"; do
+  for tier in "codex:gpt-6-astra" "codex:gpt-6.1-sol" "claude:claude-opus-4-8" "claude:claude-opus-4-6"; do
     engine="${tier%%:*}"; model="${tier#*:}"
     [ -n "$expect" ] && rm -f "$expect"
     # `|| rc=$?` keeps the call in a tested context so GitHub Actions' default
