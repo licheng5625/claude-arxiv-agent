@@ -18,20 +18,26 @@
 # 返回 0 表示某一档成功（产物文件存在、非空、且是合法 JSON）；三档全败返回 1。
 
 # 校验产物：存在、非空、合法 JSON。供「成功判定」使用。
+# 第二参数 allow_empty=1 时，空列表/空对象 ([] / {}) 视为合法（例如 keyword triage
+# 的「零新增」是预期默认值）；但缺失/非法 JSON/null/"" 仍判失败。
 _llm_output_ok() {
-  local f="$1"
+  local f="$1" allow_empty="${2:-0}"
   [ -n "$f" ] || return 0            # 未指定 --expect 时只看退出码
-  python3 - "$f" <<'PY'
+  python3 - "$f" "$allow_empty" <<'PY'
 import json, sys
 p = sys.argv[1]
+allow_empty = sys.argv[2] == "1"
 try:
     with open(p) as fh:
         data = json.load(fh)
 except Exception as e:
     print(f"[run_llm] expected output {p} missing/invalid: {e}", file=sys.stderr)
     sys.exit(1)
-# 空列表/空对象视为失败（模型没真正产出）
-if data in ([], {}, None, ""):
+# null / "" 永远算模型没真正产出；[] / {} 仅在 allow_empty 时放行。
+if data in (None, ""):
+    print(f"[run_llm] expected output {p} is empty", file=sys.stderr)
+    sys.exit(1)
+if not allow_empty and data in ([], {}):
     print(f"[run_llm] expected output {p} is empty", file=sys.stderr)
     sys.exit(1)
 PY
@@ -96,7 +102,7 @@ _llm_try_claude() {
 }
 
 run_llm_step() {
-  local prompt="" max_turns="50" expect="" reasoning="medium" label="generated"
+  local prompt="" max_turns="50" expect="" reasoning="medium" label="generated" allow_empty="0"
   while [ $# -gt 0 ]; do
     case "$1" in
       --prompt)     prompt="$2"; shift 2 ;;
@@ -104,6 +110,7 @@ run_llm_step() {
       --expect)     expect="$2"; shift 2 ;;
       --reasoning)  reasoning="$2"; shift 2 ;;
       --label)      label="$2"; shift 2 ;;
+      --allow-empty) allow_empty="1"; shift ;;
       *) echo "[run_llm] unknown arg: $1" >&2; return 2 ;;
     esac
   done
@@ -130,7 +137,7 @@ run_llm_step() {
     else
       _llm_try_claude "$model" "$prompt" "$max_turns" || rc=$?
     fi
-    if [ "$rc" -eq 0 ] && _llm_output_ok "$expect"; then
+    if [ "$rc" -eq 0 ] && _llm_output_ok "$expect" "$allow_empty"; then
       echo "[run_llm] tier $engine/$model succeeded"
       # 记录本步（--label，如 rank / comic）胜出的模型，供 build_site.py 在每日页面
       # 分别标注 "rank by" / "draw by"。

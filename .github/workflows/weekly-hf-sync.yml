@@ -100,7 +100,7 @@ jobs:
           (already covered / idiosyncratic name / too noisy) -> /tmp/keyword_skips.json.
           PROMPT
           )"
-          run_llm_step --prompt "$PROMPT" --max-turns 20 --expect /tmp/keyword_additions.json
+          run_llm_step --prompt "$PROMPT" --max-turns 20 --expect /tmp/keyword_additions.json --allow-empty
           rc=$?
           git checkout -- CLAUDE.md AGENTS.md
           exit $rc
