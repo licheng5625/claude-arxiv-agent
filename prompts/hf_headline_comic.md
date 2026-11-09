@@ -23,6 +23,12 @@ Follow the SAME comic + SVG quality rules as the daily step — read:
 - `skills/paper-comic/SKILL.md`
 - `skills/paper-comic/references/base-prompt.md`
 - `skills/paper-comic/references/styles/paper-figure.md`
+- `skills/paper-comic/references/batch-composition.md`
+
+先按 `batch-composition.md` 写出 `/tmp/headliner_design_plan.json`，记录每篇的
+`arxiv_id`、`mechanism`、`composition`、`focal_point`、`result_placement`，再逐篇绘制。
+最终写入输出前，渲染并比较整批缩略图，修改重复构图。每篇一张中文 paper-figure SVG
+已由本任务指定，无需交互确认，不要生成额外页面。
 
 Key SVG reminder: every stroke `<path>` (curved, L/U-shaped, feedback) MUST set
 `fill="none"`, or it renders as a black blob.
@@ -59,4 +65,4 @@ Rules:
 - Base `problem/method/result` on the `summary`; if the abstract is thin, read
   the paper via its `abs_url`/`pdf_url` before writing (don't invent results).
 
-Write only `/tmp/headliner_comics.json`. Do not run build_site or git.
+Write the final comics only to `/tmp/headliner_comics.json`; keep the design plan and rendered previews as temporary review artifacts. Do not run build_site or git.
