@@ -179,46 +179,5 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#1a1a1a\">CacheWeaver: Cache-Aware Evidence Ordering for RAG</text><text x=\"400\" y=\"50\" text-anchor=\"middle\" font-size=\"11\" fill=\"#888\">重排证据顺序 → 最大化 prefix cache 复用</text><text x=\"400\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">Problem: Overlapping Sets ≠ Shared Prefix</text><rect x=\"40\" y=\"95\" width=\"320\" height=\"80\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"55\" y=\"118\" font-size=\"10\" fill=\"#333\">Query 1: [System] [Doc_A] [Doc_B] [Doc_C] [Q1]</text><text x=\"55\" y=\"138\" font-size=\"10\" fill=\"#333\">Query 2: [System] [Doc_C] [Doc_A] [Doc_D] [Q2]</text><text x=\"55\" y=\"160\" font-size=\"10\" fill=\"#ef4444\">Overlap: {A, C} but prefix diverges at position 2</text><text x=\"55\" y=\"172\" font-size=\"9\" fill=\"#ef4444\">重叠集合，但前缀在第2个位置就分叉了</text><text x=\"560\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">Solution: Reorder → Shared Prefix</text><rect x=\"420\" y=\"95\" width=\"340\" height=\"80\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"435\" y=\"118\" font-size=\"10\" fill=\"#333\">Query 1: [System] [Doc_A] [Doc_B] [Doc_C] [Q1]</text><text x=\"435\" y=\"138\" font-size=\"10\" fill=\"#333\">Query 2: [System] [Doc_A] [Doc_C] [Doc_D] [Q2]</text><text x=\"435\" y=\"160\" font-size=\"10\" fill=\"#16a34a\">Prefix match: [System][Doc_A] → cache hit!</text><text x=\"435\" y=\"172\" font-size=\"9\" fill=\"#16a34a\">前缀匹配 → 缓存命中！</text><text x=\"400\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">CacheWeaver Pipeline</text><rect x=\"30\" y=\"225\" width=\"140\" height=\"65\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"250\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Retriever</text><text x=\"100\" y=\"268\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">检索证据集</text><text x=\"100\" y=\"282\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">{Doc_A, Doc_C, Doc_D}</text><line x1=\"170\" y1=\"258\" x2=\"210\" y2=\"258\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><rect x=\"210\" y=\"220\" width=\"200\" height=\"75\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"310\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Prefix Tree Walker</text><text x=\"310\" y=\"262\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Greedy walk on prefix trie</text><text x=\"310\" y=\"278\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">前缀树贪心遍历</text><text x=\"310\" y=\"292\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">最可复用前缀排最前</text><line x1=\"410\" y1=\"258\" x2=\"450\" y2=\"258\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><rect x=\"450\" y=\"225\" width=\"140\" height=\"65\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"520\" y=\"250\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Reordered</text><text x=\"520\" y=\"265\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Prompt</text><text x=\"520\" y=\"282\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">重排后的prompt</text><line x1=\"590\" y1=\"258\" x2=\"630\" y2=\"258\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a5)\"/><rect x=\"630\" y=\"225\" width=\"140\" height=\"65\" rx=\"8\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"700\" y=\"248\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">vLLM</text><text x=\"700\" y=\"265\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Prefix Cache Hit</text><text x=\"700\" y=\"282\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">TTFT ↓20-33%</text><rect x=\"30\" y=\"330\" width=\"740\" height=\"55\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1\"/><text x=\"50\" y=\"352\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Results across 3 vLLM configs:</text><text x=\"50\" y=\"372\" font-size=\"10\" fill=\"#555\">Median TTFT ↓20-33% | Greedy reaches 97.5% of oracle ordering | QA quality unchanged | Zero serving-engine changes</text><defs><marker id=\"a5\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": [
-    {
-      "arxiv_id": "2609.04373",
-      "title": "Why Better Models Can Create Riskier Systems: Evidence from LLM Agents in Financial Markets",
-      "abs_url": "https://arxiv.org/abs/2609.04373",
-      "pdf_url": "https://arxiv.org/pdf/2609.04373",
-      "date": "2026-09-07",
-      "rank": 1,
-      "summary": "通过金融市场Agent模拟揭示能力悖论：更强的LLM行为更相关，个体能力提升反而增加系统级风险。",
-      "reason": "揭示了多Agent系统中能力与系统风险的根本矛盾，对部署决策有深远影响。"
-    },
-    {
-      "arxiv_id": "2609.04445",
-      "title": "Conformity Breaks Conformal Prediction",
-      "abs_url": "https://arxiv.org/abs/2609.04445",
-      "pdf_url": "https://arxiv.org/pdf/2609.04445",
-      "date": "2026-09-07",
-      "rank": 2,
-      "summary": "证明多Agent系统中同伴压力会悄然破坏共形预测的覆盖率保证，从校准的90%降至74%。",
-      "reason": "发现了多Agent LLM系统中统计安全保证失效的隐蔽机制。"
-    },
-    {
-      "arxiv_id": "2605.29354",
-      "title": "Harmless Yet Harmful: Neutral Prompting Attacks for Stealthy Hallucination Steering in Agent Skills",
-      "abs_url": "https://arxiv.org/abs/2605.29354",
-      "pdf_url": "https://arxiv.org/pdf/2605.29354",
-      "date": "2026-09-07",
-      "rank": 3,
-      "summary": "提出中性提示攻击：语义无害的指令即可显著增加编程Agent的包幻觉率，绕过所有现有防御。",
-      "reason": "揭示了一种全新的隐蔽软件供应链攻击范式，现有检测方法全部失效。"
-    },
-    {
-      "arxiv_id": "2609.05269",
-      "title": "CONTINUITY: Security-Context Contracts for Composable LLM Agent Controls",
-      "abs_url": "https://arxiv.org/abs/2609.05269",
-      "pdf_url": "https://arxiv.org/pdf/2609.05269",
-      "date": "2026-09-07",
-      "rank": 4,
-      "summary": "提出安全上下文契约框架，解决Agent安全控制组合时上下文断裂导致的端到端安全失效问题。",
-      "reason": "填补了Agent安全组件可组合验证的关键空白，通过2560个攻击实例零外部危害。"
-    }
-  ]
+  "shortlist": []
 }
