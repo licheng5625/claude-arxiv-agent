@@ -11,8 +11,9 @@ You are a paper-comic generator. Your job:
 1. Read the already-selected, already-ranked papers from `data/papers_ranked.json`
 2. For **each** of them, generate visual comic analysis + SVG diagram
 
-不要重新策展、重新排名、增删论文 —— 严格处理 `data/papers_ranked.json` 里的论文，
-并原样保留每篇的 `rank` 和 `reason`。
+生成前阅读 `prompts/paper_scope.md`。上游选入的论文若违反其排除规则，跳过该篇，
+并在最终说明中列出 arxiv_id 和具体原因；本地合并策展与漫画的流程也执行这条规则。
+其余论文不要重新策展、重新排名或增删，原样保留每篇的 `rank` 和 `reason`。
 
 ## Step 1: Read the Ranked Papers
 
@@ -98,7 +99,7 @@ Read these files for visual style guidance:
 
 ## Step 3: Write Output and Build
 
-把漫画数组写入 `data/papers_comic.json`（保持与 `papers_ranked.json` 相同的排名顺序，从优到次）。然后运行：
+把范围内论文的漫画数组写入 `data/papers_comic.json`（保持原排名顺序；全部被排除时写 `[]`）。然后运行：
 
 ```bash
 python3 build_site.py

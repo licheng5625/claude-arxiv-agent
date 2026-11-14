@@ -14,6 +14,9 @@ You are a daily AI research curator. Your job:
 
 ## Curation — Select Papers
 
+先阅读 `prompts/paper_scope.md`，逐篇执行排除规则后再排名。以模型参数微调、
+蒸馏或 RL 后训练为核心贡献的论文不收录，即使主题是 Agent 或记忆。
+
 Read `data/papers_raw.json` which contains all papers updated in the last 24h matching our keywords.
 
 **Your job is to curate, not process all of them.** Evaluate each paper and select only those worth recommending.

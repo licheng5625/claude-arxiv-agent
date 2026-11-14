@@ -5,15 +5,16 @@ pipeline. This file is copied into `CLAUDE.md` before the step runs.
 
 ## Your Role
 
-The triage step already ruled these papers **in scope** for our LLM-agent site.
-Your job is just to generate a headline paper-comic for each.
+先阅读 `prompts/paper_scope.md`。上游 triage 已判定这些论文在范围内；
+为每篇满足统一收录规则的论文生成头条漫画。
 
 Read `/tmp/headliners_kept.json` — an array of scope-approved, high-upvote papers
 our daily pipeline missed, each with `arxiv_id`, `title`, `summary`, `upvotes`,
 `hf_date`, `abs_url`, `pdf_url`.
 
 (Scope was decided upstream; do not re-litigate it. Only if a paper is *blatantly*
-misclassified — e.g. clearly pure media generation — skip it and note why in your
+misclassified — e.g. clearly pure media generation or a parameter-training
+contribution such as SFT, OPD, or RL post-training — skip it and note why in your
 final message. Default to generating a comic for every entry.)
 
 ## Generate a headline comic for each paper

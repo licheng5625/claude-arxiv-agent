@@ -1,44 +1,5 @@
 [
   {
-    "arxiv_id": "2611.14009",
-    "title": "Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation",
-    "authors": [
-      "Lirui Luo",
-      "Kelong Mao",
-      "Xinwei Yang",
-      "Rongqing Li",
-      "Luyu Chen",
-      "Kieran Wong",
-      "Yudong Guo",
-      "Xinrui Wang",
-      "Jiayin Zhu",
-      "Gu Simiu",
-      "Sulong Xu",
-      "Cong Fang"
-    ],
-    "published": "2026-11-11",
-    "updated": "2026-11-11",
-    "categories": [
-      "cs.LG",
-      "cs.AI",
-      "cs.CL"
-    ],
-    "pdf_url": "https://arxiv.org/pdf/2611.14009",
-    "abs_url": "https://arxiv.org/abs/2611.14009",
-    "rank": 1,
-    "reason": "通过文件操作蒸馏长期记忆能力并迁移至真实编码任务",
-    "date": "2026-11-11",
-    "comic": {
-      "problem": "长程任务超出上下文后，智能体如何学会及时保存并读回有用记忆？",
-      "method": "为五类长期任务提供普通命令行与回合内持久工作区，让智能体以创建、修订和检索文件管理记忆。利用熟悉文件操作的冻结教师，通过全异步同策略蒸馏联合训练记忆行为。",
-      "result": "内部基准的增益达到最强同策略蒸馏基线的2.97倍；在两项外部编码基准上，任务成功率也得到提升。",
-      "takeaway": "熟悉的文件接口让教师更易指导记忆行为，并支持跨任务迁移。"
-    },
-    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-label=\"CAMP-II｜让文件承接长期记忆\"><title>CAMP-II｜让文件承接长期记忆</title><desc>上下文被替换，但回合内工作区保留。冻结教师通过异步同策略蒸馏训练跨五类环境的策略。</desc><defs><marker id=\"a1f2937\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#1f2937\"/></marker><marker id=\"a64748b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#64748b\"/></marker><marker id=\"a2563eb\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#2563eb\"/></marker><marker id=\"aef4444\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#ef4444\"/></marker><marker id=\"a16a34a\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"start\">CAMP-II｜让文件承接长期记忆</text><text x=\"32\" y=\"76\" font-size=\"15\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"start\">文件操作先验 × 异步 On-Policy Distillation</text><rect x=\"32\" y=\"105\" width=\"196\" height=\"86\" rx=\"10\" fill=\"white\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"130\" y=\"140\" font-size=\"20\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"middle\">Context t</text><text x=\"130\" y=\"168\" font-size=\"15\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"middle\">当前上下文</text><rect x=\"302\" y=\"105\" width=\"196\" height=\"86\" rx=\"10\" fill=\"white\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"400\" y=\"140\" font-size=\"20\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"middle\">替换上下文</text><text x=\"400\" y=\"168\" font-size=\"15\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"middle\">历史超出窗口</text><rect x=\"572\" y=\"105\" width=\"196\" height=\"86\" rx=\"10\" fill=\"white\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"670\" y=\"140\" font-size=\"20\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"middle\">Context t+1</text><text x=\"670\" y=\"168\" font-size=\"15\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"middle\">继续长期任务</text><line x1=\"228\" y1=\"148\" x2=\"300\" y2=\"148\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#a64748b)\"/><line x1=\"498\" y1=\"148\" x2=\"570\" y2=\"148\" stroke=\"#64748b\" stroke-width=\"2\" marker-end=\"url(#a64748b)\"/><rect x=\"205\" y=\"247\" width=\"390\" height=\"138\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"279\" font-size=\"23\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">Persistent Workspace</text><text x=\"400\" y=\"305\" font-size=\"17\" font-weight=\"400\" fill=\"#1f2937\" text-anchor=\"middle\">回合内持久文件 · Bash 接口</text><rect x=\"226\" y=\"326\" width=\"108\" height=\"37\" rx=\"5\" fill=\"white\" stroke=\"#bfdbfe\" stroke-width=\"1.5\"/><text x=\"280\" y=\"351\" font-size=\"15\" font-weight=\"400\" fill=\"#1f2937\" text-anchor=\"middle\">创建 / 修订</text><rect x=\"345\" y=\"326\" width=\"108\" height=\"37\" rx=\"5\" fill=\"white\" stroke=\"#bfdbfe\" stroke-width=\"1.5\"/><text x=\"399\" y=\"351\" font-size=\"15\" font-weight=\"400\" fill=\"#1f2937\" text-anchor=\"middle\">搜索</text><rect x=\"464\" y=\"326\" width=\"108\" height=\"37\" rx=\"5\" fill=\"white\" stroke=\"#bfdbfe\" stroke-width=\"1.5\"/><text x=\"518\" y=\"351\" font-size=\"15\" font-weight=\"400\" fill=\"#1f2937\" text-anchor=\"middle\">读取 / 复用</text><path d=\"M 130 191 V 220 H 262 V 245\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a2563eb)\"/><text x=\"143\" y=\"219\" font-size=\"14\" font-weight=\"400\" fill=\"#2563eb\" text-anchor=\"start\">写入</text><path d=\"M 538 247 V 219 H 670 V 193\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a2563eb)\"/><text x=\"681\" y=\"222\" font-size=\"14\" font-weight=\"400\" fill=\"#2563eb\" text-anchor=\"start\">读回</text><rect x=\"32\" y=\"418\" width=\"300\" height=\"98\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#e2e8f0\" stroke-width=\"1.5\"/><text x=\"50\" y=\"448\" font-size=\"20\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"start\">冻结教师 → 联合策略</text><text x=\"50\" y=\"476\" font-size=\"14\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"start\">Shop · Coding · General</text><text x=\"50\" y=\"498\" font-size=\"14\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"start\">AutoResearch · Visual</text><path d=\"M 183 418 V 398 H 300 V 386\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a2563eb)\"/><text x=\"391\" y=\"447\" font-size=\"38\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">2.97×</text><text x=\"554\" y=\"439\" font-size=\"17\" font-weight=\"700\" fill=\"#1f2937\" text-anchor=\"start\">CAMG-II 上的增益</text><text x=\"554\" y=\"465\" font-size=\"15\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"start\">相对最强 OPD 基线</text><text x=\"391\" y=\"503\" font-size=\"16\" font-weight=\"400\" fill=\"#64748b\" text-anchor=\"start\">外部迁移：两项编码基准成功率提升</text></g></svg>",
-    "rank_model": "gpt-6-astra",
-    "draw_model": "gpt-6-astra"
-  },
-  {
     "arxiv_id": "2611.14326",
     "title": "When Should Agents Remember? Falsification-Gated Self-Evolution for LLM Agents",
     "authors": [

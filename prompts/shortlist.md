@@ -10,6 +10,9 @@ full comic treatment, and give each a one-line summary + one-line reason.
 
 ## Instructions
 
+先阅读 `prompts/paper_scope.md`。候补榜单同样排除以参数微调、蒸馏或 RL 后训练
+为核心贡献的论文。主榜未选中不代表可以把范围外的论文放进候补榜单。
+
 1. Read `data/papers_raw.json` — all candidates.
 2. Read `data/papers_comic.json` — the papers already given the full comic treatment. **Exclude these by `arxiv_id`.**
 3. From the remaining candidates, select the **~10 most important/innovative** ones (aim for 10; fewer is fine on a thin day, never pad).

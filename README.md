@@ -2,6 +2,14 @@
 
 每日自动搜索 arXiv Agent & RAG 方向论文，用 Claude Code 生成 paper-comic 风格可视化解读，发布到 GitHub Pages。
 
+## 收录范围
+
+关注可用于冻结模型的 Agent 系统：编排、工具、外部记忆、上下文管理、检索、评估和
+guardrails。排除以参数微调（SFT / LoRA）、蒸馏（含 OPD）或 RL 后训练为核心贡献
+的论文，即使主题是 Agent 或记忆。无需训练的系统可以收录；提到微调基线不等于出局。
+每日精选、候补榜单和每周 HF 头条共同遵循
+[`prompts/paper_scope.md`](prompts/paper_scope.md)。
+
 ## 工作流
 
 ```
