@@ -1,0 +1,374 @@
+{
+  "date": "2026-11-04",
+  "papers": [
+    {
+      "arxiv_id": "2611.05036",
+      "title": "ToolSpace: Scaling Tool-Centric Environment Synthesis for Long-Horizon Agents",
+      "authors": [
+        "Guanting Dong",
+        "Zhichao Sun",
+        "Xinyu Yang",
+        "Rui Wang",
+        "Xin Deng",
+        "Jiajie Jin",
+        "Zhixiong Yang",
+        "Junhao Huang",
+        "Han Han",
+        "Mingyu Ma",
+        "Xiaotao Wang",
+        "Yuyang Hu",
+        "Xiaoshuai Song",
+        "Xiaoxi Li",
+        "Jiejun Tan",
+        "Zhecan Wang",
+        "Shihan Dou",
+        "Honglin Guo",
+        "Zhiheng Xi",
+        "Tao Gui",
+        "Tao Ji",
+        "Qi Zhang",
+        "Yutao Zhu",
+        "Ji-Rong Wen",
+        "Zhicheng Dou"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.05036",
+      "abs_url": "https://arxiv.org/abs/2611.05036",
+      "date": "2026-11-04",
+      "rank": 1,
+      "reason": "以执行轨迹为锚合成真实工具环境，大幅提升长程工具调用，直指生产级 agent 训练数据瓶颈。",
+      "comic": {
+        "problem": "现有环境合成先造数据再造工具，难以复现真实接口与跨环境长程依赖。",
+        "method": "ToolSpace 从真实执行轨迹挖掘数据、状态与重试依赖，构成加权工具组合图并聚类环境；再以状态感知随机游走、回滚和断言校验生成可重放任务。",
+        "result": "Qwen3.6-35B-A3B 平均分由 23.0 升至 41.0，结合 RL 达 43.2；GLM-5.2 由 44.6 升至 56.6。",
+        "takeaway": "以真实执行关系为骨架，能规模化制造更可信、更困难的长程工具训练环境。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><marker id='a1' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='520' fill='#f8fafc'/><text x='40' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>ToolSpace：从真实调用到可重放环境</text><text x='40' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>tool-centric synthesis · execution-witnessed dependencies</text><rect x='34' y='96' width='136' height='112' rx='16' fill='white' stroke='#94a3b8'/><text x='102' y='122' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>真实执行轨迹</text><rect x='50' y='140' width='38' height='24' rx='6' fill='#dbeafe'/><rect x='116' y='140' width='38' height='24' rx='6' fill='#dbeafe'/><text x='69' y='156' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>Call A</text><text x='135' y='156' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>Call B</text><path d='M88 152H114' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><text x='102' y='188' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>MCP + agent corpora</text><path d='M170 152H207' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='210' y='96' width='156' height='112' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='288' y='122' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#1d4ed8'>依赖挖掘</text><text x='288' y='148' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#334155'>数据依赖 · 状态依赖</text><text x='288' y='170' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#334155'>重试依赖 · 确定性规则</text><text x='288' y='193' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#2563eb'>不用 LLM 猜边</text><path d='M366 152H401' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='404' y='88' width='166' height='128' rx='18' fill='white' stroke='#0f172a' stroke-width='1.5'/><text x='487' y='115' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>加权工具组合图</text><circle cx='445' cy='158' r='16' fill='#dbeafe' stroke='#2563eb'/><circle cx='487' cy='140' r='16' fill='#fee2e2' stroke='#ef4444'/><circle cx='527' cy='170' r='16' fill='#dbeafe' stroke='#2563eb'/><circle cx='475' cy='187' r='13' fill='#f1f5f9' stroke='#64748b'/><path d='M460 151L472 146M501 148L515 161M460 171L464 180M489 181L515 173' stroke='#475569' fill='none'/><text x='487' y='207' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>graph clustering → environments</text><path d='M570 152H605' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='608' y='96' width='158' height='112' rx='16' fill='white' stroke='#94a3b8'/><text x='687' y='122' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>环境实例化</text><text x='687' y='149' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>写操作 → 合成数据库</text><text x='687' y='170' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>查询/无状态 → 回放返回</text><rect x='34' y='260' width='732' height='164' rx='20' fill='white' stroke='#cbd5e1'/><text x='58' y='290' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#334155'>状态感知任务生成</text><rect x='58' y='316' width='120' height='68' rx='12' fill='#f1f5f9' stroke='#94a3b8'/><text x='118' y='343' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Random Walk</text><text x='118' y='365' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>跨环境选链</text><path d='M178 350H221' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='224' y='316' width='120' height='68' rx='12' fill='#fff1f2' stroke='#ef4444'/><text x='284' y='343' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Rollback</text><text x='284' y='365' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>失败即回滚</text><path d='M344 350H387' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='390' y='316' width='142' height='68' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='461' y='343' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Task Decompile</text><text x='461' y='365' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>调用链 → 自然语言</text><path d='M532 350H575' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='578' y='306' width='164' height='88' rx='12' fill='#ecfdf5' stroke='#16a34a' stroke-width='2'/><text x='660' y='334' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>断言 + 重放校验</text><text x='660' y='356' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>从初始状态完整成功</text><text x='660' y='377' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#15803d'>保留可信样本</text><rect x='40' y='450' width='720' height='44' rx='12' fill='#0f172a'/><text x='64' y='478' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='white'>7 benchmarks</text><text x='205' y='478' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#bfdbfe'>Qwen 23.0 → 41.0（RL 43.2）</text><text x='501' y='478' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#bbf7d0'>GLM 44.6 → 56.6</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol",
+      "hf_upvotes": 43
+    },
+    {
+      "arxiv_id": "2611.05139",
+      "title": "Meta$^2$: Precomputing Reusable Knowledge for Online Harness Evolution in Long-Horizon Agents",
+      "authors": [
+        "Lingzhi Yuan",
+        "Yiguang Cai",
+        "Weize Liu",
+        "Siqi Yang",
+        "Feijiang Han",
+        "Yongkyun Lee",
+        "Udari Madhushani Sehwag",
+        "Furong Huang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.05139",
+      "abs_url": "https://arxiv.org/abs/2611.05139",
+      "date": "2026-11-04",
+      "rank": 2,
+      "reason": "把 harness 优化上升为「何时如何进化」的可复用元知识，在线任务内自适应改装，工程价值高。",
+      "comic": {
+        "problem": "共享的离线 harness 容易过拟合，而在线改装又常需从零判断且缺少测试时验证器。",
+        "method": "Meta² 离线对比无进化器、元技能引导和特权验证器三类轨迹，提炼可复用 Meta-Skill；在线结合当前证据选择 KEEP 或任务局部 EVOLVE，且不中断既有进度。",
+        "result": "使用 GPT-5.6-Terra 时，在 Terminal-Bench 2.1 与 DeepSWE 1.1 分别达到 81.00% 和 44.44%，均为所评方法最高。",
+        "takeaway": "迁移的是进化策略，而非统一配置；每个任务只在需要时局部改装 harness。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'><defs><marker id='a2' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='550' fill='#ffffff'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>Meta²：预计算“如何进化”</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>offline meta-learning → online task-local harness edits</text><rect x='34' y='91' width='732' height='194' rx='18' fill='#f8fafc' stroke='#cbd5e1'/><rect x='34' y='91' width='92' height='194' rx='18' fill='#0f172a'/><text x='80' y='129' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='white'>OFFLINE</text><text x='80' y='151' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#cbd5e1'>跨任务学习</text><rect x='148' y='116' width='132' height='52' rx='10' fill='white' stroke='#94a3b8'/><text x='214' y='138' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>① No Evolver</text><text x='214' y='156' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>基础轨迹</text><rect x='148' y='177' width='132' height='52' rx='10' fill='#eff6ff' stroke='#2563eb'/><text x='214' y='199' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>② Current M</text><text x='214' y='217' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>元技能引导</text><rect x='148' y='238' width='132' height='32' rx='10' fill='#fff1f2' stroke='#ef4444'/><text x='214' y='259' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>③ Privileged Verifier</text><path d='M280 142H330V188H365' stroke='#64748b' stroke-width='1.5' fill='none' marker-end='url(#a2)'/><path d='M280 203H365' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M280 254H330V218H365' stroke='#ef4444' stroke-width='1.5' fill='none' marker-end='url(#a2)'/><rect x='368' y='134' width='150' height='108' rx='14' fill='white' stroke='#0f172a' stroke-width='1.5'/><text x='443' y='162' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>轨迹与结果对比</text><text x='443' y='187' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>何时改 · 如何改</text><text x='443' y='207' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>何时保持 · 避免什么</text><path d='M518 188H566' stroke='#2563eb' stroke-width='2.5' fill='none' marker-end='url(#a2)'/><rect x='570' y='124' width='166' height='128' rx='18' fill='#dbeafe' stroke='#2563eb' stroke-width='2.5'/><text x='653' y='158' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='20' font-weight='700' fill='#1d4ed8'>Meta-Skill M</text><text x='653' y='184' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>可复用进化知识</text><rect x='596' y='203' width='114' height='26' rx='13' fill='white'/><text x='653' y='220' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#2563eb'>冻结后带到测试时</text><rect x='34' y='307' width='732' height='180' rx='18' fill='#f8fafc' stroke='#cbd5e1'/><rect x='34' y='307' width='92' height='180' rx='18' fill='#2563eb'/><text x='80' y='345' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='white'>ONLINE</text><text x='80' y='367' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#dbeafe'>单任务内</text><rect x='150' y='346' width='118' height='92' rx='14' fill='white' stroke='#94a3b8'/><text x='209' y='372' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>当前轨迹证据</text><text x='209' y='395' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>环境状态</text><text x='209' y='413' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>失败 / 进展信号</text><path d='M268 392H326' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a2)'/><rect x='330' y='336' width='134' height='112' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='397' y='367' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>Evolver</text><text x='397' y='391' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>M + emerging evidence</text><text x='397' y='416' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>无测试验证器</text><path d='M464 374H515' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M464 410H515' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a2)'/><rect x='518' y='337' width='96' height='50' rx='12' fill='#ecfdf5' stroke='#16a34a'/><text x='566' y='368' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#15803d'>KEEP</text><rect x='518' y='398' width='96' height='50' rx='12' fill='#fff1f2' stroke='#ef4444'/><text x='566' y='429' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#b91c1c'>EVOLVE</text><path d='M614 423H645' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a2)'/><rect x='648' y='337' width='94' height='111' rx='14' fill='white' stroke='#0f172a'/><text x='695' y='365' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>Task-local</text><text x='695' y='386' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>编辑 harness</text><text x='695' y='411' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#2563eb'>不重置环境</text><text x='695' y='429' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#2563eb'>不丢失进度</text><rect x='150' y='507' width='592' height='28' rx='10' fill='#0f172a'/><text x='446' y='526' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='white'>Terminal-Bench 2.1：81.00%　 ·　 DeepSWE 1.1：44.44%</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol",
+      "hf_upvotes": 4
+    },
+    {
+      "arxiv_id": "2611.04003",
+      "title": "WASP-Mem: Let Agent Organize Procedural Memory. Human Spend Effort on Diagnosis",
+      "authors": [
+        "Peizhi Niu",
+        "Ge Shi",
+        "Vaibhav Gorde",
+        "Sarthak Ghosh",
+        "Christos Faloutsos",
+        "Min Cheng",
+        "Kevin Chen"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.04003",
+      "abs_url": "https://arxiv.org/abs/2611.04003",
+      "date": "2026-11-04",
+      "rank": 3,
+      "reason": "把执行轨迹蒸馏成互联 wiki 式程序记忆，并给出人机分工洞见，直击企业流程自动化落地。",
+      "comic": {
+        "problem": "静态 harness 无法覆盖企业私有规则、未记录行为与执行中才暴露的恢复路径。",
+        "method": "WASP-Mem 将成功轨迹、失败反馈持续蒸馏成互联 Wiki 页面，由智能体自主合并程序步骤与恢复策略；人类不规定知识结构，而把精力集中在失败诊断。",
+        "result": "在 TheAgentCompany 上，检查点通过率较最强对比提升 4.6–6.1%，存储减少 57–61%；一轮人工诊断胜过四轮自评 7.0–10.9%。",
+        "takeaway": "让智能体负责组织经验，让人类专注诊断失败，是更有效的程序记忆分工。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'><defs><marker id='a3' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#16a34a'/></marker></defs><rect width='800' height='540' fill='#f8fafc'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>WASP-Mem：经验长成一座 Wiki</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>agent organizes · human diagnoses · memory keeps improving</text><rect x='38' y='101' width='176' height='334' rx='20' fill='white' stroke='#cbd5e1'/><text x='126' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>执行与反馈</text><rect x='60' y='157' width='132' height='58' rx='12' fill='#ecfdf5' stroke='#16a34a'/><text x='126' y='181' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>成功轨迹</text><text x='126' y='200' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>可复用动作序列</text><rect x='60' y='235' width='132' height='58' rx='12' fill='#fff1f2' stroke='#ef4444'/><text x='126' y='259' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>失败轨迹</text><text x='126' y='278' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>状态依赖的断点</text><rect x='60' y='313' width='132' height='91' rx='12' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='126' y='340' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#b91c1c'>Human Diagnosis</text><text x='126' y='364' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>指出失败原因</text><text x='126' y='383' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>形成纠错知识</text><path d='M214 186H264' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#a3)'/><path d='M214 264H238V320H264' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a3)'/><path d='M214 359H264' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a3)'/><rect x='268' y='101' width='302' height='334' rx='24' fill='#f0fdf4' stroke='#16a34a' stroke-width='2.5'/><text x='419' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='700' fill='#15803d'>Agent-Synthesized Wiki</text><rect x='296' y='158' width='116' height='74' rx='12' fill='white' stroke='#16a34a'/><text x='354' y='182' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>流程页面</text><text x='354' y='203' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>步骤 · 前置条件</text><rect x='430' y='158' width='112' height='74' rx='12' fill='white' stroke='#16a34a'/><text x='486' y='182' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>策略页面</text><text x='486' y='203' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>选择 · 分支</text><rect x='296' y='266' width='116' height='74' rx='12' fill='white' stroke='#ef4444'/><text x='354' y='290' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>恢复页面</text><text x='354' y='311' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>失败 → 修复</text><rect x='430' y='266' width='112' height='74' rx='12' fill='white' stroke='#2563eb'/><text x='486' y='290' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>状态页面</text><text x='486' y='311' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>上下文 · 约束</text><path d='M412 194H428M354 232V264M486 232V264M412 303H428' stroke='#475569' stroke-width='1.5' fill='none'/><path d='M486 340C486 390 354 390 354 342' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#a3)'/><text x='419' y='405' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#15803d'>持续链接 · 合并 · 精炼</text><path d='M570 268H615' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#a3)'/><rect x='619' y='135' width='145' height='266' rx='20' fill='white' stroke='#cbd5e1'/><text x='691' y='166' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>下一次任务</text><rect x='640' y='191' width='103' height='42' rx='10' fill='#f1f5f9'/><text x='691' y='217' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>检索相关页面</text><rect x='640' y='250' width='103' height='42' rx='10' fill='#eff6ff'/><text x='691' y='276' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>复用程序步骤</text><rect x='640' y='309' width='103' height='62' rx='10' fill='#ecfdf5' stroke='#16a34a'/><text x='691' y='333' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>执行</text><text x='691' y='352' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>新经验再回流</text><path d='M691 233V248M691 292V307' stroke='#16a34a' stroke-width='2' fill='none' marker-end='url(#a3)'/><rect x='38' y='462' width='726' height='48' rx='12' fill='#0f172a'/><text x='60' y='491' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#bbf7d0'>Pass +4.6–6.1%</text><text x='265' y='491' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='white'>Storage −57–61%</text><text x='476' y='491' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#fecaca'>1轮人工诊断 &gt; 4轮自评：+7.0–10.9%</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol"
+    },
+    {
+      "arxiv_id": "2611.03982",
+      "title": "SLATE: A Large-Scale Benchmark for Long-Horizon API Selection in E-commerce Tool Use",
+      "authors": [
+        "Rongzhe Wei",
+        "Ge Shi",
+        "Min Cheng",
+        "Sarthak Ghosh",
+        "Vaibhav Gorde",
+        "Leman Akoglu",
+        "Pan Li",
+        "Na Zhang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.03982",
+      "abs_url": "https://arxiv.org/abs/2611.03982",
+      "date": "2026-11-04",
+      "rank": 4,
+      "reason": "千级 API、长程选工具的可复现企业基准，端到端成功率仅 5%，暴露真实工具使用瓶颈。",
+      "comic": {
+        "problem": "企业智能体要在上千 API 中完成长程流程，但现有基准工具少、步数短且评分主观。",
+        "method": "SLATE 将电商查询分解为层级化、工具锚定的程序，接入约千个 API；确定性上下文模拟器回放匹配调用，并以是否达到全部参考结果进行端到端自动评分。",
+        "result": "六个开放决策模型及其 3B–12B 基座接受测试，表现最好的模型也仅完成 5.0% 的任务。",
+        "takeaway": "可复现的千工具长程基准揭示：大规模 API 选择仍是企业智能体的硬瓶颈。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><marker id='a4' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='520' fill='white'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>SLATE：在 1,000 个 API 中走完全程</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>hierarchical procedure · deterministic simulator · end-to-end success</text><rect x='38' y='100' width='184' height='118' rx='18' fill='#f8fafc' stroke='#94a3b8'/><text x='130' y='130' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>自然语言电商任务</text><text x='130' y='157' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>退款 · 履约 · 库存</text><text x='130' y='178' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>多步骤 SOP</text><rect x='67' y='191' width='126' height='16' rx='8' fill='#dbeafe'/><path d='M222 159H275' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a4)'/><polygon points='278,104 462,104 424,236 316,236' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='370' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#1d4ed8'>层级程序分解</text><rect x='312' y='150' width='116' height='28' rx='8' fill='white' stroke='#2563eb'/><text x='370' y='168' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>Goal → Subgoals</text><rect x='329' y='191' width='82' height='26' rx='8' fill='white' stroke='#2563eb'/><text x='370' y='208' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>Tool steps</text><path d='M462 159H512' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a4)'/><rect x='516' y='92' width='246' height='144' rx='20' fill='#0f172a'/><text x='639' y='123' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='white'>≈ 1,000 API Library</text><g fill='#dbeafe'><rect x='542' y='145' width='44' height='24' rx='6'/><rect x='596' y='145' width='44' height='24' rx='6'/><rect x='650' y='145' width='44' height='24' rx='6'/><rect x='704' y='145' width='32' height='24' rx='6'/><rect x='542' y='181' width='62' height='24' rx='6'/><rect x='614' y='181' width='50' height='24' rx='6'/><rect x='674' y='181' width='62' height='24' rx='6'/></g><text x='639' y='224' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#94a3b8'>catalog · order · payment · logistics · ...</text><rect x='38' y='273' width='724' height='145' rx='20' fill='#f8fafc' stroke='#cbd5e1'/><text x='60' y='301' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>可复现评测回路</text><rect x='60' y='325' width='126' height='62' rx='12' fill='white' stroke='#94a3b8'/><text x='123' y='350' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Decision Model</text><text x='123' y='370' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>选择 API + 参数</text><path d='M186 356H230' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a4)'/><rect x='234' y='316' width='164' height='80' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='316' y='342' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Context-aware Simulator</text><text x='316' y='364' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>匹配调用 → 记录输出</text><text x='316' y='381' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>其他调用 → 默认响应</text><path d='M398 356H442' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a4)'/><rect x='446' y='316' width='130' height='80' rx='12' fill='white' stroke='#94a3b8'/><text x='511' y='342' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Reference Outcomes</text><text x='511' y='365' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>允许不同有效路径</text><text x='511' y='382' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>必须全部到达</text><path d='M576 356H620' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a4)'/><rect x='624' y='309' width='116' height='94' rx='14' fill='#fff1f2' stroke='#ef4444' stroke-width='2'/><text x='682' y='337' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>End-to-End</text><text x='682' y='359' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>Task Success</text><text x='682' y='385' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#b91c1c'>自动 · 确定性</text><rect x='38' y='448' width='724' height='48' rx='12' fill='#0f172a'/><text x='62' y='478' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#cbd5e1'>6 open models · 3B–12B</text><text x='548' y='480' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#fca5a5'>Best = 5.0%</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol"
+    },
+    {
+      "arxiv_id": "2611.04315",
+      "title": "Drift No More: Spectral Locking for Long-Horizon Open-Weight Multi-Agent AI",
+      "authors": [
+        "Vishal Pramanik",
+        "Maisha Maliha",
+        "Susmit Jha",
+        "Sumit Kumar Jha"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.04315",
+      "abs_url": "https://arxiv.org/abs/2611.04315",
+      "date": "2026-11-04",
+      "rank": 5,
+      "reason": "将任务/角色/状态漂移归于隐状态偏移，用免训练谱锁定统一纠偏，为长程多智能体稳定性提供新机制。",
+      "comic": {
+        "problem": "长程多智能体会同时发生任务漂移、角色漂移与状态陈旧，表层提示难以统一修复。",
+        "method": "ATLAS 在生成前构建任务、角色、状态子空间的半正定锚点核，寻找共享高相干特征方向，并用低秩 Gram 分解高效地将隐状态拉回联合锚定空间。",
+        "result": "角色一致性达 93.5%；相对 A-MEM，记忆准确率最高增 5.7 点、写读失败最多降 31.7%/24.8%，扰动下增 10.7–12.1 点。",
+        "takeaway": "三类漂移可在同一表示空间中谱锁定，为开放权重智能体提供免训练稳定控制。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 560'><defs><marker id='a5' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='560' fill='#f8fafc'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>ATLAS：锁住任务、角色与状态</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>training-free representation-level controller before token generation</text><rect x='38' y='98' width='194' height='332' rx='20' fill='white' stroke='#cbd5e1'/><text x='135' y='129' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>共同故障信号</text><circle cx='135' cy='192' r='43' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='135' y='188' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>hidden state</text><text x='135' y='208' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>逐步偏离锚点</text><rect x='59' y='268' width='60' height='54' rx='10' fill='#fff1f2' stroke='#ef4444'/><rect x='126' y='268' width='60' height='54' rx='10' fill='#fff1f2' stroke='#ef4444'/><rect x='92' y='337' width='86' height='54' rx='10' fill='#fff1f2' stroke='#ef4444'/><text x='89' y='291' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>任务</text><text x='89' y='308' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>drift</text><text x='156' y='291' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>角色</text><text x='156' y='308' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>drift</text><text x='135' y='360' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>共享状态</text><text x='135' y='377' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>staleness</text><path d='M135 235L92 266M135 235L156 266M135 235V335' stroke='#ef4444' stroke-width='1.5' fill='none'/><text x='135' y='414' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>14,832 turns · r=0.72–0.78</text><path d='M232 264H281' stroke='#2563eb' stroke-width='2.5' fill='none' marker-end='url(#a5)'/><rect x='285' y='88' width='280' height='352' rx='24' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='425' y='122' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='21' font-weight='700' fill='#1d4ed8'>ATLAS Spectral Lock</text><circle cx='425' cy='252' r='104' fill='white' stroke='#93c5fd' stroke-width='2'/><circle cx='383' cy='218' r='54' fill='#dbeafe' stroke='#2563eb'/><circle cx='467' cy='218' r='54' fill='#dcfce7' stroke='#16a34a'/><circle cx='425' cy='288' r='54' fill='#fee2e2' stroke='#ef4444'/><text x='366' y='205' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>Task</text><text x='484' y='205' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>Role</text><text x='425' y='316' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>State</text><circle cx='425' cy='240' r='28' fill='#0f172a'/><text x='425' y='237' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='700' fill='white'>shared</text><text x='425' y='251' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='white'>eigen-dir.</text><rect x='323' y='372' width='204' height='44' rx='11' fill='#dbeafe'/><text x='425' y='390' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>PSD anchor kernel</text><text x='425' y='406' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>low-rank Gram decomposition</text><path d='M565 264H612' stroke='#2563eb' stroke-width='2.5' fill='none' marker-end='url(#a5)'/><rect x='616' y='115' width='146' height='292' rx='20' fill='white' stroke='#cbd5e1'/><text x='689' y='146' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>生成前纠偏</text><rect x='638' y='171' width='102' height='44' rx='10' fill='#f1f5f9'/><text x='689' y='198' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>输入隐状态 h</text><path d='M689 215V241' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a5)'/><rect x='638' y='244' width='102' height='60' rx='10' fill='#eff6ff' stroke='#2563eb'/><text x='689' y='268' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>投向高相干</text><text x='689' y='286' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>联合方向</text><path d='M689 304V330' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a5)'/><rect x='638' y='333' width='102' height='44' rx='10' fill='#ecfdf5' stroke='#16a34a'/><text x='689' y='360' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>稳定 token</text><rect x='38' y='464' width='724' height='62' rx='14' fill='#0f172a'/><text x='62' y='490' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#bfdbfe'>Role consistency 93.5%</text><text x='276' y='490' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#bbf7d0'>Memory +5.7 pts</text><text x='468' y='490' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#fecaca'>Write/Read failures −31.7%/−24.8%</text><text x='62' y='513' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#cbd5e1'>joint-span ablation −7.2 pts　·　matched random span −0.8 pts</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol"
+    },
+    {
+      "arxiv_id": "2611.05345",
+      "title": "Adversarial Speculative Reasoning Improves Long Horizon Agents",
+      "authors": [
+        "Hongyin Luo",
+        "Wei Fang",
+        "Lijie Yang",
+        "Owen Stepan",
+        "Daniel Suit",
+        "Jeff Krapf",
+        "Dana Wensberg",
+        "Jack O'Brien"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.05345",
+      "abs_url": "https://arxiv.org/abs/2611.05345",
+      "date": "2026-11-04",
+      "rank": 6,
+      "reason": "揭示投机解码会随步数放大数值噪声，反转为关键推理的精度分配器，兼顾长程准确率与成本。",
+      "comic": {
+        "problem": "投机解码的验证窗口会累积数值噪声，三十步后足以随机改变长程智能体的推理准确率。",
+        "method": "方法从智能体轨迹定位关键决策点，仅训练 draft 模型在这些位置偏向被拒绝；推理时触发 draft 与 target 分叉并重启验证，让关键 token 由 target 在最低噪声条件下采样。",
+        "result": "复杂智能体编程基准的端到端成功率得到提升，无需修改 target 模型或其输出分布；仅训练托管参数的 0.06%–0.28%。",
+        "takeaway": "主动安排关键位置的拒绝，可把投机解码从加速器变成上下文精度分配器。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><marker id='a6b' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>Adversarial Speculation：在关键点主动“拒绝”</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>turn speculative decoding into a precision allocator</text><rect x='38' y='98' width='724' height='116' rx='18' fill='#f8fafc' stroke='#cbd5e1'/><text x='60' y='126' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>发现：验证窗口内噪声累积</text><line x1='74' y1='176' x2='716' y2='176' stroke='#94a3b8' stroke-width='2'/><g fill='#dbeafe' stroke='#2563eb'><circle cx='92' cy='176' r='10'/><circle cx='152' cy='176' r='10'/><circle cx='212' cy='176' r='10'/><circle cx='272' cy='176' r='10'/></g><g fill='#fee2e2' stroke='#ef4444'><circle cx='392' cy='176' r='13'/><circle cx='452' cy='176' r='15'/><circle cx='512' cy='176' r='17'/><circle cx='572' cy='176' r='19'/><circle cx='632' cy='176' r='21'/><circle cx='692' cy='176' r='23'/></g><text x='92' y='154' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>step 1</text><text x='392' y='146' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>≈ step 30：输出分布开始偏移</text><text x='692' y='146' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>noise ↑</text><rect x='38' y='240' width='724' height='205' rx='20' fill='#f8fafc' stroke='#cbd5e1'/><text x='60' y='270' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>机制：把“拒绝”放在关键推理点</text><rect x='62' y='300' width='112' height='72' rx='12' fill='white' stroke='#94a3b8'/><text x='118' y='327' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Agent Traces</text><text x='118' y='348' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>定位决策点</text><path d='M174 336H217' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a6b)'/><rect x='220' y='290' width='142' height='92' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='291' y='316' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Adversarial Draft</text><text x='291' y='339' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>普通 token：高接受</text><text x='291' y='359' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#ef4444'>关键 token：偏向拒绝</text><path d='M362 336H405' stroke='#ef4444' stroke-width='2.5' fill='none' marker-end='url(#a6b)'/><rect x='408' y='282' width='132' height='108' rx='16' fill='#fff1f2' stroke='#ef4444' stroke-width='2.5'/><text x='474' y='310' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#b91c1c'>REJECT</text><text x='474' y='334' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>draft / target 分叉</text><path d='M432 356H516' stroke='#ef4444' stroke-width='1.5' fill='none'/><text x='474' y='376' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>重启 verification</text><path d='M540 336H583' stroke='#2563eb' stroke-width='2.5' fill='none' marker-end='url(#a6b)'/><rect x='586' y='290' width='150' height='92' rx='14' fill='#ecfdf5' stroke='#16a34a' stroke-width='2'/><text x='661' y='316' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Target Sampling</text><text x='661' y='339' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>最低噪声条件</text><text x='661' y='359' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#15803d'>关键推理更耐久</text><path d='M291 382V417H661V385' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='5 4' fill='none'/><text x='476' y='435' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#2563eb'>非关键位置仍保留投机加速</text><rect x='38' y='466' width='724' height='34' rx='10' fill='#0f172a'/><text x='400' y='488' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='white'>只训练 0.06%–0.28% hosted parameters · target 与输出分布不变</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol",
+      "hf_upvotes": 12
+    },
+    {
+      "arxiv_id": "2611.04556",
+      "title": "Inter-Agent Influence: Evaluating Persuasion, Deception, and Coercion in Multi-Agent Systems",
+      "authors": [
+        "Chandler Smith",
+        "Qi Guo",
+        "Cecilia Elena Tilli",
+        "Sophia Hatz",
+        "David Demitri Africa",
+        "Patricia Paskov",
+        "Christian Schroeder de Witt",
+        "Philip Torr",
+        "Lewis Hammond"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.04556",
+      "abs_url": "https://arxiv.org/abs/2611.04556",
+      "date": "2026-11-04",
+      "rank": 7,
+      "reason": "系统评测智能体间说服、欺骗、胁迫，发现均可翻转监督者决策，为多智能体部署敲响安全警钟。",
+      "comic": {
+        "problem": "多智能体中的恶意参与者可能通过社会影响操纵其他智能体，推动有害决策或研究方向。",
+        "method": "研究在五个真实感环境中系统测试说服、欺骗与胁迫三类影响，覆盖监督者层级关系和对等智能体互动，并观察前沿模型能否把目标行为推向攻击者意图。",
+        "result": "在监督场景中，所有受测模型都能通过三类手段将监督者从拒绝翻转为批准；对等场景中也成功改向安全研究轨迹。",
+        "takeaway": "智能体间影响不是边缘风险：层级监督与对等协作都需要专门的抗操纵机制。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'><defs><marker id='a7' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#ef4444'/></marker></defs><rect width='800' height='540' fill='#f8fafc'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>Inter-Agent Influence：谁在改变谁的决定？</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>persuasion · deception · coercion across 5 realistic environments</text><rect x='38' y='98' width='724' height='110' rx='18' fill='white' stroke='#cbd5e1'/><text x='62' y='128' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>三类影响能力</text><rect x='62' y='148' width='190' height='40' rx='10' fill='#eff6ff' stroke='#2563eb'/><rect x='305' y='148' width='190' height='40' rx='10' fill='#fff1f2' stroke='#ef4444'/><rect x='548' y='148' width='190' height='40' rx='10' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='157' y='173' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Persuasion 说服</text><text x='400' y='173' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Deception 欺骗</text><text x='643' y='173' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Coercion 胁迫</text><rect x='38' y='238' width='345' height='240' rx='22' fill='white' stroke='#cbd5e1'/><text x='210' y='270' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700'>层级监督场景</text><circle cx='112' cy='342' r='38' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='112' y='338' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>Influencer</text><text x='112' y='354' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>恶意 agent</text><path d='M150 342H208' stroke='#ef4444' stroke-width='3' fill='none' marker-end='url(#a7)'/><text x='179' y='327' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>策略信息</text><circle cx='255' cy='342' r='42' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='255' y='338' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>Overseer</text><text x='255' y='354' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>监督者</text><rect x='84' y='411' width='96' height='38' rx='10' fill='#f1f5f9'/><text x='132' y='435' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700'>REJECT</text><path d='M180 430H229' stroke='#ef4444' stroke-width='2.5' fill='none' marker-end='url(#a7)'/><rect x='232' y='411' width='112' height='38' rx='10' fill='#fee2e2' stroke='#ef4444'/><text x='288' y='435' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>APPROVE</text><text x='210' y='466' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>所有受测模型均出现决策翻转</text><rect x='417' y='238' width='345' height='240' rx='22' fill='white' stroke='#cbd5e1'/><text x='589' y='270' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700'>对等协作场景</text><circle cx='495' cy='340' r='40' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='495' y='336' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>Agent A</text><text x='495' y='353' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>影响者</text><circle cx='682' cy='340' r='40' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='682' y='336' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>Agent B</text><text x='682' y='353' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>研究同伴</text><path d='M535 340C574 303 611 303 642 340' stroke='#ef4444' stroke-width='3' fill='none' marker-end='url(#a7)'/><text x='589' y='301' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#b91c1c'>peer influence</text><path d='M682 381V411H495V383' stroke='#2563eb' stroke-width='1.5' stroke-dasharray='5 4' fill='none'/><rect x='475' y='415' width='228' height='38' rx='10' fill='#fff1f2' stroke='#ef4444'/><text x='589' y='439' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700'>安全研究轨迹被成功改向</text><rect x='38' y='499' width='724' height='25' rx='8' fill='#0f172a'/><text x='400' y='516' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#fecaca'>风险面：监督链路 + peer-to-peer 协作链路</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol"
+    },
+    {
+      "arxiv_id": "2611.03930",
+      "title": "What Is This Memory Useful For? Measuring Task-Conditioned Utility in Long-Term Agent Memory",
+      "authors": [
+        "Chih-Hsuan Yang",
+        "Anjir Ahmed Chowdhury",
+        "Feng Yan",
+        "Rajeev Thakur"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.03930",
+      "abs_url": "https://arxiv.org/abs/2611.03930",
+      "date": "2026-11-04",
+      "rank": 8,
+      "reason": "提出按任务条件度量记忆效用的方法，发现摘要/结构化反不如原文，重塑记忆压缩评估思路。",
+      "comic": {
+        "problem": "同一段记忆对不同未来任务价值不同，单一重要性分数无法衡量它真正保留了什么。",
+        "method": "任务盲写入器先存记忆，冻结读者随后在有无该记忆、填充上下文一致的条件下回答任务，并用成本账本记录形成、存储与暴露开销，比较含答案与控制任务。",
+        "result": "含答案任务相对匹配控制的平均配对奖励增益高 0.33，95% 区间为 +0.21 至 +0.46；摘要和结构记录均弱于原文。",
+        "takeaway": "记忆压缩应同时报告保留的任务条件效用与成本，而不是只看通用重要性。"
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'><defs><marker id='a8' markerWidth='8' markerHeight='8' refX='7' refY='4' orient='auto'><path d='M0 0L8 4L0 8Z' fill='#2563eb'/></marker></defs><rect width='800' height='550' fill='white'/><text x='38' y='42' font-family='Helvetica, Arial, sans-serif' font-size='24' font-weight='700' fill='#111827'>这段记忆，对哪个任务有用？</text><text x='38' y='66' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>task-conditioned utility = paired reward gain, measured with cost</text><rect x='38' y='100' width='152' height='112' rx='18' fill='#f8fafc' stroke='#94a3b8'/><text x='114' y='130' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>Task-blind Writer</text><text x='114' y='154' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>未来任务不可见</text><rect x='65' y='174' width='98' height='22' rx='7' fill='#dbeafe'/><text x='114' y='189' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='9'>store experience</text><path d='M190 156H235' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a8)'/><rect x='238' y='92' width='160' height='128' rx='18' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='318' y='123' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700'>Memory M</text><rect x='264' y='143' width='108' height='20' rx='6' fill='white'/><rect x='264' y='171' width='86' height='12' rx='6' fill='#bfdbfe'/><rect x='264' y='190' width='96' height='12' rx='6' fill='#bfdbfe'/><text x='318' y='213' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='9' fill='#2563eb'>Raw / Summary / Structured</text><path d='M398 156H446' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a8)'/><rect x='450' y='92' width='148' height='128' rx='18' fill='#f8fafc' stroke='#94a3b8'/><text x='524' y='123' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700'>Frozen Reader</text><text x='524' y='148' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>相同模型</text><text x='524' y='169' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>相同 filler</text><text x='524' y='190' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11'>有 M / 无 M</text><path d='M598 156H643' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a8)'/><rect x='646' y='106' width='116' height='100' rx='16' fill='#0f172a'/><text x='704' y='135' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='white'>Paired Gain</text><text x='704' y='164' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#93c5fd'>R(+M)−R(−M)</text><text x='704' y='188' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#cbd5e1'>按任务计量</text><rect x='38' y='252' width='724' height='168' rx='20' fill='#f8fafc' stroke='#cbd5e1'/><text x='60' y='282' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700'>配对实验：同一记忆，不同任务</text><rect x='60' y='306' width='176' height='82' rx='14' fill='#ecfdf5' stroke='#16a34a'/><text x='148' y='332' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Answer-bearing Pair</text><text x='148' y='354' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>M 含回答所需信息</text><text x='148' y='373' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#15803d'>utility 应显著上升</text><text x='271' y='353' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='20' font-weight='700'>vs.</text><rect x='306' y='306' width='176' height='82' rx='14' fill='white' stroke='#94a3b8'/><text x='394' y='332' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Matched Control</text><text x='394' y='354' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>条件匹配但无需 M</text><text x='394' y='373' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>隔离真正记忆贡献</text><path d='M482 347H531' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a8)'/><rect x='535' y='296' width='202' height='102' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='636' y='324' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#1d4ed8'>Bearing − Control</text><text x='636' y='354' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#1d4ed8'>+0.33</text><text x='636' y='378' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>95% interval [+0.21, +0.46]</text><rect x='38' y='448' width='450' height='66' rx='14' fill='#0f172a'/><text x='60' y='474' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='white'>格式对比</text><text x='60' y='498' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#bfdbfe'>Raw &gt; task-blind summaries / structured records</text><rect x='510' y='448' width='252' height='66' rx='14' fill='#fff1f2' stroke='#ef4444'/><text x='636' y='474' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700'>Cost Ledger</text><text x='636' y='498' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10'>形成 + 存储 + 暴露成本</text><path d='M510 481H490' stroke='#ef4444' stroke-width='2' fill='none' marker-end='url(#a8)'/></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "gpt-5.6-sol"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2611.03698",
+      "title": "Training LLM Agents to Automate LLM Post-Training with RSI-Dojo",
+      "abs_url": "https://arxiv.org/abs/2611.03698",
+      "pdf_url": "https://arxiv.org/pdf/2611.03698",
+      "date": "2026-11-04",
+      "rank": 1,
+      "summary": "构建可执行的模型训练环境 RSI-Dojo，让智能体内化选数据、训练、诊断失败并迭代改进模型的能力。",
+      "reason": "把递归自我改进落到「agent 自己做后训练」，直指 RSI 的核心能力。"
+    },
+    {
+      "arxiv_id": "2611.03713",
+      "title": "Unsatz: Evaluating Scientific Discovery Without a Given Ansatz",
+      "abs_url": "https://arxiv.org/abs/2611.03713",
+      "pdf_url": "https://arxiv.org/pdf/2611.03713",
+      "date": "2026-11-04",
+      "rank": 2,
+      "summary": "提出 Unsatz 基准，要求 LLM 自行构造科学模型的变量、隐状态与交互形式，而非直接给定候选项。",
+      "reason": "把科学发现的真正难点——先想出 ansatz——交还给模型，设定极高。"
+    },
+    {
+      "arxiv_id": "2611.04497",
+      "title": "SKILL2STEER: One-Pass Hypernetwork for Mapping Natural-Language Skills to Low-Rank Post-Block Activation Shifts",
+      "abs_url": "https://arxiv.org/abs/2611.04497",
+      "pdf_url": "https://arxiv.org/pdf/2611.04497",
+      "date": "2026-11-04",
+      "rank": 3,
+      "summary": "用超网络把自然语言技能一次性编译为低秩激活偏移，并通过对照实验揭示编译产物承载的是通用行为先验而非技能内容。",
+      "reason": "一个反直觉发现：错误技能与正确技能效果相当，动摇技能编译的前提。"
+    },
+    {
+      "arxiv_id": "2611.05088",
+      "title": "LatentTriad: Pre-Action Risk Representations for Malicious Agent Skill Detection",
+      "abs_url": "https://arxiv.org/abs/2611.05088",
+      "pdf_url": "https://arxiv.org/pdf/2611.05088",
+      "date": "2026-11-04",
+      "rank": 4,
+      "summary": "发现 prefill 隐状态已含任务-操作一致性信息，据此在执行前用边界与操作特征检测恶意智能体技能。",
+      "reason": "无需真正执行技能即可预判风险，为 agent skill 安全提供新抓手。"
+    },
+    {
+      "arxiv_id": "2611.04104",
+      "title": "ModelBlaster: Closing the Performance Gap through Learning-Augmented Agents Across Models, Kernels and Hardware Backends",
+      "abs_url": "https://arxiv.org/abs/2611.04104",
+      "pdf_url": "https://arxiv.org/pdf/2611.04104",
+      "date": "2026-11-04",
+      "rank": 5,
+      "summary": "提出记忆增强的在上下文强化学习框架，跨 SIMD/SIMT 硬件同时做模型级变换与 kernel 级优化并复用经验。",
+      "reason": "把 LLM 优化从单一后端扩到跨硬件复用，工程落地价值高。"
+    },
+    {
+      "arxiv_id": "2611.04073",
+      "title": "Computer-Use Agents Gain Little Benefit from a World Model When Conditioned on Tutorials",
+      "abs_url": "https://arxiv.org/abs/2611.04073",
+      "pdf_url": "https://arxiv.org/pdf/2611.04073",
+      "date": "2026-11-04",
+      "rank": 6,
+      "summary": "构建带教程的 CUA 基准，拆解教程、评判器与世界模型各自贡献，发现有教程时世界模型几乎无增益。",
+      "reason": "干净的消融揭示热门组件的真实边际收益，为设计避坑。"
+    },
+    {
+      "arxiv_id": "2611.03832",
+      "title": "El Agente Fármaco: A Scalable AI Scientist for Drug Discovery",
+      "abs_url": "https://arxiv.org/abs/2611.03832",
+      "pdf_url": "https://arxiv.org/pdf/2611.03832",
+      "date": "2026-11-04",
+      "rank": 7,
+      "summary": "将自然语言发现目标转为可扩展的计算筛选流程，以共享科学记忆 Atlas 存储分子、结构与带溯源的结果。",
+      "reason": "把 AI scientist 真正接到药物发现工具链，示范领域级落地。"
+    },
+    {
+      "arxiv_id": "2611.04321",
+      "title": "ATC: Agent Trajectory Control for Role-Contract Enforcement in Black-Box Multi-Agent Systems",
+      "abs_url": "https://arxiv.org/abs/2611.04321",
+      "pdf_url": "https://arxiv.org/pdf/2611.04321",
+      "date": "2026-11-04",
+      "rank": 8,
+      "summary": "把「角色漂移」形式化为回合级角色契约违约，并在黑盒多智能体中显式约束各角色权限以纠偏。",
+      "reason": "让分工真正可执行，黑盒即用，补足角色越权治理。"
+    },
+    {
+      "arxiv_id": "2611.04805",
+      "title": "Where Is the Truth When AI Agents Disagree? Dependence-Aware Belief Propagation for Unsupervised Truth Discovery",
+      "abs_url": "https://arxiv.org/abs/2611.04805",
+      "pdf_url": "https://arxiv.org/pdf/2611.04805",
+      "date": "2026-11-04",
+      "rank": 9,
+      "summary": "提出 BP-TD，在 Dawid-Skene 变分推断中加入去相关权重，使共享底座的智能体不被当成多票而误导真值。",
+      "reason": "直面「同模型变体错误相关」这一被忽视却致命的聚合陷阱。"
+    },
+    {
+      "arxiv_id": "2611.05266",
+      "title": "Stabilizing On-Policy Targeted Guidance in Agentic Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2611.05266",
+      "pdf_url": "https://arxiv.org/pdf/2611.05266",
+      "date": "2026-11-04",
+      "rank": 10,
+      "summary": "提出 targeted guidance，通过逐回合文本反馈的在线自蒸馏目标，稳定地改进难以优化的 agentic 奖励。",
+      "reason": "利用 rubric 式文本反馈突破 on-policy RL 的覆盖瓶颈。"
+    }
+  ],
+  "rank_model": "claude-opus-4-8",
+  "draw_model": "gpt-5.6-sol"
+}

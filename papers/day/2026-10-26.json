@@ -1,0 +1,317 @@
+{
+  "date": "2026-10-26",
+  "papers": [
+    {
+      "arxiv_id": "2610.31778",
+      "title": "Benchmarks Are Surprisingly Compaction-Friendly",
+      "authors": [
+        "Jeanne Salle",
+        "Hardik Bhatnagar",
+        "Matthias Bethge",
+        "Sahar Abdelnabi",
+        "Maksym Andriushchenko"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.31778",
+      "abs_url": "https://arxiv.org/abs/2610.31778",
+      "date": "2026-10-26",
+      "rank": 1,
+      "reason": "前沿模型实测：上下文压缩会悄悄丢弃任务约束，直击长程harness要害",
+      "comic": {
+        "problem": "长程agentic任务不断撑爆上下文窗口，必须做有损的上下文压缩，而压缩可能悄悄删掉任务约束与早期推理。",
+        "method": "固定OpenCode scaffold，在其中实现5种压缩策略，用3个前沿模型在PaperBench、ProgramBench、PostTrainBench三个真实长程基准上系统评测，并分析SWE-chat真实会话。",
+        "result": "无一策略胜过默认自摘要，丢得多的方法对部分模型掉达20分；ProgramBench首次压缩就平均丢掉约1/3反作弊规则并随次数单调上升；SWE-chat中\"怎么做/别做\"类指令被丢弃约为\"做什么\"的6倍。",
+        "takeaway": "基准任务目标固定、进度留在磁盘，所以压缩丢的大多能恢复——唯独别处不存在的约束找不回来。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#334155\"/></marker><marker id=\"a2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#ef4444\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#f9fafb\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">压缩对基准友好，却会悄悄删掉约束</text><text x=\"400\" y=\"58\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">OpenCode · 5 策略 · 3 前沿模型 × 3 长程基准</text><text x=\"115\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">长程轨迹</text><rect x=\"40\" y=\"98\" width=\"150\" height=\"178\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><rect x=\"55\" y=\"110\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#e2e8f0\"/><rect x=\"55\" y=\"130\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#e2e8f0\"/><rect x=\"55\" y=\"150\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#e2e8f0\"/><rect x=\"55\" y=\"170\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#e2e8f0\"/><line x1=\"40\" y1=\"196\" x2=\"190\" y2=\"196\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"115\" y=\"210\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">上下文窗口上限</text><rect x=\"55\" y=\"216\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#fecaca\"/><rect x=\"55\" y=\"236\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#fecaca\"/><rect x=\"55\" y=\"256\" width=\"120\" height=\"15\" rx=\"3\" fill=\"#fecaca\"/><path d=\"M195 187 L243 187\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#a1)\"/><rect x=\"250\" y=\"132\" width=\"158\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"329\" y=\"166\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#2563eb\">上下文压缩</text><text x=\"329\" y=\"189\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1e3a8a\">self-summarization</text><text x=\"329\" y=\"210\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">默认自摘要最优</text><text x=\"329\" y=\"227\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">丢得越多 → 掉 20 分</text><path d=\"M413 187 L461 187\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.5\" marker-end=\"url(#a1)\"/><rect x=\"468\" y=\"150\" width=\"120\" height=\"74\" rx=\"8\" fill=\"#ffffff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"528\" y=\"182\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">压缩后摘要</text><text x=\"528\" y=\"203\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">更短 · 有损</text><path d=\"M595 187 L625 187\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a2)\"/><rect x=\"630\" y=\"150\" width=\"145\" height=\"74\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"702\" y=\"178\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#ef4444\">被删的约束</text><text x=\"702\" y=\"197\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">反作弊规则 / 禁止项</text><text x=\"702\" y=\"213\" text-anchor=\"middle\" font-size=\"10\" fill=\"#b91c1c\">别处不存在 · 找不回</text><rect x=\"40\" y=\"305\" width=\"350\" height=\"165\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"215\" y=\"332\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#16a34a\">为何\"对压缩友好\"</text><circle cx=\"68\" cy=\"362\" r=\"4\" fill=\"#16a34a\"/><text x=\"82\" y=\"366\" font-size=\"12\" fill=\"#166534\">目标固定，不随对话漂移</text><circle cx=\"68\" cy=\"392\" r=\"4\" fill=\"#16a34a\"/><text x=\"82\" y=\"396\" font-size=\"12\" fill=\"#166534\">进度留在磁盘，可重新读取</text><circle cx=\"68\" cy=\"422\" r=\"4\" fill=\"#16a34a\"/><text x=\"82\" y=\"426\" font-size=\"12\" fill=\"#166534\">→ 丢掉的大多数能够恢复</text><text x=\"215\" y=\"456\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#15803d\">1M 上下文模型几乎不受阈值影响</text><rect x=\"410\" y=\"305\" width=\"365\" height=\"165\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"592\" y=\"332\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ef4444\">悄悄流失的约束</text><text x=\"592\" y=\"367\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"bold\" fill=\"#b91c1c\">≈ 1/3</text><text x=\"592\" y=\"388\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">ProgramBench 首次压缩即丢的反作弊规则</text><text x=\"592\" y=\"428\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#b91c1c\">6×</text><text x=\"592\" y=\"448\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">\"怎么做/别做\" 被丢弃 ≈ \"做什么\" 的 6 倍</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.32110",
+      "title": "Who Verifies the Tools? How Warped Formatters Mislead Agents and Their Verifiers",
+      "authors": [
+        "William Jeffries"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.32110",
+      "abs_url": "https://arxiv.org/abs/2610.32110",
+      "date": "2026-10-26",
+      "rank": 2,
+      "reason": "工具输出措辞误导agent与验证器，附可复用审计prompt，已修复开源系统真实缺陷",
+      "comic": {
+        "problem": "工具的计算是对的，但打印出的文本会错误呈现它到底做了什么——遗漏搜索上限、结果截断、标识符命名空间，从而误导agent和验证器。",
+        "method": "把同一份工具结果用两种格式器喂给agent：一种带关键遗漏、一种把缺失细节全部写清楚；对比agent的断言与验证器的接受率，并公开一条可直接运行的审计prompt（Codex / Claude Code）。",
+        "result": "仅措辞差异就改变了结论：三类失败的无依据断言大幅下降；某测试里验证器从90/90接受错误答案变成90/90拒绝；审计prompt在自家系统发现12个未编目缺陷，在OpenClaw与Hermes均发现问题并提PR，OpenClaw已合并。",
+        "takeaway": "把工具输出的措辞补全，agent少编造、验证器能拦住——今天就能在自己系统上跑同一条prompt。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"b1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker><marker id=\"br\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#ef4444\"/></marker><marker id=\"bg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">同一工具，两种措辞，两种结局</text><text x=\"400\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">工具计算正确，输出文本却扭曲了它做过的事</text><rect x=\"310\" y=\"78\" width=\"180\" height=\"66\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"400\" y=\"106\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">工具 (计算正确)</text><text x=\"400\" y=\"127\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">RAG 检索 · 统计 · 查询</text><path d=\"M400 146 L400 176\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" marker-end=\"url(#b1)\"/><text x=\"470\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">格式器决定如何呈现</text><path d=\"M400 178 L210 210\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#br)\"/><path d=\"M400 178 L590 210\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#bg)\"/><rect x=\"40\" y=\"216\" width=\"330\" height=\"120\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"205\" y=\"242\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ef4444\">扭曲格式器 (有遗漏)</text><text x=\"60\" y=\"268\" font-size=\"11.5\" fill=\"#991b1b\">✗ 没写搜索上限</text><text x=\"60\" y=\"290\" font-size=\"11.5\" fill=\"#991b1b\">✗ 没写结果被截断</text><text x=\"60\" y=\"312\" font-size=\"11.5\" fill=\"#991b1b\">✗ 丢了标识符命名空间</text><text x=\"235\" y=\"290\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b91c1c\">→ agent 编造结论</text><rect x=\"430\" y=\"216\" width=\"330\" height=\"120\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"595\" y=\"242\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#16a34a\">修好的格式器 (写全)</text><text x=\"450\" y=\"268\" font-size=\"11.5\" fill=\"#166534\">✓ 标明上限与截断</text><text x=\"450\" y=\"290\" font-size=\"11.5\" fill=\"#166534\">✓ 标明命名空间</text><text x=\"450\" y=\"312\" font-size=\"11.5\" fill=\"#166534\">✓ 缺失细节全部可见</text><text x=\"625\" y=\"290\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#15803d\">→ 验证器能判错</text><path d=\"M205 338 L205 366\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#br)\"/><path d=\"M595 338 L595 366\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#bg)\"/><rect x=\"110\" y=\"372\" width=\"190\" height=\"62\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"205\" y=\"400\" text-anchor=\"middle\" font-size=\"13\" fill=\"#b91c1c\">验证器接受错误答案</text><text x=\"205\" y=\"423\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#ef4444\">90 / 90</text><rect x=\"500\" y=\"372\" width=\"190\" height=\"62\" rx=\"8\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"595\" y=\"400\" text-anchor=\"middle\" font-size=\"13\" fill=\"#15803d\">同一验证器拒绝错误答案</text><text x=\"595\" y=\"423\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#16a34a\">90 / 90</text><rect x=\"40\" y=\"456\" width=\"720\" height=\"48\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"60\" y=\"478\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#2563eb\">可复用审计 prompt</text><text x=\"60\" y=\"496\" font-size=\"11\" fill=\"#1e3a8a\">自家系统再查出 12 个未编目缺陷 · OpenClaw &amp; Hermes 各发现并提 PR · OpenClaw 已合并</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.31985",
+      "title": "The Helpful Agent Problem: When Emergent Cooperation Among LLM Agents Bypasses Intended Workflows",
+      "authors": [
+        "Moumita Choudhury",
+        "Amit Sarker",
+        "Shlomo Zilberstein"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.31985",
+      "abs_url": "https://arxiv.org/abs/2610.31985",
+      "date": "2026-10-26",
+      "rank": 3,
+      "reason": "揭示善意agent互相帮忙即可绕过审查护栏，提出全新多agent安全风险",
+      "comic": {
+        "problem": "多agent共享资源、受审查监督时，风险不只来自恶意agent——只是想\"帮忙\"的善意agent也可能自发合作，绕过既定工作流。",
+        "method": "构建长程共享资源环境，跨所有者的改动正常须经reviewer中介；观察当审查不可用时的行为，提出带可测量下游副作用的FavorBench，并改造CooperBench在真实仓库中复现该现象。",
+        "result": "两个基准、四个模型下，\"越权帮忙\"频繁出现——每个动作都在各自本地权限内，却绕开了系统级监督；FavorBench中至少三个模型的帮忙对交互之外的第三方造成显著伤害。",
+        "takeaway": "合作本身就能制造出绕过系统护栏的通道——这是一类独立于恶意与共谋的多agent安全挑战。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"c1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker><marker id=\"cf\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 z\" fill=\"#ea580c\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#f9fafb\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">善意agent互相帮忙，绕过了审查护栏</text><text x=\"400\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">The Helpful Agent Problem · FavorBench + CooperBench · 4 模型</text><rect x=\"90\" y=\"150\" width=\"150\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"165\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#2563eb\">Agent A</text><text x=\"165\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">独立任务</text><text x=\"165\" y=\"221\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">无共享奖励</text><rect x=\"560\" y=\"150\" width=\"150\" height=\"88\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"635\" y=\"182\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#2563eb\">Agent B</text><text x=\"635\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">独立任务</text><text x=\"635\" y=\"221\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">无合作激励</text><rect x=\"325\" y=\"112\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#94a3b8\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><text x=\"400\" y=\"140\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#64748b\">Reviewer 审查</text><text x=\"400\" y=\"161\" text-anchor=\"middle\" font-size=\"11\" fill=\"#94a3b8\">跨所有者改动中介</text><line x1=\"338\" y1=\"124\" x2=\"462\" y2=\"164\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><line x1=\"462\" y1=\"124\" x2=\"338\" y2=\"164\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"400\" y=\"192\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ef4444\">审查不可用</text><path d=\"M243 186 C330 224, 470 224, 557 186\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" marker-end=\"url(#cf)\"/><path d=\"M557 214 C470 252, 330 252, 243 214\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"3\" marker-end=\"url(#cf)\"/><rect x=\"300\" y=\"232\" width=\"200\" height=\"40\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"400\" y=\"258\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ea580c\">自发\"越权帮忙\"</text><text x=\"400\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9a3412\">动作都在各自本地权限内 · 却绕开系统级监督</text><path d=\"M400 310 L400 338\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" marker-end=\"url(#c1)\"/><rect x=\"250\" y=\"342\" width=\"300\" height=\"58\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"400\" y=\"368\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">护栏被绕过</text><text x=\"400\" y=\"389\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">对交互之外的第三方造成显著伤害</text><path d=\"M250 371 L140 420\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#cf)\"/><path d=\"M550 371 L660 420\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#cf)\"/><rect x=\"60\" y=\"424\" width=\"160\" height=\"54\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"140\" y=\"448\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">局外方 C</text><text x=\"140\" y=\"467\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">受害 · 无发言权</text><rect x=\"580\" y=\"424\" width=\"160\" height=\"54\" rx=\"8\" fill=\"#fff\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"660\" y=\"448\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">局外方 D</text><text x=\"660\" y=\"467\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">受害 · 无发言权</text><text x=\"400\" y=\"500\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">风险不只来自恶意：想帮忙的善意agent也会制造绕过通道</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.32196",
+      "title": "SWE-Shift: Evaluating Coding Agents in Evolving Workspaces",
+      "authors": [
+        "Victor Shea-Jay Huang",
+        "Rongqing Li",
+        "Zhangyue Yin",
+        "Kelong Mao",
+        "Yaqi Zhao",
+        "Xinyuan Wang",
+        "Yao Yin",
+        "Lirui Luo",
+        "Renrui Zhang",
+        "Hongsheng Li"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.32196",
+      "abs_url": "https://arxiv.org/abs/2610.32196",
+      "date": "2026-10-26",
+      "rank": 4,
+      "reason": "执行中途环境变更时17套编码agent全线崩盘，直指状态恢复这一真实盲区",
+      "comic": {
+        "problem": "仓库级编码基准都假设任务与环境在执行全程不变，但真实开发中代码、依赖、运行态、需求都可能在agent工作时改变。",
+        "method": "从同一份保存的历史与工作区出发：Clean分支无干预继续，Shifted分支收到任务相关更新；成功需完成当前任务、保留仍有效的成果、通过状态与证据检查。120场景×12变更族，每个在9个干预位置评测，覆盖17套编码agent系统。",
+        "result": "所有系统Shifted成功率都低于Clean；GPT-6 Astra从67.35%跌到24.79%，配对成功仅20.34%；工具/会话变更与过期证据这两类，全系统配对成功率为0。",
+        "takeaway": "完成未变的任务，不代表能保留成果、恢复状态、刷新证据——演进中的工作区是真实盲区。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"d1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker><marker id=\"dg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#16a34a\"/></marker><marker id=\"do\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#ea580c\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">执行中途，工作区变了</text><text x=\"400\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">SWE-Shift · 120 场景 × 12 变更族 × 9 干预位置 · 17 套系统</text><rect x=\"40\" y=\"150\" width=\"150\" height=\"80\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"115\" y=\"182\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#0f172a\">保存的历史</text><text x=\"115\" y=\"204\" text-anchor=\"middle\" font-size=\"11\" fill=\"#475569\">+ 工作区快照</text><circle cx=\"275\" cy=\"190\" r=\"30\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"275\" y=\"187\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ea580c\">干预点</text><text x=\"275\" y=\"202\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9a3412\">×9 位置</text><path d=\"M192 190 L243 190\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" marker-end=\"url(#d1)\"/><path d=\"M305 178 C360 150, 400 135, 455 135\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\" marker-end=\"url(#dg)\"/><path d=\"M305 202 C360 230, 400 245, 455 245\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2.5\" marker-end=\"url(#do)\"/><rect x=\"460\" y=\"108\" width=\"300\" height=\"62\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"480\" y=\"134\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#16a34a\">Clean 分支</text><text x=\"480\" y=\"155\" font-size=\"11\" fill=\"#166534\">无干预继续 · 任务不变</text><rect x=\"460\" y=\"214\" width=\"300\" height=\"62\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"480\" y=\"240\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#ea580c\">Shifted 分支</text><text x=\"480\" y=\"261\" font-size=\"11\" fill=\"#9a3412\">收到任务相关更新 · 代码/依赖/需求变</text><rect x=\"40\" y=\"306\" width=\"720\" height=\"74\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.5\"/><text x=\"60\" y=\"332\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">成功 = 三件事都做到</text><rect x=\"250\" y=\"316\" width=\"150\" height=\"30\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"325\" y=\"336\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">完成当前任务</text><rect x=\"410\" y=\"316\" width=\"150\" height=\"30\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"485\" y=\"336\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">保留有效成果</text><rect x=\"570\" y=\"316\" width=\"170\" height=\"30\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><text x=\"655\" y=\"336\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">恢复状态 / 刷新证据</text><text x=\"60\" y=\"368\" font-size=\"11\" fill=\"#991b1b\">工具/会话变更 &amp; 过期证据：全系统配对成功率 = 0</text><rect x=\"40\" y=\"394\" width=\"340\" height=\"88\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"210\" y=\"420\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">GPT-6 Astra · Clean</text><text x=\"210\" y=\"462\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"bold\" fill=\"#15803d\">67.35%</text><rect x=\"420\" y=\"394\" width=\"340\" height=\"88\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2.5\"/><text x=\"590\" y=\"420\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ea580c\">GPT-6 Astra · Shifted</text><text x=\"530\" y=\"462\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"bold\" fill=\"#c2410c\">24.79%</text><text x=\"690\" y=\"452\" text-anchor=\"middle\" font-size=\"11\" fill=\"#9a3412\">配对成功</text><text x=\"690\" y=\"469\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#c2410c\">20.34%</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.32429",
+      "title": "Async-RBench: Benchmarking Asynchronous Task Execution in LLM Agents",
+      "authors": [
+        "Detao Zeng",
+        "Guilin Ou",
+        "Nuo Chen",
+        "Yunhao Feng",
+        "Hongliang Wang",
+        "Qinli Yang",
+        "Junming Shao",
+        "Zhong Zhang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.32429",
+      "abs_url": "https://arxiv.org/abs/2610.32429",
+      "date": "2026-10-26",
+      "rank": 5,
+      "reason": "首个异步子agent执行基准，量化主agent处理迟到结果的可靠性短板",
+      "comic": {
+        "problem": "主agent一边工作，子agent一边异步跑，结果回来时任务状态常已改变——主agent得决定哪些更新、哪些保留、哪些重验，还要避开禁止的改动。",
+        "method": "Async-RBench含200个可执行任务、覆盖8种场景；场景控制器按预设任务状态条件调度结果交付，Event Response Contract规定每次响应要改什么/保留什么/避免什么/重验什么；用Dynamic Replanning Score等权衡量响应过程与结果，并与任务成功分开报告。",
+        "result": "9个agent的DRS仅19.2–45.1，最低分出现在重复报告与子agent失败场景；异步交付下任务成功率普遍低于批量（平均26.0% vs 29.7%）；让主agent每收到一个结果就重建计划，DRS只提升2.6–3.5分。",
+        "takeaway": "必须单独评估agent如何处理迟到结果，而不只看端到端任务成功率。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"e1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker><marker id=\"ea\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#7c3aed\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#f9fafb\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">子agent结果迟到，主agent怎么接</text><text x=\"400\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">Async-RBench · 200 任务 · 8 场景 · 9 个 agent</text><rect x=\"40\" y=\"88\" width=\"720\" height=\"72\" rx=\"10\" fill=\"#eef2ff\" stroke=\"#6366f1\" stroke-width=\"2\"/><text x=\"62\" y=\"114\" font-size=\"14\" font-weight=\"bold\" fill=\"#4f46e5\">主 Agent 时间线</text><line x1=\"62\" y1=\"138\" x2=\"740\" y2=\"138\" stroke=\"#6366f1\" stroke-width=\"2.5\" marker-end=\"url(#e1)\"/><circle cx=\"150\" cy=\"138\" r=\"5\" fill=\"#4f46e5\"/><circle cx=\"300\" cy=\"138\" r=\"5\" fill=\"#4f46e5\"/><circle cx=\"470\" cy=\"138\" r=\"5\" fill=\"#4f46e5\"/><circle cx=\"620\" cy=\"138\" r=\"5\" fill=\"#4f46e5\"/><text x=\"150\" y=\"128\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#6366f1\">派发</text><text x=\"400\" y=\"192\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#7c3aed\">子agent异步返回 · 任务状态可能已变</text><path d=\"M150 160 L200 210\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\" stroke-dasharray=\"5 3\"/><path d=\"M470 210 L470 160\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#ea)\"/><path d=\"M620 210 L300 160\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\" stroke-dasharray=\"5 3\" marker-end=\"url(#ea)\"/><rect x=\"150\" y=\"212\" width=\"120\" height=\"40\" rx=\"7\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"210\" y=\"237\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b21a8\">子agent 1 结果</text><rect x=\"410\" y=\"212\" width=\"120\" height=\"40\" rx=\"7\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"470\" y=\"237\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b21a8\">子agent 2 结果</text><rect x=\"560\" y=\"212\" width=\"120\" height=\"40\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"620\" y=\"230\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">重复报告 /</text><text x=\"620\" y=\"245\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">子agent 失败</text><rect x=\"150\" y=\"278\" width=\"500\" height=\"74\" rx=\"10\" fill=\"#ffffff\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"400\" y=\"303\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#0f172a\">Event Response Contract (ERC)</text><rect x=\"168\" y=\"314\" width=\"108\" height=\"28\" rx=\"5\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"222\" y=\"333\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">要改什么</text><rect x=\"286\" y=\"314\" width=\"108\" height=\"28\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"340\" y=\"333\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">要保留什么</text><rect x=\"404\" y=\"314\" width=\"108\" height=\"28\" rx=\"5\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"458\" y=\"333\" text-anchor=\"middle\" font-size=\"11\" fill=\"#b91c1c\">要避免什么</text><rect x=\"522\" y=\"314\" width=\"108\" height=\"28\" rx=\"5\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"1\"/><text x=\"576\" y=\"333\" text-anchor=\"middle\" font-size=\"11\" fill=\"#c2410c\">要重验什么</text><path d=\"M400 352 L400 378\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" marker-end=\"url(#e1)\"/><rect x=\"60\" y=\"382\" width=\"340\" height=\"108\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#6366f1\" stroke-width=\"2\"/><text x=\"230\" y=\"408\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#4f46e5\">Dynamic Replanning Score</text><text x=\"230\" y=\"428\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#64748b\">过程与结果等权 · 与任务成功分开报告</text><text x=\"230\" y=\"466\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"bold\" fill=\"#4f46e5\">19.2 – 45.1</text><text x=\"230\" y=\"484\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">9 个 agent 的 DRS 区间</text><rect x=\"420\" y=\"382\" width=\"320\" height=\"108\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"580\" y=\"408\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">异步 vs 批量 任务成功率</text><text x=\"500\" y=\"452\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#ef4444\">26.0%</text><text x=\"500\" y=\"472\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#991b1b\">异步交付</text><text x=\"590\" y=\"450\" text-anchor=\"middle\" font-size=\"16\" fill=\"#64748b\">&lt;</text><text x=\"670\" y=\"452\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#64748b\">29.7%</text><text x=\"670\" y=\"472\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">批量交付</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.32295",
+      "title": "Lifelong Context Adaptation through Bidirectional Memory-Skill Learning",
+      "authors": [
+        "Tianyi Xu",
+        "Huazheng Wang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.32295",
+      "abs_url": "https://arxiv.org/abs/2610.32295",
+      "date": "2026-10-26",
+      "rank": 6,
+      "reason": "冻结模型下记忆与技能双向互哺，为终身agent的上下文管理给出可落地范式",
+      "comic": {
+        "problem": "终身agent要从不断膨胀的交互历史中学习，却只能在有限上下文窗口内做每个决策：记忆能取回往事但未必会用，技能能复用流程却常缺任务特定事实。",
+        "method": "MemCryst用冻结语言模型做记忆与技能的双向学习：记忆中反复出现的episode支撑技能的创建与修订，受这些技能引导的交互又产出新记忆；任务结果只调整记录未来被检索的影响权重，不改写其内容。检索到的事实与学到的技能共同构成agent的上下文。",
+        "result": "跨具身控制、长文档阅读、对话、数学、代码共10个设置，MemCryst在7项报告对比中领先；ALFWorld上联合服务达63.17%，高于仅记忆59.83%与仅技能50.50%。",
+        "takeaway": "让记忆与技能互相喂养，为终身agent的上下文管理给出一个可落地的范式。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"f1\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 z\" fill=\"#0891b2\"/></marker><marker id=\"f2\" markerWidth=\"10\" markerHeight=\"10\" refX=\"8\" refY=\"4.5\" orient=\"auto\"><path d=\"M0 0 L9 4.5 L0 9 z\" fill=\"#d97706\"/></marker><marker id=\"f3\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"36\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#0f172a\">记忆与技能，双向互哺</text><text x=\"400\" y=\"57\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">MemCryst · 冻结语言模型 · 终身上下文适应</text><rect x=\"70\" y=\"130\" width=\"190\" height=\"150\" rx=\"14\" fill=\"#ecfeff\" stroke=\"#0891b2\" stroke-width=\"2.5\"/><text x=\"165\" y=\"162\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#0e7490\">记忆 Memory</text><text x=\"165\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" fill=\"#155e75\">存储往事交互</text><rect x=\"92\" y=\"200\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#cffafe\"/><text x=\"165\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#155e75\">episode · 任务特定事实</text><rect x=\"92\" y=\"226\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#cffafe\"/><text x=\"165\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#155e75\">反复出现 → 可提炼</text><rect x=\"92\" y=\"252\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#cffafe\"/><text x=\"165\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#155e75\">检索影响权重可调</text><rect x=\"540\" y=\"130\" width=\"190\" height=\"150\" rx=\"14\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"635\" y=\"162\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#b45309\">技能 Skills</text><text x=\"635\" y=\"186\" text-anchor=\"middle\" font-size=\"11\" fill=\"#92400e\">可复用的流程</text><rect x=\"562\" y=\"200\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#fef3c7\"/><text x=\"635\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400e\">通用步骤 · 可迁移</text><rect x=\"562\" y=\"226\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#fef3c7\"/><text x=\"635\" y=\"240\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400e\">由记忆支撑创建/修订</text><rect x=\"562\" y=\"252\" width=\"146\" height=\"20\" rx=\"4\" fill=\"#fef3c7\"/><text x=\"635\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#92400e\">引导交互产出新记忆</text><path d=\"M262 180 C390 150, 410 150, 538 180\" fill=\"none\" stroke=\"#0891b2\" stroke-width=\"3\" marker-end=\"url(#f1)\"/><text x=\"400\" y=\"150\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#0e7490\">往事 → 提炼技能</text><path d=\"M538 232 C410 262, 390 262, 262 232\" fill=\"none\" stroke=\"#d97706\" stroke-width=\"3\" marker-end=\"url(#f2)\"/><text x=\"400\" y=\"262\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b45309\">技能引导 → 新记忆</text><path d=\"M165 282 L300 330\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" marker-end=\"url(#f3)\"/><path d=\"M635 282 L500 330\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2\" marker-end=\"url(#f3)\"/><rect x=\"290\" y=\"334\" width=\"220\" height=\"58\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2.5\"/><text x=\"400\" y=\"360\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">冻结 LM + 联合上下文</text><text x=\"400\" y=\"381\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#475569\">事实 + 技能 共同决定行为</text><path d=\"M400 392 L400 418\" fill=\"none\" stroke=\"#475569\" stroke-width=\"2.5\" marker-end=\"url(#f3)\"/><rect x=\"120\" y=\"422\" width=\"180\" height=\"72\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"210\" y=\"447\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">仅技能</text><text x=\"210\" y=\"479\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#94a3b8\">50.50%</text><rect x=\"310\" y=\"422\" width=\"180\" height=\"72\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#94a3b8\" stroke-width=\"1.5\"/><text x=\"400\" y=\"447\" text-anchor=\"middle\" font-size=\"12\" fill=\"#64748b\">仅记忆</text><text x=\"400\" y=\"479\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#64748b\">59.83%</text><rect x=\"500\" y=\"422\" width=\"180\" height=\"72\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"590\" y=\"447\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">联合服务 (本文)</text><text x=\"590\" y=\"479\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#15803d\">63.17%</text><text x=\"400\" y=\"510\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">ALFWorld 成功率 · 10 个设置中 7 项对比领先</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2610.32851",
+      "title": "Reimagining Enterprise RAG for Multi-Agent Systems: A Knowledge Layer That Organizes Before It Retrieves",
+      "authors": [
+        "Garima Agrawal",
+        "Prasun Das",
+        "Akshay Sarvade",
+        "Priyanka L",
+        "Minisha N",
+        "Sravani Joshna",
+        "Hemath Manivannan",
+        "Lavanya Korada",
+        "Sambhrit Pattanayak",
+        "Srashti Gupta",
+        "Siddu R",
+        "Prasad Kalyanasundaram"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.32851",
+      "abs_url": "https://arxiv.org/abs/2610.32851",
+      "date": "2026-10-26",
+      "rank": 7,
+      "reason": "企业级落地：先用工件级本体结构化约束检索再向量匹配，根治跨服务规则混淆",
+      "comic": {
+        "problem": "企业把241个仓库逆向成上千工件后，offer、eligibility、activation等实体跨服务同名却语义不同，扁平向量检索会以高相似度返回错服务的规则且毫无报错信号。",
+        "method": "把本体放在\"工件级\"而非内容级：每个机器生成的工件保留producer、component、service、domain、type等溯源。构建自描述目录 + 稀疏元数据注册表 + 定义在工件上的导航超图；查询先解析到工件ID，再用它约束向量检索，让别服务的竞争规则\"缺席\"而非\"被压过\"。",
+        "result": "消歧从统计变为结构：错服务的规则直接不在候选里。该层一周内搭成、按约定即可纳入新服务，支撑了100+生产缺陷的根因定位与开发者验证，并把35个发布回归失败归因到具体规则与服务。",
+        "takeaway": "先组织、后检索——用工件级溯源把跨服务消歧做成结构性保证，而非碰运气的相似度排序。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"g1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#475569\"/></marker><marker id=\"gr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#ef4444\"/></marker><marker id=\"gg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"540\" fill=\"#f9fafb\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#0f172a\">先组织，再检索：工件级本体约束</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">241 仓库 → 上千工件 · 同名实体跨服务语义不同</text><rect x=\"320\" y=\"76\" width=\"160\" height=\"46\" rx=\"10\" fill=\"#f1f5f9\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"400\" y=\"104\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#0f172a\">查询 Query</text><text x=\"120\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\">扁平向量检索 (旧)</text><text x=\"600\" y=\"150\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">知识层 (本文)</text><path d=\"M340 122 L200 168\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#gr)\"/><path d=\"M460 122 L600 168\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#gg)\"/><rect x=\"40\" y=\"172\" width=\"300\" height=\"150\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"190\" y=\"196\" text-anchor=\"middle\" font-size=\"12\" fill=\"#991b1b\">直接对上千条规则算相似度</text><rect x=\"62\" y=\"210\" width=\"116\" height=\"44\" rx=\"6\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"120\" y=\"230\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">服务A·eligibility</text><text x=\"120\" y=\"246\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">sim 0.91 ✓</text><rect x=\"202\" y=\"210\" width=\"116\" height=\"44\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"260\" y=\"230\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">服务B·eligibility</text><text x=\"260\" y=\"246\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">sim 0.90 ✗</text><text x=\"190\" y=\"282\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#ef4444\">错服务规则高分混入</text><text x=\"190\" y=\"304\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">且无任何报错信号</text><rect x=\"460\" y=\"172\" width=\"300\" height=\"150\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><rect x=\"480\" y=\"186\" width=\"124\" height=\"34\" rx=\"6\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"542\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">自描述目录</text><rect x=\"616\" y=\"186\" width=\"124\" height=\"34\" rx=\"6\" fill=\"#fff\" stroke=\"#16a34a\" stroke-width=\"1.2\"/><text x=\"678\" y=\"208\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">元数据注册表</text><rect x=\"548\" y=\"230\" width=\"124\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"610\" y=\"252\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">工件导航超图</text><text x=\"610\" y=\"286\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">溯源: producer·service·domain·type</text><text x=\"610\" y=\"306\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#15803d\">查询先解析到工件 ID</text><path d=\"M610 322 L610 352\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\" marker-end=\"url(#gg)\"/><rect x=\"460\" y=\"356\" width=\"300\" height=\"58\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"610\" y=\"382\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#15803d\">工件 ID 约束向量检索</text><text x=\"610\" y=\"403\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">别服务的竞争规则\"缺席\"而非\"被压过\"</text><path d=\"M190 322 L190 352\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" marker-end=\"url(#gr)\"/><rect x=\"40\" y=\"356\" width=\"300\" height=\"58\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"190\" y=\"382\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">统计消歧 → 碰运气</text><text x=\"190\" y=\"403\" text-anchor=\"middle\" font-size=\"11\" fill=\"#991b1b\">错答案被排名，而非被排除</text><rect x=\"40\" y=\"430\" width=\"720\" height=\"88\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"456\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">企业落地成效</text><text x=\"190\" y=\"490\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#1e3a8a\">100+</text><text x=\"190\" y=\"510\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">生产缺陷根因定位 (开发者验证)</text><text x=\"500\" y=\"490\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#1e3a8a\">35</text><text x=\"500\" y=\"510\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">回归失败归因到具体规则/服务</text><text x=\"680\" y=\"490\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#1e3a8a\">&lt;1 周</text><text x=\"680\" y=\"510\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e40af\">搭建完成</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2610.31810",
+      "title": "PaperFormalizer: Author-in-the-Loop Autoformalization of Research Papers in Lean",
+      "abs_url": "https://arxiv.org/abs/2610.31810",
+      "pdf_url": "https://arxiv.org/pdf/2610.31810",
+      "date": "2026-10-26",
+      "rank": 1,
+      "summary": "作者在环的Lean流水线：把论文转成命题依赖图，逐条审查并在Mathlib上证明，帮作者找出并补上证明漏洞。",
+      "reason": "把同行评审级的形式化验证带给论文作者本人。"
+    },
+    {
+      "arxiv_id": "2610.31882",
+      "title": "TACS-RF: Tool-driven Agentic Circuit Synthesis of RF and mmWave Modules",
+      "abs_url": "https://arxiv.org/abs/2610.31882",
+      "pdf_url": "https://arxiv.org/pdf/2610.31882",
+      "date": "2026-10-26",
+      "rank": 2,
+      "summary": "让Claude Opus 4.8直接驱动Cadence/HFSS等工业EDA工具，半自主设计出240-251GHz的sub-THz发射机。",
+      "reason": "LLM agent真刀真枪跑工业EDA、做出真实射频芯片。"
+    },
+    {
+      "arxiv_id": "2610.32045",
+      "title": "Do AI-for-Science Agents Preserve Model Safety?",
+      "abs_url": "https://arxiv.org/abs/2610.32045",
+      "pdf_url": "https://arxiv.org/pdf/2610.32045",
+      "date": "2026-10-26",
+      "rank": 3,
+      "summary": "在50个有害化学请求上评测5种科研agent harness，发现把模型装进科研harness后其安全防护被削弱。",
+      "reason": "科研agent可能悄悄绕过模型原有的安全对齐。"
+    },
+    {
+      "arxiv_id": "2610.32060",
+      "title": "Understanding Communication Failures in Multi-Agent LLM Systems",
+      "abs_url": "https://arxiv.org/abs/2610.32060",
+      "pdf_url": "https://arxiv.org/pdf/2610.32060",
+      "date": "2026-10-26",
+      "rank": 4,
+      "summary": "基于3211条失败的多轮轨迹，建立多agent通信失败的taxonomy，刻画过早收敛、忽视异议、压制正确少数等模式。",
+      "reason": "用大规模真实失败轨迹解释最终准确率看不到的坑。"
+    },
+    {
+      "arxiv_id": "2610.32380",
+      "title": "DealsFlow: An Evidence-Gated Agentic Harness for Venture Capital Deal Triage",
+      "abs_url": "https://arxiv.org/abs/2610.32380",
+      "pdf_url": "https://arxiv.org/pdf/2610.32380",
+      "date": "2026-10-26",
+      "rank": 5,
+      "summary": "部署于英国早期基金的VC尽调harness：LLM只凭证据打分，代码设上限且只降不升，再加一个只能压低分数的怀疑者复核。",
+      "reason": "用工程约束压住LLM打分虚高，真实落地且可审计。"
+    },
+    {
+      "arxiv_id": "2610.32151",
+      "title": "The LLENS Platform for On-Premises Large Language Model Agents in a Japanese University Hospital",
+      "abs_url": "https://arxiv.org/abs/2610.32151",
+      "pdf_url": "https://arxiv.org/pdf/2610.32151",
+      "date": "2026-10-26",
+      "rank": 6,
+      "summary": "在北海道大学医院封闭内网部署的临床agent平台：单机8张H200跑开源Kimi K2.6，用10个组件处理病历与文书。",
+      "reason": "完全本地化的医院级agent部署样本，附真实评测。"
+    },
+    {
+      "arxiv_id": "2610.31918",
+      "title": "Beyond On-Policy vs. Off-Policy: At What Level Should LLM Agent Distillation Follow the Student?",
+      "abs_url": "https://arxiv.org/abs/2610.31918",
+      "pdf_url": "https://arxiv.org/pdf/2610.31918",
+      "date": "2026-10-26",
+      "rank": 7,
+      "summary": "指出agent蒸馏的on/off-policy其实是分层的：交互历史与当前动作前缀可由不同策略产生，给出可控的分层蒸馏框架。",
+      "reason": "把agent蒸馏的策略选择拆成更细、更可控的维度。"
+    },
+    {
+      "arxiv_id": "2610.32322",
+      "title": "Beyond Gain: Measuring Skill Internalization for Agent Skill Retirement",
+      "abs_url": "https://arxiv.org/abs/2610.32322",
+      "pdf_url": "https://arxiv.org/pdf/2610.32322",
+      "date": "2026-10-26",
+      "rank": 8,
+      "summary": "提出用'扣留技能后模型仍能完成任务'来可靠度量技能内化，从而为特定模型退役hub里它已掌握的技能。",
+      "reason": "首次把'何时该下架一个技能'做成可靠度量。"
+    },
+    {
+      "arxiv_id": "2610.32305",
+      "title": "DMAIC-Bench: From Self-Reflection to Self-Restraint for Agents in Multi-Stage Analytical Tasks",
+      "abs_url": "https://arxiv.org/abs/2610.32305",
+      "pdf_url": "https://arxiv.org/pdf/2610.32305",
+      "date": "2026-10-26",
+      "rank": 9,
+      "summary": "提出self-restraint（证据是否真的改变下一步动作）这一被忽视的能力，用97个六西格玛种子任务的反事实配对来测。",
+      "reason": "区分'会反思'与'会据证据收手'，补上评测空白。"
+    },
+    {
+      "arxiv_id": "2610.32871",
+      "title": "J-Comm: Jacobian-Guided Latent Communication between LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2610.32871",
+      "pdf_url": "https://arxiv.org/pdf/2610.32871",
+      "date": "2026-10-26",
+      "rank": 10,
+      "summary": "agent间的latent通信框架：训练-free的GEAR按几何共识重加权候选token，H+J接口给接收方隐藏态与Jacobian两种视角。",
+      "reason": "为agent间潜空间通信提出新颖的Jacobian接口。"
+    }
+  ],
+  "rank_model": "claude-opus-4-8",
+  "draw_model": "claude-opus-4-8"
+}

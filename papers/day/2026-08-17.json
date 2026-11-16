@@ -1,0 +1,221 @@
+{
+  "date": "2026-08-17",
+  "papers": [
+    {
+      "arxiv_id": "2608.14036",
+      "title": "Demystifying Agent Skills: Why They Work-Until They Don't",
+      "authors": [
+        "Zhiyuan Jiang",
+        "Fangrui Huang",
+        "Hanwen Xing",
+        "Xander Wu",
+        "Yipeng Gao",
+        "Rui Cao",
+        "Mengdi Wang",
+        "Shilong Liu",
+        "Yijiang Li"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.14036",
+      "abs_url": "https://arxiv.org/abs/2608.14036",
+      "date": "2026-08-17",
+      "rank": 0,
+      "reason": "首次深入解析Agent技能的作用机制：65.7%是程序锚定而非知识注入",
+      "comic": {
+        "problem": "现有评估只衡量技能是否提升聚合任务成功率，对更根本的问题缺乏解答：技能何时有帮助、为什么有效、在哪里失败？",
+        "method": "设计对比研究：归一化8,135条实验记录和238条开放编码标签，通过控制实验隔离技能的表示、结果标注、检索难度和跨框架鲁棒性，建立12种技能使用模式的分类体系。",
+        "result": "程序锚定(Procedural Anchoring)占技能有效案例的65.7%，显式知识注入仅占4.5%。技能池从5增长到100时，实际使用精度从29.6%降至3.3%。精确匹配地面真值技能既非充分也非必要条件。",
+        "takeaway": "技能的核心价值是稳定执行行为（程序锚定），而非注入缺失事实；检索是独立瓶颈。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">Demystifying Agent Skills: How They Actually Work</text><text x=\"400\" y=\"65\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">12 Skill-Use Modes → 3 High-Level Categories</text><rect x=\"50\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#2563eb\" fill-opacity=\"0.06\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"160\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Procedural Anchoring</text><text x=\"160\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\">程序锚定</text><text x=\"160\" y=\"148\" text-anchor=\"middle\" font-size=\"24\" fill=\"#2563eb\" font-weight=\"bold\">65.7%</text><text x=\"160\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">噪声轨迹 → 稳定执行流程</text><text x=\"160\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills stabilize action</text><rect x=\"290\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Context Adaptation</text><text x=\"400\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">上下文适配</text><text x=\"400\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">~30%</text><text x=\"400\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">调整行为以适应环境</text><text x=\"400\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Skills guide adaptation</text><rect x=\"530\" y=\"85\" width=\"220\" height=\"120\" rx=\"10\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"640\" y=\"108\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Knowledge Injection</text><text x=\"640\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">知识注入</text><text x=\"640\" y=\"148\" text-anchor=\"middle\" font-size=\"20\" fill=\"#333\">4.5%</text><text x=\"640\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">提供模型缺失的事实</text><text x=\"640\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">Rare and limited</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\">Retrieval is a Separate Bottleneck 检索是独立瓶颈</text><rect x=\"100\" y=\"255\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"255\" width=\"178\" height=\"30\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.2\"/><text x=\"189\" y=\"275\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Pool=5: 29.6% precision</text><rect x=\"100\" y=\"295\" width=\"600\" height=\"30\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"100\" y=\"295\" width=\"20\" height=\"30\" rx=\"4\" fill=\"#ef4444\" fill-opacity=\"0.3\"/><text x=\"160\" y=\"315\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Pool=100: 3.3% precision</text><text x=\"400\" y=\"355\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Key Finding: 精确匹配ground-truth技能既非充分也非必要</text><text x=\"400\" y=\"375\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Skills vs Workflow Memory: +6.06 points in matched comparisons</text><text x=\"400\" y=\"395\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">失败模式：脆弱假设、不兼容上下文、适配不足</text></svg>",
+      "hf_upvotes": 79
+    },
+    {
+      "arxiv_id": "2608.13667",
+      "title": "Second Thought: Reasoning in Parallel as LLM Agents Act and Observe",
+      "authors": [
+        "Zhensu Sun",
+        "Chengran Yang",
+        "Yunbo Lyu",
+        "Jieke Shi",
+        "David Lo"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.13667",
+      "abs_url": "https://arxiv.org/abs/2608.13667",
+      "date": "2026-08-17",
+      "rank": 1,
+      "reason": "利用Agent动作等待期做并行推理，免训练提速20%且不损性能",
+      "comic": {
+        "problem": "ReAct范式中，Agent在执行动作和等待环境响应时推理完全冻结，大量计算时间被浪费在空闲窗口中。",
+        "method": "提出Second Thought框架：在每个Thought阶段结束后立即分叉四条辅助推理分支，与主循环的Action/Observation并发解码；当环境观测返回时，将辅助推理结果合并回主线程，使额外推理不占用主线程的顺序解码路径。",
+        "result": "在3个Agent基准×3个推理LLM的9组实验中，全部降低平均轮次；6组主线程解码减少最高43%（平均约20%）；7组Pass@1无显著变化，2组显著提升+12.4和+10.2分。",
+        "takeaway": "Agent等待环境响应的\"空闲窗口\"是一个被忽视的并行推理机会，免训练即可利用。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">Second Thought: Parallel Reasoning in Agent Idle Windows</text><rect x=\"40\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">Thought</text><text x=\"100\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">主推理阶段</text><path d=\"M160 95 L200 95\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><rect x=\"200\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"260\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">Action</text><text x=\"260\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">执行动作</text><path d=\"M320 95 L360 95\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><rect x=\"360\" y=\"70\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"430\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">Observation</text><text x=\"430\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">等待环境响应</text><path d=\"M500 95 L540 95\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><rect x=\"540\" y=\"70\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"600\" y=\"100\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">Next Thought</text><text x=\"600\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">下一轮推理</text><rect x=\"195\" y=\"60\" width=\"310\" height=\"70\" rx=\"10\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" stroke-dasharray=\"6,3\"/><text x=\"350\" y=\"55\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Reasoning Idle Window 推理空闲窗口</text><text x=\"400\" y=\"175\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#2563eb\">↓ Second Thought: Fork 4 Auxiliary Branches ↓</text><rect x=\"80\" y=\"200\" width=\"150\" height=\"45\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.1\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"155\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Branch 1</text><text x=\"155\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">预判下步策略</text><rect x=\"250\" y=\"200\" width=\"150\" height=\"45\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"325\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">Branch 2</text><text x=\"325\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">反思当前路径</text><rect x=\"420\" y=\"200\" width=\"150\" height=\"45\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"495\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">Branch 3</text><text x=\"495\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">备选方案探索</text><rect x=\"590\" y=\"200\" width=\"150\" height=\"45\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.1\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"665\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">Branch 4</text><text x=\"665\" y=\"236\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">错误检测</text><path d=\"M155 245 L400 280\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><path d=\"M325 245 L400 280\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><path d=\"M495 245 L400 280\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><path d=\"M665 245 L400 280\" stroke=\"#2563eb\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><rect x=\"320\" y=\"275\" width=\"160\" height=\"45\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"400\" y=\"295\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">Merge 合并</text><text x=\"400\" y=\"311\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">Obs到达时融合辅助推理</text><path d=\"M400 320 L400 345\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arrow)\" fill=\"none\"/><rect x=\"310\" y=\"345\" width=\"180\" height=\"40\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"400\" y=\"370\" text-anchor=\"middle\" font-size=\"13\" fill=\"#333\">Enhanced Next Thought</text><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>",
+      "hf_upvotes": 17
+    },
+    {
+      "arxiv_id": "2608.14354",
+      "title": "ScienceFlow: A long-horizon agent for ML research, scientific discovery and beyond",
+      "authors": [
+        "Mingming Zhao",
+        "Jiqian Dong",
+        "Kangping Xu",
+        "Zadid Hasan",
+        "Chengrui Fan",
+        "Shan Jiang",
+        "Shuai Mao",
+        "Ting Lingya",
+        "Linyi Zou",
+        "Tailin Zhou",
+        "Yun Hin Chan",
+        "Wenkai Zhang",
+        "Zhanhong Zhou",
+        "Guowei Huang",
+        "Hongliang Li",
+        "Wenjing Cun",
+        "Zhitang Chen",
+        "Mingxuan Yuan",
+        "Yanhui Geng"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.14354",
+      "abs_url": "https://arxiv.org/abs/2608.14354",
+      "date": "2026-08-17",
+      "rank": 2,
+      "reason": "自动科研Agent框架，MLE-bench SOTA 70.22%，解决长期研究的状态管理难题",
+      "comic": {
+        "problem": "现有自动研究Agent缺乏连续性机制，无法从死胡同中恢复，也不能基于价值分配计算资源，导致搜索效率低、资源浪费。",
+        "method": "提出ScienceFlow框架：将长期研究组织为基于可执行工作区的研究段(research segments)，用可恢复的可执行状态表示研究进展。核心是ESTRA机制——在存档状态和当前状态间选择下一个锚点，决定是继续还是重定向研究轨迹；并用证据感知执行控制器基于资源和进展分配计算预算。",
+        "result": "在MLE-bench全集上达到70.22% Any-Medal得分（24小时预算），超过先前最优结果4.92个百分点。在ML、科学建模、数学优化等多种长期任务上验证了有效性。",
+        "takeaway": "高效的状态管理、自适应探索和目标对齐执行是扩展自动研究超越短期交互的关键。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">ScienceFlow: Long-Horizon Research via Executable State Transitions</text><rect x=\"30\" y=\"55\" width=\"130\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"95\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Research Goal</text><text x=\"95\" y=\"95\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">研究目标</text><path d=\"M160 82 L195 82\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\" fill=\"none\"/><rect x=\"195\" y=\"55\" width=\"160\" height=\"55\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"275\" y=\"75\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Research Segment</text><text x=\"275\" y=\"92\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">可执行工作区</text><text x=\"275\" y=\"105\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">code + data + state</text><path d=\"M355 82 L395 82\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\" fill=\"none\"/><rect x=\"395\" y=\"45\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#ef4444\" fill-opacity=\"0.08\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"485\" y=\"68\" text-anchor=\"middle\" font-size=\"12\" fill=\"#ef4444\" font-weight=\"bold\">ESTRA</text><text x=\"485\" y=\"84\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">Executable-State Transition</text><text x=\"485\" y=\"98\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">via Re-Anchoring</text><text x=\"485\" y=\"112\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">选择锚点: 继续 or 回溯</text><path d=\"M575 80 L620 80\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#arr)\" fill=\"none\"/><rect x=\"620\" y=\"55\" width=\"140\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"690\" y=\"78\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Next Segment</text><text x=\"690\" y=\"95\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">下一研究段</text><path d=\"M485 115 L485 150\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><rect x=\"200\" y=\"150\" width=\"130\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"1.5\"/><text x=\"265\" y=\"168\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">State Archive</text><text x=\"265\" y=\"182\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">历史状态存档</text><rect x=\"360\" y=\"150\" width=\"130\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"1.5\"/><text x=\"425\" y=\"168\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Live State</text><text x=\"425\" y=\"182\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">当前活跃状态</text><rect x=\"520\" y=\"150\" width=\"150\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#666\" stroke-width=\"1.5\"/><text x=\"595\" y=\"168\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Decision: Continue</text><text x=\"595\" y=\"182\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">or Redirect 重定向</text><path d=\"M265 190 L425 150\" stroke=\"#666\" stroke-width=\"1\" stroke-dasharray=\"3,2\" fill=\"none\"/><path d=\"M425 190 L595 150\" stroke=\"#666\" stroke-width=\"1\" stroke-dasharray=\"3,2\" fill=\"none\"/><text x=\"400\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Evidence-Aware Execution Controller 证据感知执行控制器</text><rect x=\"80\" y=\"245\" width=\"180\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"170\" y=\"267\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Resource Availability</text><text x=\"170\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">资源可用性</text><rect x=\"300\" y=\"245\" width=\"180\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"390\" y=\"267\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Remaining Budget</text><text x=\"390\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">剩余预算</text><rect x=\"520\" y=\"245\" width=\"180\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"610\" y=\"267\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Validated Progress</text><text x=\"610\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">已验证进展</text><path d=\"M170 295 L390 320\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M390 295 L390 320\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M610 295 L390 320\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"300\" y=\"320\" width=\"200\" height=\"45\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"340\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Compute Allocation</text><text x=\"400\" y=\"356\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">智能分配物理任务资源</text><text x=\"400\" y=\"390\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">MLE-bench: 70.22% Any-Medal (SOTA, +4.92pp)</text><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2605.29668",
+      "title": "GRASP: Gated Regression-Aware Skill Proposer for Self-Improving LLM Agents",
+      "authors": [
+        "Johannes Moll",
+        "Jean-Philippe Corbeil",
+        "Jiazhen Pan",
+        "Martin Hadamitzky",
+        "Daniel Rueckert",
+        "Lisa Adams",
+        "Keno Bressem"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2605.29668",
+      "abs_url": "https://arxiv.org/abs/2605.29668",
+      "date": "2026-08-17",
+      "rank": 3,
+      "reason": "回归感知的技能门控机制，将Agent从40.6%提升到88.8%，证明无验证的技能写入等于无用",
+      "comic": {
+        "problem": "现有Agent自我改进方法不断累积自然语言指导，但从不检验新指导是否破坏了已有正确行为——修复一条轨迹的note可能静默回退另一条。",
+        "method": "提出GRASP：将Agent改进视为对有限技能库的编辑序列。每个候选技能必须通过\"接受门\"——在平衡的held-out探针上产生净改进且不超过硬回归预算才被纳入。使用对比式提案生成，将新技能与现有技能对照。",
+        "result": "在MedAgentBench上将gpt-oss-120b从40.6%提升到88.8%，超过5个自改进基线中最强者21.0分。消融实验表明：无验证的技能写入与不用技能效果相同。",
+        "takeaway": "Agent技能系统的核心不是\"写什么技能\"而是\"如何验证技能不回退\"——门控机制才是关键。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">GRASP: Gated Regression-Aware Skill Proposer</text><rect x=\"40\" y=\"60\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"110\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"#333\" font-weight=\"bold\">Agent Traces</text><text x=\"110\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">失败/成功轨迹</text><path d=\"M180 85 L220 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><rect x=\"220\" y=\"55\" width=\"170\" height=\"60\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"305\" y=\"77\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Contrastive Proposal</text><text x=\"305\" y=\"93\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">对比式技能生成</text><text x=\"305\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">对照现有库生成候选</text><path d=\"M390 85 L430 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><rect x=\"430\" y=\"50\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#ef4444\" fill-opacity=\"0.1\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"520\" y=\"72\" text-anchor=\"middle\" font-size=\"12\" fill=\"#ef4444\" font-weight=\"bold\">Acceptance Gate</text><text x=\"520\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">回归感知验证门</text><text x=\"520\" y=\"104\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Held-out probe测试</text><text x=\"520\" y=\"116\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Net improvement + 硬回归预算</text><path d=\"M610 85 L680 85\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#ar)\" fill=\"none\"/><text x=\"645\" y=\"75\" font-size=\"10\" fill=\"#16a34a\" font-weight=\"bold\">Pass ✓</text><rect x=\"680\" y=\"60\" width=\"90\" height=\"50\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"725\" y=\"82\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Skill</text><text x=\"725\" y=\"96\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Library</text><path d=\"M520 120 L520 155\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\" fill=\"none\"/><rect x=\"430\" y=\"155\" width=\"180\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\"/><text x=\"520\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">Reject ✗ 回退或无净增益</text><text x=\"520\" y=\"186\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">候选被丢弃</text><text x=\"400\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Key Insight: Skill Writing Without Validation = No Skills</text><rect x=\"60\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"160\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Without Gate</text><text x=\"160\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">技能写入无验证</text><text x=\"160\" y=\"302\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">≈ 不用技能</text><rect x=\"300\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Best Baseline</text><text x=\"400\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">最强自改进基线</text><text x=\"400\" y=\"302\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">67.8%</text><rect x=\"540\" y=\"250\" width=\"200\" height=\"55\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"640\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">GRASP</text><text x=\"640\" y=\"289\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">门控+对比+回归预算</text><text x=\"640\" y=\"302\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\" font-weight=\"bold\">88.8%</text><text x=\"400\" y=\"340\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">MedAgentBench: gpt-oss-120b 40.6% → 88.8% (+48.2pp)</text><text x=\"400\" y=\"365\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">消融：增益来自对比提案 + 接受门 + 硬回归预算，非技能写入本身</text><text x=\"400\" y=\"388\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">冻结库可跨模型和跨基准迁移（共享工具调用约定时）</text><defs><marker id=\"ar\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2604.01413",
+      "title": "Adaptive Stopping for Multi-Turn LLM Reasoning",
+      "authors": [
+        "Xiaofan Zhou",
+        "Huy Nguyen",
+        "Bo Yu",
+        "Chenxi Liu",
+        "Lu Cheng"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2604.01413",
+      "abs_url": "https://arxiv.org/abs/2604.01413",
+      "date": "2026-08-17",
+      "rank": 5,
+      "reason": "首个为多轮Agent推理提供形式化停止保证的共形预测框架",
+      "comic": {
+        "problem": "多轮推理Agent（如adaptive RAG、ReAct）何时该停止？现有方法依赖启发式规则或固定轮次，无法保证最终预测仍包含正确答案，在高风险场景中尤为致命。",
+        "method": "提出MiCP（Multi-Turn Conformal Prediction），首个多轮推理的共形预测框架。核心思想是跨轮次分配不同的错误预算(error budgets)，使模型在保持整体覆盖率保证的前提下提前停止。将CP从单次输出扩展到具有自适应停止的多轮管道。",
+        "result": "在adaptive RAG和ReAct上验证，在单跳和多跳QA基准上达到目标覆盖率，同时减少轮次数、推理成本和预测集大小。提出联合评估覆盖有效性和回答效率的新指标。",
+        "takeaway": "通过形式化的误差预算分配，Agent可以在有保证的前提下\"知道何时该停\"。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">MiCP: Conformal Prediction for Multi-Turn Agent Stopping</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"11\" fill=\"#666\">When should a multi-turn agent stop? 何时该停止？</text><rect x=\"50\" y=\"75\" width=\"100\" height=\"45\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"100\" y=\"95\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Query</text><text x=\"100\" y=\"110\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">用户问题</text><path d=\"M150 97 L185 97\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\" fill=\"none\"/><rect x=\"185\" y=\"72\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"245\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Turn 1</text><text x=\"245\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">α₁ error budget</text><text x=\"245\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Coverage check ✓</text><path d=\"M305 97 L340 97\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\" fill=\"none\"/><rect x=\"340\" y=\"72\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"400\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Turn 2</text><text x=\"400\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">α₂ error budget</text><text x=\"400\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Coverage check ✓</text><path d=\"M460 97 L495 97\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a2)\" fill=\"none\"/><rect x=\"495\" y=\"72\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ef4444\" fill-opacity=\"0.08\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"555\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Turn t*</text><text x=\"555\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">Budget met</text><text x=\"555\" y=\"130\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\" font-weight=\"bold\">STOP 提前停止</text><path d=\"M555 125 L555 160\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a2)\" fill=\"none\"/><rect x=\"480\" y=\"160\" width=\"150\" height=\"35\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"555\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Output with Guarantee</text><rect x=\"645\" y=\"72\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1.5\" stroke-dasharray=\"4,2\"/><text x=\"705\" y=\"92\" text-anchor=\"middle\" font-size=\"11\" fill=\"#999\">Turn T</text><text x=\"705\" y=\"108\" text-anchor=\"middle\" font-size=\"9\" fill=\"#999\">不再需要</text><text x=\"400\" y=\"225\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Error Budget Allocation Across Turns</text><line x1=\"100\" y1=\"240\" x2=\"700\" y2=\"240\" stroke=\"#ddd\" stroke-width=\"1\"/><rect x=\"150\" y=\"250\" width=\"100\" height=\"60\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.15\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"200\" y=\"275\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">α₁</text><text x=\"200\" y=\"292\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">large budget</text><rect x=\"270\" y=\"258\" width=\"100\" height=\"52\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.12\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"320\" y=\"280\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">α₂</text><text x=\"320\" y=\"295\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">medium</text><rect x=\"390\" y=\"266\" width=\"100\" height=\"44\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"440\" y=\"288\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\">α₃</text><text x=\"440\" y=\"302\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">small</text><rect x=\"510\" y=\"274\" width=\"100\" height=\"36\" rx=\"4\" fill=\"#ef4444\" fill-opacity=\"0.08\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"560\" y=\"296\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">αₜ*</text><text x=\"640\" y=\"295\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">...</text><text x=\"400\" y=\"340\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Σαₜ ≤ α (total error) → Overall coverage guarantee 总体覆盖保证</text><rect x=\"150\" y=\"360\" width=\"200\" height=\"30\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"250\" y=\"380\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">↓ Turns, ↓ Cost, ↓ Prediction Set</text><rect x=\"450\" y=\"360\" width=\"200\" height=\"30\" rx=\"6\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"550\" y=\"380\" text-anchor=\"middle\" font-size=\"10\" fill=\"#16a34a\">Target Coverage Maintained ✓</text><defs><marker id=\"a2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2604.06452",
+      "title": "Learning to Interrupt in Language-based Multi-agent Communication",
+      "authors": [
+        "Danqing Wang",
+        "Da Yin",
+        "Ruta Desai",
+        "Lei Li",
+        "Asli Celikyilmaz",
+        "Ansong Ni"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2604.06452",
+      "abs_url": "https://arxiv.org/abs/2604.06452",
+      "date": "2026-08-17",
+      "rank": 6,
+      "reason": "翻转多Agent通信效率问题：从说者压缩变为听者决定何时打断，减少32%通信成本",
+      "comic": {
+        "problem": "当前LLM多Agent系统过度冗长，现有方法只从说话者(speaker)侧压缩消息，从未让听者(listener)控制对话——但人类交流中打断是自然行为。",
+        "method": "提出HANDRAISER：让听者决定何时打断说者的生成。发现LLM被赋予打断能力后过度自信、打断太早。因此设计学习方法，基于估计的未来奖励和通信成本预测最佳打断时机。",
+        "result": "在3个多Agent任务（2-agent文本Pictionary、3-agent会议调度、3-agent辩论）上，通信成本降低32.2%同时任务性能保持或提升。打断行为可跨Agent和跨任务泛化。",
+        "takeaway": "多Agent通信效率不只是\"说得少\"的问题，更是\"听够了就停\"——听者视角的引入开辟了新范式。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">HANDRAISER: Learning to Interrupt in Multi-Agent Communication</text><text x=\"200\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" fill=\"#666\">Traditional: Speaker Compression</text><text x=\"600\" y=\"65\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">Ours: Listener Interruption</text><line x1=\"400\" y1=\"55\" x2=\"400\" y2=\"195\" stroke=\"#ddd\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><rect x=\"60\" y=\"80\" width=\"100\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Speaker</text><path d=\"M160 100 L210 100\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a3)\" fill=\"none\"/><rect x=\"210\" y=\"80\" width=\"120\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"270\" y=\"98\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Compress</text><text x=\"270\" y=\"112\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">压缩后发送</text><path d=\"M160 140 L330 140\" stroke=\"#999\" stroke-width=\"8\" stroke-linecap=\"round\" opacity=\"0.3\" fill=\"none\"/><text x=\"245\" y=\"165\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Full message still generated</text><rect x=\"440\" y=\"80\" width=\"100\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"490\" y=\"105\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Speaker</text><path d=\"M540 100 L570 100\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M570 100 L610 100\" stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.3\" fill=\"none\"/><path d=\"M610 100 L660 100\" stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.15\" fill=\"none\"/><path d=\"M660 100 L720 100\" stroke=\"#333\" stroke-width=\"4\" stroke-linecap=\"round\" opacity=\"0.06\" fill=\"none\"/><line x1=\"608\" y1=\"80\" x2=\"608\" y2=\"125\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"608\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\" font-weight=\"bold\">STOP</text><text x=\"660\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Not generated 未生成</text><text x=\"400\" y=\"210\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">HANDRAISER Mechanism</text><rect x=\"80\" y=\"230\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"145\" y=\"252\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Speaker</text><text x=\"145\" y=\"268\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">正在生成 token...</text><path d=\"M210 255 L260 255\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a3)\" fill=\"none\"/><rect x=\"260\" y=\"225\" width=\"180\" height=\"60\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"350\" y=\"248\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Listener Monitor</text><text x=\"350\" y=\"265\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">每个token评估:</text><text x=\"350\" y=\"279\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">Future Reward vs Comm Cost</text><path d=\"M440 255 L490 255\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a3)\" fill=\"none\"/><rect x=\"490\" y=\"230\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ef4444\" fill-opacity=\"0.1\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"550\" y=\"252\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\" font-weight=\"bold\">Interrupt?</text><text x=\"550\" y=\"268\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">信息已足够</text><path d=\"M610 255 L660 255\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#a3)\" fill=\"none\"/><rect x=\"660\" y=\"230\" width=\"100\" height=\"50\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"710\" y=\"252\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Act</text><text x=\"710\" y=\"268\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">立即行动</text><rect x=\"150\" y=\"310\" width=\"500\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"400\" y=\"332\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\" font-weight=\"bold\">Results 实验结果</text><text x=\"400\" y=\"350\" text-anchor=\"middle\" font-size=\"10\" fill=\"#333\">Communication cost ↓32.2% | Task performance maintained or improved</text><text x=\"400\" y=\"366\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">跨Agent和跨任务泛化 (Pictionary → Scheduling → Debate)</text><text x=\"400\" y=\"393\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\">Challenge: LLMs are overconfident — interrupt too early without training</text><defs><marker id=\"a3\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2608.14032",
+      "title": "HAM-RAG: Hierarchy-Aware Multimodal RAG for Structure-Faithful Interleaved Generation",
+      "authors": [
+        "Yin Li",
+        "Ziyang Hu",
+        "Zhiyu Guo",
+        "Xiangyu Liu",
+        "Wenbin Li",
+        "Boo-Ho Yang",
+        "Rav Lawana",
+        "Ziyue Li",
+        "Wei Zeng",
+        "Fugee Tsung"
+      ],
+      "categories": [
+        "cs.IR",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.14032",
+      "abs_url": "https://arxiv.org/abs/2608.14032",
+      "date": "2026-08-17",
+      "rank": 7,
+      "reason": "用文档层次结构作为检索锚定信号，多模态RAG主指标提升17.3%",
+      "comic": {
+        "problem": "现有多模态RAG方法将结构化文档展平为孤立的文本和图像单元，破坏了源文档的组织结构和局部图文逻辑关系，导致证据选择和放置不忠实。",
+        "method": "提出HAM-RAG框架：将文档层次结构作为跨检索和生成的锚定信号(grounding signal)，为文本和视觉证据提供上下文化，在prompt中保留源位置和局部图文关系。引入HAM-Bench覆盖游戏攻略、网页、论文、食谱四类结构化文档。",
+        "result": "跨多个骨干模型，主多模态平均指标比最强非层次基线提升17.3%。在Wukong上Img-CBS提升24.2%，展示显著更好的局部图文对齐能力。",
+        "takeaway": "文档层次结构是忠实多模态检索生成的关键锚定信号——展平即丢失。"
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1a1a1a\">HAM-RAG: Hierarchy-Aware Multimodal RAG</text><text x=\"180\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" fill=\"#ef4444\">Existing: Flatten 展平</text><text x=\"580\" y=\"60\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\" font-weight=\"bold\">HAM-RAG: Hierarchy-Aware</text><line x1=\"380\" y1=\"50\" x2=\"380\" y2=\"210\" stroke=\"#ddd\" stroke-width=\"1\" stroke-dasharray=\"4,3\"/><rect x=\"40\" y=\"75\" width=\"60\" height=\"25\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"70\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Text₁</text><rect x=\"110\" y=\"75\" width=\"40\" height=\"25\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"130\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Img₁</text><rect x=\"160\" y=\"75\" width=\"60\" height=\"25\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"190\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Text₂</text><rect x=\"230\" y=\"75\" width=\"40\" height=\"25\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"250\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Img₂</text><rect x=\"280\" y=\"75\" width=\"60\" height=\"25\" rx=\"4\" fill=\"#f0f0f0\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"310\" y=\"92\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Text₃</text><text x=\"180\" y=\"118\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ef4444\">✗ 丢失结构和图文关系</text><rect x=\"420\" y=\"70\" width=\"320\" height=\"140\" rx=\"8\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"580\" y=\"88\" text-anchor=\"middle\" font-size=\"10\" fill=\"#2563eb\" font-weight=\"bold\">Document Hierarchy 文档层次</text><rect x=\"440\" y=\"95\" width=\"280\" height=\"30\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.05\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"580\" y=\"114\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">Section Level (章节)</text><rect x=\"455\" y=\"130\" width=\"120\" height=\"25\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"515\" y=\"146\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">Subsection + Text</text><rect x=\"585\" y=\"130\" width=\"95\" height=\"25\" rx=\"4\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"632\" y=\"146\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">Figure + Caption</text><path d=\"M515 155 L515 170\" stroke=\"#2563eb\" stroke-width=\"1\" fill=\"none\"/><path d=\"M632 155 L632 170\" stroke=\"#2563eb\" stroke-width=\"1\" fill=\"none\"/><rect x=\"455\" y=\"170\" width=\"230\" height=\"25\" rx=\"4\" fill=\"#16a34a\" fill-opacity=\"0.08\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"570\" y=\"186\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">Local Text-Image Relation Preserved ✓</text><text x=\"400\" y=\"235\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Retrieval + Generation Pipeline</text><rect x=\"60\" y=\"255\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"130\" y=\"275\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Query</text><text x=\"130\" y=\"292\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">多模态问题</text><path d=\"M200 280 L240 280\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\" fill=\"none\"/><rect x=\"240\" y=\"250\" width=\"160\" height=\"60\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"320\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Hierarchy-Aware</text><text x=\"320\" y=\"288\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Retrieval</text><text x=\"320\" y=\"304\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">保留位置+层级关系</text><path d=\"M400 280 L440 280\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\" fill=\"none\"/><rect x=\"440\" y=\"250\" width=\"160\" height=\"60\" rx=\"8\" fill=\"#2563eb\" fill-opacity=\"0.08\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"520\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Structure-Faithful</text><text x=\"520\" y=\"288\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"bold\">Generation</text><text x=\"520\" y=\"304\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">图文交织生成</text><path d=\"M600 280 L640 280\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a4)\" fill=\"none\"/><rect x=\"640\" y=\"255\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#16a34a\" fill-opacity=\"0.1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"700\" y=\"275\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Faithful</text><text x=\"700\" y=\"291\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\" font-weight=\"bold\">Output</text><text x=\"400\" y=\"345\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Multimodal Avg: +17.3% over best non-hierarchical baseline</text><text x=\"400\" y=\"365\" text-anchor=\"middle\" font-size=\"11\" fill=\"#333\">Wukong Img-CBS: +24.2% (local text-image alignment)</text><text x=\"400\" y=\"388\" text-anchor=\"middle\" font-size=\"10\" fill=\"#666\">HAM-Bench: Wukong (游戏) | Wiki (网页) | arXiv (论文) | Recipe (食谱)</text><defs><marker id=\"a4\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker></defs></svg>"
+    }
+  ],
+  "shortlist": []
+}
