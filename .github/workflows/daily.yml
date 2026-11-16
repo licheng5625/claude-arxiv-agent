@@ -14,7 +14,6 @@ permissions:
   contents: write
   actions: write
   pages: write
-  id-token: write
 
 jobs:
   search-and-generate:
@@ -183,11 +182,8 @@ jobs:
       - name: Pull latest
         run: git pull origin main
 
-      - uses: actions/configure-pages@v4
-
-      - uses: actions/upload-pages-artifact@v2
-        with:
-          path: site/
-
-      - id: deployment
-        uses: actions/deploy-pages@v2
+      - name: Publish gh-pages and wait for Pages build
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash publish_pages.sh

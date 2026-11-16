@@ -17,7 +17,6 @@ on:
 permissions:
   contents: write
   pages: write
-  id-token: write
 
 # Avoid clobbering a concurrent daily run's deploy
 concurrency:
@@ -54,11 +53,8 @@ jobs:
             git push
           fi
 
-      - uses: actions/configure-pages@v4
-
-      - uses: actions/upload-pages-artifact@v2
-        with:
-          path: site/
-
-      - id: deployment
-        uses: actions/deploy-pages@v2
+      - name: Publish gh-pages and wait for Pages build
+        id: deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash publish_pages.sh
