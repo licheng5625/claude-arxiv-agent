@@ -36,6 +36,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           clean: true
 
       - uses: actions/setup-python@v5
@@ -161,10 +162,8 @@ jobs:
           GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
           GH_ENTERPRISE_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-
           # Only these files may change; stage them if present.
           git add search_keywords.txt data/papers_history.json data/hf_upvotes.json site/papers/index.json site/papers/manifest.json site/papers/day 2>/dev/null || true
 
@@ -175,9 +174,14 @@ jobs:
 
           DATE=$(date -u +%Y-%m-%d)
           BRANCH="weekly-hf-sync/$DATE"
-          git checkout -b "$BRANCH"
-          git commit -m "chore: weekly HF sync for $DATE"
-          git push -u origin "$BRANCH" --force-with-lease
+
+          # Seed the branch with the existing signed HEAD, adding no new commit.
+          git push -f origin "HEAD:refs/heads/$BRANCH"
+
+          # GitHub signs the API commit on the weekly branch.
+          COMMIT_BRANCH="$BRANCH" python3 commit_via_api.py "chore: weekly HF sync for $DATE" \
+            search_keywords.txt data/papers_history.json data/hf_upvotes.json \
+            site/papers/index.json site/papers/manifest.json site/papers/day
 
           # Assemble PR body: summary + KEEP/DROP table + keyword changes.
           {

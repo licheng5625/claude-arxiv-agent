@@ -43,15 +43,13 @@ jobs:
         run: python3 build_site.py
 
       - name: Commit rebuilt index
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add site/papers/index.json site/papers/shortlist.json site/papers/manifest.json site/papers/day
-          if ! git diff --cached --quiet; then
-            # [skip ci] so this rebuild commit doesn't re-trigger the push-on-main deploy (no loop)
-            git commit -m "chore: rebuild site index [skip ci]"
-            git push
-          fi
+          # GitHub signs the API commit; [skip ci] prevents a rebuild loop.
+          python3 commit_via_api.py "chore: rebuild site index [skip ci]" \
+            site/papers/index.json site/papers/shortlist.json \
+            site/papers/manifest.json site/papers/day
 
       - name: Publish gh-pages and wait for Pages build
         id: deployment
