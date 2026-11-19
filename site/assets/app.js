@@ -1,17 +1,4 @@
 (async function() {
-    const languageLinks = document.querySelectorAll('[data-language]');
-    const language = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
-    languageLinks.forEach(link => {
-        if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
-    });
-    function updateLanguageLinks() {
-        languageLinks.forEach(link => {
-            link.href = '../' + link.dataset.language + '/' + location.search + location.hash;
-        });
-    }
-    updateLanguageLinks();
-    window.addEventListener('hashchange', updateLanguageLinks);
-
     const grid = document.getElementById('papersGrid');
     const dateNav = document.getElementById('dateNav');
     const shortlistEl = document.getElementById('shortlist');
@@ -164,7 +151,6 @@
         renderPapers(day.papers);
         renderShortlist(day.shortlist);
         if (updateHash) history.replaceState(null, '', location.pathname + location.search);
-        updateLanguageLinks();
     }
 
     const genModelEl = document.getElementById('genModel');
