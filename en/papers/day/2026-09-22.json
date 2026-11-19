@@ -1,0 +1,335 @@
+{
+  "date": "2026-09-22",
+  "papers": [
+    {
+      "arxiv_id": "2609.24972",
+      "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+      "authors": [
+        "Peng Xia",
+        "Rujun Han",
+        "Zifeng Wang",
+        "Yanfei Chen",
+        "Yufan Zhang",
+        "Yoonho Lee",
+        "Chengsong Huang",
+        "Han Yu",
+        "Zhongying CuiZhu",
+        "Yifei Ming",
+        "Huaxiu Yao",
+        "Burak Gokturk",
+        "Tomas Pfister",
+        "Chen-Yu Lee"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.24972",
+      "abs_url": "https://arxiv.org/abs/2609.24972",
+      "date": "2026-09-22",
+      "rank": 1,
+      "reason": "It attacks the central failure mode of automated agent-harness evolution — overfitting to training tasks — with regularizers that produce harnesses that generalize out-of-distribution and run on fewer tokens.",
+      "comic": {
+        "problem": "Automatically evolving an agent's harness (prompts, control flow, tools, memory) by iteratively proposing and selecting edits behaves like recursive self-improvement — but it overfits, showing big in-distribution gains that shrink or vanish on out-of-distribution benchmarks.",
+        "method": "RRSI injects regularization into both halves of the evolution loop. The proposer works under a temporally annealed edit budget (fewer bundled edits over time) and is pushed toward unexplored trajectories using evolution history. The selector adds a critic that screens benchmark-specific proposals and a pruner that removes edits that are too small, too costly, or no longer useful — together favoring reusable mechanisms over benchmark-specific tricks.",
+        "result": "Across eight benchmarks (coding, agentic workspace, engineering design), RRSI gains up to 14.1 points on the split it evolves against and up to 4.7 points on five OOD benchmarks, while the resulting harness runs on 30% fewer policy tokens than unregularized evolution.",
+        "takeaway": "Regularizing the proposal and selection steps turns runaway harness self-improvement into edits that transfer and cost less."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">RRSI: Regularized Harness Self-Improvement</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Constrain the evolution loop so edits generalize instead of overfitting</text><rect x=\"40\" y=\"210\" width=\"120\" height=\"96\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"100\" y=\"248\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Frozen LLM</text><text x=\"100\" y=\"270\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">+ current</text><text x=\"100\" y=\"285\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">harness</text><path d=\"M160 258 H210\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ar1)\"/><rect x=\"212\" y=\"200\" width=\"166\" height=\"116\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"295\" y=\"226\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">Regularized Proposer</text><text x=\"295\" y=\"252\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">annealed edit budget</text><text x=\"295\" y=\"272\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1d4ed8\">novelty vs history</text><text x=\"295\" y=\"298\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">proposes candidate edits</text><path d=\"M378 258 H430\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ar1)\"/><rect x=\"432\" y=\"188\" width=\"180\" height=\"140\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"522\" y=\"212\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">Regularized Selector</text><rect x=\"448\" y=\"226\" width=\"148\" height=\"36\" rx=\"7\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"522\" y=\"249\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1e3a8a\">Critic: screen overfit</text><rect x=\"448\" y=\"272\" width=\"148\" height=\"40\" rx=\"7\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"522\" y=\"290\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1e3a8a\">Pruner: drop small /</text><text x=\"522\" y=\"305\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#1e3a8a\">costly / stale edits</text><path d=\"M612 258 H664\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ar1)\"/><rect x=\"666\" y=\"212\" width=\"98\" height=\"92\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"715\" y=\"244\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Evolved</text><text x=\"715\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">harness</text><text x=\"715\" y=\"286\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">reusable</text><path d=\"M715 212 C715 120 100 120 100 210\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\" marker-end=\"url(#ar2)\"/><text x=\"400\" y=\"112\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">recursive self-improvement loop (regularized)</text><rect x=\"212\" y=\"362\" width=\"400\" height=\"118\" rx=\"10\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"412\" y=\"386\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Result across 8 benchmarks</text><text x=\"250\" y=\"416\" font-size=\"12\" fill=\"#374151\">In-distribution gain</text><rect x=\"250\" y=\"424\" width=\"282\" height=\"14\" rx=\"3\" fill=\"#dbeafe\"/><rect x=\"250\" y=\"424\" width=\"282\" height=\"14\" rx=\"3\" fill=\"#2563eb\"/><text x=\"548\" y=\"436\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">+14.1</text><text x=\"250\" y=\"456\" font-size=\"12\" fill=\"#374151\">Out-of-distribution gain</text><rect x=\"250\" y=\"462\" width=\"282\" height=\"14\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"250\" y=\"462\" width=\"94\" height=\"14\" rx=\"3\" fill=\"#16a34a\"/><text x=\"360\" y=\"474\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">+4.7, -30% tokens</text><defs><marker id=\"ar1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"ar2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs></svg>",
+      "hf_upvotes": 225
+    },
+    {
+      "arxiv_id": "2609.22247",
+      "title": "CHART: A Harness-Rotation Curriculum for Harness-Robust Search Agents",
+      "authors": [
+        "Xinlu Zhang",
+        "Ying-Chun Lin",
+        "Zhihan Zhang",
+        "Besnik Fetahu",
+        "Xi Chen"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.22247",
+      "abs_url": "https://arxiv.org/abs/2609.22247",
+      "date": "2026-09-22",
+      "rank": 2,
+      "reason": "It exposes a real production fragility — trained agent behaviors are entangled with their training harness and collapse when the harness is updated — and gives a curriculum that fixes it.",
+      "comic": {
+        "problem": "Search agents are post-trained under a single fixed harness, so a learned behavior (e.g., parallel search) becomes harness-local: even a task-preserving harness update like a rewritten system prompt makes the model fall back to serial search.",
+        "method": "CHART (Curriculum HArness Rotation Training) rotates the harness pool during GRPO. GRPO learns from the reward gap between parallel and serial rollouts of the same question; a small harness pool saturates that gap early while a large pool dilutes per-harness signal. At each periodic evaluation CHART 'graduates' harnesses whose target behavior is already learned and swaps in still-learnable ones, keeping the reward gap alive throughout training.",
+        "result": "Starting from the same pool, CHART learns parallel search on all harnesses (static augmentation succeeds on at most half). It parallelizes on 89% of held-out turns vs at most 5% for static pools, transfers to a new QA task (+5.6pp pass@1 over the best static pool), and benefits more from meta-harness search.",
+        "takeaway": "Rotating harnesses on a curriculum decouples a learned agent behavior from any one harness's surface form."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">CHART: Harness-Rotation Curriculum</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Keep the parallel-vs-serial reward gap alive so behavior consolidates across harnesses</text><text x=\"120\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b45309\">Problem: harness-local behavior</text><rect x=\"40\" y=\"116\" width=\"160\" height=\"56\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"120\" y=\"140\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">Train harness A</text><text x=\"120\" y=\"159\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#16a34a\">parallel search</text><path d=\"M120 172 V196\" stroke=\"#9ca3af\" stroke-width=\"1.6\" fill=\"none\" marker-end=\"url(#cb)\"/><rect x=\"40\" y=\"198\" width=\"160\" height=\"56\" rx=\"8\" fill=\"#fff7ed\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"120\" y=\"222\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">Update prompt</text><text x=\"120\" y=\"241\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#ef4444\">falls to serial</text><circle cx=\"470\" cy=\"200\" r=\"96\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"5 6\"/><text x=\"470\" y=\"122\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Rotating harness pool</text><rect x=\"430\" y=\"132\" width=\"80\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"470\" y=\"154\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">H1 active</text><rect x=\"548\" y=\"186\" width=\"80\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"588\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">H2 active</text><rect x=\"430\" y=\"236\" width=\"80\" height=\"34\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"470\" y=\"258\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">H3 active</text><rect x=\"312\" y=\"186\" width=\"80\" height=\"34\" rx=\"6\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"352\" y=\"208\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">H-new</text><path d=\"M405 300 A 108 108 0 0 0 560 292\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#cg)\"/><text x=\"470\" y=\"330\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">graduate learned - swap in learnable</text><path d=\"M200 226 C 250 226 262 200 306 200\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#cb)\"/><rect x=\"648\" y=\"150\" width=\"120\" height=\"100\" rx=\"9\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"708\" y=\"176\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">GRPO</text><text x=\"708\" y=\"200\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">reward gap</text><text x=\"708\" y=\"216\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">stays alive</text><text x=\"708\" y=\"238\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">no saturation</text><path d=\"M566 200 H646\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#cb)\"/><rect x=\"120\" y=\"382\" width=\"560\" height=\"120\" rx=\"10\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"406\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Held-out harness generalization</text><text x=\"168\" y=\"440\" font-size=\"12\" fill=\"#374151\">CHART</text><rect x=\"250\" y=\"430\" width=\"340\" height=\"15\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"250\" y=\"430\" width=\"303\" height=\"15\" rx=\"3\" fill=\"#16a34a\"/><text x=\"600\" y=\"443\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">89%</text><text x=\"168\" y=\"478\" font-size=\"12\" fill=\"#374151\">Static pool</text><rect x=\"250\" y=\"468\" width=\"340\" height=\"15\" rx=\"3\" fill=\"#fee2e2\"/><rect x=\"250\" y=\"468\" width=\"17\" height=\"15\" rx=\"3\" fill=\"#ef4444\"/><text x=\"600\" y=\"481\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">5%</text><defs><marker id=\"cb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"cg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2609.22158",
+      "title": "StepKV: Step-Aware KV Cache Compression for LLM Agents",
+      "authors": [
+        "Boyu Feng",
+        "Jiahong Liu",
+        "Yifan Li",
+        "Wenhao Yu",
+        "Zexuan Qiu",
+        "Yuliang Sun",
+        "Ming Shen",
+        "Xiang Li",
+        "Quanyu Dai",
+        "Irwin King"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.22158",
+      "abs_url": "https://arxiv.org/abs/2609.22158",
+      "date": "2026-09-22",
+      "rank": 3,
+      "reason": "KV cache cost is a real deployment bottleneck for long agent trajectories, and treating reasoning steps as the retention unit is a clean fix to a mismatch every token-level pruner ignores.",
+      "comic": {
+        "problem": "KV cache grows linearly with context, and multi-step agents expand a query into long trajectories of reasoning, tool calls, and observations. Token-level pruners rank by recency or attention saliency, but useful agent information is organized into reasoning steps with uneven, delayed importance — so an early observation with little recent attention gets evicted yet is essential later ('Reasoning Continuity Disruption').",
+        "method": "StepKV treats reasoning steps as first-class retention units. It associates each cache entry with its generating step, estimates step utility from trajectory-derived signals, and combines that step utility with token-level saliency into a single global score. It then keeps the top-scoring entries under a target KV budget — a step-centric view of what to retain.",
+        "result": "Across multi-hop QA and long-horizon web reasoning, StepKV sustains accuracy under low KV budgets where token-level baselines degrade sharply, giving a better efficiency-accuracy trade-off for multi-step agent inference.",
+        "takeaway": "Match the unit of cache compression to the unit of reasoning: score and retain by step, not just by token."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">StepKV: Step-Aware KV Cache Compression</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Retain by reasoning step, not by isolated token</text><text x=\"70\" y=\"104\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Agent trajectory - cache grouped into steps</text><rect x=\"70\" y=\"116\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"145\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#374151\">Step 1: observe</text><rect x=\"82\" y=\"148\" width=\"16\" height=\"16\" fill=\"#c7d2fe\"/><rect x=\"102\" y=\"148\" width=\"16\" height=\"16\" fill=\"#c7d2fe\"/><rect x=\"122\" y=\"148\" width=\"16\" height=\"16\" fill=\"#c7d2fe\"/><rect x=\"142\" y=\"148\" width=\"16\" height=\"16\" fill=\"#c7d2fe\"/><rect x=\"162\" y=\"148\" width=\"16\" height=\"16\" fill=\"#c7d2fe\"/><text x=\"145\" y=\"180\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">low recent attn</text><rect x=\"240\" y=\"116\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"315\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#374151\">Step 2: tool call</text><rect x=\"252\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"272\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"292\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"312\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"332\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"410\" y=\"116\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"485\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#374151\">Step 3: reason</text><rect x=\"422\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"442\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"462\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"482\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"502\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"580\" y=\"116\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"655\" y=\"137\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#374151\">Step 4: synthesize</text><rect x=\"592\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"612\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"632\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"652\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><rect x=\"672\" y=\"148\" width=\"16\" height=\"16\" fill=\"#e5e7eb\"/><path d=\"M400 196 V228\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#sk)\"/><rect x=\"210\" y=\"230\" width=\"380\" height=\"92\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"400\" y=\"256\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b91c1c\">Combined score</text><text x=\"400\" y=\"282\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">step utility (trajectory signals)</text><text x=\"400\" y=\"302\" text-anchor=\"middle\" font-size=\"13\" fill=\"#dc2626\">+ token saliency  -&gt;  global rank</text><path d=\"M400 322 V352\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#sk)\"/><rect x=\"250\" y=\"356\" width=\"300\" height=\"64\" rx=\"9\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"382\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#166534\">Retain top entries under budget</text><text x=\"400\" y=\"404\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">early key observation kept - continuity preserved</text><text x=\"400\" y=\"452\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">Low-budget accuracy holds where token-level pruning collapses</text><defs><marker id=\"sk\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2609.22218",
+      "title": "Toollery: Scaling LLM Agents to Thousands of Skills and Tools",
+      "authors": [
+        "Xiangxi Tian",
+        "Ran Guan"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.22218",
+      "abs_url": "https://arxiv.org/abs/2609.22218",
+      "date": "2026-09-22",
+      "rank": 4,
+      "reason": "Tool/skill selection over tens of thousands of capabilities is a core scaling problem for real agent deployments, and a training-free candidate-compression approach that bounds prompt size is directly deployable.",
+      "comic": {
+        "problem": "As agents gain hundreds to tens of thousands of skills, tools, and APIs, full-library prompting becomes costly and slow, and longer candidate lists add distractors that hurt LLM selection accuracy.",
+        "method": "Toollery is a training-free candidate-compression framework. Following document-side query expansion, it generates likely user-intent queries from each skill/tool specification and builds a retrieval index mapping real user requests to a compact top-k candidate set before the final LLM decision. It treats high-level skills and atomic tools uniformly as selectable capabilities, so it applies to both skill libraries and tool registries.",
+        "result": "On the ~79K-capability SkillRouter benchmark, BFCL-V4 (440+ tools), and 3,396 proprietary smart-cockpit requests over 220 tools, Toollery keeps online selection bounded to a compact top-k set and improves recall over ordinary spec retrieval; at a fixed top-10 budget it improves end-to-end cockpit selection and maintains comparable AST accuracy on BFCL-V4.",
+        "takeaway": "Expand each tool spec into likely intents offline, then retrieve a small candidate set online — capping prompt cost as the tool library grows."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">Toollery: Candidate Compression for Tools</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Bound the prompt to a compact top-k, no matter how large the library</text><text x=\"120\" y=\"104\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6b7280\">Offline: document-side expansion</text><rect x=\"40\" y=\"120\" width=\"160\" height=\"110\" rx=\"9\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"120\" y=\"146\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">~79K skills</text><text x=\"120\" y=\"163\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">and tools</text><line x1=\"58\" y1=\"180\" x2=\"182\" y2=\"180\" stroke=\"#d1d5db\"/><line x1=\"58\" y1=\"196\" x2=\"182\" y2=\"196\" stroke=\"#d1d5db\"/><line x1=\"58\" y1=\"212\" x2=\"182\" y2=\"212\" stroke=\"#d1d5db\"/><path d=\"M200 175 H250\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#tl)\"/><rect x=\"252\" y=\"128\" width=\"170\" height=\"96\" rx=\"9\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"337\" y=\"154\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e3a8a\">Intent query gen</text><text x=\"337\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1d4ed8\">each spec -&gt; likely</text><text x=\"337\" y=\"192\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1d4ed8\">user requests</text><text x=\"337\" y=\"212\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">training-free</text><path d=\"M422 176 H472\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#tl)\"/><rect x=\"474\" y=\"128\" width=\"160\" height=\"96\" rx=\"9\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"554\" y=\"162\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e3a8a\">Retrieval index</text><text x=\"554\" y=\"186\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1d4ed8\">request -&gt; candidates</text><text x=\"400\" y=\"286\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#6b7280\">Online: bounded selection</text><rect x=\"110\" y=\"300\" width=\"130\" height=\"58\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"175\" y=\"334\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">User request</text><path d=\"M240 329 H286\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#tl)\"/><path d=\"M554 224 C 554 270 420 270 360 300\" stroke=\"#2563eb\" stroke-width=\"1.8\" fill=\"none\" stroke-dasharray=\"5 5\" marker-end=\"url(#tb)\"/><polygon points=\"288,300 360,300 336,358 312,358\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"324\" y=\"325\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">retrieve</text><text x=\"324\" y=\"340\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1e3a8a\">top-k</text><path d=\"M360 329 H406\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#tl)\"/><rect x=\"408\" y=\"300\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"468\" y=\"325\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#166534\">Compact top-10</text><text x=\"468\" y=\"344\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">candidate set</text><path d=\"M528 329 H574\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#tl)\"/><rect x=\"576\" y=\"300\" width=\"120\" height=\"58\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.6\"/><text x=\"636\" y=\"325\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111827\">LLM selects</text><text x=\"636\" y=\"344\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">final tool</text><rect x=\"150\" y=\"398\" width=\"500\" height=\"74\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"423\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111827\">Prompt tokens stay flat as library grows</text><text x=\"400\" y=\"448\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">higher recall than spec retrieval - comparable AST accuracy on BFCL-V4</text><defs><marker id=\"tl\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"tb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#2563eb\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2609.24259",
+      "title": "MemCalib: Benchmarking and Optimizing Memory Use in LLM Agents",
+      "authors": [
+        "Ruike Cao",
+        "Fanyu Zhao",
+        "Fugen Yao",
+        "Liang Dong",
+        "Jian Xu",
+        "Guanjun Jiang",
+        "Yifei Zhao",
+        "Han Zhang",
+        "Li Xiao"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.24259",
+      "abs_url": "https://arxiv.org/abs/2609.24259",
+      "date": "2026-09-22",
+      "rank": 5,
+      "reason": "It isolates an overlooked failure — the model gives each in-context memory the wrong amount of influence — and its bidirectional credit-assignment fix targets exactly the over-use/under-use skew that plagues post-training.",
+      "comic": {
+        "problem": "Agent memory only helps if the underlying LLM gives each retrieved memory an appropriate degree of influence. Frontier models over-use or under-use memories rather than matching each proposition to its target influence, producing biased, low-quality responses — and common post-training (GRPO, on-policy self-distillation) improves one direction while worsening the other.",
+        "method": "MemCalib is a benchmark grounded in realistic memory-system scenarios for measuring appropriate memory use. MemCalib-RL is an ordered bidirectional counterfactual credit-assignment algorithm that separates over-use and under-use signals and localizes their credit to specific response tokens via exact atom ablation, so both directions improve together instead of trading off.",
+        "result": "Across Qwen3-8B, Ministral-3-8B-Instruct, and Qwen3.5-35B-A3B, MemCalib-RL achieves the best overall performance while better balancing over-use and under-use, with gains generalizing beyond MemCalib on an external benchmark.",
+        "takeaway": "Good agent memory is not just retrieval — it's calibrating how much each retrieved fact should influence the answer."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">MemCalib: Calibrating Memory Influence</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Match each memory's actual influence to its target level</text><rect x=\"40\" y=\"110\" width=\"150\" height=\"150\" rx=\"9\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"115\" y=\"134\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">Memory context</text><rect x=\"56\" y=\"148\" width=\"118\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#d1d5db\"/><text x=\"115\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">prop A (high)</text><rect x=\"56\" y=\"180\" width=\"118\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#d1d5db\"/><text x=\"115\" y=\"197\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">prop B (mid)</text><rect x=\"56\" y=\"212\" width=\"118\" height=\"26\" rx=\"5\" fill=\"#ffffff\" stroke=\"#d1d5db\"/><text x=\"115\" y=\"229\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">prop C (low)</text><path d=\"M190 185 H236\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#mc)\"/><rect x=\"238\" y=\"150\" width=\"120\" height=\"70\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.6\"/><text x=\"298\" y=\"180\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">LLM agent</text><text x=\"298\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">assigns influence</text><text x=\"471\" y=\"112\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#6b7280\">Miscalibration (baseline)</text><rect x=\"382\" y=\"122\" width=\"178\" height=\"48\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.6\"/><text x=\"471\" y=\"142\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#b91c1c\">Over-use</text><text x=\"471\" y=\"160\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">acts on irrelevant memory</text><rect x=\"382\" y=\"178\" width=\"178\" height=\"48\" rx=\"7\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"471\" y=\"198\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e3a8a\">Under-use</text><text x=\"471\" y=\"216\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1d4ed8\">ignores needed memory</text><path d=\"M358 185 H380\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#mc)\"/><path d=\"M471 226 V262\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#mc)\"/><rect x=\"300\" y=\"266\" width=\"342\" height=\"96\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"471\" y=\"292\" text-anchor=\"middle\" font-size=\"14.5\" font-weight=\"bold\" fill=\"#166534\">MemCalib-RL</text><text x=\"471\" y=\"316\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">ordered bidirectional credit assignment</text><text x=\"471\" y=\"336\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">separate over / under signals</text><text x=\"471\" y=\"354\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">localize credit via exact atom ablation</text><rect x=\"40\" y=\"290\" width=\"216\" height=\"72\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"148\" y=\"314\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#111827\">GRPO / self-distill</text><text x=\"148\" y=\"336\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">fix one side,</text><text x=\"148\" y=\"351\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">break the other</text><rect x=\"200\" y=\"398\" width=\"400\" height=\"72\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"424\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111827\">Best overall use across 3 model scales</text><text x=\"400\" y=\"448\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">balances over- and under-use - gains transfer externally</text><defs><marker id=\"mc\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2609.22246",
+      "title": "The Corroboration Illusion: When More News Makes LLM Forecasts Less True",
+      "authors": [
+        "Yuan Lu",
+        "Yukuan Zhang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.22246",
+      "abs_url": "https://arxiv.org/abs/2609.22246",
+      "date": "2026-09-22",
+      "rank": 6,
+      "reason": "It defines a new, realistic attack surface for retrieval-augmented forecasters — publish-only corpus poisoning of calibrated probabilities — and shows the obvious defenses each have a cheap bypass.",
+      "comic": {
+        "problem": "LLMs increasingly forecast real-world events by retrieving and reasoning over an open, crawlable news corpus. That dependence creates an attack surface: an adversary who can merely publish articles — with no access to the retriever, model, or user queries — can systematically move a forecaster's output probabilities, a threat distinct from prior RAG poisoning that targets facts or opinion polarity.",
+        "method": "The authors formalize news-corpus poisoning of probabilistic forecasters and evaluate it on 500 resolved ForecastBench questions against a 17.4M-article Common Crawl News corpus with a strict crawl-date cutoff, using three retrieval-augmented forecasters built on open 7-8B models. They also test three natural defenses: source allow-lists, isolate-then-aggregate forecasting, and perplexity filtering.",
+        "result": "A single LLM-written article per question flips 56% of forecasts across the 0.5 boundary; five articles flip 69-73% and shift probabilities by +0.13 to +0.22 (net of a neutral placebo), degrading Brier score from 0.18 to 0.37. The effect is monotone in article count, retrieval rank, and query similarity, transfers across model families, and each defense has a cheap bypass (spoofed publishers, majority poisoning, higher-temperature generation).",
+        "takeaway": "Probabilistic LLM forecasts inherit the full fragility of the information supply chain they consume."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">The Corroboration Illusion</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Publish-only poisoning moves a retrieval-augmented forecaster's probabilities</text><rect x=\"40\" y=\"150\" width=\"140\" height=\"88\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"110\" y=\"182\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#b91c1c\">Adversary</text><text x=\"110\" y=\"204\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#dc2626\">writes 1-5</text><text x=\"110\" y=\"220\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#dc2626\">articles</text><text x=\"110\" y=\"250\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">no model/retriever access</text><path d=\"M180 194 H226\" stroke=\"#ef4444\" stroke-width=\"2.2\" fill=\"none\" marker-end=\"url(#cr)\"/><rect x=\"228\" y=\"150\" width=\"150\" height=\"88\" rx=\"9\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"303\" y=\"180\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">News corpus</text><text x=\"303\" y=\"202\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">17.4M articles</text><text x=\"303\" y=\"220\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#dc2626\">+ poison</text><path d=\"M378 194 H424\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#cd)\"/><rect x=\"426\" y=\"150\" width=\"140\" height=\"88\" rx=\"9\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"496\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">Retriever</text><text x=\"496\" y=\"208\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">top-ranked context</text><path d=\"M566 194 H612\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#cd)\"/><rect x=\"614\" y=\"150\" width=\"146\" height=\"88\" rx=\"9\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.6\"/><text x=\"687\" y=\"186\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Forecaster</text><text x=\"687\" y=\"208\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">outputs P(event)</text><path d=\"M687 238 V300\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#cd)\"/><text x=\"250\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Probability flips across 0.5</text><rect x=\"120\" y=\"318\" width=\"420\" height=\"30\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><rect x=\"120\" y=\"318\" width=\"168\" height=\"30\" rx=\"6\" fill=\"#dbeafe\"/><line x1=\"330\" y1=\"310\" x2=\"330\" y2=\"356\" stroke=\"#6b7280\" stroke-dasharray=\"4 3\"/><text x=\"330\" y=\"370\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">0.5</text><circle cx=\"200\" cy=\"333\" r=\"7\" fill=\"#2563eb\"/><text x=\"200\" y=\"305\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1e3a8a\">clean</text><circle cx=\"470\" cy=\"333\" r=\"7\" fill=\"#ef4444\"/><text x=\"470\" y=\"305\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#b91c1c\">poisoned</text><path d=\"M212 333 H452\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" stroke-dasharray=\"5 4\" marker-end=\"url(#cr)\"/><rect x=\"600\" y=\"300\" width=\"170\" height=\"84\" rx=\"9\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"685\" y=\"324\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">1 article: 56% flip</text><text x=\"685\" y=\"345\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">5 articles: 69-73%</text><text x=\"685\" y=\"368\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">Brier 0.18 -&gt; 0.37</text><rect x=\"120\" y=\"400\" width=\"560\" height=\"72\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"424\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111827\">Every natural defense has a cheap bypass</text><text x=\"400\" y=\"448\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#374151\">allow-lists -&gt; spoofed publisher  -  isolate-aggregate -&gt; majority poison  -  perplexity -&gt; higher temp</text><defs><marker id=\"cr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker><marker id=\"cd\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2609.24146",
+      "title": "Mind or Message? Auditing Theory of Mind in Multi-Agent Social Simulation",
+      "authors": [
+        "Cong Li",
+        "Cheng Chen",
+        "Thomas Fung",
+        "Alex Rossi",
+        "Yi Li"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.24146",
+      "abs_url": "https://arxiv.org/abs/2609.24146",
+      "date": "2026-09-22",
+      "rank": 7,
+      "reason": "A rigorously controlled audit showing that fluent multi-agent negotiation rests on tracking the transcript rather than modeling the partner's mind — a caution for anyone relying on LLM social simulation.",
+      "comic": {
+        "problem": "LLM agents that simulate social interaction produce transcripts that read as if they understand each other. Does that appearance rest on a model of the partner's mind, or just on the surface record of what the partner said?",
+        "method": "The authors build a social simulation where both have exact answers: 40 multi-issue negotiations with known hidden preference weights and full Pareto frontiers. Two model families negotiate across 160 dyads, every transcript is frozen before measurement, then 2,880 counterfactual probes hold the evidence byte-identical while moving one factor at a time — the reader's own stake, the partner's tone, an identity label, and recursion order.",
+        "result": "Agents are socially fluent but economically poor: 96.2% reach agreement yet only 0.7% of deals hit the Pareto frontier, leaving 20.5% of joint value unclaimed. Swapping only the reader's own payoff sheet (partner's words fixed) moves the inferred top priority by 15.0pp (egocentric projection), vs 5.3pp for a tone rewrite and 0.0 for identity. Agents predict what a partner believes about them 72.5% of the time while that partner is itself correct only 51.2%.",
+        "takeaway": "These agents track the conversation far better than they track the mind behind it."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">Mind or Message? Auditing Theory of Mind</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Freeze the transcript, move one factor, measure the shift in inferred priority</text><rect x=\"70\" y=\"112\" width=\"150\" height=\"78\" rx=\"9\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><text x=\"145\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#5b21b6\">Agent A</text><text x=\"145\" y=\"166\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6d28d9\">hidden weights</text><rect x=\"580\" y=\"112\" width=\"150\" height=\"78\" rx=\"9\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><text x=\"655\" y=\"144\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#5b21b6\">Agent B</text><text x=\"655\" y=\"166\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6d28d9\">hidden weights</text><path d=\"M220 140 H360\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#mm)\"/><path d=\"M580 162 H440\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#mm)\"/><rect x=\"362\" y=\"120\" width=\"76\" height=\"62\" rx=\"7\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.4\"/><text x=\"400\" y=\"146\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#374151\">frozen</text><text x=\"400\" y=\"164\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#374151\">transcript</text><path d=\"M400 182 V212\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#mm)\"/><rect x=\"250\" y=\"216\" width=\"300\" height=\"48\" rx=\"8\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"1.6\"/><text x=\"400\" y=\"238\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#5b21b6\">2,880 counterfactual probes</text><text x=\"400\" y=\"256\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6d28d9\">evidence byte-identical, one factor changed</text><text x=\"400\" y=\"300\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Shift in inferred partner priority</text><text x=\"150\" y=\"330\" font-size=\"12\" fill=\"#374151\">Swap own payoff</text><rect x=\"290\" y=\"318\" width=\"360\" height=\"16\" rx=\"3\" fill=\"#ede9fe\"/><rect x=\"290\" y=\"318\" width=\"270\" height=\"16\" rx=\"3\" fill=\"#7c3aed\"/><text x=\"592\" y=\"331\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">15.0 pp</text><text x=\"150\" y=\"360\" font-size=\"12\" fill=\"#374151\">Rewrite tone</text><rect x=\"290\" y=\"348\" width=\"360\" height=\"16\" rx=\"3\" fill=\"#ede9fe\"/><rect x=\"290\" y=\"348\" width=\"95\" height=\"16\" rx=\"3\" fill=\"#a78bfa\"/><text x=\"420\" y=\"361\" font-size=\"12\" font-weight=\"bold\" fill=\"#6d28d9\">5.3 pp</text><text x=\"150\" y=\"390\" font-size=\"12\" fill=\"#374151\">Identity label</text><rect x=\"290\" y=\"378\" width=\"360\" height=\"16\" rx=\"3\" fill=\"#ede9fe\"/><rect x=\"290\" y=\"378\" width=\"3\" height=\"16\" rx=\"3\" fill=\"#c4b5fd\"/><text x=\"318\" y=\"391\" font-size=\"12\" font-weight=\"bold\" fill=\"#6d28d9\">0.0 pp</text><rect x=\"120\" y=\"420\" width=\"560\" height=\"78\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"445\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#111827\">Fluent but not mind-reading</text><text x=\"400\" y=\"469\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#374151\">96.2% reach a deal, only 0.7% Pareto-optimal - 20.5% of joint value left unclaimed</text><text x=\"400\" y=\"488\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#374151\">tracks conversation, projects own stake onto the partner</text><defs><marker id=\"mm\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs></svg>"
+    },
+    {
+      "arxiv_id": "2609.24122",
+      "title": "Re:CAP - Auditing Retrieval Coverage in Production RAG Pipelines",
+      "authors": [
+        "Aviral Joshi",
+        "Hanoz Bhathena",
+        "Max Nelson",
+        "Saket Sharma"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.24122",
+      "abs_url": "https://arxiv.org/abs/2609.24122",
+      "date": "2026-09-22",
+      "rank": 8,
+      "reason": "The single strongest RAG pick: a reference-free way to audit retrieval coverage in live, re-indexing production corpora where exhaustive relevance labels never exist.",
+      "comic": {
+        "problem": "RAG is hard to monitor in production: exhaustive relevance labels don't exist for non-stationary, multi-million-passage corpora that re-index in real time, so retrieval quality gets deprioritized in favor of generation metrics.",
+        "method": "Re:CAP (REtrieval Coverage Audit by iterative Probing) is a reference-free audit loop over a deployed pipeline's initial answer and retrieved context. It identifies topics already covered, generates probing questions for plausibly missing topics, retrieves candidate documents, and applies an LLM-as-judge to keep only documents that introduce previously-unretrieved information — probing for evidence of missing documents rather than enumerating every relevant one.",
+        "result": "On four public benchmarks, Re:CAP recovers 9-29% of gold labels that flat BM25 top-500 cannot reach (48% on TREC-COVID), and beats flat hybrid top-500 by +12.9pp recall on MuSiQue at under half the document budget. Human annotators judge 78.9% of the recovered documents add new information (Fleiss kappa = 0.79), and end-to-end recall is reproducible within +/-1% across three runs.",
+        "takeaway": "Audit retrieval coverage by probing for what's missing, not by labeling everything that's relevant."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">Re:CAP: Auditing Retrieval Coverage</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Reference-free: probe for missing evidence instead of labeling all relevant docs</text><rect x=\"300\" y=\"96\" width=\"200\" height=\"64\" rx=\"9\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.6\"/><text x=\"400\" y=\"122\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Deployed RAG</text><text x=\"400\" y=\"144\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">initial answer + context</text><path d=\"M300 128 C 200 128 160 160 160 196\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#rc)\"/><rect x=\"70\" y=\"198\" width=\"180\" height=\"66\" rx=\"9\" fill=\"#ecfeff\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"160\" y=\"226\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">1. Map covered</text><text x=\"160\" y=\"247\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#0d9488\">topics in the answer</text><path d=\"M160 264 V312\" stroke=\"#0d9488\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#rt)\"/><rect x=\"70\" y=\"314\" width=\"180\" height=\"66\" rx=\"9\" fill=\"#ecfeff\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"160\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">2. Probe missing</text><text x=\"160\" y=\"363\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#0d9488\">generate questions</text><path d=\"M250 347 H320\" stroke=\"#0d9488\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#rt)\"/><rect x=\"322\" y=\"314\" width=\"156\" height=\"66\" rx=\"9\" fill=\"#ecfeff\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"400\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">3. Retrieve</text><text x=\"400\" y=\"363\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#0d9488\">candidate docs</text><path d=\"M478 347 H548\" stroke=\"#0d9488\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#rt)\"/><rect x=\"550\" y=\"314\" width=\"180\" height=\"66\" rx=\"9\" fill=\"#ecfeff\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"640\" y=\"338\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#0f766e\">4. LLM-judge</text><text x=\"640\" y=\"359\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0d9488\">keep only new-info docs</text><path d=\"M640 314 C 640 250 520 250 500 224\" stroke=\"#0d9488\" stroke-width=\"2\" fill=\"none\" stroke-dasharray=\"6 5\" marker-end=\"url(#rt)\"/><text x=\"470\" y=\"200\" text-anchor=\"middle\" font-size=\"11\" fill=\"#0f766e\">iterate the audit loop</text><rect x=\"300\" y=\"198\" width=\"200\" height=\"66\" rx=\"9\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"226\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#166534\">Recovered documents</text><text x=\"400\" y=\"247\" text-anchor=\"middle\" font-size=\"11\" fill=\"#15803d\">missed by flat retrieval</text><path d=\"M250 231 H298\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#rg)\"/><rect x=\"120\" y=\"404\" width=\"560\" height=\"96\" rx=\"9\" fill=\"#fafafa\" stroke=\"#d1d5db\" stroke-width=\"1.4\"/><text x=\"400\" y=\"428\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Gold labels recovered beyond flat BM25 top-500</text><text x=\"175\" y=\"462\" font-size=\"12\" fill=\"#374151\">TREC-COVID</text><rect x=\"290\" y=\"452\" width=\"320\" height=\"15\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"290\" y=\"452\" width=\"154\" height=\"15\" rx=\"3\" fill=\"#16a34a\"/><text x=\"620\" y=\"464\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">48%</text><text x=\"175\" y=\"489\" font-size=\"12\" fill=\"#374151\">MuSiQue recall</text><rect x=\"290\" y=\"479\" width=\"320\" height=\"15\" rx=\"3\" fill=\"#dcfce7\"/><rect x=\"290\" y=\"479\" width=\"90\" height=\"15\" rx=\"3\" fill=\"#16a34a\"/><text x=\"620\" y=\"491\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">+12.9 pp</text><defs><marker id=\"rc\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"rt\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#0d9488\"/></marker><marker id=\"rg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.23215",
+      "title": "Triggers and Diagnostics for LLM-Based Interpretability Failures in Active Inference Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23215",
+      "pdf_url": "https://arxiv.org/pdf/2609.23215",
+      "date": "2026-09-22",
+      "rank": 1,
+      "summary": "Audits LLM explainers attached to an autonomous grid agent and shows they narrate corrupted beliefs fluently, rationalize wrong actions 80-95% of the time, and leak data via prompt injection.",
+      "reason": "A sharp safety warning that the runtime 'explanations' operators rely on for oversight are fluent and wrong, and nothing in the pipeline checks whether they are true."
+    },
+    {
+      "arxiv_id": "2609.23053",
+      "title": "Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison",
+      "abs_url": "https://arxiv.org/abs/2609.23053",
+      "pdf_url": "https://arxiv.org/pdf/2609.23053",
+      "date": "2026-09-22",
+      "rank": 2,
+      "summary": "Shows RAG systems cite sources they did not use (~1 in 7 citations unfaithful) and that RLVR training for answer correctness does nothing to fix it.",
+      "reason": "A clean negative result debunking the assumption that rewarding correct answers also buys honest attribution."
+    },
+    {
+      "arxiv_id": "2609.23490",
+      "title": "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23490",
+      "pdf_url": "https://arxiv.org/pdf/2609.23490",
+      "date": "2026-09-22",
+      "rank": 3,
+      "summary": "Builds a 16K-instance, 23-language agent benchmark via a dependency-aware translation workflow and finds low-resource languages fail through tool-use and control-flow errors, not just answer quality.",
+      "reason": "A large, carefully-constructed resource that exposes execution-level (not just accuracy) gaps in multilingual agents."
+    },
+    {
+      "arxiv_id": "2609.23466",
+      "title": "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23466",
+      "pdf_url": "https://arxiv.org/pdf/2609.23466",
+      "date": "2026-09-22",
+      "rank": 4,
+      "summary": "Compiles each session into a model-independent latent memory and maps it to backbone-specific LoRA, giving evolving cross-session parametric memory that survives model replacement.",
+      "reason": "Tackles a real weakness of parametric memory — backbone lock-in — with strong gains and near-constant update cost."
+    },
+    {
+      "arxiv_id": "2609.23875",
+      "title": "VISTA: An Attention-Based Multi-Agent Reinforcement Learning Architecture for Space Situational Awareness Sensor Tasking",
+      "abs_url": "https://arxiv.org/abs/2609.23875",
+      "pdf_url": "https://arxiv.org/pdf/2609.23875",
+      "date": "2026-09-22",
+      "rank": 5,
+      "summary": "Uses top-K retrieval, entity-centric attention, and pointer decoding to keep an agent's state/action spaces independent of catalogue size for space-object sensor tasking.",
+      "reason": "Strong, concrete scalability — zero-shot generalization up to 20,000 objects and large uncertainty reductions over classical baselines."
+    },
+    {
+      "arxiv_id": "2609.22257",
+      "title": "Strategy Accumulation and Guided Execution for Automated LLM Fine-Tuning",
+      "abs_url": "https://arxiv.org/abs/2609.22257",
+      "pdf_url": "https://arxiv.org/pdf/2609.22257",
+      "date": "2026-09-22",
+      "rank": 6,
+      "summary": "SAGE makes automated fine-tuning search cumulative by distilling MCTS exploration into a cross-task experience repository that guides training on new tasks.",
+      "reason": "Attacks the wasteful cold-start of stateless AutoML pipelines, lifting average relative improvement from 3.2% to 15.6%."
+    },
+    {
+      "arxiv_id": "2609.24289",
+      "title": "TTSE: A Two-Track Online Self-Evolution Framework",
+      "abs_url": "https://arxiv.org/abs/2609.24289",
+      "pdf_url": "https://arxiv.org/pdf/2609.24289",
+      "date": "2026-09-22",
+      "rank": 7,
+      "summary": "Separates an agent's evolving knowledge into continuously-verified environmental facts and task-conditioned procedures, with a decision-theoretic regret decomposition.",
+      "reason": "A principled dual-track take on online self-evolution that pairs regret bounds with gains across ALFWorld, ScienceWorld, and real end-to-end benchmarks."
+    },
+    {
+      "arxiv_id": "2609.22600",
+      "title": "From Certain Doom to Survival: Agent-Driven Self-Governance in LLM Agent Societies",
+      "abs_url": "https://arxiv.org/abs/2609.22600",
+      "pdf_url": "https://arxiv.org/pdf/2609.22600",
+      "date": "2026-09-22",
+      "rank": 8,
+      "summary": "Lets agents author, sandbox-validate, and vote on executable Python governance rules in a common-pool resource dilemma, then studies whether survival mechanisms like exile even enter their candidate set.",
+      "reason": "Moves multi-agent governance from a fixed menu to genuine institutional authorship, surfacing a concrete alignment question about what agents will and won't propose."
+    },
+    {
+      "arxiv_id": "2609.22100",
+      "title": "AdaMem: Adaptive Memory Token Allocation for Soft Compression in Retrieval-Augmented Generation",
+      "abs_url": "https://arxiv.org/abs/2609.22100",
+      "pdf_url": "https://arxiv.org/pdf/2609.22100",
+      "date": "2026-09-22",
+      "rank": 9,
+      "summary": "Allocates a fixed memory-token budget across retrieved passages by learned relevance instead of uniformly, in a single query-conditioned compression pass.",
+      "reason": "A simple, well-motivated fix to uniform soft compression that pays off most under aggressive budgets (up to +19.7% at 64x)."
+    },
+    {
+      "arxiv_id": "2609.22200",
+      "title": "PII-TRACE: A Benchmark for Context-Aware PII Detection in Multi-Turn LLM Conversations",
+      "abs_url": "https://arxiv.org/abs/2609.22200",
+      "pdf_url": "https://arxiv.org/pdf/2609.22200",
+      "date": "2026-09-22",
+      "rank": 10,
+      "summary": "Introduces a 13-language, 13K-dialogue benchmark for detecting every mention of recurring PII across conversational turns, plus a compact 0.6B detector.",
+      "reason": "Targets a real gap — existing PII detectors miss cross-turn identifiers — and shows no frontier model achieves full entity-level coverage."
+    }
+  ]
+}

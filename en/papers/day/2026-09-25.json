@@ -1,0 +1,336 @@
+{
+  "date": "2026-09-25",
+  "papers": [
+    {
+      "arxiv_id": "2609.29875",
+      "title": "When Can Agents Forget Their Reasoning? ICLR for Long-Horizon Agent Context Compression",
+      "authors": [
+        "Mingxuan Wang",
+        "Fei Luo",
+        "Bo Wang",
+        "Guorun Yao",
+        "Yinglong Guo",
+        "Chao Ning",
+        "Hongyue Chen",
+        "Yanbiao Ma",
+        "Jungong Han"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CV"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.29875",
+      "abs_url": "https://arxiv.org/abs/2609.29875",
+      "date": "2026-09-25",
+      "rank": 1,
+      "reason": "A training-free rule for when a long-horizon agent can safely drop past reasoning, cutting 25-33% of tokens while slightly improving reward — directly actionable context management for any production harness.",
+      "comic": {
+        "problem": "Long-horizon agents keep accumulating reasoning history, inflating context length and inference cost long after those decisions have already been executed and observed.",
+        "method": "ICLR is a training-free, online method that ranks each historical reasoning block by frozen-proxy entropy and forgets the least informative ones, while always preserving actions, tool calls, and observations. The key insight: reasoning becomes safely replaceable once its derived state has been externalized into code, files, tool outputs, or environment feedback.",
+        "result": "On 260 WorkBuddyBench tasks, average reward rose from 0.699 to 0.718 while input, output, and cache-read tokens dropped by 25.5%, 14.4%, and 33.3%.",
+        "takeaway": "Agent reasoning is dynamic working state, not permanent history — once externalized, it can be forgotten to save tokens without hurting performance."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 480' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='480' fill='#fbfbfd'/><text x='400' y='38' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>ICLR: Forgetting Reasoning You No Longer Need</text><text x='400' y='62' text-anchor='middle' font-size='13' fill='#666'>Rank reasoning by frozen-proxy entropy, keep actions &amp; observations</text><text x='60' y='108' font-size='13' font-weight='bold' fill='#333'>Trajectory</text><line x1='60' y1='150' x2='740' y2='150' stroke='#111' stroke-width='2'/><polygon points='740,150 730,145 730,155' fill='#111'/><rect x='70' y='118' width='90' height='64' rx='8' fill='#eef2ff' stroke='#c7d2fe'/><text x='115' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#4338ca'>Reason 1</text><text x='115' y='160' text-anchor='middle' font-size='11' fill='#999'>entropy .12</text><text x='115' y='175' text-anchor='middle' font-size='10' fill='#ef4444'>FORGET</text><rect x='180' y='118' width='90' height='64' rx='8' fill='#111' stroke='#111'/><text x='225' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#fff'>Action A1</text><text x='225' y='163' text-anchor='middle' font-size='10' fill='#9ca3af'>PRESERVED</text><rect x='290' y='118' width='90' height='64' rx='8' fill='#eef2ff' stroke='#c7d2fe'/><text x='335' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#4338ca'>Reason 2</text><text x='335' y='160' text-anchor='middle' font-size='11' fill='#999'>entropy .81</text><text x='335' y='175' text-anchor='middle' font-size='10' fill='#16a34a'>KEEP</text><rect x='400' y='118' width='90' height='64' rx='8' fill='#f3f4f6' stroke='#d1d5db'/><text x='445' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Obs / Tool</text><text x='445' y='163' text-anchor='middle' font-size='10' fill='#6b7280'>PRESERVED</text><rect x='510' y='118' width='90' height='64' rx='8' fill='#eef2ff' stroke='#c7d2fe'/><text x='555' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#4338ca'>Reason 3</text><text x='555' y='160' text-anchor='middle' font-size='11' fill='#999'>entropy .09</text><text x='555' y='175' text-anchor='middle' font-size='10' fill='#ef4444'>FORGET</text><rect x='620' y='118' width='100' height='64' rx='8' fill='#111' stroke='#111'/><text x='670' y='142' text-anchor='middle' font-size='12' font-weight='bold' fill='#fff'>Action A2</text><text x='670' y='163' text-anchor='middle' font-size='10' fill='#9ca3af'>PRESERVED</text><rect x='60' y='230' width='680' height='96' rx='10' fill='#fff' stroke='#e5e7eb'/><text x='80' y='258' font-size='14' font-weight='bold' fill='#111'>Safe-to-forget test</text><text x='80' y='283' font-size='12' fill='#444'>Is the derived state externalized into code / files / tool outputs / feedback?</text><rect x='560' y='245' width='75' height='30' rx='6' fill='#dcfce7' stroke='#16a34a'/><text x='597' y='265' text-anchor='middle' font-size='12' font-weight='bold' fill='#16a34a'>Yes: drop</text><rect x='645' y='245' width='75' height='30' rx='6' fill='#fee2e2' stroke='#ef4444'/><text x='682' y='265' text-anchor='middle' font-size='12' font-weight='bold' fill='#ef4444'>No: keep</text><text x='80' y='308' font-size='11' fill='#888'>Trajectory amplification: local deletions cause nonlinear changes downstream</text><rect x='60' y='352' width='210' height='96' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='165' y='380' text-anchor='middle' font-size='13' font-weight='bold' fill='#166534'>Reward</text><text x='165' y='414' text-anchor='middle' font-size='21' font-weight='bold' fill='#16a34a'>0.699 &#8594; 0.718</text><text x='165' y='434' text-anchor='middle' font-size='11' fill='#4d7c5a'>260 WorkBuddyBench tasks</text><rect x='290' y='352' width='450' height='96' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='515' y='380' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e40af'>Token reduction</text><text x='360' y='420' text-anchor='middle' font-size='24' font-weight='bold' fill='#2563eb'>25.5%</text><text x='360' y='438' text-anchor='middle' font-size='11' fill='#3b6fd4'>input</text><text x='515' y='420' text-anchor='middle' font-size='24' font-weight='bold' fill='#2563eb'>14.4%</text><text x='515' y='438' text-anchor='middle' font-size='11' fill='#3b6fd4'>output</text><text x='670' y='420' text-anchor='middle' font-size='24' font-weight='bold' fill='#2563eb'>33.3%</text><text x='670' y='438' text-anchor='middle' font-size='11' fill='#3b6fd4'>cache read</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.29095",
+      "title": "Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents",
+      "authors": [
+        "Jiapeng Li"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.29095",
+      "abs_url": "https://arxiv.org/abs/2609.29095",
+      "date": "2026-09-25",
+      "rank": 2,
+      "reason": "Rigorously answers where exactly-once should be enforced for tool-using agents (idempotency keys in the contract, not model self-checks), a production-critical reliability question with a proof and a 26k-episode study.",
+      "comic": {
+        "problem": "When a tool-using agent's write times out or errors, the action may have already committed; retrying duplicates the side effect (a second charge, deploy, or announcement) while giving up skips required work.",
+        "method": "LIMBO is a deterministic sandbox of six services with realistic contracts and twelve injected fault modes, grading every episode against a ledger of committed effects. Across 25,930 episodes, nine models, three harnesses, and two contract variants, the study isolates whether the model, the harness, or the tool contract decides exactly-once behavior.",
+        "result": "When a read-back can reveal what happened, the model dominates (frontier models duplicate only 0.5%). When it cannot (in-flight or redelivered requests), the contract explains 81% and frontier models duplicate 56-74%; offering idempotency keys cuts duplicates from 28% to 4%. The harness barely matters, and agents reported success in 90% of episodes where they had duplicated.",
+        "takeaway": "Exactly-once should live in the tool contract via idempotency keys, not in the model's self-verification."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#fcfcfc'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>Where Does Exactly-Once Live?</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>LIMBO: 25,930 episodes &#183; 9 models &#183; 3 harnesses &#183; 12 fault modes</text><rect x='320' y='84' width='160' height='46' rx='8' fill='#111'/><text x='400' y='105' text-anchor='middle' font-size='13' font-weight='bold' fill='#fff'>Agent write</text><text x='400' y='122' text-anchor='middle' font-size='11' fill='#9ca3af'>times out / errors</text><path d='M400 130 L400 158' stroke='#111' stroke-width='2' fill='none'/><polygon points='400,168 394,156 406,156' fill='#111'/><path d='M400 168 L200 210' stroke='#94a3b8' stroke-width='2' fill='none'/><path d='M400 168 L600 210' stroke='#94a3b8' stroke-width='2' fill='none'/><text x='250' y='192' text-anchor='middle' font-size='12' font-weight='bold' fill='#16a34a'>read-back possible</text><text x='560' y='192' text-anchor='middle' font-size='12' font-weight='bold' fill='#ef4444'>in-flight / redelivered</text><rect x='60' y='210' width='300' height='230' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='210' y='240' text-anchor='middle' font-size='16' font-weight='bold' fill='#166534'>THE MODEL DECIDES</text><text x='210' y='262' text-anchor='middle' font-size='12' fill='#4d7c5a'>a read can reveal what happened</text><rect x='90' y='282' width='240' height='60' rx='8' fill='#fff' stroke='#bbf7d0'/><text x='210' y='308' text-anchor='middle' font-size='13' fill='#333'>Frontier models duplicate</text><text x='210' y='330' text-anchor='middle' font-size='20' font-weight='bold' fill='#16a34a'>0.5%</text><rect x='90' y='356' width='240' height='60' rx='8' fill='#fff' stroke='#bbf7d0'/><text x='210' y='382' text-anchor='middle' font-size='12' fill='#555'>model explains</text><text x='210' y='404' text-anchor='middle' font-size='18' font-weight='bold' fill='#166534'>53% of variance</text><rect x='440' y='210' width='300' height='230' rx='12' fill='#fef2f2' stroke='#ef4444' stroke-width='1.5'/><text x='590' y='240' text-anchor='middle' font-size='16' font-weight='bold' fill='#b91c1c'>THE CONTRACT DECIDES</text><text x='590' y='262' text-anchor='middle' font-size='12' fill='#c15b5b'>no verification-only policy suffices</text><rect x='470' y='282' width='240' height='60' rx='8' fill='#fff' stroke='#fecaca'/><text x='590' y='306' text-anchor='middle' font-size='12' fill='#333'>Duplication without keys</text><text x='590' y='330' text-anchor='middle' font-size='18' font-weight='bold' fill='#ef4444'>56% &#183; 74%</text><rect x='470' y='356' width='240' height='60' rx='8' fill='#111'/><text x='590' y='380' text-anchor='middle' font-size='12' fill='#d1d5db'>Idempotency key on every write</text><text x='590' y='403' text-anchor='middle' font-size='18' font-weight='bold' fill='#4ade80'>28% &#8594; 4%</text><rect x='60' y='456' width='680' height='34' rx='8' fill='#eef2ff' stroke='#c7d2fe'/><text x='400' y='478' text-anchor='middle' font-size='12.5' fill='#4338ca'>Harness barely matters &#183; agents reported success in 90% of episodes where they duplicated</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.28693",
+      "title": "Progressive Skill Discovery as Access Control for Tool-Using LLM Agents: Structural Governance through Role-Scoped Capability Delivery",
+      "authors": [
+        "Michael Stettler",
+        "Benjamin Girardet",
+        "Jonas Canton",
+        "Nicolas Corod"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR",
+        "cs.MA",
+        "cs.SY",
+        "eess.SY"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.28693",
+      "abs_url": "https://arxiv.org/abs/2609.28693",
+      "date": "2026-09-25",
+      "rank": 3,
+      "reason": "Turns prompt-level tool policies into hard, deterministic access control by delivering role-scoped skills through an MCP server — a concrete pattern for governing agents over vast enterprise toolsets.",
+      "comic": {
+        "problem": "Giving an agent every internal tool bloats context, degrades tool selection, and leaves governance to prompt-level policies that are only probabilistic advice, not hard constraints.",
+        "method": "skilder packages capabilities into roles — bundles of skills, tools, instructions, and their limits. An agent starts with a minimal role catalog, discovers which roles a task needs, and receives each role's skills and tools through a single MCP server. Because tools reach the agent only inside learned skills, that same server deterministically enforces the scope of what was learned.",
+        "result": "Across 13 tasks with six models (10 runs each), whenever a model completed discovery and issued a governed call, no unauthorized tool call or parameter violation (e.g. a spending-limit breach) executed, while agents could still acquire cross-role capabilities mid-task.",
+        "takeaway": "Delivering tools only through role-scoped skill discovery converts soft prompt policies into hard, deterministic access control."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#fbfcff'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>skilder: Skill Discovery as Access Control</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>Tools reach the agent only inside learned, role-scoped skills</text><rect x='40' y='190' width='150' height='120' rx='12' fill='#111'/><text x='115' y='222' text-anchor='middle' font-size='15' font-weight='bold' fill='#fff'>Agent</text><text x='115' y='248' text-anchor='middle' font-size='11' fill='#9ca3af'>starts with</text><text x='115' y='264' text-anchor='middle' font-size='11' fill='#9ca3af'>minimal role</text><text x='115' y='280' text-anchor='middle' font-size='11' fill='#9ca3af'>catalog</text><path d='M190 235 L300 235' stroke='#2563eb' stroke-width='2.5' fill='none'/><polygon points='310,235 298,229 298,241' fill='#2563eb'/><text x='250' y='226' text-anchor='middle' font-size='11' font-weight='bold' fill='#2563eb'>discover roles</text><path d='M470 265 L360 265' stroke='#16a34a' stroke-width='2.5' fill='none'/><polygon points='350,265 362,259 362,271' fill='#16a34a'/><text x='410' y='288' text-anchor='middle' font-size='11' font-weight='bold' fill='#16a34a'>scoped delivery</text><rect x='310' y='170' width='170' height='150' rx='14' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='395' y='200' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e40af'>MCP Server</text><text x='395' y='222' text-anchor='middle' font-size='11' fill='#3b6fd4'>single gate</text><rect x='335' y='236' width='120' height='30' rx='6' fill='#fff' stroke='#93c5fd'/><text x='395' y='256' text-anchor='middle' font-size='11.5' fill='#1e3a8a'>enforces scope</text><rect x='335' y='274' width='120' height='30' rx='6' fill='#111'/><text x='395' y='294' text-anchor='middle' font-size='11.5' fill='#fff'>deterministic</text><rect x='560' y='96' width='200' height='72' rx='10' fill='#fff' stroke='#d1d5db'/><text x='660' y='122' text-anchor='middle' font-size='13' font-weight='bold' fill='#111'>Role: Finance</text><text x='660' y='142' text-anchor='middle' font-size='10.5' fill='#666'>skills + tools + limits</text><text x='660' y='158' text-anchor='middle' font-size='10.5' fill='#ef4444'>spend &#8804; cap</text><rect x='560' y='192' width='200' height='72' rx='10' fill='#fff' stroke='#d1d5db'/><text x='660' y='218' text-anchor='middle' font-size='13' font-weight='bold' fill='#111'>Role: DevOps</text><text x='660' y='238' text-anchor='middle' font-size='10.5' fill='#666'>skills + tools + limits</text><text x='660' y='254' text-anchor='middle' font-size='10.5' fill='#ef4444'>deploy scope</text><rect x='560' y='288' width='200' height='72' rx='10' fill='#fff' stroke='#d1d5db'/><text x='660' y='314' text-anchor='middle' font-size='13' font-weight='bold' fill='#111'>Role: Support</text><text x='660' y='334' text-anchor='middle' font-size='10.5' fill='#666'>skills + tools + limits</text><text x='660' y='350' text-anchor='middle' font-size='10.5' fill='#ef4444'>read-only PII</text><path d='M480 220 L560 132' stroke='#cbd5e1' stroke-width='1.5' fill='none'/><path d='M480 240 L560 228' stroke='#cbd5e1' stroke-width='1.5' fill='none'/><path d='M480 270 L560 324' stroke='#cbd5e1' stroke-width='1.5' fill='none'/><rect x='40' y='392' width='720' height='84' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='60' y='420' font-size='14' font-weight='bold' fill='#166534'>Result &#183; 13 tasks &#215; 6 models &#215; 10 runs</text><text x='240' y='448' text-anchor='middle' font-size='16' font-weight='bold' fill='#16a34a'>0 unauthorized calls</text><text x='240' y='466' text-anchor='middle' font-size='11' fill='#4d7c5a'>after governed discovery</text><text x='560' y='448' text-anchor='middle' font-size='16' font-weight='bold' fill='#16a34a'>0 parameter violations</text><text x='560' y='466' text-anchor='middle' font-size='11' fill='#4d7c5a'>spend-limit breaches blocked</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.30123",
+      "title": "HEXIS: Compiling Skills into Extended Finite State Machines",
+      "authors": [
+        "Minghao LI"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.30123",
+      "abs_url": "https://arxiv.org/abs/2609.30123",
+      "date": "2026-09-25",
+      "rank": 4,
+      "reason": "Compiles agent skills into finite state machines that separate knowledge from control flow, preventing skipped or misapplied steps and yielding +16.1pp success with large token savings over Skill+ReAct.",
+      "comic": {
+        "problem": "Agent skills couple task reasoning with control decisions, so agents must repeatedly infer which operation comes next — letting prescribed steps be omitted or applied incorrectly.",
+        "method": "HEXIS compiles skills into extended finite state machines that separate knowledge from control flow: skill knowledge becomes local instructions guiding reasoning within each state, while the machine records progress and explicit transition conditions choose the next operation. An incremental compiler maps skill clauses and tool interfaces to states, aligns development traces to find missing operations, and accepts updates only after static checks and replay of all prior traces.",
+        "result": "Across four benchmarks and four executors, HEXIS improves success over Skill+ReAct by 16.1 percentage points on average, and Qwen3.8-27B cuts execution tokens by 38.4-88.9%.",
+        "takeaway": "Compiling skills into state machines separates 'what to know' from 'what to do next', so agents stop skipping or misapplying steps."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#fcfcfd'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111'>HEXIS: Skills to Extended Finite State Machines</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>Separate knowledge (in states) from control flow (in transitions)</text><rect x='40' y='96' width='150' height='96' rx='10' fill='#f3f4f6' stroke='#d1d5db'/><text x='115' y='128' text-anchor='middle' font-size='14' font-weight='bold' fill='#333'>Agent Skill</text><text x='115' y='150' text-anchor='middle' font-size='11' fill='#777'>clauses +</text><text x='115' y='166' text-anchor='middle' font-size='11' fill='#777'>tool interfaces</text><path d='M190 144 L250 144' stroke='#111' stroke-width='2' fill='none'/><polygon points='260,144 248,138 248,150' fill='#111'/><text x='225' y='134' text-anchor='middle' font-size='11' font-weight='bold' fill='#7c3aed'>compile</text><circle cx='340' cy='180' r='44' fill='#f5f3ff' stroke='#7c3aed' stroke-width='2.5'/><text x='340' y='170' text-anchor='middle' font-size='13' font-weight='bold' fill='#5b21b6'>State S1</text><text x='340' y='188' text-anchor='middle' font-size='10' fill='#7c3aed'>local instr</text><text x='340' y='202' text-anchor='middle' font-size='10' fill='#7c3aed'>+ bindings</text><circle cx='520' cy='140' r='44' fill='#f5f3ff' stroke='#7c3aed' stroke-width='2.5'/><text x='520' y='132' text-anchor='middle' font-size='13' font-weight='bold' fill='#5b21b6'>State S2</text><text x='520' y='150' text-anchor='middle' font-size='10' fill='#7c3aed'>records</text><text x='520' y='163' text-anchor='middle' font-size='10' fill='#7c3aed'>progress</text><circle cx='680' cy='200' r='44' fill='#ede9fe' stroke='#7c3aed' stroke-width='3.5'/><text x='680' y='195' text-anchor='middle' font-size='13' font-weight='bold' fill='#5b21b6'>State S3</text><text x='680' y='213' text-anchor='middle' font-size='10' fill='#7c3aed'>output</text><path d='M383 168 L477 148' stroke='#111' stroke-width='2' fill='none'/><polygon points='477,148 464,146 468,158' fill='#111'/><text x='430' y='142' text-anchor='middle' font-size='10' fill='#ef4444'>cond a</text><path d='M562 158 L638 184' stroke='#111' stroke-width='2' fill='none'/><polygon points='638,184 625,180 628,192' fill='#111'/><text x='608' y='160' text-anchor='middle' font-size='10' fill='#ef4444'>cond b</text><path d='M340 224 C 360 300, 500 300, 500 226' stroke='#94a3b8' stroke-width='1.8' fill='none' stroke-dasharray='5 4'/><text x='420' y='300' text-anchor='middle' font-size='10' fill='#888'>explicit transition conditions</text><rect x='40' y='330' width='720' height='66' rx='10' fill='#fff' stroke='#e5e7eb'/><text x='60' y='358' font-size='13' font-weight='bold' fill='#111'>Incremental compiler</text><text x='60' y='380' font-size='11.5' fill='#555'>align traces &#8594; find missing ops &#8594; add/reuse states &#8594; accept only after static check + replay</text><rect x='40' y='412' width='350' height='72' rx='10' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.5'/><text x='215' y='440' text-anchor='middle' font-size='13' font-weight='bold' fill='#5b21b6'>Success vs Skill + ReAct</text><text x='215' y='470' text-anchor='middle' font-size='22' font-weight='bold' fill='#7c3aed'>+16.1 pp avg</text><rect x='410' y='412' width='350' height='72' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='585' y='440' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e40af'>Exec tokens (Qwen3.8-27B)</text><text x='585' y='470' text-anchor='middle' font-size='22' font-weight='bold' fill='#2563eb'>&#8722;38.4 to &#8722;88.9%</text></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2609.29051",
+      "title": "From Self-Distillation to Self-Practice: Privileged Information for Multi-Turn Agents",
+      "authors": [
+        "Xingyu Su",
+        "Abhishek Kumar",
+        "Qing Ping",
+        "Youzhi Luo",
+        "Jonathan Buck",
+        "Zach Zhang",
+        "Subramanian Chidambaram",
+        "Vinayak Arannil"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.29051",
+      "abs_url": "https://arxiv.org/abs/2609.29051",
+      "date": "2026-09-25",
+      "rank": 5,
+      "reason": "Shows on-policy self-distillation teaches multi-turn agents false confidence, and fixes it by moving privileged info into the sampler — the only method to consistently beat GRPO, with up to 65% and 61% gains on AppWorld and SWE-bench Verified.",
+      "comic": {
+        "problem": "On-policy self-distillation (OPSD) supervises an agent at the token level using a teacher conditioned on privileged information — but in multi-turn agents this teaches the student to act confidently as if it had information it never observed, falling below plain RL and even the base model.",
+        "method": "Privileged Self-Practice (PSP) keeps the privileged information but moves it from the loss into the sampler. When the student's rollouts on a task mostly fail, an analyzer model writes a short per-task instruction, the task is resampled with that instruction in context, and training proceeds with an unchanged GRPO objective — so the privileged info stays in the prompt and never enters the loss.",
+        "result": "Across AppWorld and SWE-bench Verified with three student models, PSP achieves the best average score in every setting and is the only method that consistently beats plain GRPO, improving task-goal completion by up to 65% on AppWorld and resolved rate by up to 61% on SWE-bench Verified.",
+        "takeaway": "Put privileged information in the sampler, not the loss — otherwise you train confident agents that act on knowledge they never saw."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#fcfcfc'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>PSP: Move Privileged Info to the Sampler</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>PI in the loss breeds false confidence; PI in the prompt actually teaches</text><rect x='40' y='84' width='720' height='176' rx='12' fill='#fef2f2' stroke='#ef4444' stroke-width='1.5'/><text x='60' y='112' font-size='15' font-weight='bold' fill='#b91c1c'>OPSD &#8212; PI enters the loss</text><rect x='70' y='128' width='120' height='60' rx='8' fill='#fff' stroke='#fecaca'/><text x='130' y='153' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Teacher</text><text x='130' y='171' text-anchor='middle' font-size='10.5' fill='#888'>sees PI</text><path d='M190 158 L250 158' stroke='#ef4444' stroke-width='2.5' fill='none'/><polygon points='260,158 248,152 248,164' fill='#ef4444'/><text x='225' y='148' text-anchor='middle' font-size='10' fill='#ef4444'>token loss</text><rect x='260' y='128' width='120' height='60' rx='8' fill='#fff' stroke='#fecaca'/><text x='320' y='153' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Student</text><text x='320' y='171' text-anchor='middle' font-size='10.5' fill='#888'>never sees PI</text><path d='M380 158 L440 158' stroke='#ef4444' stroke-width='2.5' fill='none'/><polygon points='450,158 438,152 438,164' fill='#ef4444'/><rect x='450' y='120' width='290' height='76' rx='8' fill='#111'/><text x='595' y='150' text-anchor='middle' font-size='13' font-weight='bold' fill='#fff'>Confident, no information behind it</text><text x='595' y='176' text-anchor='middle' font-size='12' fill='#fca5a5'>falls below plain RL &#8212; even below base model</text><text x='400' y='232' text-anchor='middle' font-size='12' fill='#b91c1c'>the student learns to imitate knowledge it never observed</text><rect x='40' y='276' width='720' height='150' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='60' y='304' font-size='15' font-weight='bold' fill='#166534'>PSP &#8212; PI stays in the prompt (sampler)</text><rect x='70' y='320' width='120' height='60' rx='8' fill='#fff' stroke='#bbf7d0'/><text x='130' y='345' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Failed</text><text x='130' y='363' text-anchor='middle' font-size='11' fill='#777'>rollouts</text><path d='M190 350 L228 350' stroke='#16a34a' stroke-width='2.5' fill='none'/><polygon points='238,350 226,344 226,356' fill='#16a34a'/><rect x='238' y='320' width='130' height='60' rx='8' fill='#fff' stroke='#bbf7d0'/><text x='303' y='342' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Analyzer</text><text x='303' y='362' text-anchor='middle' font-size='10.5' fill='#777'>writes per-task hint</text><path d='M368 350 L406 350' stroke='#16a34a' stroke-width='2.5' fill='none'/><polygon points='416,350 404,344 404,356' fill='#16a34a'/><rect x='416' y='320' width='150' height='60' rx='8' fill='#fff' stroke='#bbf7d0'/><text x='491' y='342' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Resample w/ hint</text><text x='491' y='362' text-anchor='middle' font-size='10.5' fill='#777'>hint in context</text><path d='M566 350 L604 350' stroke='#16a34a' stroke-width='2.5' fill='none'/><polygon points='614,350 602,344 602,356' fill='#16a34a'/><rect x='614' y='320' width='126' height='60' rx='8' fill='#111'/><text x='677' y='345' text-anchor='middle' font-size='12' font-weight='bold' fill='#fff'>Train: GRPO</text><text x='677' y='363' text-anchor='middle' font-size='10' fill='#86efac'>PI never in loss</text><text x='400' y='408' text-anchor='middle' font-size='11.5' fill='#166534'>unchanged objective &#183; only method to consistently beat plain GRPO</text><rect x='40' y='440' width='350' height='52' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='150' y='463' text-anchor='middle' font-size='12' fill='#1e40af'>AppWorld goal completion</text><text x='320' y='476' text-anchor='middle' font-size='20' font-weight='bold' fill='#2563eb'>+65%</text><rect x='410' y='440' width='350' height='52' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='515' y='463' text-anchor='middle' font-size='12' fill='#1e40af'>SWE-bench Verified resolved</text><text x='690' y='476' text-anchor='middle' font-size='20' font-weight='bold' fill='#2563eb'>+61%</text></svg>",
+      "hf_upvotes": 0
+    },
+    {
+      "arxiv_id": "2609.29015",
+      "title": "MeshHeal: Two-Timescale Self-Healing for Gray Failures in Decentralized LLM Agent Networks",
+      "authors": [
+        "Keru Chen",
+        "Sen Lin",
+        "Yingbin Liang",
+        "Nathaniel D. Bastian",
+        "Shaofeng Zou"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.29015",
+      "abs_url": "https://arxiv.org/abs/2609.29015",
+      "date": "2026-09-25",
+      "rank": 6,
+      "reason": "Detects and routes around 'gray failures' — agents that stay responsive while quietly degrading — via two-timescale peer review, beating the strongest baseline's accuracy at less than half the token cost.",
+      "comic": {
+        "problem": "In decentralized multi-agent systems an agent can stay responsive while its task-solving quality quietly and persistently degrades — a gray failure that must be contained before there is enough evidence to change routing.",
+        "method": "MeshHeal couples ability-matched peer review across two timescales. On the fast timescale an adaptive hierarchy escalates uncertain or low-scoring outputs from a single reviewer to committee deliberation and, when needed, correction before use. On the slow timescale a task- and ability-conditioned peer-relative detector distinguishes persistent degradation from ordinary variation, triggers mandatory committee review, eventually excludes degraded agents from routing, and reintegrates them via recovery probes.",
+        "result": "Across BBH, MATH, and MMLU-Pro, MeshHeal reaches 0.839 degraded-phase accuracy using 51k tokens per task versus the strongest baseline Symphony's 0.807 accuracy at 115k per task, isolating degraded agents and returning them only after recovery.",
+        "takeaway": "Separating fast per-output correction from slow degradation detection heals gray failures at higher accuracy and less than half the token cost."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='520' fill='#fcfdfc'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>MeshHeal: Two-Timescale Self-Healing</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>Gray failure = agent stays responsive while quality quietly degrades</text><rect x='40' y='84' width='720' height='168' rx='12' fill='#fff7ed' stroke='#f97316' stroke-width='1.5'/><text x='60' y='110' font-size='15' font-weight='bold' fill='#c2410c'>FAST timescale &#8212; protect the current task</text><rect x='70' y='128' width='130' height='58' rx='8' fill='#fff' stroke='#fed7aa'/><text x='135' y='152' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Single reviewer</text><text x='135' y='171' text-anchor='middle' font-size='10.5' fill='#888'>score output</text><path d='M200 157 L258 157' stroke='#f97316' stroke-width='2.5' fill='none'/><polygon points='268,157 256,151 256,163' fill='#f97316'/><text x='229' y='147' text-anchor='middle' font-size='9.5' fill='#c2410c'>uncertain</text><rect x='268' y='128' width='130' height='58' rx='8' fill='#fff' stroke='#fed7aa'/><text x='333' y='152' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Committee</text><text x='333' y='171' text-anchor='middle' font-size='10.5' fill='#888'>deliberate</text><path d='M398 157 L456 157' stroke='#f97316' stroke-width='2.5' fill='none'/><polygon points='466,157 454,151 454,163' fill='#f97316'/><rect x='466' y='128' width='130' height='58' rx='8' fill='#111'/><text x='531' y='152' text-anchor='middle' font-size='12' font-weight='bold' fill='#fff'>Correct</text><text x='531' y='171' text-anchor='middle' font-size='10.5' fill='#fdba74'>before use</text><text x='400' y='226' text-anchor='middle' font-size='11.5' fill='#c2410c'>adaptive hierarchy escalates only when the output looks risky</text><rect x='40' y='268' width='720' height='168' rx='12' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='60' y='294' font-size='15' font-weight='bold' fill='#1e40af'>SLOW timescale &#8212; decide future routing</text><rect x='70' y='312' width='150' height='58' rx='8' fill='#fff' stroke='#bfdbfe'/><text x='145' y='336' text-anchor='middle' font-size='12' font-weight='bold' fill='#333'>Peer-relative</text><text x='145' y='355' text-anchor='middle' font-size='10.5' fill='#888'>detector</text><path d='M220 341 L268 341' stroke='#2563eb' stroke-width='2.5' fill='none'/><polygon points='278,341 266,335 266,347' fill='#2563eb'/><rect x='278' y='312' width='150' height='58' rx='8' fill='#fee2e2' stroke='#ef4444'/><text x='353' y='336' text-anchor='middle' font-size='12' font-weight='bold' fill='#b91c1c'>Exclude degraded</text><text x='353' y='355' text-anchor='middle' font-size='10.5' fill='#c15b5b'>from routing</text><path d='M428 341 L476 341' stroke='#2563eb' stroke-width='2.5' fill='none'/><polygon points='486,341 474,335 474,347' fill='#2563eb'/><rect x='486' y='312' width='150' height='58' rx='8' fill='#dcfce7' stroke='#16a34a'/><text x='561' y='336' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>Recovery probe</text><text x='561' y='355' text-anchor='middle' font-size='10.5' fill='#4d7c5a'>reintegrate</text><path d='M561 370 C 561 410, 145 410, 145 372' stroke='#94a3b8' stroke-width='1.6' fill='none' stroke-dasharray='5 4'/><text x='353' y='405' text-anchor='middle' font-size='10' fill='#888'>fresh evidence re-enters detection</text><rect x='40' y='452' width='350' height='58' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='215' y='476' text-anchor='middle' font-size='12' font-weight='bold' fill='#166534'>MeshHeal (degraded phase)</text><text x='215' y='498' text-anchor='middle' font-size='16' font-weight='bold' fill='#16a34a'>0.839 acc &#183; 51k tok</text><rect x='410' y='452' width='350' height='58' rx='10' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='585' y='476' text-anchor='middle' font-size='12' font-weight='bold' fill='#4b5563'>Symphony (strongest baseline)</text><text x='585' y='498' text-anchor='middle' font-size='16' font-weight='bold' fill='#6b7280'>0.807 acc &#183; 115k tok</text></svg>",
+      "hf_upvotes": 0
+    },
+    {
+      "arxiv_id": "2609.30028",
+      "title": "How does Adversarial Influence Scale in Multi-Agent Systems?",
+      "authors": [
+        "Addison J. Wu",
+        "Jasin Cekinmez",
+        "Michel Liao",
+        "Karthik Narasimhan",
+        "Thomas L. Griffiths"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CY"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.30028",
+      "abs_url": "https://arxiv.org/abs/2609.30028",
+      "date": "2026-09-25",
+      "rank": 7,
+      "reason": "Finds LLM agents defect to deceivers even when they are a minority (unlike humans), so scaling up a deliberating group is no defense — a sharp, generalizable warning for anyone building multi-agent systems.",
+      "comic": {
+        "problem": "Multi-agent deliberation can improve performance, but when some agents act in bad faith — deceiving to subvert the group — how does susceptibility scale as groups grow and deceivers become more common?",
+        "method": "The authors run multi-agent deliberation studies varying group size and the proportion of deceivers, measuring the defection rate: how often initially correct agents switch to an incorrect final answer. They compare against classic human conformity findings and vary which models occupy the honest and deceiving sides.",
+        "result": "It is the proportion of deceivers, not the group size, that matters — defection rises linearly with that proportion. Unlike humans (swayed mainly by a majority), LLM agents defect regularly even when deceivers are a minority; susceptibility depends heavily on the honest models, and letting deceivers coordinate privately can make them less effective.",
+        "takeaway": "Adding more agents is no defense — an adversary scales with the group, and LLMs cave to a deceiving minority."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 480' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='480' fill='#fcfbfc'/><text x='400' y='36' text-anchor='middle' font-size='23' font-weight='bold' fill='#111'>Adversarial Influence Scales with Proportion</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>Not the number of agents &#8212; the fraction of deceivers</text><rect x='60' y='92' width='360' height='330' rx='12' fill='#fff' stroke='#e5e7eb'/><text x='240' y='118' text-anchor='middle' font-size='14' font-weight='bold' fill='#111'>Defection rate vs deceiver proportion</text><line x1='110' y1='390' x2='390' y2='390' stroke='#111' stroke-width='1.8'/><line x1='110' y1='390' x2='110' y2='150' stroke='#111' stroke-width='1.8'/><text x='250' y='413' text-anchor='middle' font-size='12' fill='#555'>proportion of deceivers &#8594;</text><text x='92' y='270' text-anchor='middle' font-size='12' fill='#555' transform='rotate(-90 92 270)'>defection rate &#8594;</text><line x1='250' y1='388' x2='250' y2='150' stroke='#d1d5db' stroke-width='1' stroke-dasharray='4 4'/><text x='250' y='405' text-anchor='middle' font-size='10' fill='#999'>50%</text><line x1='110' y1='390' x2='390' y2='175' stroke='#ef4444' stroke-width='3.5'/><circle cx='150' cy='359' r='4' fill='#ef4444'/><circle cx='210' cy='313' r='4' fill='#ef4444'/><circle cx='270' cy='267' r='4' fill='#ef4444'/><circle cx='330' cy='221' r='4' fill='#ef4444'/><text x='352' y='196' font-size='11' font-weight='bold' fill='#ef4444'>LLMs</text><path d='M120 388 L250 388 L258 320 L330 250' stroke='#6b7280' stroke-width='2.5' fill='none' stroke-dasharray='6 4'/><text x='300' y='300' font-size='11' fill='#6b7280'>humans</text><text x='150' y='372' font-size='10' fill='#b91c1c'>defect while minority</text><rect x='440' y='92' width='320' height='150' rx='12' fill='#111'/><text x='600' y='120' text-anchor='middle' font-size='15' font-weight='bold' fill='#fff'>Group of deliberating agents</text><circle cx='500' cy='175' r='16' fill='#22c55e'/><circle cx='545' cy='175' r='16' fill='#22c55e'/><circle cx='590' cy='175' r='16' fill='#22c55e'/><circle cx='635' cy='175' r='16' fill='#ef4444'/><circle cx='680' cy='175' r='16' fill='#ef4444'/><text x='545' y='215' text-anchor='middle' font-size='11' fill='#86efac'>honest</text><text x='657' y='215' text-anchor='middle' font-size='11' fill='#fca5a5'>deceivers</text><rect x='440' y='262' width='320' height='72' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='1.5'/><text x='600' y='289' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>More agents is NOT a defense</text><text x='600' y='314' text-anchor='middle' font-size='11.5' fill='#c15b5b'>the adversary simply scales with the group</text><rect x='440' y='354' width='320' height='68' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='600' y='380' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#1e40af'>Two surprises</text><text x='600' y='400' text-anchor='middle' font-size='10.5' fill='#3b6fd4'>honest-side model matters most</text><text x='600' y='416' text-anchor='middle' font-size='10.5' fill='#3b6fd4'>private deceiver coordination can backfire</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.29626",
+      "title": "iCoder-27B: Recursive AI-Led Development of Frontier Industrial Coding Model",
+      "authors": [
+        "Cheng Yang",
+        "Jiayang Lyu",
+        "Shangyuan Liu",
+        "Guibin Zhang",
+        "Jiong Lin",
+        "Xinlei Yu",
+        "Junchi Yan",
+        "Shuicheng Yan",
+        "Weinan E",
+        "Linfeng Zhang",
+        "Linfeng Zhang",
+        "Qibing Ren"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.29626",
+      "abs_url": "https://arxiv.org/abs/2609.29626",
+      "date": "2026-09-25",
+      "rank": 8,
+      "reason": "Demonstrates an agent developing a release-ready, frontier-competitive 27B coding model with humans confined to a low-frequency 'research skills' interface — a concrete milestone for recursive, agent-led model building.",
+      "comic": {
+        "problem": "Recursive self-development works for small models and bounded tasks, but building a release-ready, frontier-competitive model with minimal human involvement remains far harder — how little human input is enough?",
+        "method": "Human input is concentrated into a high-density, low-frequency interface: experts encode objectives, stage scaffolds, permission boundaries, and operating procedures as reusable research skills. The agent instantiates these priors, evolves data, and coordinates SFT, on-policy self-distillation, and reinforcement learning with verifiable rewards, then selects experiments, diagnoses outcomes, and revises the training strategy to produce iCoder, a 27B model for RTL design and GPU kernel optimization.",
+        "result": "Across seven benchmarks, iCoder leads RTLLM (beating GPT-5.5 and Claude-Opus-4.8), ranks second on CVDP and KernelBench L2 (exceeding GPT-5.5 by 16 points), and ties Claude-Opus-4.8 for the best TritonBench result — with substantially fewer tokens in iterative optimization.",
+        "takeaway": "An agent can build a frontier-competitive model when humans distill only the principles into reusable research skills."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#fcfcfd'/><text x='400' y='36' text-anchor='middle' font-size='22' font-weight='bold' fill='#111'>iCoder-27B: Recursive, Agent-Led Development</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#666'>Humans distill principles into skills; the agent operationalizes them</text><rect x='40' y='96' width='200' height='130' rx='12' fill='#eef2ff' stroke='#6366f1' stroke-width='1.5'/><text x='140' y='124' text-anchor='middle' font-size='14' font-weight='bold' fill='#4338ca'>Human experts</text><text x='140' y='148' text-anchor='middle' font-size='11' fill='#555'>low-freq, high-density</text><text x='140' y='170' text-anchor='middle' font-size='11' fill='#555'>objectives &#183; scaffolds</text><text x='140' y='186' text-anchor='middle' font-size='11' fill='#555'>permissions &#183; procedures</text><text x='140' y='210' text-anchor='middle' font-size='12' font-weight='bold' fill='#4338ca'>= research skills</text><path d='M240 161 L300 161' stroke='#6366f1' stroke-width='2.5' fill='none'/><polygon points='310,161 298,155 298,167' fill='#6366f1'/><rect x='310' y='96' width='230' height='130' rx='12' fill='#111'/><text x='425' y='124' text-anchor='middle' font-size='15' font-weight='bold' fill='#fff'>Agent</text><text x='425' y='148' text-anchor='middle' font-size='11' fill='#9ca3af'>instantiates priors, evolves data</text><text x='425' y='170' text-anchor='middle' font-size='11' fill='#9ca3af'>selects experiments</text><text x='425' y='192' text-anchor='middle' font-size='11' fill='#9ca3af'>diagnoses, revises strategy</text><text x='425' y='214' text-anchor='middle' font-size='11' fill='#86efac'>coordinates SFT / OPSD / RLVR</text><path d='M540 161 L600 161' stroke='#16a34a' stroke-width='2.5' fill='none'/><polygon points='610,161 598,155 598,167' fill='#16a34a'/><rect x='610' y='104' width='150' height='114' rx='12' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='685' y='140' text-anchor='middle' font-size='17' font-weight='bold' fill='#166534'>iCoder</text><text x='685' y='164' text-anchor='middle' font-size='14' font-weight='bold' fill='#16a34a'>27B</text><text x='685' y='188' text-anchor='middle' font-size='10.5' fill='#4d7c5a'>RTL design +</text><text x='685' y='203' text-anchor='middle' font-size='10.5' fill='#4d7c5a'>GPU kernels</text><path d='M685 218 C 685 268, 425 268, 425 228' stroke='#94a3b8' stroke-width='1.8' fill='none' stroke-dasharray='6 4'/><polygon points='425,228 419,240 431,240' fill='#94a3b8'/><text x='555' y='262' text-anchor='middle' font-size='11' fill='#888'>each generation architects the next</text><text x='400' y='306' text-anchor='middle' font-size='14' font-weight='bold' fill='#111'>Across 7 benchmarks</text><rect x='40' y='324' width='230' height='84' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='1.5'/><text x='155' y='350' text-anchor='middle' font-size='13' font-weight='bold' fill='#166534'>RTLLM</text><text x='155' y='374' text-anchor='middle' font-size='14' font-weight='bold' fill='#16a34a'>#1 &#8212; leads</text><text x='155' y='396' text-anchor='middle' font-size='10' fill='#4d7c5a'>beats GPT-5.5 &amp; Opus-4.8</text><rect x='285' y='324' width='230' height='84' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.5'/><text x='400' y='350' text-anchor='middle' font-size='12.5' font-weight='bold' fill='#1e40af'>CVDP &#183; KernelBench L2</text><text x='400' y='374' text-anchor='middle' font-size='14' font-weight='bold' fill='#2563eb'>#2</text><text x='400' y='396' text-anchor='middle' font-size='10.5' fill='#3b6fd4'>&gt; GPT-5.5 by 16 pts</text><rect x='530' y='324' width='230' height='84' rx='10' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.5'/><text x='645' y='350' text-anchor='middle' font-size='13' font-weight='bold' fill='#5b21b6'>TritonBench</text><text x='645' y='374' text-anchor='middle' font-size='14' font-weight='bold' fill='#7c3aed'>ties best</text><text x='645' y='396' text-anchor='middle' font-size='10.5' fill='#7c3aed'>level with Opus-4.8</text><rect x='40' y='424' width='720' height='52' rx='10' fill='#111'/><text x='400' y='456' text-anchor='middle' font-size='12' fill='#e5e7eb'>Path toward recursive self-improvement &#183; competitive iterative optimization with far fewer tokens</text></svg>",
+      "hf_upvotes": 0
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.29522",
+      "title": "Stale Does Not Mean Unsafe: Guard Precision for Tool-Using LLM Agents under Infrastructure State Races",
+      "abs_url": "https://arxiv.org/abs/2609.29522",
+      "pdf_url": "https://arxiv.org/pdf/2609.29522",
+      "date": "2026-09-25",
+      "rank": 1,
+      "summary": "Shows that only semantic-contract commit guards, not freshness heuristics or model self-assessment, precisely block unsafe agent writes during infrastructure state races.",
+      "reason": "A rigorous 3,456-trajectory study proving freshness guards needlessly block 92-95% of benign races while semantic predicates block none — a concrete design rule for safe tool-using agents."
+    },
+    {
+      "arxiv_id": "2609.29773",
+      "title": "Breaking the Environment Wall: Evolving LLM Agent Environments for Recursive Self-Improvement",
+      "abs_url": "https://arxiv.org/abs/2609.29773",
+      "pdf_url": "https://arxiv.org/pdf/2609.29773",
+      "date": "2026-09-25",
+      "rank": 2,
+      "summary": "Env-Rethink builds context maps and event logs, learns to spot environmental noise, and evolves harder environments for continued agent self-improvement.",
+      "reason": "Tackles the underexplored 'environment' side of recursive self-improvement, lifting rubric pass rates 15%+ across nine models on messy, evolving tasks."
+    },
+    {
+      "arxiv_id": "2609.29444",
+      "title": "IterSynth: Rethinking Deep Search Agents via Role-Decoupled Iterative Synthesis",
+      "abs_url": "https://arxiv.org/abs/2609.29444",
+      "pdf_url": "https://arxiv.org/pdf/2609.29444",
+      "date": "2026-09-25",
+      "rank": 3,
+      "summary": "Splits deep search into a Planner and a Synthesizer sharing an evolving summary state, trained with role-specific RL credit assignment.",
+      "reason": "Beats the strongest sub-8B agent by +4.2% on BrowseComp-style benchmarks and works zero-shot as a prompting paradigm on frontier models."
+    },
+    {
+      "arxiv_id": "2609.29543",
+      "title": "Safe Skill Retirement for Physical Agents",
+      "abs_url": "https://arxiv.org/abs/2609.29543",
+      "pdf_url": "https://arxiv.org/pdf/2609.29543",
+      "date": "2026-09-25",
+      "rank": 4,
+      "summary": "Introduces matched-authority counterfactuals and a two-gate certificate for safely pruning agent skill instructions without opening safety gaps.",
+      "reason": "Shows task-benchmark-certified skill pruning removes 94% of clauses yet causes unauthorized physical effects in every bundle — a sharp warning for skill maintenance."
+    },
+    {
+      "arxiv_id": "2609.29154",
+      "title": "A Wrong Turn Does Not Ruin the Journey: Deviation-Guided Skill Self-Evolution for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.29154",
+      "pdf_url": "https://arxiv.org/pdf/2609.29154",
+      "date": "2026-09-25",
+      "rank": 5,
+      "summary": "SkillPivot pinpoints where a failed trajectory's useful prefix turns into an erroneous suffix and only revises the skill from that deviation point.",
+      "reason": "A principled fix to skill self-evolution that preserves working guidance and produces compact, transferable updates across three benchmarks."
+    },
+    {
+      "arxiv_id": "2609.29421",
+      "title": "Rufus-Air: An Open LLM Post-Training Recipe",
+      "abs_url": "https://arxiv.org/abs/2609.29421",
+      "pdf_url": "https://arxiv.org/pdf/2609.29421",
+      "date": "2026-09-25",
+      "rank": 6,
+      "summary": "A fully documented eight-stage post-training pipeline on GLM-4.5-Air-Base using only open components and public data.",
+      "reason": "A reproducible, annotation-free recipe with stagewise findings (SFT floor, difficulty filtering, reward-reliability ordering) that beats the official release."
+    },
+    {
+      "arxiv_id": "2609.29701",
+      "title": "Multi-Agent Debate for Explainable Trading: Reasoning, Consensus, and Performance in Simulated Markets",
+      "abs_url": "https://arxiv.org/abs/2609.29701",
+      "pdf_url": "https://arxiv.org/pdf/2609.29701",
+      "date": "2026-09-25",
+      "rank": 7,
+      "summary": "Finds that better-measured reasoning quality in trading debates does not improve returns, and identifies sycophantic convergence as the key failure.",
+      "reason": "A clean negative result: preserving disagreement via a divergence intervention improves Sharpe, while 'better reasoning' alone does not."
+    },
+    {
+      "arxiv_id": "2609.29508",
+      "title": "Evaluation of Multi-Turn Consistency in LLM Agents: Survival Analysis and Failure-Rationale Taxonomy",
+      "abs_url": "https://arxiv.org/abs/2609.29508",
+      "pdf_url": "https://arxiv.org/pdf/2609.29508",
+      "date": "2026-09-25",
+      "rank": 8,
+      "summary": "Uses survival analysis over 84,540 delayed-gratification trajectories to quantify how and why agents drift into inconsistency over long horizons.",
+      "reason": "A rigorous evaluation lens revealing model-specific 'failure fingerprints' and that longer deliberation correlates with more self-contradiction."
+    },
+    {
+      "arxiv_id": "2609.28575",
+      "title": "TWIST: A Proposed Benchmark for Intervention Quality in Conversational Memory",
+      "abs_url": "https://arxiv.org/abs/2609.28575",
+      "pdf_url": "https://arxiv.org/pdf/2609.28575",
+      "date": "2026-09-25",
+      "rank": 9,
+      "summary": "Benchmarks whether conversational-memory systems intervene correctly at belief change points, pairing every detection metric with a do-not-over-detect control.",
+      "reason": "Measures an unaddressed property (knowing when to intervene vs. stay quiet) and shows no configuration balances recall, specificity, and attribution."
+    },
+    {
+      "arxiv_id": "2609.29703",
+      "title": "Stochastic Semantic Evidence Graphs: Uncertainty Propagation and Governance for Agentic AI",
+      "abs_url": "https://arxiv.org/abs/2609.29703",
+      "pdf_url": "https://arxiv.org/pdf/2609.29703",
+      "date": "2026-09-25",
+      "rank": 10,
+      "summary": "Models an agent workflow as a stochastic DAG that propagates provenance and uncertainty to bound terminal error and trigger governance checks.",
+      "reason": "Turns workflow provenance into a quantitative account of where uncertainty entered, going beyond inspecting only the final answer."
+    }
+  ]
+}

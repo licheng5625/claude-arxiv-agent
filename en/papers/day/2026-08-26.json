@@ -1,0 +1,207 @@
+{
+  "date": "2026-08-26",
+  "papers": [
+    {
+      "arxiv_id": "2608.24735",
+      "title": "Meta^n: Recursive Self-Improvement through Emergent Depth",
+      "authors": [
+        "Zae Myung Kim",
+        "Young-Jun Lee",
+        "Seungyeon Jwa",
+        "Dongyeop Kang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.SY",
+        "eess.SY"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.24735",
+      "abs_url": "https://arxiv.org/abs/2608.24735",
+      "date": "2026-08-26",
+      "rank": 1,
+      "reason": "First recursive self-improvement architecture that scores above zero on ARC-AGI-2, achieving unbounded meta-depth without destabilizing the system.",
+      "comic": {
+        "problem": "Self-improving LLM agents only refine answers, not the process that produces them. Systems that add a meta-level hold it fixed, capping realized depth at roughly two.",
+        "method": "Meta^n keeps a fixed meta-operation Omega and recurses on its input instead. Omega reads traces and code from the solver stack below, then writes the next layer as a strategic pre-process and callable helpers. Depth is set by convergence, not fixed in advance, and an evolutionary archive searches over layer chains.",
+        "result": "Outperforms prior self-improving agents on all eight benchmark families across two backbones. On ARC-AGI-2, designed to resist skill memorization, Meta^n alone scores above zero. Ablations show most gain comes from conditioning each layer passes to the next.",
+        "takeaway": "Recursive self-improvement is achievable by fixing the meta-operation and growing its input, enabling unbounded depth without instability."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">Meta^n: Recursive Self-Improvement</text><defs><marker id=\"arrow\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"40\" y=\"160\" width=\"120\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"100\" y=\"195\" text-anchor=\"middle\" font-size=\"13\" fill=\"#1f2937\">Problem Input</text><rect x=\"200\" y=\"80\" width=\"140\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"270\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Omega (Fixed)</text><text x=\"270\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Read traces + code below</text><rect x=\"200\" y=\"240\" width=\"140\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"270\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Solver Layer k</text><text x=\"270\" y=\"282\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Pre-process + Helpers</text><rect x=\"400\" y=\"80\" width=\"140\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"470\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Omega (Again)</text><text x=\"470\" y=\"122\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Higher vantage point</text><rect x=\"400\" y=\"240\" width=\"140\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"470\" y=\"265\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Solver Layer k+1</text><text x=\"470\" y=\"282\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Refined strategy</text><rect x=\"600\" y=\"160\" width=\"150\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"675\" y=\"185\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">Convergence Check</text><text x=\"675\" y=\"202\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Depth set by quality</text><path d=\"M160 190 L195 190\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/><path d=\"M270 140 L270 235\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\" stroke-dasharray=\"4,3\"/><path d=\"M340 110 L395 110\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/><path d=\"M470 140 L470 235\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\" stroke-dasharray=\"4,3\"/><path d=\"M540 270 L595 200\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/><path d=\"M340 270 L395 270\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arrow)\"/><path d=\"M270 300 L270 340 Q270 355 285 355 L455 355 Q470 355 470 340 L470 300\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><text x=\"370\" y=\"370\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Evolutionary Archive</text></svg>",
+      "hf_upvotes": 16
+    },
+    {
+      "arxiv_id": "2608.23670",
+      "title": "Automata from Agent Traces: Failure and Next-Step Prediction",
+      "authors": [
+        "Seonglae Cho",
+        "Franklin Cardenoso Fernandez",
+        "Umar Mohammed",
+        "Zekun Wu",
+        "Kleyton Da Costa",
+        "Ilham Wicaksono",
+        "Adriano Koshiyama"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.23670",
+      "abs_url": "https://arxiv.org/abs/2608.23670",
+      "date": "2026-08-26",
+      "rank": 2,
+      "reason": "Provides a model-agnostic structural primitive for agent safety auditing by collapsing trace corpora into compact FSMs that predict failures with AUROC up to 0.94.",
+      "comic": {
+        "problem": "LLM agent traces are long and unstructured, resisting safety auditing and runtime monitoring. Existing approaches operate per-trace and miss cross-run topology.",
+        "method": "The method collapses an entire trace corpus into a single compact finite-state machine (7-43 states) that serves as a structural substrate. FSM-state context is used for next-step prediction (outperforming Agent Workflow Memory), and per-state behavioral features enable online failure monitoring that ranks failing runs above passing ones from partial traces.",
+        "result": "Across twelve datasets, FSMs replay held-out data at >=0.997 fitness, build in milliseconds, and achieve failure prediction AUROC up to 0.94. Key insight: behavioral topology is shaped more by the deployment harness than by the LLM itself.",
+        "takeaway": "Compact FSMs extracted from agent traces provide a fast, model-agnostic primitive for real-time failure prediction and safety monitoring."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">Automata from Agent Traces</text><defs><marker id=\"arr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"30\" y=\"150\" width=\"130\" height=\"70\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"95\" y=\"180\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Agent Trace</text><text x=\"95\" y=\"197\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Corpus (12 datasets)</text><rect x=\"210\" y=\"150\" width=\"140\" height=\"70\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"280\" y=\"175\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">FSM Extraction</text><text x=\"280\" y=\"192\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">7-43 states</text><text x=\"280\" y=\"207\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Builds in ms</text><rect x=\"410\" y=\"90\" width=\"150\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"485\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Next-Step Prediction</text><text x=\"485\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Beats Agent Workflow Memory</text><rect x=\"410\" y=\"225\" width=\"150\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"485\" y=\"247\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Failure Prediction</text><text x=\"485\" y=\"265\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">AUROC up to 0.94</text><rect x=\"620\" y=\"90\" width=\"140\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"690\" y=\"112\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Runtime Monitor</text><text x=\"690\" y=\"130\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Early stopping trigger</text><rect x=\"620\" y=\"225\" width=\"140\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"690\" y=\"247\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Safety Audit</text><text x=\"690\" y=\"265\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Model-agnostic</text><path d=\"M160 185 L205 185\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><path d=\"M350 165 L405 120\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><path d=\"M350 200 L405 245\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><path d=\"M560 117 L615 117\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><path d=\"M560 252 L615 252\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><rect x=\"180\" y=\"320\" width=\"440\" height=\"45\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\" stroke-dasharray=\"4,3\"/><text x=\"400\" y=\"342\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dc2626\">Key Insight: Topology shaped by harness, not LLM</text><text x=\"400\" y=\"358\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Model-agnostic structural primitive for deployment safety</text></svg>",
+      "hf_upvotes": 5
+    },
+    {
+      "arxiv_id": "2608.23867",
+      "title": "Markets, Not Planners: Decentralized Orchestration of LLM Agents with Private Information",
+      "authors": [
+        "Xiao Liu",
+        "Haoyang Li",
+        "Songwei Li",
+        "Hongbo Fang",
+        "Fengli Xu",
+        "Feng Shi",
+        "James Evans"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.23867",
+      "abs_url": "https://arxiv.org/abs/2608.23867",
+      "date": "2026-08-26",
+      "rank": 3,
+      "reason": "Introduces a fundamentally new paradigm for agent orchestration using labor-market economics with VCG payments, outperforming centralized planners while being manipulation-resistant.",
+      "comic": {
+        "problem": "Centralized orchestration of LLM agents creates a bottleneck as agent pools grow, requires access to private information like execution costs, and is easily manipulated — a single inserted preference nearly doubles a favored agent's task share.",
+        "method": "AgentLance implements a repeated labor market where agents bid on tasks using private costs and self-maintained strategy notes. An allocator selects winners from bids and public reputation, with VCG-style payments rewarding cost-aware bidding. Complex tasks use hierarchical delegation: winners can subcontract through the same mechanism.",
+        "result": "Across math reasoning, code generation, knowledge QA, and agentic tasks, AgentLance matches agents to specializations, shifts work toward cheaper agents as cost sensitivity rises, and outperforms single-model, centralized-orchestration, and market baselines.",
+        "takeaway": "Market mechanisms with truthful bidding provide more robust and scalable agent orchestration than centralized planners."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">AgentLance: Market-Based Orchestration</text><defs><marker id=\"ar2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"300\" y=\"60\" width=\"200\" height=\"45\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"400\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Task Posted</text><text x=\"400\" y=\"97\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Math / Code / QA / Agentic</text><rect x=\"50\" y=\"150\" width=\"105\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"1.5\"/><text x=\"102\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Agent A</text><text x=\"102\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b7280\">Bid: $0.03</text><rect x=\"180\" y=\"150\" width=\"105\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"1.5\"/><text x=\"232\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Agent B</text><text x=\"232\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b7280\">Bid: $0.07</text><rect x=\"345\" y=\"150\" width=\"110\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"400\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Agent C</text><text x=\"400\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" fill=\"#2563eb\">Bid: $0.02 ★</text><rect x=\"500\" y=\"150\" width=\"105\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"1.5\"/><text x=\"552\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Agent D</text><text x=\"552\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b7280\">Bid: $0.05</text><rect x=\"640\" y=\"150\" width=\"105\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"1.5\"/><text x=\"692\" y=\"173\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Agent E</text><text x=\"692\" y=\"192\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b7280\">Bid: $0.04</text><rect x=\"270\" y=\"255\" width=\"260\" height=\"55\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"400\" y=\"277\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">VCG Allocator</text><text x=\"400\" y=\"296\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Bids + Reputation → Winner + Payment</text><rect x=\"300\" y=\"345\" width=\"200\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"400\" y=\"370\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Hierarchical Delegation</text><path d=\"M400 105 L400 145\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar2)\"/><path d=\"M400 205 L400 250\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#ar2)\"/><path d=\"M400 310 L400 340\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar2)\"/><path d=\"M102 205 L340 258\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><path d=\"M552 205 L460 258\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/></svg>"
+    },
+    {
+      "arxiv_id": "2608.24114",
+      "title": "AHEAD: Adaptive Hindsight with Environment-Augmented Distillation for Agentic RL",
+      "authors": [
+        "Xiaolong Jin",
+        "Dingmin Wang",
+        "Vijay Lingam",
+        "Varun Kumar"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.24114",
+      "abs_url": "https://arxiv.org/abs/2608.24114",
+      "date": "2026-08-26",
+      "rank": 4,
+      "reason": "Solves the credit assignment problem in multi-turn agent RL by matching different supervision types to different step types, yielding +13 points over GRPO on ALFWorld.",
+      "comic": {
+        "problem": "Training multi-turn LLM agents with RL uses trajectory-level rewards that assign uniform advantage to every step, unable to identify which decisions led to success or failure.",
+        "method": "AHEAD is a step-aware framework that matches supervision sources to step types. The teacher receives environment feedback on all steps as a grounded dense signal, plus LLM-generated corrective hints on error steps specifically. This asymmetric treatment provides routine steps with environmental grounding and critical error steps with corrective direction. Minimal changes to standard GRPO.",
+        "result": "+13.3 points on ALFWorld and +11.0 on WebShop at 7B over GRPO. Reaches given success rates in fewer training steps and solves tasks within tighter interaction budgets than outcome-only RL and prior self-distillation baselines.",
+        "takeaway": "Step-aware supervision matching — environment feedback for routine steps, corrective hints for errors — dramatically improves RL training for multi-turn agents."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">AHEAD: Step-Aware Agent RL</text><defs><marker id=\"ar3\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"40\" y=\"130\" width=\"120\" height=\"50\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"100\" y=\"155\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Trajectory</text><text x=\"100\" y=\"172\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Steps s1...sn</text><rect x=\"210\" y=\"80\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"285\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Routine Steps</text><text x=\"285\" y=\"118\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Low difficulty</text><rect x=\"210\" y=\"170\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"285\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\">Error Steps</text><text x=\"285\" y=\"208\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Critical decisions</text><rect x=\"430\" y=\"80\" width=\"160\" height=\"50\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"510\" y=\"102\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Env Feedback</text><text x=\"510\" y=\"118\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Dense grounding signal</text><rect x=\"430\" y=\"160\" width=\"160\" height=\"60\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"510\" y=\"182\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Env Feedback +</text><text x=\"510\" y=\"199\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Corrective Hints</text><text x=\"510\" y=\"214\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Direction env lacks</text><rect x=\"650\" y=\"120\" width=\"120\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"710\" y=\"145\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Teacher</text><text x=\"710\" y=\"165\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Step-aware</text><rect x=\"300\" y=\"290\" width=\"200\" height=\"50\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"400\" y=\"312\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">GRPO + AHEAD</text><text x=\"400\" y=\"328\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Minimal modification</text><rect x=\"560\" y=\"290\" width=\"170\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"645\" y=\"312\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">+13.3 ALFWorld</text><text x=\"645\" y=\"328\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">+11.0 WebShop</text><path d=\"M160 155 L205 105\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/><path d=\"M160 155 L205 195\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/><path d=\"M360 105 L425 105\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/><path d=\"M360 195 L425 190\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/><path d=\"M590 150 L645 150\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/><path d=\"M710 180 L500 290\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\" stroke-dasharray=\"4,3\"/><path d=\"M500 315 L555 315\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar3)\"/></svg>",
+      "hf_upvotes": 0
+    },
+    {
+      "arxiv_id": "2608.24214",
+      "title": "MetaRAG: Belief-Action Aligned Policy Optimization for Agentic RAG",
+      "authors": [
+        "Qiuyi Qi",
+        "Tian Liang",
+        "Jiamu Wang",
+        "Jinjian Zhang",
+        "Wei Zhou",
+        "Pengcheng Zhu",
+        "Linjian Mo",
+        "Ming Kong",
+        "Jie Liu",
+        "Qiang Zhu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.24214",
+      "abs_url": "https://arxiv.org/abs/2608.24214",
+      "date": "2026-08-26",
+      "rank": 5,
+      "reason": "Introduces internal belief probing for agentic RAG search decisions with zero inference overhead, consistently improving accuracy-efficiency trade-offs across seven benchmarks.",
+      "comic": {
+        "problem": "Agentic RAG must decide when to continue searching and when to answer. Existing RL methods rely on external supervision and ignore the agent's internal belief about whether current evidence is sufficient.",
+        "method": "MetaRAG reformulates search decisions as belief-action alignment. Verify-first Action Generation elicits explicit verification before each action. Internal Belief Probing estimates the model's own answerability belief from question-history context. A consistency reward, gated by answer correctness, avoids reinforcing internally consistent but wrong trajectories. The belief probe is training-only — zero inference overhead.",
+        "result": "Consistently improves accuracy-efficiency trade-off over strong RL-based agentic RAG baselines on seven public QA benchmarks. Gains transfer to deep research settings, different optimizers, and multiple model backbones.",
+        "takeaway": "Aligning an agent's internal belief with its search actions via probing produces better RAG decisions without any inference cost."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">MetaRAG: Belief-Action Alignment</text><defs><marker id=\"ar4\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"40\" y=\"160\" width=\"110\" height=\"55\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"95\" y=\"183\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">Question +</text><text x=\"95\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">History</text><rect x=\"200\" y=\"100\" width=\"160\" height=\"55\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"280\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Verify-first Action</text><text x=\"280\" y=\"140\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Explicit verification then act</text><rect x=\"200\" y=\"220\" width=\"160\" height=\"55\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"280\" y=\"242\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Belief Probe</text><text x=\"280\" y=\"260\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Internal answerability belief</text><rect x=\"430\" y=\"140\" width=\"160\" height=\"80\" rx=\"8\" fill=\"white\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"510\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\">Consistency Reward</text><text x=\"510\" y=\"185\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Belief aligns with action?</text><text x=\"510\" y=\"205\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Gated by correctness</text><rect x=\"650\" y=\"105\" width=\"120\" height=\"50\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"710\" y=\"127\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Search</text><text x=\"710\" y=\"144\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Retrieve more docs</text><rect x=\"650\" y=\"210\" width=\"120\" height=\"50\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"710\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Answer</text><text x=\"710\" y=\"249\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Generate response</text><rect x=\"250\" y=\"320\" width=\"300\" height=\"40\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"400\" y=\"345\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Training only — Zero inference overhead</text><path d=\"M150 177 L195 135\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/><path d=\"M150 197 L195 240\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/><path d=\"M360 127 L425 160\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/><path d=\"M360 247 L425 200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/><path d=\"M590 160 L645 135\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/><path d=\"M590 200 L645 230\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar4)\"/></svg>"
+    },
+    {
+      "arxiv_id": "2608.24358",
+      "title": "The Handoff Tax: Continuing Non-Native Trajectories in LLM Agents",
+      "authors": [
+        "Roy Ganz",
+        "Mor Shpigel Nacson",
+        "Adi Kalyanpur",
+        "Ron Litman"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.24358",
+      "abs_url": "https://arxiv.org/abs/2608.24358",
+      "date": "2026-08-26",
+      "rank": 6,
+      "reason": "First systematic study of model switching during agent execution, revealing that full-trajectory escalation recovers less than half the quality gap while downshift is surprisingly cost-effective.",
+      "comic": {
+        "problem": "Coding agents run long tasks spanning dozens of model calls. Users face cost-quality trade-offs: escalating to a stronger model when stuck, or downshifting once hard reasoning is done. Each switch forces the receiver to continue a non-native trajectory.",
+        "method": "The study varies handoff direction (escalation vs downshift), timing, and interface (full-trajectory transfer, compaction, trajectory removal) between low-cost and high-cost model pairs from Claude and GPT families, measuring quality and cost at each configuration.",
+        "result": "Full-trajectory escalation recovers less than half of the LC-to-HC quality gap while incurring substantial cost premium. Downshift offers a favorable cost-quality point. Reducing LC-model trajectory info improves escalation; removing HC-model trajectory hurts downshift.",
+        "takeaway": "Model switching mid-trajectory has an asymmetric handoff tax — downshift is cheap and effective, while escalation with full context is surprisingly wasteful."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#1f2937\">The Handoff Tax</text><defs><marker id=\"ar5\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"80\" y=\"80\" width=\"130\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"2\"/><text x=\"145\" y=\"105\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1f2937\">LC Model</text><text x=\"145\" y=\"125\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">Low cost, lower quality</text><rect x=\"80\" y=\"260\" width=\"130\" height=\"60\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"145\" y=\"285\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">HC Model</text><text x=\"145\" y=\"305\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">High cost, high quality</text><path d=\"M215 130 L300 250\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\" marker-end=\"url(#ar5)\"/><text x=\"225\" y=\"200\" font-size=\"11\" fill=\"#ef4444\" transform=\"rotate(35,225,200)\">Escalation</text><path d=\"M215 270 L300 145\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\" marker-end=\"url(#ar5)\"/><text x=\"290\" y=\"200\" font-size=\"11\" fill=\"#16a34a\" transform=\"rotate(-35,290,200)\">Downshift</text><rect x=\"360\" y=\"75\" width=\"190\" height=\"70\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"455\" y=\"97\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Escalation Result</text><text x=\"455\" y=\"115\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Recovers &lt;50% quality gap</text><text x=\"455\" y=\"132\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">High cost premium</text><rect x=\"360\" y=\"255\" width=\"190\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"455\" y=\"277\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Downshift Result</text><text x=\"455\" y=\"295\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Favorable cost-quality</text><text x=\"455\" y=\"312\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Keep HC trajectory info!</text><rect x=\"600\" y=\"145\" width=\"170\" height=\"110\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"685\" y=\"168\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Key Asymmetry</text><text x=\"685\" y=\"190\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Escalation: less LC</text><text x=\"685\" y=\"207\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">context is better</text><text x=\"685\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">Downshift: keep HC</text><text x=\"685\" y=\"247\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">context is better</text><path d=\"M550 110 L595 175\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/><path d=\"M550 290 L595 230\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1\" stroke-dasharray=\"3,3\"/></svg>",
+      "hf_upvotes": 15
+    },
+    {
+      "arxiv_id": "2608.24569",
+      "title": "When \"Must\" Becomes \"Maybe\": Constraint Weakening in LLM Agent Workflows",
+      "authors": [
+        "Yiheng Sun",
+        "Huifei Wang",
+        "Yancheng Zhu",
+        "Zhenyu Li",
+        "Zebin Zhao",
+        "Yifan Yuan"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2608.24569",
+      "abs_url": "https://arxiv.org/abs/2608.24569",
+      "date": "2026-08-26",
+      "rank": 7,
+      "reason": "Identifies a critical and previously uncharacterized failure mode: handoff transformations silently weaken binding constraints into non-binding considerations, causing 100% deactivation and 54% forbidden actions.",
+      "comic": {
+        "problem": "In multi-agent workflows, upstream state is transformed into intermediate artifacts (summaries, plans, handoff notes). An artifact may mention an unresolved condition while silently changing it from a binding requirement into mere information.",
+        "method": "The study isolates operational state preservation using safety blockers as controlled instances with explicit prerequisites, authority, fallback, and execution consequences. It varies handoff transformations (compression, plan assimilation, convergence, ownership deferral, precedent substitution) and evaluates whether downstream executors respect the original constraints.",
+        "result": "Normal handoff compression produces 100% deactivation and 54.2% forbidden actions. Restoring all four state fields raises preservation to 100% and reduces forbidden actions to 0%. Downstream verification eliminates forbidden actions even when artifact deactivation remains at 95.3%.",
+        "takeaway": "Semantic availability does not guarantee operational preservation — handoffs must explicitly maintain the binding force of constraints, not just their content."
+      },
+      "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"system-ui, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"35\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">Constraint Weakening in Agent Handoffs</text><defs><marker id=\"ar6\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#1f2937\"/></marker></defs><rect x=\"40\" y=\"100\" width=\"140\" height=\"70\" rx=\"8\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"2\"/><text x=\"110\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Upstream State</text><text x=\"110\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\" font-weight=\"bold\">MUST resolve</text><text x=\"110\" y=\"160\" text-anchor=\"middle\" font-size=\"10\" fill=\"#ef4444\" font-weight=\"bold\">before execution</text><rect x=\"240\" y=\"100\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"315\" y=\"120\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">Handoff Transform</text><text x=\"315\" y=\"138\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4b5563\">Compression / Assimilation</text><text x=\"315\" y=\"152\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4b5563\">Convergence / Deferral</text><text x=\"315\" y=\"166\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4b5563\">Precedent substitution</text><rect x=\"450\" y=\"100\" width=\"140\" height=\"70\" rx=\"8\" fill=\"white\" stroke=\"#6b7280\" stroke-width=\"2\"/><text x=\"520\" y=\"125\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Downstream Artifact</text><text x=\"520\" y=\"145\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">\"may consider</text><text x=\"520\" y=\"160\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">checking before...\"</text><rect x=\"640\" y=\"100\" width=\"130\" height=\"70\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"705\" y=\"122\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\">Executor Acts</text><text x=\"705\" y=\"142\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">100% deactivation</text><text x=\"705\" y=\"158\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">54.2% forbidden</text><path d=\"M180 135 L235 135\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\"/><path d=\"M390 135 L445 135\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#ar6)\"/><path d=\"M590 135 L635 135\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\"/><rect x=\"180\" y=\"250\" width=\"200\" height=\"65\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"280\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">Fix: Restore 4 Fields</text><text x=\"280\" y=\"290\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4b5563\">Prerequisite + Authority +</text><text x=\"280\" y=\"304\" text-anchor=\"middle\" font-size=\"9\" fill=\"#4b5563\">Fallback + Consequence</text><rect x=\"450\" y=\"250\" width=\"170\" height=\"65\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"535\" y=\"272\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">Result</text><text x=\"535\" y=\"290\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">100% preservation</text><text x=\"535\" y=\"307\" text-anchor=\"middle\" font-size=\"10\" fill=\"#4b5563\">0% forbidden actions</text><path d=\"M380 282 L445 282\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.5\" marker-end=\"url(#ar6)\"/><path d=\"M315 170 L315 245\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"1\" stroke-dasharray=\"3,3\" marker-end=\"url(#ar6)\"/><text x=\"400\" y=\"370\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\" font-style=\"italic\">Semantic availability does not equal operational preservation</text></svg>",
+      "hf_upvotes": 6
+    }
+  ],
+  "shortlist": []
+}

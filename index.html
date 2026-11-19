@@ -1,25 +1,33 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Paper Comic Daily — Agent & RAG 论文日报</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper Comic Daily</title>
+  <style>
+    body { font: 18px system-ui, sans-serif; margin: 0; background: #f8fafc;
+           color: #172033; display: grid; min-height: 100vh; place-items: center; }
+    main { padding: 2rem; text-align: center; }
+    nav { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    a { color: #1557b0; background: white; padding: 1rem 2rem; border-radius: 12px;
+        border: 1px solid #dbe3ef; text-decoration: none; }
+    a:hover, a:focus { border-color: #1557b0; }
+  </style>
 </head>
 <body>
-    <header class="site-header">
-        <h1>Paper Comic Daily</h1>
-        <p class="subtitle">Agent & RAG 方向 arXiv 论文可视化日报</p>
-        <p class="meta">自动更新 · 由 Claude Code + GitHub Actions 驱动</p>
-    </header>
-    <nav class="date-nav" id="dateNav"></nav>
-    <p class="gen-model" id="genModel"></p>
-    <main class="papers-grid" id="papersGrid"></main>
-    <section class="shortlist-section" id="shortlist"></section>
-    <footer>
-        <p>Powered by Claude Code · <a href="https://arxiv.org">arXiv</a> · GitHub Actions</p>
-    </footer>
-    <script src="assets/app.js"></script>
+  <main>
+    <h1>Paper Comic Daily</h1>
+    <p>Agent &amp; RAG research, explained visually.</p>
+    <nav aria-label="Language">
+      <a href="zh/" lang="zh-CN">中文</a>
+      <a href="en/" lang="en">English</a>
+    </nav>
+  </main>
+  <script>
+    // Preserve previously shared Chinese paper links from the site root.
+    if (location.hash.startsWith('#paper-')) {
+      location.replace('zh/' + location.search + location.hash);
+    }
+  </script>
 </body>
 </html>

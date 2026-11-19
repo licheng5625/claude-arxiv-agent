@@ -1,0 +1,318 @@
+{
+  "date": "2026-09-30",
+  "papers": [
+    {
+      "arxiv_id": "2609.37725",
+      "title": "Context Language Models",
+      "authors": [
+        "Rulin Shao",
+        "Shannon Zejiang Shen",
+        "Junjie Oscar Yin",
+        "Yuetai Li",
+        "Minheng Wang",
+        "Hamish Ivison",
+        "Radha Poovendran",
+        "Nathan Lambert",
+        "Teng Xiao",
+        "Mike Lewis",
+        "Wen-tau Yih",
+        "Luke Zettlemoyer",
+        "Pang Wei Koh"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.37725",
+      "abs_url": "https://arxiv.org/abs/2609.37725",
+      "date": "2026-09-30",
+      "rank": 1,
+      "reason": "Moves context management from the external harness into the model itself by treating context as an editable file, with large accuracy-and-compute wins on 12-24h long-horizon and multi-agent-swarm tasks plus a serving co-design—directly reshaping how production agent harnesses handle context.",
+      "comic": {
+        "problem": "Agent context is managed by external harness heuristics (truncation, summarization) that the model neither controls nor learns from, wasting compute and dropping what matters over long horizons.",
+        "method": "Context Language Models (CLMs) treat the context as a file the model can freely rewrite, so the model itself learns what to keep. The same mechanism extends to multi-agent systems where each agent's context is a coexisting file. CLMs can be steered by natural-language skills, trained with online RL, and served with a Suffix Cache Reuse co-design.",
+        "result": "+11.4% accuracy with 21.5% fewer FLOPs on BrowseComp-Plus; +5% with 59% fewer FLOPs on 12h EdgeBench; online RL lifts Qwen3.5-9B by 47.6% at 12% fewer FLOPs; serving compute cut 35% vs SGLang.",
+        "takeaway": "Letting the model edit its own context as a file beats external context-management strategies on both accuracy and compute."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"#ffffff\"/><text x=\"400\" y=\"42\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"bold\" fill=\"#111827\">Context Language Models</text><text x=\"400\" y=\"68\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">The model natively manages its own context as an editable file</text><rect x=\"55\" y=\"165\" width=\"165\" height=\"120\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"137\" y=\"215\" text-anchor=\"middle\" font-size=\"19\" font-weight=\"bold\" fill=\"#1e3a8a\">Context LM</text><text x=\"137\" y=\"240\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">learns what to keep,</text><text x=\"137\" y=\"257\" text-anchor=\"middle\" font-size=\"12\" fill=\"#2563eb\">not the harness</text><rect x=\"320\" y=\"130\" width=\"185\" height=\"200\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#374151\" stroke-width=\"2\"/><rect x=\"320\" y=\"130\" width=\"185\" height=\"32\" rx=\"8\" fill=\"#374151\"/><text x=\"412\" y=\"152\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\">context.txt</text><rect x=\"338\" y=\"180\" width=\"149\" height=\"10\" rx=\"3\" fill=\"#d1d5db\"/><rect x=\"338\" y=\"200\" width=\"120\" height=\"10\" rx=\"3\" fill=\"#fecaca\"/><rect x=\"338\" y=\"220\" width=\"149\" height=\"10\" rx=\"3\" fill=\"#d1d5db\"/><rect x=\"338\" y=\"240\" width=\"95\" height=\"10\" rx=\"3\" fill=\"#d1d5db\"/><rect x=\"338\" y=\"260\" width=\"135\" height=\"10\" rx=\"3\" fill=\"#fecaca\"/><rect x=\"338\" y=\"280\" width=\"110\" height=\"10\" rx=\"3\" fill=\"#d1d5db\"/><defs><marker id=\"a1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a1r\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker></defs><path d=\"M318 185 H224\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><text x=\"271\" y=\"178\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">read</text><path d=\"M222 262 H316\" stroke=\"#ef4444\" stroke-width=\"3\" fill=\"none\" marker-end=\"url(#a1r)\"/><text x=\"270\" y=\"282\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">unrestricted edit</text><path d=\"M137 165 C137 100 470 95 470 128\" stroke=\"#93c5fd\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\" marker-end=\"url(#a1)\"/><text x=\"300\" y=\"108\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#2563eb\">context management = intrinsic model behavior</text><path d=\"M505 230 H565\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><rect x=\"602\" y=\"150\" width=\"120\" height=\"52\" rx=\"6\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"662\" y=\"181\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">Agent A ctx</text><rect x=\"590\" y=\"210\" width=\"120\" height=\"52\" rx=\"6\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"650\" y=\"241\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">Agent B ctx</text><rect x=\"578\" y=\"270\" width=\"120\" height=\"52\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"638\" y=\"301\" text-anchor=\"middle\" font-size=\"12\" fill=\"#1e3a8a\">Agent C ctx</text><text x=\"645\" y=\"345\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">multi-agent: contexts coexist as files</text><rect x=\"55\" y=\"410\" width=\"690\" height=\"115\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"75\" y=\"438\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Results</text><rect x=\"75\" y=\"452\" width=\"150\" height=\"58\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"150\" y=\"476\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#16a34a\">+11.4% acc</text><text x=\"150\" y=\"496\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">-21.5% FLOPs (BrowseComp)</text><rect x=\"240\" y=\"452\" width=\"150\" height=\"58\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"315\" y=\"476\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#16a34a\">+5% score</text><text x=\"315\" y=\"496\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">-59% FLOPs (EdgeBench)</text><rect x=\"405\" y=\"452\" width=\"150\" height=\"58\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"480\" y=\"476\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#2563eb\">+47.6%</text><text x=\"480\" y=\"496\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">online RL, -12% FLOPs</text><rect x=\"570\" y=\"452\" width=\"155\" height=\"58\" rx=\"6\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"647\" y=\"476\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#2563eb\">-35% serve</text><text x=\"647\" y=\"496\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">Suffix Cache Reuse</text></svg>",
+      "hf_upvotes": 40
+    },
+    {
+      "arxiv_id": "2609.36319",
+      "title": "StateTape: Action-Conditioned Evidence Lifecycle Modeling for Long-Horizon Coding Agents",
+      "authors": [
+        "Ziyang Yu",
+        "Liang Zhao",
+        "Bowen Zhu",
+        "Hasibul Haque"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.36319",
+      "abs_url": "https://arxiv.org/abs/2609.36319",
+      "date": "2026-09-30",
+      "rank": 2,
+      "reason": "Reframes context staleness in long-horizon coding agents as an observable consequence of code writes via a symbol-level dependency graph, cleanly fixing the 'keep-the-falsified, drop-the-still-valid' failure across six agents and three edit-heavy benchmarks.",
+      "comic": {
+        "problem": "Coding agents prune context from the text of history alone, so they keep records a later edit has falsified and drop ones that still hold—because they can't see how the code is connected.",
+        "method": "StateTape models the repository as a symbol-level code graph whose dependencies and language rules reveal which symbols each write can affect. A 'tape' marks the symbols each write changed, turning staleness from a text inference into an observation of the agent's own writes. Per write, the tape nominates records that could be falsified while a small manager model settles what the write log cannot, rewriting context as the repo changes rather than as it grows.",
+        "result": "Higher resolve rate across all experiments spanning six coding agents and three edit-heavy benchmarks, with little computational overhead, plus TraceBench labeling held-vs-needed context.",
+        "takeaway": "Track staleness from code-dependency writes, not from history text, and long-horizon coding agents keep exactly what still holds."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 570\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"570\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">StateTape</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Rewrite context as the repository changes, not as it grows</text><defs><marker id=\"s1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs><text x=\"140\" y=\"110\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Symbol-level code graph</text><circle cx=\"80\" cy=\"175\" r=\"26\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"80\" y=\"180\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\">f()</text><circle cx=\"200\" cy=\"150\" r=\"24\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"200\" y=\"155\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">g()</text><circle cx=\"170\" cy=\"250\" r=\"24\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"170\" y=\"255\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">C.x</text><circle cx=\"70\" cy=\"280\" r=\"24\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"70\" y=\"285\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">h()</text><path d=\"M104 165 L177 156\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\"/><path d=\"M95 197 L156 232\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\"/><path d=\"M77 254 L80 201\" stroke=\"#9ca3af\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M188 172 L177 228\" stroke=\"#9ca3af\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"140\" y=\"330\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#16a34a\">edit to f() propagates along dependencies</text><path d=\"M258 200 H322\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#s1)\"/><text x=\"290\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#111827\">write</text><rect x=\"330\" y=\"120\" width=\"185\" height=\"175\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"422\" y=\"148\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#b45309\">The Tape</text><text x=\"422\" y=\"167\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#92400e\">marks symbols each write changed</text><rect x=\"348\" y=\"182\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"423\" y=\"200\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">f() record: falsified</text><rect x=\"348\" y=\"214\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"423\" y=\"232\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">C.x record: stale</text><rect x=\"348\" y=\"246\" width=\"150\" height=\"26\" rx=\"4\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"423\" y=\"264\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">h() record: still holds</text><path d=\"M515 210 H578\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#s1)\"/><rect x=\"585\" y=\"128\" width=\"170\" height=\"75\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"670\" y=\"160\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">Manager model</text><text x=\"670\" y=\"181\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#2563eb\">settles what the write</text><text x=\"670\" y=\"196\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#2563eb\">log cannot decide</text><path d=\"M670 203 V236\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#s1)\"/><rect x=\"585\" y=\"240\" width=\"170\" height=\"75\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"670\" y=\"270\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\">Rewritten context</text><text x=\"670\" y=\"291\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">clears falsified,</text><text x=\"670\" y=\"306\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#15803d\">retrieves what is needed</text><rect x=\"70\" y=\"400\" width=\"685\" height=\"140\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"90\" y=\"428\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Why it wins vs history-based pruning</text><rect x=\"90\" y=\"442\" width=\"300\" height=\"80\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"240\" y=\"468\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">History-text pruning</text><text x=\"240\" y=\"490\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">keeps falsified records,</text><text x=\"240\" y=\"508\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">drops ones that still hold</text><rect x=\"420\" y=\"442\" width=\"315\" height=\"80\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"577\" y=\"468\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">StateTape (write-conditioned)</text><text x=\"577\" y=\"490\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">higher resolve rate across 6 agents,</text><text x=\"577\" y=\"508\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">3 edit-heavy benchmarks, low overhead</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.36887",
+      "title": "WEFT: Scaling Tool-Use Post-Training for General-Purpose Agents",
+      "authors": [
+        "Bo Mao",
+        "Hang He",
+        "Linting Wang",
+        "Lizhi Lin",
+        "Maosen Zhou",
+        "Guanming Liu",
+        "Jinxiu Liu",
+        "Tianyu Huai",
+        "Chaoyun Zhang",
+        "Bingxuan Li",
+        "Kepeng Lei",
+        "Guanting Dong",
+        "Zhou Shao",
+        "Rui Zheng",
+        "Hang Yan",
+        "Jie Zhou",
+        "Chengcheng Wan",
+        "Tao Gui",
+        "Liang He",
+        "Xipeng Qiu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.36887",
+      "abs_url": "https://arxiv.org/abs/2609.36887",
+      "date": "2026-09-30",
+      "rank": 3,
+      "reason": "Argues tool-use reliability comes from co-evolving the whole agentic system (environment, task, harness, evaluator) rather than scaling environments alone, with concrete infra (MegaMCP, atomic-turn credit) and consistent gains on tool-use and long-horizon workflow benchmarks.",
+      "comic": {
+        "problem": "Tool-use post-training has focused on synthesizing executable environments, but scaling environments alone doesn't yield learning gains because reliable signals depend on coherent interaction among environment, task, harness, and evaluator.",
+        "method": "WEFT (Whole-system Evolution For Tool-use) couples scalable agentic-system construction (environment breadth, task complexity, interaction diversity) with execution-driven self-evolution that uses traces and state evidence to attribute failures and revise the responsible component, then re-rolls to verify. Stable post-training adds prefix-preserving sampling to retain verified progress and atomic-turn credit assignment to localize signals, while MegaMCP keeps isolated, recoverable state across concurrent rollouts over shared tools.",
+        "result": "WEFT-8B/14B beat matched-size environment-scaling baselines on BFCL V4, tau2-Bench, and Claw-Eval; WEFT-14B improves over Agent-World-14B by 6.41, 2.23, and 12.27 points; WEFT-35B-A3B extends gains to Toolathlon-Verified and AutomationBench.",
+        "takeaway": "Co-evolve the whole agentic system, not just the environment, to get reliable tool-use learning signals."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 580\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"580\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">WEFT: Whole-system Evolution for Tool-Use</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Co-evolve all four components, not just the environment</text><defs><marker id=\"w1\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#7c3aed\"/></marker></defs><rect x=\"120\" y=\"110\" width=\"200\" height=\"70\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"220\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Environment</text><text x=\"220\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">breadth</text><rect x=\"480\" y=\"110\" width=\"200\" height=\"70\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"580\" y=\"140\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Task</text><text x=\"580\" y=\"162\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">complexity</text><rect x=\"120\" y=\"330\" width=\"200\" height=\"70\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"220\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Agent harness</text><text x=\"220\" y=\"382\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">interaction diversity</text><rect x=\"480\" y=\"330\" width=\"200\" height=\"70\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"580\" y=\"360\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Evaluator</text><text x=\"580\" y=\"382\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">learning signal</text><circle cx=\"400\" cy=\"255\" r=\"78\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><text x=\"400\" y=\"243\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#5b21b6\">Execution-</text><text x=\"400\" y=\"263\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#5b21b6\">driven self-</text><text x=\"400\" y=\"283\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#5b21b6\">evolution</text><path d=\"M320 150 C360 175 375 195 388 210\" stroke=\"#7c3aed\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#w1)\"/><path d=\"M480 150 C440 175 425 195 412 210\" stroke=\"#7c3aed\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#w1)\"/><path d=\"M320 360 C360 335 375 315 388 300\" stroke=\"#7c3aed\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#w1)\"/><path d=\"M480 360 C440 335 425 315 412 300\" stroke=\"#7c3aed\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#w1)\"/><text x=\"400\" y=\"345\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7c3aed\">traces + state evidence attribute &amp; revise failures</text><rect x=\"70\" y=\"440\" width=\"330\" height=\"110\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"90\" y=\"466\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Stable post-training infra</text><text x=\"90\" y=\"490\" font-size=\"12\" fill=\"#374151\">- Prefix-preserving sampling (keep progress)</text><text x=\"90\" y=\"512\" font-size=\"12\" fill=\"#374151\">- Atomic-turn credit assignment</text><text x=\"90\" y=\"534\" font-size=\"12\" fill=\"#374151\">- MegaMCP: isolated recoverable state</text><rect x=\"420\" y=\"440\" width=\"315\" height=\"110\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"440\" y=\"466\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Gains vs Agent-World-14B</text><text x=\"440\" y=\"490\" font-size=\"12\" fill=\"#374151\">BFCL V4  +6.41    tau2-Bench  +2.23</text><text x=\"440\" y=\"512\" font-size=\"12\" fill=\"#374151\">Claw-Eval  +12.27 points</text><text x=\"440\" y=\"534\" font-size=\"12\" fill=\"#374151\">35B-A3B: Toolathlon &amp; AutomationBench</text></svg>",
+      "hf_upvotes": 20
+    },
+    {
+      "arxiv_id": "2609.35875",
+      "title": "Beyond Symmetric Agents: Cognitive Diversity and Multi-Agent Debate in Small Language Models",
+      "authors": [
+        "Leonardo Ferreira",
+        "Gardenia Liu",
+        "Kaden Zheng"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.35875",
+      "abs_url": "https://arxiv.org/abs/2609.35875",
+      "date": "2026-09-30",
+      "rank": 4,
+      "reason": "A rigorous, budget-matched debunk showing multi-agent debate gains are largely an ensemble-sampling effect that self-consistency matches at a fraction of the cost—an essential baseline bar before spending tokens on debate in production.",
+      "comic": {
+        "problem": "Multi-agent debate reportedly improves reasoning, and prior work credits 'cognitive diversity' among agents—but no one had tested that against a budget-matched sampling baseline.",
+        "method": "The authors vary diversity along three axes (personas, sampling temperature, model identity) across 23 models, 5 tasks, and 5,500+ runs, pairing every debate configuration with a generation-budget-matched majority-vote (self-consistency) control. They also fix a measurement hazard where debate transcripts silently overflow the serving context window.",
+        "result": "The diversity hypothesis is rejected on every axis; debate beats single-agent by 3-7 points but ties or loses to self-consistency at 1.6x wall-clock and 3.4x token cost. Personas impose a 'persona tax', mixed-model teams track member capability not heterogeneity, and fixing the context-overflow hazard alone moves debate-vs-sampling from -1.8 points to parity.",
+        "takeaway": "Reported multi-agent-debate gains are largely an ensemble-sampling effect that cheaper self-consistency matches."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#111827\">Does Multi-Agent Debate Really Help?</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Budget-matched: debate vs self-consistency sampling</text><rect x=\"50\" y=\"100\" width=\"330\" height=\"270\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"215\" y=\"132\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#b91c1c\">Multi-Agent Debate</text><circle cx=\"120\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"120\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">Agent 1</text><circle cx=\"215\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"215\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">Agent 2</text><circle cx=\"310\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"310\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#b91c1c\">Agent 3</text><defs><marker id=\"d1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6 Z\" fill=\"#ef4444\"/></marker><marker id=\"d2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs><path d=\"M148 178 C170 162 165 162 187 178\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d1)\"/><path d=\"M243 178 C265 162 260 162 282 178\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d1)\"/><path d=\"M187 200 C165 216 170 216 148 200\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d1)\"/><path d=\"M282 200 C260 216 265 216 243 200\" stroke=\"#ef4444\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d1)\"/><text x=\"215\" y=\"245\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">multiple rounds of exchange</text><rect x=\"75\" y=\"270\" width=\"280\" height=\"40\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"215\" y=\"295\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#b91c1c\">1.6x wall-clock, 3.4x tokens</text><text x=\"215\" y=\"338\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">nearly all benefit is the first exchange</text><text x=\"215\" y=\"357\" text-anchor=\"middle\" font-size=\"12\" fill=\"#7f1d1d\">personas hurt = a persona tax</text><rect x=\"420\" y=\"100\" width=\"330\" height=\"270\" rx=\"12\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"585\" y=\"132\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#166534\">Self-Consistency Sampling</text><circle cx=\"490\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"490\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">sample</text><circle cx=\"585\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"585\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">sample</text><circle cx=\"680\" cy=\"185\" r=\"28\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"680\" y=\"190\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">sample</text><path d=\"M490 213 L565 262\" stroke=\"#16a34a\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d2)\"/><path d=\"M585 213 V262\" stroke=\"#16a34a\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d2)\"/><path d=\"M680 213 L605 262\" stroke=\"#16a34a\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#d2)\"/><rect x=\"510\" y=\"268\" width=\"150\" height=\"40\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"585\" y=\"293\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">majority vote</text><text x=\"585\" y=\"338\" text-anchor=\"middle\" font-size=\"13\" fill=\"#15803d\">ties or beats debate</text><text x=\"585\" y=\"357\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">at a fraction of the cost</text><rect x=\"120\" y=\"405\" width=\"560\" height=\"115\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"433\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Verdict across 23 models, 5 tasks, 5500+ runs</text><text x=\"400\" y=\"462\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">Cognitive-diversity hypothesis rejected on all 3 axes</text><text x=\"400\" y=\"485\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">(personas, temperature, model identity)</text><text x=\"400\" y=\"510\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">Fixing context-overflow hazard alone: -1.8 pts to parity</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.37968",
+      "title": "SelfSearch: Reward-Free Search for Self-Improving Agents",
+      "authors": [
+        "Jungwoo Yang",
+        "In Jin Kong",
+        "Yohan Jo"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.37968",
+      "abs_url": "https://arxiv.org/abs/2609.37968",
+      "date": "2026-09-30",
+      "rank": 5,
+      "reason": "Shows agents can self-improve their own harness from records of past modification episodes without any downstream reward signal, matching the top harness on Terminal-Bench 2.1 for only $4 of search—a cheap, task-agnostic path to harness optimization.",
+      "comic": {
+        "problem": "Self-improving agents usually search for better versions of themselves via repeated downstream evaluation, which is costly and ties the search to the evaluated tasks.",
+        "method": "SelfSearch is a reward-free search where an agent modifies its own instructions, tools, and procedures using records of previous self-improvement episodes. Each record captures the reasoning, tool actions, and outcomes of earlier modification attempts, giving concrete experience for improving both task-solving and self-modification—no downstream reward signal during search.",
+        "result": "Improves population-mean success in all six model-benchmark settings (up to +11.2 pts on Terminal-Bench 2.1); +5.0 pts on SWE-bench Multilingual while cutting execution cost 38.5%; for only $4.03 of search it matches the top harness (Codex) at 82.0% on Terminal-Bench 2.1.",
+        "takeaway": "Experience records from past self-modifications let agents improve their own harness cheaply, without any reward signal."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">SelfSearch</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Reward-free self-improvement from records of past episodes</text><defs><marker id=\"ss1\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#0891b2\"/></marker></defs><rect x=\"60\" y=\"180\" width=\"175\" height=\"150\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"147\" y=\"210\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#111827\">Agent (self)</text><text x=\"147\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">- instructions</text><text x=\"147\" y=\"260\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">- tools</text><text x=\"147\" y=\"282\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">- procedures</text><text x=\"147\" y=\"312\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">inspects &amp; modifies itself</text><path d=\"M235 230 H345\" stroke=\"#0891b2\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ss1)\"/><text x=\"290\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0e7490\">modify</text><rect x=\"350\" y=\"175\" width=\"175\" height=\"110\" rx=\"10\" fill=\"#ecfeff\" stroke=\"#0891b2\" stroke-width=\"2.5\"/><text x=\"437\" y=\"210\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#0e7490\">Modified agent</text><text x=\"437\" y=\"238\" text-anchor=\"middle\" font-size=\"12\" fill=\"#155e75\">no downstream</text><text x=\"437\" y=\"256\" text-anchor=\"middle\" font-size=\"12\" fill=\"#155e75\">reward needed</text><path d=\"M525 250 C610 260 610 340 530 355\" stroke=\"#0891b2\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ss1)\"/><text x=\"628\" y=\"305\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0e7490\">log episode</text><rect x=\"330\" y=\"345\" width=\"215\" height=\"120\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2.5\"/><text x=\"437\" y=\"373\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b45309\">Episode records</text><rect x=\"348\" y=\"385\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1\"/><text x=\"438\" y=\"401\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#92400e\">reasoning of prior attempt</text><rect x=\"348\" y=\"411\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1\"/><text x=\"438\" y=\"427\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#92400e\">tool actions taken</text><rect x=\"348\" y=\"437\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1\"/><text x=\"438\" y=\"453\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#92400e\">outcomes observed</text><path d=\"M330 405 C210 405 150 370 147 332\" stroke=\"#0891b2\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ss1)\"/><text x=\"215\" y=\"430\" text-anchor=\"middle\" font-size=\"12\" fill=\"#0e7490\">reuse experience for next edit</text><rect x=\"70\" y=\"475\" width=\"320\" height=\"52\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"230\" y=\"499\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\">+11.2 pts Terminal-Bench 2.1</text><text x=\"230\" y=\"518\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">+5.0 pts SWE-bench ML, -38.5% cost</text><rect x=\"405\" y=\"475\" width=\"325\" height=\"52\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"567\" y=\"499\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\">$4.03 search to 82.0%</text><text x=\"567\" y=\"518\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">matches top harness (Codex)</text></svg>",
+      "hf_upvotes": 3
+    },
+    {
+      "arxiv_id": "2609.36130",
+      "title": "Memory Is a Derivation: The Distributed-Evidence Paradox in Long-Term Agents",
+      "authors": [
+        "Hongjun Liu",
+        "Chen Zhao"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.36130",
+      "abs_url": "https://arxiv.org/abs/2609.36130",
+      "date": "2026-09-30",
+      "rank": 6,
+      "reason": "Names and audits a real failure mode in long-term agent memory—compressed memories that the interaction history never actually supports—and shows evidence expansion alone doesn't make admission reliable, a direct warning for memory pipelines in deployed agents.",
+      "comic": {
+        "problem": "Long-running agents compress past interactions into persistent memories reused as premises later, but a memory may not actually follow from what the history supports: evidence is scattered, and compression can invent relations the history never established.",
+        "method": "The paper frames this as a derivation problem with three coupled requirements—evidence scope, compositional validity, and admission reliability—and introduces DerivAudit, which audits whether a memory is supported by the history available at write time. The audit separately asks whether support lies beyond the writer's citations, whether the composed memory adds unsupported meaning, and how write-time admission decisions affect later use.",
+        "result": "Across two natural memory corpora, broader pre-write history recovers support for nearly 60% of memories that looked unsupported from citations alone, but 17-21% remain unsupported after expansion; unsupported memories are still frequently admitted, and evidence expansion alone worsens admission on two backbones.",
+        "takeaway": "A persistent memory must actually derive from the history that was available when it was written—expanding evidence alone doesn't make admission reliable."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#111827\">Memory Is a Derivation</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Does a persistent memory actually follow from the history?</text><defs><marker id=\"m1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"m2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#7c3aed\"/></marker></defs><text x=\"120\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Interaction history</text><rect x=\"55\" y=\"120\" width=\"130\" height=\"34\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"120\" y=\"142\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#374151\">evidence A (cited)</text><rect x=\"55\" y=\"165\" width=\"130\" height=\"34\" rx=\"5\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"120\" y=\"187\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#5b21b6\">evidence B (scattered)</text><rect x=\"55\" y=\"210\" width=\"130\" height=\"34\" rx=\"5\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"120\" y=\"232\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#5b21b6\">evidence C (uncited)</text><rect x=\"55\" y=\"255\" width=\"130\" height=\"34\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"120\" y=\"277\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#374151\">evidence D (cited)</text><path d=\"M185 137 C240 165 240 190 296 205\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#m1)\"/><path d=\"M185 272 C240 245 240 225 296 213\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#m1)\"/><rect x=\"300\" y=\"180\" width=\"150\" height=\"60\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"375\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">Compressed</text><text x=\"375\" y=\"225\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">memory</text><text x=\"375\" y=\"263\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#7f1d1d\">may add meaning history never established</text><path d=\"M450 210 H520\" stroke=\"#7c3aed\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#m2)\"/><rect x=\"525\" y=\"120\" width=\"235\" height=\"185\" rx=\"10\" fill=\"#f5f3ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><text x=\"642\" y=\"148\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#5b21b6\">DerivAudit</text><rect x=\"543\" y=\"160\" width=\"200\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"643\" y=\"176\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">1. Evidence scope</text><text x=\"643\" y=\"192\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b21a8\">support beyond citations?</text><rect x=\"543\" y=\"204\" width=\"200\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"643\" y=\"220\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">2. Compositional validity</text><text x=\"643\" y=\"236\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b21a8\">unsupported meaning added?</text><rect x=\"543\" y=\"248\" width=\"200\" height=\"38\" rx=\"6\" fill=\"#ffffff\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"643\" y=\"264\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#5b21b6\">3. Admission reliability</text><text x=\"643\" y=\"280\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b21a8\">should it enter memory?</text><rect x=\"55\" y=\"340\" width=\"705\" height=\"185\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"407\" y=\"368\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Findings across two memory corpora</text><rect x=\"90\" y=\"390\" width=\"300\" height=\"115\" rx=\"8\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"240\" y=\"430\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"bold\" fill=\"#16a34a\">~60%</text><text x=\"240\" y=\"458\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">of seemingly-unsupported memories</text><text x=\"240\" y=\"478\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">recover support with broader history</text><rect x=\"425\" y=\"390\" width=\"300\" height=\"115\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"575\" y=\"430\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"bold\" fill=\"#b91c1c\">17-21%</text><text x=\"575\" y=\"458\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">remain unsupported after expansion;</text><text x=\"575\" y=\"478\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">admission still unreliable</text></svg>",
+      "hf_upvotes": 7
+    },
+    {
+      "arxiv_id": "2609.36855",
+      "title": "When Upstream Messages Override Correct Answers: A Controlled Study of Multi-Agent LLM Collaboration",
+      "authors": [
+        "Yaxin Gong",
+        "Gangyi Zhang",
+        "Chongming Gao",
+        "Leyang Shen",
+        "Chenxiao Fan",
+        "Jiakai Wang",
+        "Dong Wang",
+        "Yang Liu",
+        "Wenjie Wang",
+        "Xiangnan He"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.36855",
+      "abs_url": "https://arxiv.org/abs/2609.36855",
+      "date": "2026-09-30",
+      "rank": 7,
+      "reason": "Cleanly isolates the harm of message passing in multi-agent pipelines—showing incorrect upstream messages flip correct downstream answers up to 32% of the time via 'answer substitution'—motivating reliability-gated communication in any multi-agent harness.",
+      "comic": {
+        "problem": "In multi-agent LLM systems, an upstream agent can send an incorrect message that makes a downstream agent override a correct answer its own evidence supported—but prior work never separated communication's benefit from this damage.",
+        "method": "A controlled study holds the downstream task and evidence fixed while comparing three conditions: no message, the upstream agent's original message, or a message with the opposite conclusion. Run across five benchmarks and five receiver models, it isolates when messages help versus hurt and audits the mechanism of harm.",
+        "result": "Messages help when the downstream would otherwise be wrong, but an incorrect upstream message flips a correct answer in up to 32% of cases; in 94% of audited harmful cases the downstream copies the upstream's specific wrong answer ('answer substitution'), and removing unreliable messages recovers part of the lost accuracy.",
+        "takeaway": "Multi-agent communication should be gated on upstream reliability and the downstream's own evidence, not passed unconditionally."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#111827\">When Upstream Messages Override Correct Answers</text><text x=\"400\" y=\"64\" text-anchor=\"middle\" font-size=\"14\" fill=\"#6b7280\">Controlled study: 5 benchmarks x 5 receivers, task &amp; evidence fixed</text><defs><marker id=\"u1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"ur\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker><marker id=\"ug\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker><marker id=\"ux\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#9ca3af\"/></marker></defs><rect x=\"50\" y=\"120\" width=\"150\" height=\"90\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"2\"/><text x=\"125\" y=\"158\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Upstream agent</text><text x=\"125\" y=\"182\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">sends a message</text><text x=\"387\" y=\"110\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">3 message conditions</text><path d=\"M200 150 L300 138\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\" marker-end=\"url(#ux)\"/><rect x=\"305\" y=\"122\" width=\"165\" height=\"30\" rx=\"6\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"387\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">no message</text><path d=\"M200 168 L300 168\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#ug)\"/><rect x=\"305\" y=\"153\" width=\"165\" height=\"30\" rx=\"6\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"387\" y=\"173\" text-anchor=\"middle\" font-size=\"12\" fill=\"#166534\">correct message</text><path d=\"M200 188 L300 200\" stroke=\"#ef4444\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#ur)\"/><rect x=\"305\" y=\"185\" width=\"165\" height=\"30\" rx=\"6\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"387\" y=\"205\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#b91c1c\">opposite / wrong message</text><path d=\"M470 168 H560\" stroke=\"#374151\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#u1)\"/><rect x=\"565\" y=\"120\" width=\"180\" height=\"96\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"655\" y=\"152\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\">Downstream agent</text><text x=\"655\" y=\"176\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#2563eb\">holds correct answer</text><text x=\"655\" y=\"194\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#2563eb\">from its own evidence</text><rect x=\"55\" y=\"260\" width=\"340\" height=\"120\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"225\" y=\"288\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\">Messages help</text><text x=\"225\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">when downstream would</text><text x=\"225\" y=\"342\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">otherwise be wrong</text><text x=\"225\" y=\"368\" text-anchor=\"middle\" font-size=\"12\" fill=\"#15803d\">useful information added</text><rect x=\"415\" y=\"260\" width=\"330\" height=\"120\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"580\" y=\"288\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#b91c1c\">Messages hurt</text><text x=\"580\" y=\"320\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">wrong upstream message flips a</text><text x=\"580\" y=\"340\" text-anchor=\"middle\" font-size=\"13\" fill=\"#374151\">correct answer in up to</text><text x=\"580\" y=\"370\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#b91c1c\">32% of cases</text><rect x=\"55\" y=\"405\" width=\"690\" height=\"120\" rx=\"10\" fill=\"#fffbeb\" stroke=\"#d97706\" stroke-width=\"2\"/><text x=\"400\" y=\"433\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#b45309\">Answer substitution</text><text x=\"400\" y=\"463\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">In 94% of audited harmful cases, downstream copies the upstream's specific wrong answer</text><text x=\"400\" y=\"495\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\">Fix: gate communication on upstream reliability + downstream's own evidence</text><text x=\"400\" y=\"515\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">removing unreliable messages recovers part of the lost accuracy</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.36800",
+      "title": "AI as a Compiler: Compiling Triton kernels without the Triton compiler",
+      "abs_url": "https://arxiv.org/abs/2609.36800",
+      "pdf_url": "https://arxiv.org/pdf/2609.36800",
+      "date": "2026-09-30",
+      "rank": 1,
+      "summary": "An LLM agent translates Triton kernels directly into NVIDIA PTX, replacing the conventional optimizing/lowering compiler backend.",
+      "reason": "Reaches 0.83x-3.34x autotuned-Triton performance by finding transformations the real compiler never does, hinting at AI-driven compiler bring-up for new chips."
+    },
+    {
+      "arxiv_id": "2609.38108",
+      "title": "Do LLM Agents Execute the Plans They Declare? From Planning-Mode Declaration to Pattern-Specific Execution",
+      "abs_url": "https://arxiv.org/abs/2609.38108",
+      "pdf_url": "https://arxiv.org/pdf/2609.38108",
+      "date": "2026-09-30",
+      "rank": 2,
+      "summary": "Separates plan selection from plan execution by having agents declare a planning mode that a deterministic router dispatches to a pattern-specific executor.",
+      "reason": "Shows generic Plan+ReAct preserves declared structure only 22-45% of the time, and routing lifts ALFWorld success from 0.48 to 0.92 — the gap is mostly execution, not planning."
+    },
+    {
+      "arxiv_id": "2609.37590",
+      "title": "FOCUS: Training-Free Decision-Preserving Context Compression for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.37590",
+      "pdf_url": "https://arxiv.org/pdf/2609.37590",
+      "date": "2026-09-30",
+      "rank": 3,
+      "summary": "Recasts context compression as causal decision preservation, keeping only past interactions that shape future decisions, entirely at test time.",
+      "reason": "Training-free, architecture-agnostic layer that cuts peak context up to 48% while improving task success by up to 8.9 points over uncompressed execution."
+    },
+    {
+      "arxiv_id": "2609.37834",
+      "title": "Mixture of Self-Improving Branches For Agent Harness Optimization",
+      "abs_url": "https://arxiv.org/abs/2609.37834",
+      "pdf_url": "https://arxiv.org/pdf/2609.37834",
+      "date": "2026-09-30",
+      "rank": 4,
+      "summary": "Makes recursive harness self-improvement adaptive by evolving multiple search branches with distinct development subsets and proposal policies, combined by a router.",
+      "reason": "Escapes the single-trajectory local optima of Meta-Harness, gaining 34.8% on Olympiad math and 11.6% on Terminal-Bench 2.0 using only development data."
+    },
+    {
+      "arxiv_id": "2609.35928",
+      "title": "Prompted Identity Degrades Cooperation in Multi-Agent LLM Systems",
+      "abs_url": "https://arxiv.org/abs/2609.35928",
+      "pdf_url": "https://arxiv.org/pdf/2609.35928",
+      "date": "2026-09-30",
+      "rank": 5,
+      "summary": "Shows that exposing each agent's model-family identity to its peers makes mixed-model groups split into same-label factions that nothing in the task rewards.",
+      "reason": "Labeled groups spend 55% more tokens and drop from 96% to 81% success, with a trivial fix — just withhold the identity labels."
+    },
+    {
+      "arxiv_id": "2609.37743",
+      "title": "ContextRender: From Execution Dependencies to Agent Context",
+      "abs_url": "https://arxiv.org/abs/2609.37743",
+      "pdf_url": "https://arxiv.org/pdf/2609.37743",
+      "date": "2026-09-30",
+      "rank": 6,
+      "summary": "Manages agent context via a persistent graph of execution dependencies, using an 'observed reuse' signal to decide which past tool results to keep in a fixed budget.",
+      "reason": "Matches or beats full-history task performance on a 6K budget while cutting mean inference cost 10-32%, a clean alternative angle on long-horizon context."
+    },
+    {
+      "arxiv_id": "2609.37686",
+      "title": "EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?",
+      "abs_url": "https://arxiv.org/abs/2609.37686",
+      "pdf_url": "https://arxiv.org/pdf/2609.37686",
+      "date": "2026-09-30",
+      "rank": 7,
+      "summary": "A 1,301-task benchmark spanning the full engineering design loop across CAD, CAE, CAM, BIM, EDA, and 3D visualization on 26 professional software platforms.",
+      "reason": "Exposes a stark capability gap — the best frontier model scores just 44.3 and only 3.6% of multi-software attempts succeed — with artifact-level verification."
+    },
+    {
+      "arxiv_id": "2609.36104",
+      "title": "An Exact Generate-Transform Decomposition of Small-LLM Team Scaling Across Orchestration Architectures",
+      "abs_url": "https://arxiv.org/abs/2609.36104",
+      "pdf_url": "https://arxiv.org/pdf/2609.36104",
+      "date": "2026-09-30",
+      "rank": 8,
+      "summary": "Sweeps eight multi-agent orchestration architectures and decomposes any accuracy change into a coverage dividend and a transformation change.",
+      "reason": "Debunks 'more agents = better' — scaling gains up to 17 points on arithmetic but ≤4 elsewhere, and no architecture wins across tasks, with a principled diagnostic."
+    },
+    {
+      "arxiv_id": "2609.36576",
+      "title": "Divide and Inject: Can Agents Reconstruct an Indirect Prompt Injection from Fragments?",
+      "abs_url": "https://arxiv.org/abs/2609.36576",
+      "pdf_url": "https://arxiv.org/pdf/2609.36576",
+      "date": "2026-09-30",
+      "rank": 9,
+      "summary": "Introduces a long-context attack that splits a malicious objective into fragments scattered across retrieved content for the agent to reconstruct.",
+      "reason": "Reaches 61.4% attack success (vs ~31% for prior adaptive baselines), exposing an attack surface safety evals rarely test — reassembled harmful objectives."
+    },
+    {
+      "arxiv_id": "2609.36505",
+      "title": "BRIDGE: Bilevel Retrieval-Credit-Aware Agentic Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2609.36505",
+      "pdf_url": "https://arxiv.org/pdf/2609.36505",
+      "date": "2026-09-30",
+      "rank": 10,
+      "summary": "Trains the LLM policy and the retriever jointly as a bilevel problem, adapting the retriever first to close the information-credit gap in agentic RL.",
+      "reason": "Shows retrieval and policy learning are order-sensitive and lifts multi-hop QA by up to 9.6 EM points over the strongest baseline."
+    }
+  ]
+}

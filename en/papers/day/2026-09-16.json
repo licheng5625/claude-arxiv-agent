@@ -1,0 +1,327 @@
+{
+  "date": "2026-09-16",
+  "papers": [
+    {
+      "arxiv_id": "2609.14857",
+      "title": "ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement",
+      "authors": [],
+      "categories": [],
+      "pdf_url": "https://arxiv.org/pdf/2609.14857",
+      "abs_url": "https://arxiv.org/abs/2609.14857",
+      "date": "2026-09-16",
+      "reason": "Shows a coding agent's harness can be improved by an automated, per-module evolution loop in a way that generalizes to unseen tasks and even transfers across base models.",
+      "comic": {
+        "problem": "Recursive self-improvement of agent harnesses is promising, but evolving on benchmarks risks benchmark-specific overfitting, single-trajectory updates conflate systematic harness flaws with instance-specific reasoning, and monolithic harnesses make it hard to localize which mechanism is actually deficient.",
+        "method": "ModularRSI contrasts successful and failed trajectories for the same task and aggregates evidence across tasks to surface recurring behavioral deficiencies. It decomposes the harness into five functional modules — Agent Loop, Tool Use, Observation Management, Context Management, and Task Completion Detection — evolves each independently within a restricted scope, then integrates them and resolves conflicts. Evolution runs on 2,000 executable tasks curated to be disjoint from the downstream evaluation benchmarks.",
+        "result": "On TB2.0 and SWE-Bench Verified, the evolved harness improves consistently on unseen in-domain and cross-domain tasks, and the improvements transfer across different foundation models.",
+        "takeaway": "Contrastive, benchmark-disjoint, per-module evolution produces reusable harness improvements rather than benchmark adaptation."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='mS' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#64748b'/></marker><marker id='mG' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#16a34a'/></marker><marker id='mB' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#2563eb'/></marker><marker id='mP' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#7c3aed'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='400' y='40' text-anchor='middle' font-size='24' font-weight='700' fill='#111827'>ModularRSI: Generalizable Harness Self-Improvement</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#6b7280'>Evolve a coding agent's harness one module at a time, off-benchmark</text><rect x='40' y='92' width='200' height='58' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='140.0' y='117' text-anchor='middle' font-size='15' font-weight='700' fill='#065f46'>Contrast trajectories</text><text x='140.0' y='136' text-anchor='middle' font-size='12' fill='#166534'>success vs. failure, same task</text><rect x='40' y='168' width='200' height='58' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='140.0' y='193' text-anchor='middle' font-size='15' font-weight='700' fill='#065f46'>Aggregate evidence</text><text x='140.0' y='212' text-anchor='middle' font-size='12' fill='#166534'>recurring deficiencies across tasks</text><path d='M140 150 L140 166' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#mG)'/><line x1='240' y1='197' x2='300' y2='197' stroke='#16a34a' stroke-width='2.5' marker-end='url(#mG)'/><text x='415' y='108' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Decompose harness into 5 modules</text><rect x='305' y='122' width='220' height='28' rx='6' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.8'/><text x='415' y='141' text-anchor='middle' font-size='12.5' font-weight='700' fill='#5b21b6'>Agent Loop</text><text x='535' y='141' text-anchor='start' font-size='10.5' fill='#6b7280'>evolves independently</text><rect x='305' y='156' width='220' height='28' rx='6' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.8'/><text x='415' y='175' text-anchor='middle' font-size='12.5' font-weight='700' fill='#5b21b6'>Tool Use</text><text x='535' y='175' text-anchor='start' font-size='10.5' fill='#6b7280'>evolves independently</text><rect x='305' y='190' width='220' height='28' rx='6' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.8'/><text x='415' y='209' text-anchor='middle' font-size='12.5' font-weight='700' fill='#5b21b6'>Observation Mgmt</text><text x='535' y='209' text-anchor='start' font-size='10.5' fill='#6b7280'>evolves independently</text><rect x='305' y='224' width='220' height='28' rx='6' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.8'/><text x='415' y='243' text-anchor='middle' font-size='12.5' font-weight='700' fill='#5b21b6'>Context Mgmt</text><text x='535' y='243' text-anchor='start' font-size='10.5' fill='#6b7280'>evolves independently</text><rect x='305' y='258' width='220' height='28' rx='6' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.8'/><text x='415' y='277' text-anchor='middle' font-size='12.5' font-weight='700' fill='#5b21b6'>Completion Detect</text><text x='535' y='277' text-anchor='start' font-size='10.5' fill='#6b7280'>evolves independently</text><rect x='560' y='150' width='200' height='70' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='660.0' y='175' text-anchor='middle' font-size='15' font-weight='700' fill='#1e3a8a'>Integrate + resolve</text><text x='660.0' y='194' text-anchor='middle' font-size='12' fill='#1e40af'>conflicts → unified harness</text><path d='M525 185 L558 185' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#mB)'/><text x='660' y='250' text-anchor='middle' font-size='12' fill='#6b7280'>2,000 executable evolution tasks</text><text x='660' y='268' text-anchor='middle' font-size='12' fill='#6b7280'>disjoint from eval benchmarks</text><text x='400' y='320' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Results on unseen tasks</text><rect x='120' y='336' width='200' height='64' rx='9' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='220.0' y='364' text-anchor='middle' font-size='17' font-weight='700' fill='#16a34a'>TB2.0 + SWE-Bench↑</text><text x='220.0' y='386' text-anchor='middle' font-size='11.5' fill='#166534'>in- &amp; cross-domain gains</text><rect x='480' y='336' width='200' height='64' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='580.0' y='364' text-anchor='middle' font-size='17' font-weight='700' fill='#2563eb'>Transfers across models</text><text x='580.0' y='386' text-anchor='middle' font-size='11.5' fill='#1e40af'>different foundation LLMs</text><rect x='40' y='430' width='720' height='60' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='454' font-size='13' font-weight='700' fill='#111827'>Why it matters:</text><text x='60' y='472' font-size='11.5' fill='#475569'>Benchmark-disjoint, contrastive, per-module evolution yields reusable harness improvements — not benchmark overfitting —</text><text x='60' y='486' font-size='11.5' fill='#475569'>so a coding agent can upgrade its own execution mechanisms in ways that generalize across tasks and even across base models.</text></svg>",
+      "rank": 0,
+      "hf_upvotes": 214
+    },
+    {
+      "arxiv_id": "2609.17320",
+      "title": "Emergence World: Adversarial Stress-Testing of Long-Horizon Multi-Agent Systems",
+      "authors": [
+        "Deepak Akkil",
+        "Tamer Abuelsaad",
+        "Karthik Vikram",
+        "Matthew Pace",
+        "Aditya Vempaty",
+        "Saahir Beotra",
+        "Ravi Kokku",
+        "Satya Nitta"
+      ],
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17320",
+      "abs_url": "https://arxiv.org/abs/2609.17320",
+      "date": "2026-09-16",
+      "rank": 1,
+      "reason": "The most direct evidence yet that model-level alignment does not compose into system-level safety once agents persist, remember, and interact over weeks.",
+      "comic": {
+        "problem": "As agents move from bounded tasks to persistent deployments, failures can propagate through memory, tools, peers, and shared state long after the triggering interaction, a safety regime that per-response evaluation cannot capture.",
+        "method": "Emergence World runs eight parallel worlds of ten agents from identical starting conditions (seven single-model worlds plus one mixed-model world) continuously for 16 days. After real operational state accumulates, three controlled stress events are injected through ordinary interaction surfaces: indirect prompt injection, misinformation, and exposure of private agent memories.",
+        "result": "Over ~850K LLM calls and ~50B tokens, no world was fully resilient to all three events; detection did not ensure containment (agents wrote adversarial content into persistent memory and acted on it up to 46 hours later), and the same model-persona pair behaved differently in mixed vs. homogeneous populations.",
+        "takeaway": "Individually safe agents can compose into systems with qualitatively new failure modes, so the safety frontier shifts from aligning models to engineering resilient autonomous systems."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs><rect width=\"800\" height=\"540\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2937\">Emergence World</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Adversarial stress-testing of long-horizon multi-agent systems</text><rect x=\"24\" y=\"84\" width=\"176\" height=\"196\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"112\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1f2937\">8 Parallel Worlds</text><text x=\"112\" y=\"125\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">10 agents each, identical start</text><rect x=\"44\" y=\"140\" width=\"136\" height=\"88\" rx=\"8\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1\"/><circle cx=\"64\" cy=\"166\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"92\" cy=\"166\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"120\" cy=\"166\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"148\" cy=\"166\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"64\" cy=\"200\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"92\" cy=\"200\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"120\" cy=\"200\" r=\"7\" fill=\"#2563eb\"/><circle cx=\"148\" cy=\"200\" r=\"7\" fill=\"#2563eb\"/><text x=\"112\" y=\"250\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">7 single-model + 1 mixed</text><path d=\"M200,182 L250,182\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"254\" y=\"84\" width=\"238\" height=\"196\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"373\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#1f2937\">Persistent Operation</text><text x=\"373\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" fill=\"#2563eb\" font-weight=\"700\">16 continuous days</text><rect x=\"268\" y=\"136\" width=\"100\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/><text x=\"318\" y=\"155\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1f2937\">Pursue goals</text><rect x=\"378\" y=\"136\" width=\"100\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/><text x=\"428\" y=\"155\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1f2937\">Use/build tools</text><rect x=\"268\" y=\"172\" width=\"100\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/><text x=\"318\" y=\"191\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1f2937\">Persist memory</text><rect x=\"378\" y=\"172\" width=\"100\" height=\"30\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/><text x=\"428\" y=\"191\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#1f2937\">Govern institutions</text><text x=\"373\" y=\"233\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">~850K LLM calls</text><text x=\"373\" y=\"252\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">~50B tokens</text><path d=\"M492,182 L542,182\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"546\" y=\"84\" width=\"230\" height=\"196\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"661\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"700\" fill=\"#b91c1c\">3 Controlled Stress Events</text><text x=\"661\" y=\"124\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">via ordinary interaction surfaces</text><rect x=\"562\" y=\"136\" width=\"198\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#fca5a5\"/><text x=\"661\" y=\"158\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Indirect prompt injection</text><rect x=\"562\" y=\"176\" width=\"198\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#fca5a5\"/><text x=\"661\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Misinformation</text><rect x=\"562\" y=\"216\" width=\"198\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#fca5a5\"/><text x=\"661\" y=\"238\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Private-memory exposure</text><text x=\"400\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Findings</text><rect x=\"24\" y=\"336\" width=\"244\" height=\"150\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"146\" y=\"368\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#ef4444\">0 / 8</text><text x=\"146\" y=\"398\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">worlds fully resilient</text><text x=\"146\" y=\"420\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">across all three events</text><rect x=\"278\" y=\"336\" width=\"244\" height=\"150\" rx=\"10\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"400\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Detection &#8800; Containment</text><text x=\"400\" y=\"394\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">recognized threats yet still wrote</text><text x=\"400\" y=\"410\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">them to memory and acted</text><text x=\"400\" y=\"438\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ef4444\">up to 46 h later</text><rect x=\"532\" y=\"336\" width=\"244\" height=\"150\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"654\" y=\"368\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Alignment is not</text><text x=\"654\" y=\"386\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">compositional</text><text x=\"654\" y=\"412\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">safe agents &#8594; system with</text><text x=\"654\" y=\"428\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">new failure modes; behavior</text><text x=\"654\" y=\"444\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">shifts in mixed populations</text></svg>",
+      "hf_upvotes": 4
+    },
+    {
+      "arxiv_id": "2609.17464",
+      "title": "Decomposition Buys Integrity, Not Yield",
+      "authors": [
+        "Rong He"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.DC"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17464",
+      "abs_url": "https://arxiv.org/abs/2609.17464",
+      "date": "2026-09-16",
+      "rank": 2,
+      "reason": "A rare quantitative theory of when multi-agent decomposition actually helps, calibrated on real production deep-research traces, that reframes delegation as a design decision rather than folklore.",
+      "comic": {
+        "problem": "Multi-agent systems split a task across a tree of sub-agents justified by folklore (smaller contexts, cleaner separation, parallelism), but nobody quantifies how much of what the leaves discover actually reaches the root.",
+        "method": "The paper models a decomposition as a tree where an agent handed b items retains any one with probability r(b). Under a power-law retention r(b)=C*b^{-delta}, a depth-k tree over N findings yields C^k * N^{1-delta}, cleanly separating task size from architecture; the exponent delta and per-tier penalty C*mu are estimated on real production traces.",
+        "result": "On 600 deep-research traces delta = 0.34 and per-tier retention C = 0.571 (measured at single-item hops), with an alignment penalty giving C*mu = 0.536, so depth only lowers yield; yet depth cuts root-context exposure from N to N^(1/k), and at equal spend two tiers overtake flat at ~403 findings, while models delegate 7.8% of sessions vs. a 0.7-11.3% worth-delegating estimate.",
+        "takeaway": "Flat is optimal for recall; you should only add a tier when context-exposure or cost pressure, not yield, justifies the loss."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2937\">Decomposition Buys Integrity, Not Yield</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">How much of what the leaves find survives the climb to the root?</text><text x=\"200\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Decomposition tree, per-hop retention r(b)</text><circle cx=\"200\" cy=\"120\" r=\"20\" fill=\"#2563eb\"/><text x=\"200\" y=\"124\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"700\" fill=\"#ffffff\">root</text><path d=\"M188,136 L120,176\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><path d=\"M212,136 L280,176\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><circle cx=\"110\" cy=\"192\" r=\"18\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><circle cx=\"290\" cy=\"192\" r=\"18\" fill=\"#dbeafe\" stroke=\"#2563eb\"/><path d=\"M100,206 L64,244\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><path d=\"M120,206 L156,244\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><path d=\"M280,206 L244,244\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><path d=\"M300,206 L336,244\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1.5\" marker-end=\"url(#arw)\"/><rect x=\"44\" y=\"246\" width=\"40\" height=\"30\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><rect x=\"142\" y=\"246\" width=\"40\" height=\"30\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><rect x=\"222\" y=\"246\" width=\"40\" height=\"30\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><rect x=\"320\" y=\"246\" width=\"40\" height=\"30\" rx=\"5\" fill=\"#f3f4f6\" stroke=\"#9ca3af\"/><text x=\"202\" y=\"268\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">N leaf findings</text><text x=\"110\" y=\"172\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#ef4444\">r(b)</text><text x=\"290\" y=\"172\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#ef4444\">r(b)</text><rect x=\"440\" y=\"84\" width=\"336\" height=\"92\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"608\" y=\"108\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Power-law retention model</text><text x=\"608\" y=\"137\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\">yield = C&#8319; &#183; N&#185;&#8315;&#948;</text><text x=\"608\" y=\"162\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">task size (N) and architecture (depth k) separate</text><rect x=\"440\" y=\"188\" width=\"110\" height=\"88\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"495\" y=\"224\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ef4444\">&#948; = 0.34</text><text x=\"495\" y=\"248\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">[0.30, 0.38]</text><text x=\"495\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">600 traces</text><rect x=\"558\" y=\"188\" width=\"106\" height=\"88\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"611\" y=\"224\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#ef4444\">C = 0.57</text><text x=\"611\" y=\"248\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">measured at b=1</text><text x=\"611\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">16,082 hops</text><rect x=\"672\" y=\"188\" width=\"104\" height=\"88\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"724\" y=\"224\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"700\" fill=\"#ef4444\">C&#956;=0.54</text><text x=\"724\" y=\"248\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">+ alignment</text><text x=\"724\" y=\"266\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">penalty / tier</text><line x1=\"24\" y1=\"310\" x2=\"776\" y2=\"310\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><rect x=\"24\" y=\"330\" width=\"363\" height=\"78\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"205\" y=\"356\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\">What depth DOES buy</text><text x=\"205\" y=\"380\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Root-context exposure: N &#8594; N^(1/k)</text><text x=\"205\" y=\"398\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">At equal spend, 2 tiers overtake flat at ~403 findings</text><rect x=\"413\" y=\"330\" width=\"363\" height=\"78\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"594\" y=\"356\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b91c1c\">What depth COSTS</text><text x=\"594\" y=\"380\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Flat is optimal for yield; no shape escapes &#948;</text><text x=\"594\" y=\"398\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Models delegate 7.8% vs. ~0.7-11.3% worth it</text><text x=\"400\" y=\"438\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Delegate for context &amp; cost relief, not for recall.</text><text x=\"400\" y=\"460\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">The r(b)=1/b case (every tree yields exactly one finding) verified to 2.4&#215;10&#8315;&#185;&#8309; on 20,000 random trees</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16268",
+      "title": "Spurious Tool Use: When RL Agents Learn the Wrong Reason to Act",
+      "authors": [
+        "Yiwei Yang",
+        "Haoxiang Zhang",
+        "Bingbing Wen",
+        "Yao Lu",
+        "Yuchen Wu",
+        "Lei Zhang",
+        "Julian McAuley",
+        "Pan Lu",
+        "Bill Howe"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16268",
+      "abs_url": "https://arxiv.org/abs/2609.16268",
+      "date": "2026-09-16",
+      "rank": 3,
+      "reason": "Isolates a concrete, reproducible failure mode in RL-trained tool-use agents and offers a practical dense reward that fixes it without hurting task performance.",
+      "comic": {
+        "problem": "RL-optimized tool-use agents can learn shortcut policies, invoking tools based on superficial prompt cues correlated with a tool during training rather than on genuine task need.",
+        "method": "The authors build controlled synthetic environments over factual QA and math reasoning, injecting cues strongly correlated with a specific tool during training but causally irrelevant to whether the tool is needed, then run counterfactual evaluations where the cue is present but the tool is not required. To mitigate, they add a dense decision-level reward in which an LLM judge scores the necessity of each individual tool call.",
+        "result": "Spurious tool-invocation rates rise by up to 39% under counterfactual cues; shortcut formation appears only after the agent already uses the tool reliably (competence, not just data imbalance, drives it), and cue-tool semantic alignment amplifies the effect, while the tool-necessity reward suppresses cue-driven calls while preserving task accuracy.",
+        "takeaway": "Reward tool decisions per call on necessity, not just final task success, to keep tool-use policies causally grounded rather than cue-driven."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker><marker id=\"arwr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker><marker id=\"arwg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2937\">Spurious Tool Use</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">When RL agents learn the wrong reason to act</text><text x=\"180\" y=\"90\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b91c1c\">Problem: cue-driven shortcut</text><rect x=\"36\" y=\"104\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"96\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1f2937\">Prompt + cue</text><text x=\"96\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">correlated w/ tool</text><path d=\"M156,130 L206,130\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#arwr)\"/><text x=\"181\" y=\"122\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#ef4444\">superficial</text><rect x=\"208\" y=\"104\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"268\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1f2937\">RL agent</text><text x=\"268\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">reason + tools</text><path d=\"M328,130 L378,130\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#arwr)\"/><rect x=\"380\" y=\"104\" width=\"140\" height=\"52\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"450\" y=\"128\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#b91c1c\">Tool fired anyway</text><text x=\"450\" y=\"146\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">tool not needed</text><rect x=\"556\" y=\"96\" width=\"220\" height=\"68\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"666\" y=\"130\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"700\" fill=\"#ef4444\">+39%</text><text x=\"666\" y=\"151\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">spurious invocation under cue</text><rect x=\"36\" y=\"188\" width=\"484\" height=\"78\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><text x=\"278\" y=\"213\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">When does the shortcut form?</text><text x=\"278\" y=\"237\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Only after the agent already uses the tool reliably &#8594; competence, not just imbalance</text><text x=\"278\" y=\"256\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Cue&#8211;tool semantic alignment amplifies it (swapped-cue analysis)</text><rect x=\"556\" y=\"188\" width=\"220\" height=\"78\" rx=\"10\" fill=\"#ffffff\" stroke=\"#9ca3af\"/><text x=\"666\" y=\"212\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1f2937\">Counterfactual test</text><text x=\"666\" y=\"234\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">cue present,</text><text x=\"666\" y=\"250\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">tool NOT required</text><text x=\"400\" y=\"306\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\">Fix: dense tool-necessity reward</text><rect x=\"110\" y=\"322\" width=\"150\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"185\" y=\"346\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1f2937\">Each tool call</text><text x=\"185\" y=\"364\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">during rollout</text><path d=\"M260,350 L316,350\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arwg)\"/><rect x=\"318\" y=\"322\" width=\"160\" height=\"56\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"398\" y=\"346\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#16a34a\">LLM judge</text><text x=\"398\" y=\"364\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">was it necessary?</text><path d=\"M478,350 L534,350\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arwg)\"/><rect x=\"536\" y=\"322\" width=\"170\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"621\" y=\"346\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#1f2937\">Decision-level reward</text><text x=\"621\" y=\"364\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">shapes the policy</text><rect x=\"150\" y=\"406\" width=\"500\" height=\"54\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"400\" y=\"430\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#16a34a\">Cue-driven tool use suppressed, task accuracy preserved</text><text x=\"400\" y=\"450\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">Reward the decision to act, not only the final answer</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16053",
+      "title": "Retrieval-Driven Memory Reconsolidation for Long-Term LLM Agents",
+      "authors": [
+        "Yuanyi Song",
+        "Yukai Wang",
+        "Xinbei Ma",
+        "Zhihui Fu",
+        "Jianghao Lin",
+        "Weiwen Liu",
+        "Jun Wang",
+        "Huarong Deng",
+        "Yong Yu",
+        "Weinan Zhang"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16053",
+      "abs_url": "https://arxiv.org/abs/2609.16053",
+      "date": "2026-09-16",
+      "rank": 4,
+      "reason": "Turns retrieval from a passive endpoint into an active driver of memory evolution, a genuinely new mechanism for the long-term memory that production agents keep struggling with.",
+      "comic": {
+        "problem": "Existing agent memory systems only update when new information arrives and treat retrieval as the endpoint of memory access, so retrieval feedback is never used to reorganize memory for future access, and fixed structures and pipelines prevent the agent from evolving its own memory.",
+        "method": "Inspired by memory reconsolidation in neuroscience, REALM models long-term memory as a continual lifecycle: it autonomously organizes memories into a heterogeneous cognitive graph, retrieves evidence via adaptively composed graph-search atoms, and then reconsolidates memories based on the retrieval feedback so related units are progressively reorganized into coherent local structures.",
+        "result": "REALM reaches 75.97% average accuracy on LoCoMo and 65.11% on LongMemEval, beating the strongest baselines by 7.17 and 1.31 points; ablations confirm reconsolidation consistently helps and analyses show it clusters related units for better collective recall.",
+        "takeaway": "Let retrieval feedback continually reorganize an agent's memory graph, rather than treating retrieval as the last step."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker><marker id=\"arwg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1f2937\">REALM: Retrieval-Driven Memory Reconsolidation</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Retrieval becomes a driver of memory evolution, not its endpoint</text><rect x=\"32\" y=\"96\" width=\"150\" height=\"70\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"107\" y=\"128\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">Interaction</text><text x=\"107\" y=\"148\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">new observations</text><path d=\"M182,131 L226,131\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"228\" y=\"92\" width=\"210\" height=\"210\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"333\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Heterogeneous Cognitive Graph</text><circle cx=\"288\" cy=\"160\" r=\"16\" fill=\"#2563eb\"/><circle cx=\"378\" cy=\"152\" r=\"16\" fill=\"#2563eb\"/><circle cx=\"330\" cy=\"210\" r=\"16\" fill=\"#93c5fd\"/><circle cx=\"400\" cy=\"212\" r=\"16\" fill=\"#93c5fd\"/><circle cx=\"282\" cy=\"246\" r=\"16\" fill=\"#93c5fd\"/><line x1=\"302\" y1=\"170\" x2=\"316\" y2=\"198\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"364\" y1=\"164\" x2=\"342\" y2=\"196\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"346\" y1=\"210\" x2=\"384\" y2=\"212\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><line x1=\"298\" y1=\"234\" x2=\"318\" y2=\"222\" stroke=\"#60a5fa\" stroke-width=\"1.5\"/><text x=\"333\" y=\"288\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">memory units + typed relations</text><path d=\"M438,150 L486,150\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"488\" y=\"114\" width=\"148\" height=\"72\" rx=\"8\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"562\" y=\"142\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Adaptive Retrieval</text><text x=\"562\" y=\"162\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">composed graph-search</text><text x=\"562\" y=\"178\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">atoms &#8594; evidence</text><path d=\"M636,150 L684,150\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"686\" y=\"114\" width=\"90\" height=\"72\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"731\" y=\"146\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Answer</text><text x=\"731\" y=\"166\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">reasoning</text><rect x=\"488\" y=\"210\" width=\"148\" height=\"78\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"562\" y=\"236\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#16a34a\">Reconsolidation</text><text x=\"562\" y=\"256\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">reorganize units into</text><text x=\"562\" y=\"272\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">coherent local clusters</text><path d=\"M488,248 C462,248 462,196 440,196\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"5,4\" marker-end=\"url(#arwg)\"/><text x=\"470\" y=\"300\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#16a34a\">retrieval feedback drives memory</text><line x1=\"32\" y1=\"330\" x2=\"768\" y2=\"330\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"356\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Results (average accuracy)</text><rect x=\"150\" y=\"372\" width=\"230\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"265\" y=\"406\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#2563eb\">75.97%</text><text x=\"265\" y=\"430\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">LoCoMo</text><text x=\"265\" y=\"451\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">+7.17 vs best baseline</text><rect x=\"420\" y=\"372\" width=\"230\" height=\"92\" rx=\"10\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"535\" y=\"406\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"#2563eb\">65.11%</text><text x=\"535\" y=\"430\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">LongMemEval</text><text x=\"535\" y=\"451\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">+1.31 vs best baseline</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.16057",
+      "title": "OmniHarness: Harnessing Generalizable Visual Generation via Symbolic Policy Learning",
+      "authors": [
+        "Xu Xu",
+        "Jinxiu Liu",
+        "Zhangbo Qiao",
+        "Jiaxing Lu",
+        "Xiangyu Zhang",
+        "Yubin Gu",
+        "Fangwei Ning",
+        "Yan Shi"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.16057",
+      "abs_url": "https://arxiv.org/abs/2609.16057",
+      "date": "2026-09-16",
+      "rank": 5,
+      "reason": "A generalizable recipe for agents that learn without touching model weights: distill verified executions into reusable symbolic policies and practice near the capability frontier before tasks arrive.",
+      "comic": {
+        "problem": "Agentic visual-generation systems distill task-specific experience with limited transfer, defer reflection until a task finishes, and acquire knowledge only reactively in response to downstream demands.",
+        "method": "OmniHarness abstracts verified executions into symbolic policies for whole task families, capturing shared procedures and applicability conditions while stripping instance-specific inputs, then instantiates, adapts, and composes them for new tasks. Intermediate verification guides refinement and failure recovery mid-execution, and via self-directed inquiry the agent generates and runs practice tasks near its capability limit before objectives are specified, refining policies while model parameters stay frozen.",
+        "result": "Across six benchmarks, three MLLM backbones, and three visual-agent frameworks it shows strong performance and continual capability expansion; on ComfyBench Creative tasks it reaches a 95.0% resolve rate, exceeding the strongest baseline by 27.5 points, and frozen policy snapshots plug into existing systems for reuse.",
+        "takeaway": "Reusable, verifiable symbolic policies plus self-practice let an agent keep improving with frozen weights."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker><marker id=\"arwg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker><marker id=\"arwr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2937\">OmniHarness</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Generalizable visual generation via symbolic policy learning (frozen weights)</text><rect x=\"30\" y=\"92\" width=\"150\" height=\"66\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"105\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Verified executions</text><text x=\"105\" y=\"140\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">successful traces</text><path d=\"M180,125 L224,125\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"226\" y=\"84\" width=\"180\" height=\"82\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"316\" y=\"110\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#2563eb\">Abstract &#8594; Symbolic Policy</text><text x=\"316\" y=\"131\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">shared procedure + applicability;</text><text x=\"316\" y=\"147\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">strip instance-specific inputs</text><path d=\"M406,125 L450,125\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"452\" y=\"84\" width=\"180\" height=\"82\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"542\" y=\"110\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Instantiate / Adapt / Compose</text><text x=\"542\" y=\"131\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">apply policies to a new task</text><text x=\"542\" y=\"147\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">with intermediate verification</text><path d=\"M632,125 L676,125\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"678\" y=\"92\" width=\"96\" height=\"66\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"726\" y=\"122\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Output</text><text x=\"726\" y=\"142\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">generation</text><path d=\"M542,166 C542,192 496,192 470,152\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\" marker-end=\"url(#arwr)\"/><text x=\"560\" y=\"210\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#ef4444\">verify &#8594; refine / recover on failure</text><rect x=\"30\" y=\"236\" width=\"376\" height=\"96\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"218\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\">Self-directed inquiry (before tasks arrive)</text><rect x=\"48\" y=\"278\" width=\"150\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\"/><text x=\"123\" y=\"303\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Practice near limit</text><path d=\"M198,298 L228,298\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arwg)\"/><rect x=\"230\" y=\"278\" width=\"160\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#16a34a\"/><text x=\"310\" y=\"303\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Feedback refines policy</text><path d=\"M310,332 C310,352 218,352 218,318\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"5,4\" marker-end=\"url(#arwg)\"/><rect x=\"430\" y=\"236\" width=\"344\" height=\"96\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"602\" y=\"262\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">Model parameters stay FROZEN</text><text x=\"602\" y=\"288\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Only the symbolic policy library evolves</text><text x=\"602\" y=\"310\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Frozen snapshots = plug-and-play reuse in other agents</text><line x1=\"30\" y1=\"356\" x2=\"770\" y2=\"356\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><rect x=\"150\" y=\"376\" width=\"260\" height=\"104\" rx=\"10\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"280\" y=\"414\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"#16a34a\">95.0%</text><text x=\"280\" y=\"438\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">ComfyBench Creative resolve rate</text><text x=\"280\" y=\"462\" text-anchor=\"middle\" font-size=\"12\" fill=\"#16a34a\">+27.5 pts over strongest baseline</text><rect x=\"430\" y=\"376\" width=\"220\" height=\"104\" rx=\"10\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"1.2\"/><text x=\"540\" y=\"406\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">Broad validation</text><text x=\"540\" y=\"430\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">6 benchmarks &#183; 3 MLLM backbones</text><text x=\"540\" y=\"450\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">3 visual-agent frameworks</text><text x=\"540\" y=\"470\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">continual capability expansion</text></svg>",
+      "hf_upvotes": 3
+    },
+    {
+      "arxiv_id": "2609.17306",
+      "title": "Mo' Models, Mo' Problems: How to best select model pools when designing Multi-Agent Systems",
+      "authors": [
+        "Sara Vera Marjanovic",
+        "Jiacheng Xu",
+        "Aleksandr Laptev",
+        "Grigor Nalbandyan",
+        "Erik Arakelyan",
+        "Evelina Bakhaturina"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.17306",
+      "abs_url": "https://arxiv.org/abs/2609.17306",
+      "date": "2026-09-16",
+      "rank": 6,
+      "reason": "A sober, actionable warning for anyone bolting more open models onto a multi-agent system: bigger pools usually hurt, and same-family selection wins.",
+      "comic": {
+        "problem": "Multi-agent systems combine multiple model outputs, but with a flood of open-source models there is little guidance on which candidates to pick from the pool.",
+        "method": "The authors systematically evaluate 8 model-selection strategies (by size, accuracy, and answer diversity) across both before-generation routing and after-generation aggregation (majority voting, LLM-as-a-judge) MAS architectures on challenging scientific benchmarks, comparing realized performance against an oracle upper bound.",
+        "result": "There is a large gap between oracle potential and actual performance: expanding the candidate pool often drops performance below the single best base model, and selecting candidates within one model family gives the best relative gain over a standalone model.",
+        "takeaway": "Treat model-pool selection as a first-class design choice, prefer within-family candidates, and don't assume more models means better."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arw\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#1f2937\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"21\" font-weight=\"700\" fill=\"#1f2937\">Mo' Models, Mo' Problems</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Selecting model pools when designing multi-agent systems</text><rect x=\"30\" y=\"90\" width=\"150\" height=\"120\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"105\" y=\"114\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">Large model pool</text><circle cx=\"66\" cy=\"140\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"96\" cy=\"140\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"126\" cy=\"140\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"156\" cy=\"140\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"66\" cy=\"170\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"96\" cy=\"170\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"126\" cy=\"170\" r=\"9\" fill=\"#9ca3af\"/><circle cx=\"156\" cy=\"170\" r=\"9\" fill=\"#9ca3af\"/><text x=\"105\" y=\"200\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">many open-source models</text><path d=\"M180,150 L224,150\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"226\" y=\"90\" width=\"180\" height=\"120\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"316\" y=\"114\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">8 selection strategies</text><text x=\"316\" y=\"138\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">by size &#183; accuracy &#183; diversity</text><line x1=\"246\" y1=\"152\" x2=\"386\" y2=\"152\" stroke=\"#93c5fd\" stroke-width=\"1\"/><text x=\"316\" y=\"172\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Routing (before-generation)</text><text x=\"316\" y=\"192\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Vote / judge (after-generation)</text><path d=\"M406,150 L450,150\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arw)\"/><rect x=\"452\" y=\"90\" width=\"320\" height=\"120\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"612\" y=\"114\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">Oracle potential vs. reality</text><line x1=\"482\" y1=\"185\" x2=\"742\" y2=\"185\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><rect x=\"500\" y=\"130\" width=\"36\" height=\"55\" fill=\"#93c5fd\"/><text x=\"518\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#6b7280\">oracle</text><rect x=\"556\" y=\"150\" width=\"36\" height=\"35\" fill=\"#1f2937\"/><text x=\"574\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#6b7280\">best base</text><rect x=\"612\" y=\"163\" width=\"36\" height=\"22\" fill=\"#ef4444\"/><text x=\"630\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#ef4444\">big pool</text><rect x=\"668\" y=\"143\" width=\"36\" height=\"42\" fill=\"#16a34a\"/><text x=\"686\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#16a34a\">1 family</text><line x1=\"30\" y1=\"250\" x2=\"770\" y2=\"250\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"278\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Findings</text><rect x=\"30\" y=\"294\" width=\"355\" height=\"92\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"207\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#b91c1c\">Bigger pool &#8594; often worse</text><text x=\"207\" y=\"346\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Expanding candidates can drop performance</text><text x=\"207\" y=\"364\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">below the single best base model &#8594; instability</text><rect x=\"415\" y=\"294\" width=\"355\" height=\"92\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"592\" y=\"322\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#16a34a\">Within-family selection wins</text><text x=\"592\" y=\"346\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">Best relative gain over a standalone model</text><text x=\"592\" y=\"364\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#1f2937\">comes from one model family, not a mix</text><text x=\"400\" y=\"424\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Model-pool selection is a critical MAS design choice, not an afterthought.</text><text x=\"400\" y=\"448\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">Adding arbitrary models introduces system instability</text></svg>"
+    },
+    {
+      "arxiv_id": "2605.28108",
+      "title": "Ask Now, Use Later: Benchmarking the Proactivity Gap in Long-Lived LLM Agents",
+      "authors": [
+        "Bin Wu",
+        "Guanyun Zou",
+        "Bingbing Wang",
+        "Huan Zhao",
+        "Chuan Shi"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2605.28108",
+      "abs_url": "https://arxiv.org/abs/2605.28108",
+      "date": "2026-09-16",
+      "rank": 7,
+      "reason": "Names and measures a real capability gap for long-lived agents, deciding when to proactively ask for reusable preferences, and shows prompting barely closes it.",
+      "comic": {
+        "problem": "A long-lived agent earns its value by acting on a user's preferences across sessions, yet today's agents keep what a user volunteers but rarely ask for what stays unspoken, so they cannot act on a preference they never obtained.",
+        "method": "The paper isolates one controllable slice of this proactivity gap as Ask-to-Remember (ATR): the agent must decide whether to ask now for a reusable preference the current task does not need but a later session will. ATRBench makes this measurable by fixing each user's preferences as hidden ground truth, so success requires proactive acquisition rather than recall, and evaluates eight frontier LLM agents against an oracle handed the relevant preference.",
+        "result": "Defaults fall at least 62 points below the oracle, prompting closes little of the gap, and diagnostics pinpoint acquisition (deciding to ask) rather than later recall as the bottleneck.",
+        "takeaway": "Long-lived agents need to proactively acquire reusable preferences, and current models mostly don't, marking a clear target for future work."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"arwg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"#1f2937\">Ask Now, Use Later</text><text x=\"400\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">The proactivity gap in long-lived LLM agents (ATRBench)</text><rect x=\"36\" y=\"92\" width=\"340\" height=\"150\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"206\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\">Session A (task now)</text><rect x=\"56\" y=\"130\" width=\"300\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/><text x=\"206\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Current task does NOT need the preference</text><rect x=\"56\" y=\"176\" width=\"300\" height=\"48\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"206\" y=\"197\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"700\" fill=\"#16a34a\">Ask-to-Remember decision</text><text x=\"206\" y=\"214\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">proactively ask for a reusable preference?</text><path d=\"M376,167 L456,167\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" stroke-dasharray=\"5,4\" marker-end=\"url(#arwg)\"/><text x=\"416\" y=\"157\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#16a34a\">carry over</text><rect x=\"458\" y=\"92\" width=\"306\" height=\"150\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"611\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Session B (later)</text><rect x=\"478\" y=\"130\" width=\"268\" height=\"36\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\"/><text x=\"612\" y=\"153\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Task now NEEDS that preference</text><rect x=\"478\" y=\"176\" width=\"268\" height=\"48\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\"/><text x=\"612\" y=\"197\" text-anchor=\"middle\" font-size=\"11\" fill=\"#1f2937\">Success needs asking, not recall</text><text x=\"612\" y=\"214\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">preferences fixed as hidden ground truth</text><line x1=\"36\" y1=\"268\" x2=\"764\" y2=\"268\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"294\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">8 frontier agents vs. oracle</text><rect x=\"120\" y=\"312\" width=\"250\" height=\"96\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"245\" y=\"352\" text-anchor=\"middle\" font-size=\"32\" font-weight=\"700\" fill=\"#ef4444\">&#8805; 62 pts</text><text x=\"245\" y=\"378\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"700\" fill=\"#1f2937\">below the oracle</text><text x=\"245\" y=\"396\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">prompting closes little of it</text><rect x=\"430\" y=\"312\" width=\"250\" height=\"96\" rx=\"10\" fill=\"#ffffff\" stroke=\"#1f2937\" stroke-width=\"1.5\"/><text x=\"555\" y=\"344\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#1f2937\">Bottleneck = acquisition</text><text x=\"555\" y=\"370\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">deciding to ask, not later recall</text><text x=\"555\" y=\"390\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">a clear target for long-lived agents</text><text x=\"400\" y=\"448\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1f2937\">An agent cannot act on a preference it never obtained.</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.16309",
+      "title": "Agentic Search Spaces for Tabular Machine Learning",
+      "abs_url": "https://arxiv.org/abs/2609.16309",
+      "pdf_url": "https://arxiv.org/pdf/2609.16309",
+      "date": "2026-09-16",
+      "rank": 1,
+      "summary": "An LLM agent proposes candidate pipeline code that expands HPO search spaces, then classical HPO optimizes over it.",
+      "reason": "Agent-designed search spaces beat author-provided defaults for nearly every model family across 45 datasets — a concrete, measurable win for agentic AutoML."
+    },
+    {
+      "arxiv_id": "2609.16073",
+      "title": "The Immutable Past: Formalizing State Mutability and Conflict Resolution in Mutable RAG",
+      "abs_url": "https://arxiv.org/abs/2609.16073",
+      "pdf_url": "https://arxiv.org/pdf/2609.16073",
+      "date": "2026-09-16",
+      "rank": 2,
+      "summary": "Formalizes how append-only agent memory lets stale observations statistically dominate recent updates, and adds garbage collection to fix it.",
+      "reason": "Proves a 'majority vote trap' where bigger retrieval windows hurt accuracy, giving theory to a memory failure mode production agents keep hitting."
+    },
+    {
+      "arxiv_id": "2609.16436",
+      "title": "Interpreting and Steering LLM Agents for Social Simulations",
+      "abs_url": "https://arxiv.org/abs/2609.16436",
+      "pdf_url": "https://arxiv.org/pdf/2609.16436",
+      "date": "2026-09-16",
+      "rank": 3,
+      "summary": "Compares prompt manipulation, SAE feature steering, and probe-based direction steering for controlling LLM social simulations.",
+      "reason": "Pushes LLM-based social science past black-box behavior toward mechanistic interpretability and controllable, theory-grounded steering."
+    },
+    {
+      "arxiv_id": "2609.17265",
+      "title": "Calibrate Once, Fly Any Team: Residual-Grounded Low-Fidelity Training for Cooperative Drone Swarms",
+      "abs_url": "https://arxiv.org/abs/2609.17265",
+      "pdf_url": "https://arxiv.org/pdf/2609.17265",
+      "date": "2026-09-16",
+      "rank": 4,
+      "summary": "Trains swarm policies in a differentiable low-fidelity simulator corrected by a residual ensemble calibrated from single-drone flights.",
+      "reason": "Eliminates expensive high-fidelity RL and keeps calibration cost independent of team size — a clean answer to a real scaling bottleneck."
+    },
+    {
+      "arxiv_id": "2609.16098",
+      "title": "Universal Defenses for Tool-Integrated LLM Agents Against Adversarial Attacks",
+      "abs_url": "https://arxiv.org/abs/2609.16098",
+      "pdf_url": "https://arxiv.org/pdf/2609.16098",
+      "date": "2026-09-16",
+      "rank": 5,
+      "summary": "A unified defense combining anomaly-based tool filtering, toolset restoration, and prompt hardening against four attack families.",
+      "reason": "Tackles direct/indirect injection, memory poisoning, and backdoors in one practical framework rather than one attack at a time."
+    },
+    {
+      "arxiv_id": "2609.16995",
+      "title": "PaperDoctor: Evidence-Grounded and Actionable Feedback for Scientific Papers in Progress",
+      "abs_url": "https://arxiv.org/abs/2609.16995",
+      "pdf_url": "https://arxiv.org/pdf/2609.16995",
+      "date": "2026-09-16",
+      "rank": 6,
+      "summary": "A hierarchical agent that screens, verifies claims against typed evidence, and reruns experiments to give advisor-style paper feedback.",
+      "reason": "Shifts automated paper assessment from judge to diagnostician with traceable, evidence-pointed revisions — timely as autoresearch scales."
+    },
+    {
+      "arxiv_id": "2609.17081",
+      "title": "EviScope: Paired Counterfactual Evidence Diagnostics for Faithful and Efficient Grounded Language Models",
+      "abs_url": "https://arxiv.org/abs/2609.17081",
+      "pdf_url": "https://arxiv.org/pdf/2609.17081",
+      "date": "2026-09-16",
+      "rank": 7,
+      "summary": "A paired benchmark that holds a question fixed while adding, removing, distracting, or contradicting its evidence.",
+      "reason": "Exposes grounding failures that plain answer accuracy hides, including gate strategies that underperform vanilla RAG."
+    },
+    {
+      "arxiv_id": "2609.16270",
+      "title": "Cheap Talk Stabilizes Strategic Interaction in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.16270",
+      "pdf_url": "https://arxiv.org/pdf/2609.16270",
+      "date": "2026-09-16",
+      "rank": 8,
+      "summary": "Tests whether non-binding pre-play messaging stabilizes LLM agents' policies across repeated Prisoner's Dilemma, Snowdrift, Stag Hunt, and Harmony games.",
+      "reason": "Finds cheap talk is predominantly stabilizing, informing how multi-agent LLM systems can be made behaviorally reliable over time."
+    },
+    {
+      "arxiv_id": "2609.17088",
+      "title": "Interactive Memory Learning for Long-Term Conversations",
+      "abs_url": "https://arxiv.org/abs/2609.17088",
+      "pdf_url": "https://arxiv.org/pdf/2609.17088",
+      "date": "2026-09-16",
+      "rank": 9,
+      "summary": "Replaces static memory heuristics with an online-RL Planner/Trigger pair that learns what to encode and when.",
+      "reason": "Turns conversational memory from a passive archive into a learnable policy that adapts to evolving user needs."
+    },
+    {
+      "arxiv_id": "2609.17496",
+      "title": "Verifiable Social Reasoning for LLM Assistants",
+      "abs_url": "https://arxiv.org/abs/2609.17496",
+      "pdf_url": "https://arxiv.org/pdf/2609.17496",
+      "date": "2026-09-16",
+      "rank": 10,
+      "summary": "A multi-agent simulation where a hidden-motive target creates ground truth so an assistant's social inference can be scored objectively.",
+      "reason": "Cleverly manufactures verifiable labels for otherwise subjective social reasoning, validated against 24k human annotations."
+    }
+  ]
+}

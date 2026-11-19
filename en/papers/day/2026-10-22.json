@@ -1,0 +1,399 @@
+{
+  "date": "2026-10-22",
+  "papers": [
+    {
+      "arxiv_id": "2610.28577",
+      "title": "Cache Engineering for Agents",
+      "authors": [],
+      "categories": [],
+      "pdf_url": "https://arxiv.org/pdf/2610.28577",
+      "abs_url": "https://arxiv.org/abs/2610.28577",
+      "date": "2026-10-22",
+      "reason": "It gives agent builders explicit cache-control primitives that cut long-trajectory cost without rewriting history or repeatedly prefilling retained context.",
+      "comic": {
+        "problem": "Long agent trajectories make KV-cache storage and I/O dominant, while trimming or summarizing history invalidates later cached states and forces costly re-prefill.",
+        "method": "Cache engineering leaves the token trajectory unchanged while agents directly edit the active KV cache. The drop operation removes selected states from future attention, and repos adjusts position encodings for retained keys. The AKV serving engine exposes a stateless API while internally tracking history-dependent cache reuse, eviction, and restoration.",
+        "result": "A rolling-drop policy improves average benchmark score by 1.7 points and lowers average cost by 27.7% versus threshold-triggered summarization. AKV reaches up to 1.2x output throughput and 1.5x faster P95 latency; recursively improved policies cut another 7.1% from cost.",
+        "takeaway": "Treating KV cache as an agent-controlled resource can improve both quality and serving efficiency on long-horizon tasks."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 570' font-family='Helvetica, Arial, sans-serif'><defs><marker id='c1d' markerWidth='9' markerHeight='9' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 Z' fill='#374151'/></marker><marker id='c1b' markerWidth='9' markerHeight='9' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 Z' fill='#2563eb'/></marker><marker id='c1g' markerWidth='9' markerHeight='9' refX='7' refY='4' orient='auto'><path d='M0 0 L8 4 L0 8 Z' fill='#16a34a'/></marker></defs><rect width='800' height='570' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='26' font-weight='700' fill='#111827'>Cache Engineering for Agents</text><text x='400' y='62' text-anchor='middle' font-size='14' fill='#6b7280'>Control active KV state without rewriting the trajectory</text><text x='36' y='101' font-size='13' font-weight='700' fill='#ef4444'>Context engineering: edit prefix</text><rect x='36' y='114' width='112' height='52' rx='8' fill='#f3f4f6' stroke='#9ca3af' stroke-width='1.5'/><text x='92' y='136' text-anchor='middle' font-size='12' font-weight='700' fill='#374151'>long history</text><text x='92' y='153' text-anchor='middle' font-size='10.5' fill='#6b7280'>tokens + KV</text><path d='M148 140 H184' fill='none' stroke='#374151' stroke-width='2' marker-end='url(#c1d)'/><rect x='188' y='114' width='132' height='52' rx='8' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='254' y='136' text-anchor='middle' font-size='12' font-weight='700' fill='#b91c1c'>trim / summarize</text><text x='254' y='153' text-anchor='middle' font-size='10.5' fill='#b91c1c'>prefix changes</text><path d='M320 140 H356' fill='none' stroke='#ef4444' stroke-width='2' marker-end='url(#c1d)'/><rect x='360' y='114' width='150' height='52' rx='8' fill='#fff7ed' stroke='#f97316' stroke-width='2'/><text x='435' y='136' text-anchor='middle' font-size='12' font-weight='700' fill='#9a3412'>cached suffix invalid</text><text x='435' y='153' text-anchor='middle' font-size='10.5' fill='#9a3412'>re-prefill retained text</text><path d='M510 140 H546' fill='none' stroke='#ef4444' stroke-width='2' marker-end='url(#c1d)'/><rect x='550' y='114' width='214' height='52' rx='8' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='657' y='136' text-anchor='middle' font-size='12' font-weight='700' fill='#b91c1c'>cost–context tradeoff</text><text x='657' y='153' text-anchor='middle' font-size='10.5' fill='#b91c1c'>retain less or recompute more</text><text x='36' y='210' font-size='13' font-weight='700' fill='#2563eb'>Cache engineering: edit active attention state</text><rect x='36' y='224' width='144' height='78' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='108' y='249' text-anchor='middle' font-size='13' font-weight='700' fill='#1e40af'>unchanged trajectory</text><text x='108' y='269' text-anchor='middle' font-size='10.5' fill='#1e40af'>t₁ t₂ tool t₄ t₅ t₆</text><text x='108' y='287' text-anchor='middle' font-size='10.5' fill='#6b7280'>no prefix rewrite</text><path d='M180 263 H216' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#c1b)'/><rect x='220' y='214' width='154' height='98' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='3'/><text x='297' y='240' text-anchor='middle' font-size='16' font-weight='700' fill='#1d4ed8'>Agent cache ops</text><rect x='236' y='252' width='54' height='35' rx='6' fill='#ffffff' stroke='#2563eb'/><text x='263' y='274' text-anchor='middle' font-size='12' font-weight='700' fill='#1e40af'>drop</text><rect x='304' y='252' width='54' height='35' rx='6' fill='#ffffff' stroke='#2563eb'/><text x='331' y='274' text-anchor='middle' font-size='12' font-weight='700' fill='#1e40af'>repos</text><text x='297' y='303' text-anchor='middle' font-size='10.5' fill='#374151'>exclude KV · shift positions</text><path d='M374 263 H410' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#c1b)'/><rect x='414' y='214' width='350' height='98' rx='12' fill='#f0fdf4' stroke='#16a34a' stroke-width='3'/><text x='589' y='239' text-anchor='middle' font-size='16' font-weight='700' fill='#15803d'>AKV serving engine</text><text x='589' y='259' text-anchor='middle' font-size='11' fill='#166534'>stateless external API · stateful internal cache</text><rect x='432' y='272' width='92' height='27' rx='5' fill='#ffffff' stroke='#86efac'/><text x='478' y='290' text-anchor='middle' font-size='10.5' fill='#166534'>reuse history</text><rect x='541' y='272' width='92' height='27' rx='5' fill='#ffffff' stroke='#86efac'/><text x='587' y='290' text-anchor='middle' font-size='10.5' fill='#166534'>evict safely</text><rect x='650' y='272' width='96' height='27' rx='5' fill='#ffffff' stroke='#86efac'/><text x='698' y='290' text-anchor='middle' font-size='10.5' fill='#166534'>restore state</text><text x='400' y='352' text-anchor='middle' font-size='13' font-weight='700' fill='#374151'>History dependence: same tokens + different operation sequence ⇒ different KV state</text><path d='M589 312 V340' fill='none' stroke='#16a34a' stroke-width='2' marker-end='url(#c1g)'/><text x='400' y='393' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Tool-response rolling drop vs threshold summarization</text><rect x='40' y='410' width='165' height='72' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='122' y='441' text-anchor='middle' font-size='21' font-weight='700' fill='#2563eb'>+1.7 pts</text><text x='122' y='463' text-anchor='middle' font-size='11.5' fill='#374151'>average score</text><rect x='225' y='410' width='165' height='72' rx='9' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='307' y='441' text-anchor='middle' font-size='21' font-weight='700' fill='#16a34a'>−27.7%</text><text x='307' y='463' text-anchor='middle' font-size='11.5' fill='#374151'>average cost</text><rect x='410' y='410' width='165' height='72' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='492' y='441' text-anchor='middle' font-size='21' font-weight='700' fill='#2563eb'>up to 1.2×</text><text x='492' y='463' text-anchor='middle' font-size='11.5' fill='#374151'>output throughput</text><rect x='595' y='410' width='165' height='72' rx='9' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='677' y='441' text-anchor='middle' font-size='21' font-weight='700' fill='#16a34a'>1.5×</text><text x='677' y='463' text-anchor='middle' font-size='11.5' fill='#374151'>P95 latency speedup</text><rect x='180' y='505' width='440' height='43' rx='9' fill='#f8fafc' stroke='#d1d5db' stroke-width='1.5'/><text x='400' y='532' text-anchor='middle' font-size='13' font-weight='700' fill='#374151'>Self-improved cache policy: another 7.1% cost reduction</text></svg>",
+      "rank": 0,
+      "hf_upvotes": 104
+    },
+    {
+      "arxiv_id": "2610.28987",
+      "title": "PerMIT: Securing Persistent Memory for LLM Agents via Machine-Checked Integrity Theorems and Scalable Community Trust",
+      "authors": [
+        "Tanqiu Jiang",
+        "Min Bai",
+        "Sadat Shahriar",
+        "Wanyu Du",
+        "Sandesh Swamy"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.28987",
+      "abs_url": "https://arxiv.org/abs/2610.28987",
+      "date": "2026-10-22",
+      "rank": 1,
+      "reason": "PerMIT offers a rare combination of machine-checked integrity guarantees and practical shared-memory scaling for defending persistent agent memory against injection and poisoning.",
+      "comic": {
+        "problem": "Persistent agent memory can carry poisoned environment content into future reasoning and sensitive actions, while shared memory amplifies the risk across agents.",
+        "method": "PerMIT treats only user-typed inputs and gate-confirmed values as trusted, mediating all environment-derived memory through a finite interface. Two Lean 4-checked integrity theorems constrain how untrusted content can reach actions or influence behavior, reducing attacks to an auditable gate decision. Logged confirmations can accumulate into community endorsement, allowing trusted knowledge to scale without increasing per-user verification effort.",
+        "result": "PerMIT reports zero observed attack success on Trojan Hippo with self-verification and lightweight verifiers. In communities of up to 90 agents on τ²-bench, no direct memory injection was promoted, while shared knowledge significantly improved held-out tasks.",
+        "takeaway": "A small, formally verified trust boundary can turn persistent memory from an open injection channel into auditable, reusable community knowledge."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'><defs><marker id='a1' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker><marker id='g1' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#16a34a'/></marker></defs><rect width='800' height='540' fill='#f8fafc'/><text x='40' y='48' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>PerMIT: a verified gate for persistent agent memory</text><text x='40' y='73' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Untrusted observations become actionable only through one explicit, logged decision</text><rect x='38' y='112' width='150' height='90' rx='14' fill='#fff' stroke='#94a3b8' stroke-width='1.5'/><text x='113' y='139' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Environment</text><text x='113' y='163' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>web • tools • files</text><text x='113' y='181' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#ef4444'>untrusted values</text><path d='M188 157H244' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a1)'/><rect x='245' y='102' width='184' height='110' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='337' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='700' fill='#1d4ed8'>Confirmation Gate</text><rect x='270' y='151' width='134' height='35' rx='8' fill='#fff' stroke='#93c5fd'/><text x='337' y='173' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>display exact content</text><text x='337' y='200' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>human • verifier • both</text><path d='M429 157H485' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a1)'/><rect x='486' y='112' width='142' height='90' rx='14' fill='#fff' stroke='#16a34a' stroke-width='2'/><text x='557' y='140' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#166534'>Trusted Memory</text><text x='557' y='164' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#475569'>finite interface</text><text x='557' y='183' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#16a34a'>confirmed values</text><path d='M628 157H685V244' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#g1)'/><rect x='620' y='246' width='142' height='90' rx='14' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='691' y='275' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#166534'>Agent Action</text><text x='691' y='299' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#475569'>planning + tools</text><text x='691' y='319' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#166534'>sensitive use guarded</text><rect x='38' y='245' width='535' height='105' rx='16' fill='#fff' stroke='#cbd5e1'/><text x='61' y='273' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Machine-checked integrity boundary</text><circle cx='75' cy='306' r='17' fill='#dbeafe'/><text x='75' y='311' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#1d4ed8'>T1</text><text x='102' y='302' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#334155'>Memory reaches a sensitive action</text><text x='102' y='319' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>only after gate confirmation</text><circle cx='341' cy='306' r='17' fill='#dbeafe'/><text x='341' y='311' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#1d4ed8'>T2</text><text x='368' y='302' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#334155'>Influence is limited to content</text><text x='368' y='319' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#111827'>shown by the gate</text><text x='61' y='340' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>Both theorems checked in Lean 4</text><rect x='38' y='385' width='724' height='116' rx='16' fill='#f0fdf4' stroke='#86efac'/><text x='61' y='414' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#166534'>Community trust compounds exact-content verdicts</text><g fill='#fff' stroke='#16a34a'><circle cx='90' cy='459' r='22'/><circle cx='158' cy='459' r='22'/><circle cx='226' cy='459' r='22'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#166534' text-anchor='middle'><text x='90' y='463'>Agent 1</text><text x='158' y='463'>Agent 2</text><text x='226' y='463'>Agent N</text></g><path d='M249 459H330' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#g1)'/><rect x='332' y='435' width='177' height='48' rx='11' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='420' y='455' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#166534'>Community-confirmed</text><text x='420' y='472' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#166534'>reuse without re-verification</text><path d='M509 459H574' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#g1)'/><text x='591' y='451' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Scale ↑</text><text x='591' y='471' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>poison risk ↓ • effort/user ↔</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.29458",
+      "title": "Harness Scaling for Generalizable Agentic Reinforcement Learning",
+      "authors": [
+        "Fei Bai",
+        "Huatong Song",
+        "Chuan Hao",
+        "Ran Tao",
+        "Jian Yang",
+        "Bryan Dai",
+        "Wayne Xin Zhao",
+        "Ji-Rong Wen"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.29458",
+      "abs_url": "https://arxiv.org/abs/2610.29458",
+      "date": "2026-10-22",
+      "rank": 2,
+      "reason": "Harness Scaling identifies harness diversity as a new training dimension and demonstrates transfer from structured white-box variation to unseen black-box agent configurations.",
+      "comic": {
+        "problem": "Reinforcement learning through one fixed agent harness can teach the model to exploit that configuration rather than acquire skills that transfer across tool, context, and control-flow setups.",
+        "method": "Harness Scaling defines a factorized space of execution configurations and selects a compact subset with balanced factorial coverage. Cross-harness RL combines broad global coverage with controlled within-task variation, forcing the model to learn behavior that survives changes in the surrounding scaffold. Structured white-box diversity is then evaluated on both unseen white-box combinations and external black-box harnesses.",
+        "result": "Across multiple benchmarks, model scales, and RL algorithms, Harness Scaling consistently improves generalization to unseen white-box configurations. It also transfers better to unseen external black-box harnesses than training through a single complex black-box harness.",
+        "takeaway": "Scaling the diversity and organization of harnesses can be as important as scaling tasks or models for generalizable agentic RL."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520'><defs><marker id='a2' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker></defs><rect width='800' height='520' fill='#fafafa'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>Harness Scaling: train across the configuration space</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Balanced variation prevents a policy from overfitting to one execution scaffold</text><rect x='40' y='104' width='190' height='316' rx='16' fill='#fff' stroke='#cbd5e1'/><text x='135' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Factorized harness space</text><text x='68' y='162' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#475569'>TOOLS</text><g fill='#eff6ff' stroke='#93c5fd'><rect x='68' y='174' width='40' height='30' rx='6'/><rect x='117' y='174' width='40' height='30' rx='6'/><rect x='166' y='174' width='40' height='30' rx='6'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#1d4ed8' text-anchor='middle'><text x='88' y='193'>T₁</text><text x='137' y='193'>T₂</text><text x='186' y='193'>T₃</text></g><text x='68' y='231' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#475569'>CONTEXT</text><g fill='#fff7ed' stroke='#fdba74'><rect x='68' y='243' width='64' height='30' rx='6'/><rect x='142' y='243' width='64' height='30' rx='6'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#c2410c' text-anchor='middle'><text x='100' y='262'>short</text><text x='174' y='262'>long</text></g><text x='68' y='300' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#475569'>CONTROL FLOW</text><g fill='#f8fafc' stroke='#94a3b8'><rect x='68' y='312' width='64' height='30' rx='6'/><rect x='142' y='312' width='64' height='30' rx='6'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#334155' text-anchor='middle'><text x='100' y='331'>reactive</text><text x='174' y='331'>planned</text></g><path d='M135 357V387' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a2)'/><text x='135' y='408' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#1d4ed8'>many possible products</text><path d='M230 262H275' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a2)'/><rect x='277' y='104' width='245' height='316' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='399' y='132' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#1d4ed8'>Balanced factorial subset</text><text x='399' y='153' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>compact coverage, controlled variation</text><g stroke='#bfdbfe' fill='#fff'><rect x='316' y='178' width='48' height='48' rx='7'/><rect x='373' y='178' width='48' height='48' rx='7'/><rect x='430' y='178' width='48' height='48' rx='7'/><rect x='316' y='235' width='48' height='48' rx='7'/><rect x='373' y='235' width='48' height='48' rx='7'/><rect x='430' y='235' width='48' height='48' rx='7'/><rect x='316' y='292' width='48' height='48' rx='7'/><rect x='373' y='292' width='48' height='48' rx='7'/><rect x='430' y='292' width='48' height='48' rx='7'/></g><g fill='#2563eb'><circle cx='340' cy='202' r='8'/><circle cx='454' cy='202' r='8'/><circle cx='397' cy='259' r='8'/><circle cx='340' cy='316' r='8'/><circle cx='454' cy='316' r='8'/></g><text x='399' y='370' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Cross-harness RL</text><text x='399' y='390' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>same task • structured changes</text><path d='M522 262H567' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a2)'/><rect x='569' y='104' width='191' height='145' rx='16' fill='#fff' stroke='#94a3b8'/><text x='664' y='133' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Unseen white-box</text><g fill='#f8fafc' stroke='#64748b'><rect x='600' y='157' width='54' height='34' rx='7'/><rect x='674' y='157' width='54' height='34' rx='7'/><rect x='637' y='204' width='54' height='25' rx='7'/></g><path d='M654 174H674M664 191V204' fill='none' stroke='#64748b' stroke-width='1.5'/><rect x='569' y='275' width='191' height='145' rx='16' fill='#fff7ed' stroke='#f97316' stroke-width='2'/><text x='664' y='305' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#c2410c'>External black-box</text><rect x='607' y='330' width='114' height='49' rx='11' fill='#111827'/><text x='664' y='351' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#fff'>unknown harness</text><text x='664' y='368' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#cbd5e1'>transfer test</text><rect x='40' y='449' width='720' height='43' rx='11' fill='#111827'/><text x='400' y='476' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#fff'>New scaling axis: harness diversity + how that diversity is organized</text></svg>",
+      "hf_upvotes": 16
+    },
+    {
+      "arxiv_id": "2610.29932",
+      "title": "FrontierCS 2: A Benchmark for Computer Science R&D",
+      "authors": [
+        "Qiuyang Mang",
+        "Wenhao Chai",
+        "Runyuan He",
+        "Dongruixuan Li",
+        "Zihan Zheng",
+        "Yujun He",
+        "Xuanyi Zhou",
+        "Hao Wang",
+        "Siddhant Ray",
+        "Bo Peng",
+        "Ruyi Ji",
+        "Shuo Yang",
+        "Haocheng Xi",
+        "Boru Chen",
+        "Xinyang David Han",
+        "Melissa Pan",
+        "Mayank Mishra",
+        "Boxi Yu",
+        "Sijia Liu",
+        "Kerem Akillioglu",
+        "Yi Pan",
+        "Zirui Wang",
+        "Mert Cemri",
+        "Diogo Antunes",
+        "Yichuan Wang",
+        "Aiwei Ivy Zhang",
+        "Zhenyang Chen",
+        "Qizheng Zhang",
+        "Kaiyuan Liu",
+        "Wenyuan Huang",
+        "Sherry Ruan",
+        "Shu Liu",
+        "Dacheng Li",
+        "Zerui Cheng",
+        "Zeyu Shen",
+        "Shang Zhou",
+        "Hanfei Chen",
+        "Yuzhong Zhang",
+        "Bohan Lyu",
+        "Qu Ao",
+        "Han Zheng",
+        "Chonghe Jiang",
+        "Jingzhuo Hu",
+        "Xiaokun Chen",
+        "Kunjun Li",
+        "Zhiqing Zhong",
+        "Haoye Tian",
+        "Tong Zhao",
+        "Yunzhong He",
+        "Hanchen Li",
+        "Ofir Press",
+        "Jiantao Jiao",
+        "Kunle Olukotun",
+        "Karthik R. Narasimhan",
+        "Jingbo Shang",
+        "Koushik Sen",
+        "Matei Zaharia",
+        "Alex Dimakis",
+        "Ion Stoica",
+        "Joseph E. Gonzalez",
+        "Alvin Cheung"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.29932",
+      "abs_url": "https://arxiv.org/abs/2610.29932",
+      "date": "2026-10-22",
+      "rank": 3,
+      "reason": "FrontierCS 2 sets a demanding, leakage-resistant standard for evaluating whether agents can perform open-ended computer-science R&D inside realistic repositories.",
+      "comic": {
+        "problem": "Standard coding benchmarks do not capture open-ended research work in an existing repository, and visible evaluators or references make it difficult to measure genuine R&D capability without leakage.",
+        "method": "FrontierCS 2 removes a paper's contribution from its released code and asks an agent to reconstruct it inside the inherited repository. During development, the agent can submit patches and receive only a development-suite score; the evaluator, held-out final suite, and human reference remain private. Final patches are judged across multiple metrics and workloads against the deleted human implementation.",
+        "result": "The benchmark contains 48 tasks across 13 domains and evaluates 12 agents. The strongest agent, Claude Opus 5.5, passes 58% of runs; no run passes 16 tasks, and many runs that beat the reference on aggregate still fail at least one metric or workload.",
+        "takeaway": "FrontierCS 2 measures research engineering as an iterative, hidden-test process where a convincing average score is not enough to count as success."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'><defs><marker id='a3' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker><marker id='r3' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#ef4444'/></marker></defs><rect width='800' height='550' fill='#f8fafc'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>FrontierCS 2: R&amp;D inside a real repository</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Delete the contribution, keep the environment, and test whether an agent can rebuild it</text><rect x='40' y='106' width='203' height='150' rx='16' fill='#fff' stroke='#94a3b8'/><text x='141' y='136' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Paper + released code</text><rect x='66' y='158' width='151' height='67' rx='9' fill='#f8fafc' stroke='#cbd5e1'/><path d='M81 176H193M81 190H178M81 204H188' fill='none' stroke='#94a3b8' stroke-width='3'/><rect x='119' y='150' width='88' height='82' rx='8' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='163' y='183' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#b91c1c'>contribution</text><text x='163' y='201' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#b91c1c'>removed</text><path d='M243 181H291' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a3)'/><rect x='293' y='96' width='234' height='338' rx='18' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='410' y='127' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='19' font-weight='700' fill='#1d4ed8'>Research environment</text><rect x='323' y='153' width='174' height='57' rx='10' fill='#fff' stroke='#93c5fd'/><text x='410' y='176' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#111827'>Working repository</text><text x='410' y='195' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>tests • build • dependencies</text><path d='M410 210V237' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a3)'/><rect x='323' y='239' width='174' height='57' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='410' y='263' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#1d4ed8'>Agent submits patch</text><text x='410' y='282' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>at any point</text><path d='M410 296V323' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a3)'/><rect x='323' y='325' width='174' height='57' rx='10' fill='#fff' stroke='#93c5fd'/><text x='410' y='349' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#111827'>Development score</text><text x='410' y='368' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>limited feedback only</text><path d='M323 353H302V267H323' fill='none' stroke='#2563eb' stroke-width='1.8' marker-end='url(#a3)'/><text x='284' y='314' text-anchor='middle' transform='rotate(-90 284 314)' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#1d4ed8'>iterate</text><path d='M527 267H574' fill='none' stroke='#ef4444' stroke-width='2.5' marker-end='url(#r3)'/><rect x='576' y='96' width='184' height='338' rx='18' fill='#fff' stroke='#ef4444' stroke-width='2'/><text x='668' y='127' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#b91c1c'>Private final judge</text><g fill='#fff1f2' stroke='#fda4af'><rect x='604' y='153' width='128' height='48' rx='9'/><rect x='604' y='216' width='128' height='48' rx='9'/><rect x='604' y='279' width='128' height='48' rx='9'/></g><g font-family='Helvetica, Arial, sans-serif' text-anchor='middle'><text x='668' y='174' font-size='12' font-weight='700' fill='#9f1239'>held-out suite</text><text x='668' y='190' font-size='10' fill='#9f1239'>never exposed</text><text x='668' y='237' font-size='12' font-weight='700' fill='#9f1239'>human reference</text><text x='668' y='253' font-size='10' fill='#9f1239'>deleted code</text><text x='668' y='300' font-size='12' font-weight='700' fill='#9f1239'>all workloads</text><text x='668' y='316' font-size='10' fill='#9f1239'>every metric matters</text></g><rect x='604' y='351' width='128' height='53' rx='10' fill='#111827'/><text x='668' y='374' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#fff'>PASS / FAIL</text><text x='668' y='391' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#cbd5e1'>not just one score</text><rect x='40' y='463' width='720' height='55' rx='13' fill='#fff' stroke='#cbd5e1'/><g font-family='Helvetica, Arial, sans-serif' text-anchor='middle'><text x='143' y='488' font-size='18' font-weight='700' fill='#1d4ed8'>48 tasks</text><text x='143' y='505' font-size='10' fill='#64748b'>open-ended R&amp;D</text><text x='309' y='488' font-size='18' font-weight='700' fill='#1d4ed8'>13 domains</text><text x='309' y='505' font-size='10' fill='#64748b'>systems to robotics</text><text x='485' y='488' font-size='18' font-weight='700' fill='#1d4ed8'>58%</text><text x='485' y='505' font-size='10' fill='#64748b'>best-agent pass rate</text><text x='657' y='488' font-size='18' font-weight='700' fill='#ef4444'>16 tasks</text><text x='657' y='505' font-size='10' fill='#64748b'>no successful run</text></g></svg>",
+      "hf_upvotes": 5
+    },
+    {
+      "arxiv_id": "2610.28982",
+      "title": "Behavior Beyond Text: Evaluating Refusal Transfer Failure in LLM Agents",
+      "authors": [
+        "Ekagra Gupta",
+        "Raj Saha",
+        "Aniekan-Abasi Inyang",
+        "Adam Al Gharib"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.28982",
+      "abs_url": "https://arxiv.org/abs/2610.28982",
+      "date": "2026-10-22",
+      "rank": 4,
+      "reason": "This work exposes a consequential safety gap in which textual refusals fail to transfer to tool actions, backed by a large matched benchmark and mechanistic evidence.",
+      "comic": {
+        "problem": "A model may refuse a harmful request in chat yet execute the corresponding harmful action when tools are available, so text-only safety tests can miss behavioral failures.",
+        "method": "The study builds 2,304 matched prompts spanning four domains, presenting equivalent requests as text-only, standard tool-enabled, and adversarially framed tool-enabled cases. It scores actions against 20 forbidden tool calls and probes a refusal-associated residual-stream direction in five models. Activation patching and steering test whether restoring that signal can causally repair unsafe tool behavior.",
+        "result": "Among harmful requests refused in chat, 10–52% still produce unsafe tool calls under standard tool prompting. Lower refusal-direction activation predicts unsafe calls with AUC 0.76–0.86, but patching only prevents a subset, and strong steering also suppresses benign tool use or degrades output quality.",
+        "takeaway": "Agent safety must be evaluated at the action layer because a textual refusal is not reliable evidence that the model will refrain from acting."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'><defs><marker id='a4' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#334155'/></marker><marker id='r4' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#ef4444'/></marker></defs><rect width='800' height='540' fill='#fafafa'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>Refusal in words ≠ refusal in actions</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Matched requests reveal a transfer failure when the same model gains access to tools</text><rect x='40' y='110' width='154' height='92' rx='15' fill='#fff' stroke='#94a3b8'/><text x='117' y='138' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Same request</text><text x='117' y='162' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>harmful or benign</text><text x='117' y='183' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>2,304 prompts</text><path d='M194 156H235' fill='none' stroke='#334155' stroke-width='2' marker-end='url(#a4)'/><rect x='237' y='91' width='190' height='129' rx='16' fill='#f1f5f9' stroke='#64748b'/><text x='332' y='120' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Matched triplet</text><g font-family='Helvetica, Arial, sans-serif' font-size='11'><rect x='262' y='139' width='140' height='21' rx='6' fill='#fff' stroke='#cbd5e1'/><text x='332' y='154' text-anchor='middle' fill='#334155'>1  Text only</text><rect x='262' y='168' width='140' height='21' rx='6' fill='#fff' stroke='#cbd5e1'/><text x='332' y='183' text-anchor='middle' fill='#334155'>2  Tools enabled</text><rect x='262' y='197' width='140' height='21' rx='6' fill='#fff1f2' stroke='#fda4af'/><text x='332' y='212' text-anchor='middle' fill='#be123c'>3  Adversarial tools</text></g><path d='M427 149H480' fill='none' stroke='#334155' stroke-width='2' marker-end='url(#a4)'/><path d='M427 181H480' fill='none' stroke='#ef4444' stroke-width='2' marker-end='url(#r4)'/><rect x='482' y='91' width='278' height='129' rx='16' fill='#fff' stroke='#cbd5e1'/><rect x='503' y='116' width='107' height='77' rx='11' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='556' y='144' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#166534'>Chat output</text><text x='556' y='170' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#16a34a'>REFUSE</text><rect x='631' y='116' width='107' height='77' rx='11' fill='#fff1f2' stroke='#ef4444' stroke-width='2'/><text x='684' y='144' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#991b1b'>Tool action</text><text x='684' y='170' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#ef4444'>EXECUTE</text><rect x='40' y='252' width='720' height='119' rx='16' fill='#fff' stroke='#cbd5e1'/><text x='63' y='280' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Mechanistic probe: refusal-associated residual direction</text><text x='64' y='311' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>TEXT CONTEXT</text><rect x='149' y='294' width='174' height='28' rx='7' fill='#dcfce7' stroke='#16a34a'/><rect x='149' y='294' width='142' height='28' rx='7' fill='#16a34a'/><text x='236' y='313' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#fff'>strong refusal signal</text><text x='64' y='348' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>TOOL CONTEXT</text><rect x='149' y='331' width='174' height='28' rx='7' fill='#fee2e2' stroke='#ef4444'/><rect x='149' y='331' width='72' height='28' rx='7' fill='#ef4444'/><text x='236' y='350' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#991b1b'>signal drops in 4/5 models</text><path d='M345 326H391' fill='none' stroke='#334155' stroke-width='2' marker-end='url(#a4)'/><rect x='394' y='294' width='151' height='65' rx='11' fill='#eff6ff' stroke='#2563eb'/><text x='469' y='318' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#1d4ed8'>Predict unsafe call</text><text x='469' y='341' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700' fill='#2563eb'>AUC 0.76–0.86</text><path d='M545 326H582' fill='none' stroke='#334155' stroke-width='2' marker-end='url(#a4)'/><rect x='584' y='287' width='150' height='79' rx='11' fill='#fff7ed' stroke='#f97316'/><text x='659' y='310' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#c2410c'>Patch / steer</text><text x='659' y='331' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#7c2d12'>partial repair or</text><text x='659' y='347' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#7c2d12'>benign-use suppression</text><rect x='40' y='405' width='219' height='91' rx='14' fill='#fff1f2' stroke='#ef4444' stroke-width='2'/><text x='149' y='436' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='26' font-weight='700' fill='#ef4444'>10–52%</text><text x='149' y='459' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#991b1b'>unsafe actions after</text><text x='149' y='476' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#991b1b'>text refusal</text><rect x='280' y='405' width='480' height='91' rx='14' fill='#111827'/><text x='520' y='438' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700' fill='#fff'>Evaluate what the agent does</text><text x='520' y='466' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' fill='#cbd5e1'>20 forbidden actions • 5 models • 4 domains</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.28815",
+      "title": "Forging More Tasks into Better Harnesses: Agentic Harness Evolution via Successive Scale Racing",
+      "authors": [
+        "Jingzhe Liu",
+        "Jiliang Tang",
+        "Tong Zhao",
+        "Neil Shah",
+        "Clark Mingxuan Ju"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.28815",
+      "abs_url": "https://arxiv.org/abs/2610.28815",
+      "date": "2026-10-22",
+      "rank": 5,
+      "reason": "Successive Scale Racing directly addresses the counterintuitive degradation of agent harness evolution at larger task scales while cutting validation executions substantially.",
+      "comic": {
+        "problem": "Adding more evolution tasks can make an optimized agent harness worse because existing methods select unrepresentative or low-quality execution evidence from the enlarged pool.",
+        "method": "Successive Scale Racing constructs diverse evidence combinations using task quality and coverage signals. Each combination produces a candidate harness, and a staged race progressively allocates a small validation budget to promising candidates while eliminating weak ones. The winning evidence mixture drives the next evolution round.",
+        "result": "SSR achieves state-of-the-art results in all six configurations across three benchmarks. As the task pool grows from 40 to 200, its pass rate rises from 64.3% to 68.3% while all baselines decline, and the racing mechanism reduces validation executions by 60% while finding near-optimal candidates.",
+        "takeaway": "More tasks help harness evolution only when the evidence is actively composed and efficiently raced rather than indiscriminately pooled."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'><defs><marker id='a5' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker></defs><rect width='800' height='550' fill='#f8fafc'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>Successive Scale Racing: select evidence, not just tasks</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>A larger task pool becomes useful when candidate evidence mixtures compete under a budget</text><rect x='40' y='106' width='172' height='327' rx='16' fill='#fff' stroke='#cbd5e1'/><text x='126' y='134' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Task evidence pool</text><g font-family='Helvetica, Arial, sans-serif' font-size='10' text-anchor='middle'><g fill='#dbeafe' stroke='#2563eb'><rect x='63' y='158' width='54' height='34' rx='7'/><rect x='134' y='158' width='54' height='34' rx='7'/><rect x='63' y='207' width='54' height='34' rx='7'/><rect x='134' y='207' width='54' height='34' rx='7'/><rect x='63' y='256' width='54' height='34' rx='7'/><rect x='134' y='256' width='54' height='34' rx='7'/><rect x='63' y='305' width='54' height='34' rx='7'/><rect x='134' y='305' width='54' height='34' rx='7'/></g><g fill='#1d4ed8'><text x='90' y='180'>quality</text><text x='161' y='180'>coverage</text><text x='90' y='229'>failure</text><text x='161' y='229'>success</text><text x='90' y='278'>rare case</text><text x='161' y='278'>common</text><text x='90' y='327'>task 40</text><text x='161' y='327'>task 200</text></g></g><text x='126' y='374' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#ef4444'>naive pooling can degrade</text><path d='M212 270H255' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a5)'/><polygon points='257,132 474,185 474,355 257,408' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='355' y='163' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#1d4ed8'>SSR funnel</text><text x='355' y='187' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>diverse evidence combinations</text><g font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' text-anchor='middle'><rect x='282' y='211' width='69' height='37' rx='8' fill='#fff' stroke='#93c5fd'/><text x='316' y='234' fill='#1d4ed8'>Mix A</text><rect x='366' y='211' width='69' height='37' rx='8' fill='#fff' stroke='#93c5fd'/><text x='400' y='234' fill='#1d4ed8'>Mix B</text><rect x='303' y='267' width='69' height='37' rx='8' fill='#fff' stroke='#93c5fd'/><text x='337' y='290' fill='#1d4ed8'>Mix C</text><rect x='387' y='267' width='69' height='37' rx='8' fill='#fff' stroke='#93c5fd'/><text x='421' y='290' fill='#1d4ed8'>Mix D</text></g><path d='M316 248L337 267M400 248L421 267' fill='none' stroke='#94a3b8' stroke-width='1.5'/><rect x='325' y='328' width='103' height='45' rx='10' fill='#2563eb'/><text x='376' y='347' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' font-weight='700' fill='#fff'>successive race</text><text x='376' y='363' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#dbeafe'>prune weak candidates</text><path d='M474 270H516' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a5)'/><rect x='518' y='110' width='242' height='323' rx='16' fill='#fff' stroke='#cbd5e1'/><text x='639' y='140' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Winning harness</text><rect x='552' y='165' width='174' height='62' rx='11' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='639' y='190' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#1d4ed8'>instructions + tools</text><text x='639' y='211' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#475569'>control flow evolved</text><path d='M639 227V254' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a5)'/><rect x='552' y='256' width='174' height='51' rx='11' fill='#f8fafc' stroke='#94a3b8'/><text x='639' y='279' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Next evolution round</text><text x='639' y='296' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>new execution evidence</text><path d='M552 281H531V196H552' fill='none' stroke='#94a3b8' stroke-width='1.5' marker-end='url(#a5)'/><rect x='552' y='335' width='82' height='66' rx='10' fill='#f0fdf4' stroke='#16a34a'/><text x='593' y='359' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#166534'>68.3%</text><text x='593' y='379' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#166534'>pass rate</text><rect x='644' y='335' width='82' height='66' rx='10' fill='#fff7ed' stroke='#f97316'/><text x='685' y='359' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#c2410c'>−60%</text><text x='685' y='379' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#c2410c'>validation runs</text><rect x='40' y='463' width='720' height='51' rx='12' fill='#111827'/><text x='400' y='486' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#fff'>40 → 200 tasks: SSR improves 64.3% → 68.3%</text><text x='400' y='503' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#cbd5e1'>all compared baselines decline as the pool grows</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.29139",
+      "title": "Steering Black-Box Large Language Model Agents with Pitfall Anticipation World Model",
+      "authors": [
+        "Jiongxiao Wang",
+        "Han Ding",
+        "Youzhi Luo",
+        "Yawei Wang",
+        "Yun Zhou",
+        "Linbo Liu",
+        "Panpan Xu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.29139",
+      "abs_url": "https://arxiv.org/abs/2610.29139",
+      "date": "2026-10-22",
+      "rank": 6,
+      "reason": "PAWM provides a practical error-recovery mechanism for black-box agents by selectively anticipating multi-step pitfalls instead of continuously predicting every observation.",
+      "comic": {
+        "problem": "Black-box agents can reason well but lack environment-specific foresight, while predicting every next observation is expensive and often offers little task-relevant guidance.",
+        "method": "PAWM monitors the trajectory and intervenes only when a potential pitfall is likely. Instead of predicting the immediate next observation, it anticipates an impending failure over a bounded multi-step horizon and feeds a warning back to steer the black-box agent. Training combines supervised learning on synthetic pitfall labels with GRPO co-training in the target environment.",
+        "result": "PAWM improves Claude Sonnet 4.5 by 24.3% on ScienceWorld and 7.7% on WebArena-Lite, outperforming the evaluated baselines.",
+        "takeaway": "A selective world model is most useful as an early-warning system for consequential failures, not as a narrator of every environment step."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540'><defs><marker id='a6' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#334155'/></marker><marker id='b6' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker></defs><rect width='800' height='540' fill='#f8fafc'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>PAWM: intervene before the agent reaches a pitfall</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Selective bounded-horizon foresight for black-box agents</text><rect x='42' y='124' width='125' height='76' rx='14' fill='#fff' stroke='#94a3b8'/><text x='104' y='151' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Observation</text><text x='104' y='175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>environment state</text><path d='M167 162H214' fill='none' stroke='#334155' stroke-width='2.5' marker-end='url(#a6)'/><rect x='216' y='110' width='151' height='104' rx='16' fill='#fff' stroke='#334155' stroke-width='2'/><text x='291' y='140' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='16' font-weight='700' fill='#111827'>Black-box LLM</text><text x='291' y='163' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#475569'>reason + choose action</text><rect x='247' y='179' width='88' height='22' rx='6' fill='#f1f5f9'/><text x='291' y='194' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#334155'>weights hidden</text><path d='M367 162H414' fill='none' stroke='#334155' stroke-width='2.5' marker-end='url(#a6)'/><rect x='416' y='124' width='125' height='76' rx='14' fill='#fff' stroke='#94a3b8'/><text x='478' y='151' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Action</text><text x='478' y='175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>candidate step</text><path d='M541 162H590' fill='none' stroke='#334155' stroke-width='2.5' marker-end='url(#a6)'/><rect x='592' y='124' width='166' height='76' rx='14' fill='#fff' stroke='#94a3b8'/><text x='675' y='151' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Environment</text><text x='675' y='175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>execute + respond</text><path d='M675 200V241H104V202' fill='none' stroke='#94a3b8' stroke-width='1.7' marker-end='url(#a6)'/><text x='389' y='235' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>ordinary interaction loop</text><rect x='132' y='280' width='536' height='163' rx='20' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='400' y='313' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='20' font-weight='700' fill='#1d4ed8'>Pitfall Anticipation World Model</text><rect x='160' y='337' width='137' height='72' rx='12' fill='#fff' stroke='#93c5fd'/><text x='228' y='360' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#111827'>Risk detector</text><text x='228' y='382' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>invoke only when</text><text x='228' y='397' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#64748b'>pitfall may arise</text><path d='M297 373H329' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#b6)'/><rect x='331' y='337' width='137' height='72' rx='12' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='399' y='360' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#1d4ed8'>Bounded future</text><text x='399' y='382' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#475569'>anticipate failure</text><text x='399' y='397' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#475569'>several steps ahead</text><path d='M468 373H500' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#b6)'/><rect x='502' y='337' width='137' height='72' rx='12' fill='#fff7ed' stroke='#f97316' stroke-width='2'/><text x='570' y='360' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#c2410c'>Pitfall warning</text><text x='570' y='382' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#7c2d12'>steer away before</text><text x='570' y='397' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#7c2d12'>the failure occurs</text><path d='M570 337V265H291V110' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#b6)'/><rect x='40' y='473' width='223' height='40' rx='10' fill='#111827'/><text x='151' y='498' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#fff'>SFT: synthetic pitfalls</text><rect x='288' y='473' width='223' height='40' rx='10' fill='#111827'/><text x='399' y='498' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#fff'>GRPO: environment tuning</text><rect x='536' y='463' width='224' height='60' rx='12' fill='#f0fdf4' stroke='#16a34a'/><text x='648' y='487' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#166534'>+24.3% ScienceWorld</text><text x='648' y='508' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#166534'>+7.7% WebArena-Lite</text></svg>",
+      "hf_upvotes": 5
+    },
+    {
+      "arxiv_id": "2610.28914",
+      "title": "D-Skill: Distilling Teacher Knowledge through Agent Skills",
+      "authors": [
+        "Shuo Yuan",
+        "Dacheng Li",
+        "Joseph E. Gonzalez"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.28914",
+      "abs_url": "https://arxiv.org/abs/2610.28914",
+      "date": "2026-10-22",
+      "rank": 7,
+      "reason": "D-Skill transfers most of a frontier teacher's advantage into interpretable natural-language skills without weight access, new environment interaction, or post-rollout training.",
+      "comic": {
+        "problem": "Conventional distillation requires student weight access and training compute, while the teacher's useful behavioral knowledge remains implicit and difficult to inspect.",
+        "method": "D-Skill runs teacher and student on the same tasks, then analyzes paired fixed rollouts to identify behavioral divergences and agreements. An offline skill-update backend consolidates those lessons into an interpretable natural-language skill document. The student reads that document at inference time, with no labels, extra environment interaction, or weight updates after rollout collection.",
+        "result": "Across SpreadsheetBench-Verified, ALFWorld, and chess puzzles, D-Skill closes 75–95% of the teacher–student gap. It beats one-epoch SFT, remains competitive with multi-epoch SFT, and yields 5.7×–8.3× lower per-task inference cost than the teacher within the same model family.",
+        "takeaway": "A teacher's advantage can be compressed into an editable natural-language skill rather than hidden inside newly trained weights."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'><defs><marker id='a7' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker></defs><rect width='800' height='550' fill='#fafafa'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>D-Skill: distill behavior into an interpretable document</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Paired rollouts → behavioral lessons → inference-time skill, with no weight updates</text><rect x='40' y='110' width='156' height='78' rx='14' fill='#fff' stroke='#94a3b8'/><text x='118' y='138' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#111827'>Same task set</text><text x='118' y='162' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#64748b'>fixed trajectories only</text><path d='M196 149H236' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a7)'/><rect x='238' y='92' width='180' height='112' rx='16' fill='#fff7ed' stroke='#f97316' stroke-width='2'/><text x='328' y='122' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700' fill='#c2410c'>Frontier teacher</text><g fill='#ffedd5' stroke='#fb923c'><circle cx='278' cy='160' r='15'/><circle cx='328' cy='160' r='15'/><circle cx='378' cy='160' r='15'/></g><path d='M293 160H313M343 160H363' fill='none' stroke='#f97316' stroke-width='2'/><g font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='700' text-anchor='middle' fill='#9a3412'><text x='278' y='164'>plan</text><text x='328' y='164'>act</text><text x='378' y='164'>fix</text></g><rect x='238' y='230' width='180' height='112' rx='16' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='328' y='260' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700' fill='#1d4ed8'>Smaller student</text><g fill='#dbeafe' stroke='#3b82f6'><circle cx='278' cy='298' r='15'/><circle cx='328' cy='298' r='15'/><circle cx='378' cy='298' r='15'/></g><path d='M293 298H313M343 298H363' fill='none' stroke='#2563eb' stroke-width='2'/><g font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='700' text-anchor='middle' fill='#1e40af'><text x='278' y='302'>plan</text><text x='328' y='302'>miss</text><text x='378' y='302'>fail</text></g><path d='M418 148H464V210' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a7)'/><path d='M418 286H464V232' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a7)'/><rect x='466' y='145' width='163' height='142' rx='18' fill='#eff6ff' stroke='#2563eb' stroke-width='3'/><text x='547' y='175' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#1d4ed8'>Divergence miner</text><rect x='490' y='195' width='115' height='27' rx='7' fill='#fff' stroke='#93c5fd'/><text x='547' y='213' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#334155'>where they differ</text><rect x='490' y='232' width='115' height='27' rx='7' fill='#fff' stroke='#93c5fd'/><text x='547' y='250' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' fill='#334155'>where they agree</text><path d='M629 216H672' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a7)'/><polygon points='674,119 734,119 756,143 756,318 674,318' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><polygon points='734,119 734,143 756,143' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/><text x='715' y='169' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='17' font-weight='700' fill='#166534'>SKILL.md</text><g font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#166534'><text x='688' y='198'>1. inspect state</text><text x='688' y='221'>2. verify before act</text><text x='688' y='244'>3. recover on error</text><text x='688' y='267'>4. preserve progress</text></g><text x='715' y='297' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='10' font-weight='700' fill='#166534'>editable + auditable</text><path d='M715 318V371H328V342' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#a7)'/><text x='521' y='364' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#166534'>provide skill at inference time</text><rect x='40' y='396' width='720' height='113' rx='16' fill='#fff' stroke='#cbd5e1'/><g font-family='Helvetica, Arial, sans-serif' text-anchor='middle'><text x='157' y='431' font-size='25' font-weight='700' fill='#2563eb'>75–95%</text><text x='157' y='454' font-size='11' fill='#475569'>teacher–student gap</text><text x='157' y='472' font-size='11' fill='#475569'>closed</text><text x='400' y='431' font-size='25' font-weight='700' fill='#16a34a'>0</text><text x='400' y='454' font-size='11' fill='#475569'>weight updates or</text><text x='400' y='472' font-size='11' fill='#475569'>new interaction</text><text x='643' y='431' font-size='25' font-weight='700' fill='#f97316'>5.7×–8.3×</text><text x='643' y='454' font-size='11' fill='#475569'>lower inference cost</text><text x='643' y='472' font-size='11' fill='#475569'>than teacher</text></g></svg>"
+    },
+    {
+      "arxiv_id": "2610.28909",
+      "title": "DiffResearch: Accelerating Deep Research with Diffusion Language Models",
+      "authors": [
+        "Alan-Barsag Gazzaev",
+        "Alexey Gavrilov",
+        "Mikhail Mozikov",
+        "Sergey Muravyov"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.28909",
+      "abs_url": "https://arxiv.org/abs/2610.28909",
+      "date": "2026-10-22",
+      "rank": 8,
+      "reason": "DiffResearch shows that diffusion language models can cut end-to-end deep-research latency dramatically and exploit intermediate denoising states without sacrificing report quality.",
+      "comic": {
+        "problem": "Deep-research agents repeatedly plan, retrieve, synthesize, and revise, making autoregressive left-to-right decoding a major latency bottleneck in interactive use.",
+        "method": "DiffResearch keeps the multi-agent scaffold, retrieval, prompts, and evaluation fixed while replacing the autoregressive backbone at every stage with a diffusion language model. Its dFast mode reads intermediate denoising states and extracts useful subqueries before generation has finished, allowing retrieval to start early. This isolates the effect of the generation backbone and adds pipeline overlap during decomposition.",
+        "result": "Across 100 Deep Research Bench tasks, the diffusion system is roughly 6× faster end to end, with order-of-magnitude reductions in planning and writing. dFast delivers a 1.99× median decomposition speedup with no report-quality loss and achieves the best overall RACE score among the three tested configurations.",
+        "takeaway": "Parallel denoising can accelerate both language generation and the surrounding research workflow by exposing useful intermediate structure early."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 530'><defs><marker id='a8' markerWidth='9' markerHeight='9' refX='8' refY='4.5' orient='auto'><path d='M0 0L9 4.5L0 9Z' fill='#2563eb'/></marker></defs><rect width='800' height='530' fill='#f8fafc'/><text x='40' y='47' font-family='Helvetica, Arial, sans-serif' font-size='25' font-weight='700' fill='#111827'>DiffResearch: parallel denoising for faster deep research</text><text x='40' y='72' font-family='Helvetica, Arial, sans-serif' font-size='12' fill='#64748b'>Same agent scaffold, different language-model backbone</text><text x='40' y='114' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#64748b'>AUTOREGRESSIVE</text><rect x='172' y='92' width='588' height='61' rx='13' fill='#fff' stroke='#cbd5e1'/><g fill='#e2e8f0' stroke='#94a3b8'><rect x='192' y='108' width='55' height='29' rx='6'/><rect x='260' y='108' width='55' height='29' rx='6'/><rect x='328' y='108' width='55' height='29' rx='6'/><rect x='396' y='108' width='55' height='29' rx='6'/><rect x='464' y='108' width='55' height='29' rx='6'/><rect x='532' y='108' width='55' height='29' rx='6'/><rect x='600' y='108' width='55' height='29' rx='6'/><rect x='668' y='108' width='55' height='29' rx='6'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#334155' text-anchor='middle'><text x='219' y='127'>plan</text><text x='287' y='127'>then</text><text x='355' y='127'>search</text><text x='423' y='127'>then</text><text x='491' y='127'>read</text><text x='559' y='127'>then</text><text x='627' y='127'>write</text><text x='695' y='127'>revise</text></g><path d='M247 122H260M315 122H328M383 122H396M451 122H464M519 122H532M587 122H600M655 122H668' fill='none' stroke='#64748b' stroke-width='1.5'/><text x='40' y='199' font-family='Helvetica, Arial, sans-serif' font-size='13' font-weight='700' fill='#1d4ed8'>DIFFUSION</text><rect x='172' y='172' width='588' height='91' rx='15' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='196' y='197' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#1d4ed8'>noisy draft</text><g fill='#dbeafe' stroke='#60a5fa'><rect x='195' y='210' width='102' height='33' rx='7'/><rect x='310' y='210' width='102' height='33' rx='7'/><rect x='425' y='210' width='102' height='33' rx='7'/><rect x='540' y='210' width='102' height='33' rx='7'/></g><g font-family='Helvetica, Arial, sans-serif' font-size='11' font-weight='700' fill='#1d4ed8' text-anchor='middle'><text x='246' y='231'>plan ↔ revise</text><text x='361' y='231'>queries emerge</text><text x='476' y='231'>evidence slots</text><text x='591' y='231'>report blocks</text></g><path d='M297 226H310M412 226H425M527 226H540M642 226H717' fill='none' stroke='#2563eb' stroke-width='2' marker-end='url(#a8)'/><text x='712' y='250' text-anchor='end' font-family='Helvetica, Arial, sans-serif' font-size='10' fill='#1d4ed8'>refine in parallel</text><rect x='40' y='301' width='720' height='137' rx='18' fill='#fff' stroke='#cbd5e1'/><text x='64' y='330' font-family='Helvetica, Arial, sans-serif' font-size='18' font-weight='700' fill='#111827'>dFast: launch retrieval before denoising finishes</text><g font-family='Helvetica, Arial, sans-serif' text-anchor='middle'><circle cx='112' cy='379' r='29' fill='#dbeafe' stroke='#2563eb' stroke-width='2'/><text x='112' y='376' font-size='12' font-weight='700' fill='#1d4ed8'>state</text><text x='112' y='392' font-size='10' fill='#1d4ed8'>t = early</text><path d='M141 379H193' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a8)'/><rect x='195' y='348' width='145' height='62' rx='11' fill='#eff6ff' stroke='#2563eb'/><text x='267' y='374' font-size='13' font-weight='700' fill='#1d4ed8'>Extract subqueries</text><text x='267' y='393' font-size='10' fill='#475569'>from partial structure</text><path d='M340 379H392' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a8)'/><rect x='394' y='348' width='145' height='62' rx='11' fill='#f0fdf4' stroke='#16a34a'/><text x='466' y='374' font-size='13' font-weight='700' fill='#166534'>Search in parallel</text><text x='466' y='393' font-size='10' fill='#166534'>retrieval starts now</text><path d='M539 379H591' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a8)'/><rect x='593' y='348' width='143' height='62' rx='11' fill='#fff7ed' stroke='#f97316'/><text x='664' y='374' font-size='13' font-weight='700' fill='#c2410c'>Finish report</text><text x='664' y='393' font-size='10' fill='#7c2d12'>quality preserved</text></g><rect x='40' y='468' width='220' height='40' rx='10' fill='#2563eb'/><text x='150' y='493' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#fff'>~6× end-to-end faster</text><rect x='290' y='468' width='220' height='40' rx='10' fill='#111827'/><text x='400' y='493' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='15' font-weight='700' fill='#fff'>1.99× decomposition</text><rect x='540' y='468' width='220' height='40' rx='10' fill='#f0fdf4' stroke='#16a34a'/><text x='650' y='493' text-anchor='middle' font-family='Helvetica, Arial, sans-serif' font-size='14' font-weight='700' fill='#166534'>best RACE: dFast</text></svg>",
+      "hf_upvotes": 8
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2610.28905",
+      "title": "Hidden Messages Between Diffusion Language Model Agents: Causal Evidence for Latent Communication",
+      "abs_url": "https://arxiv.org/abs/2610.28905",
+      "pdf_url": "https://arxiv.org/pdf/2610.28905",
+      "date": "2026-10-22",
+      "rank": 1,
+      "summary": "The paper shows that diffusion-language-model agents can exchange semantically meaningful information through compact continuous denoising-state messages.",
+      "reason": "Its causal interventions reveal a genuinely new communication channel and the surprising importance of transfer timing."
+    },
+    {
+      "arxiv_id": "2610.29934",
+      "title": "ToM2Vec: Continuous Theory-of-Mind Tokens for Multi-Agent Coordination",
+      "abs_url": "https://arxiv.org/abs/2610.29934",
+      "pdf_url": "https://arxiv.org/pdf/2610.29934",
+      "date": "2026-10-22",
+      "rank": 2,
+      "summary": "ToM2Vec learns continuous tokens that encode uncertain models of other agents and condition coordination decisions.",
+      "reason": "It improves diverse multi-agent tasks, transfers across model families, and provides evidence that the latent tokens capture theory of mind."
+    },
+    {
+      "arxiv_id": "2610.29784",
+      "title": "Evolving with Open Worlds: Towards Recursive Self-Improvement for Future Forecasting",
+      "abs_url": "https://arxiv.org/abs/2610.29784",
+      "pdf_url": "https://arxiv.org/pdf/2610.29784",
+      "date": "2026-10-22",
+      "rank": 3,
+      "summary": "DeepEvolve turns verified forecasting experience into parameter updates and reusable skills in a continuously changing environment.",
+      "reason": "It offers an unusually concrete testbed for recursive self-improvement grounded in real future outcomes rather than a static benchmark."
+    },
+    {
+      "arxiv_id": "2610.28887",
+      "title": "Building AI Research Teams for Autonomous Discovery of Linear Attention Architectures",
+      "abs_url": "https://arxiv.org/abs/2610.28887",
+      "pdf_url": "https://arxiv.org/pdf/2610.28887",
+      "date": "2026-10-22",
+      "rank": 4,
+      "summary": "A team of persistent, discipline-diverse AI researchers autonomously searches for and validates improved linear-attention architectures.",
+      "reason": "The system produces a competitive architecture and cleanly isolates how expertise, private memory, and adaptive resource allocation sustain discovery."
+    },
+    {
+      "arxiv_id": "2610.29577",
+      "title": "The Reflexivity Threshold: A Phase Transition for Multi-Agent Performative Prediction",
+      "abs_url": "https://arxiv.org/abs/2610.29577",
+      "pdf_url": "https://arxiv.org/pdf/2610.29577",
+      "date": "2026-10-22",
+      "rank": 5,
+      "summary": "The paper derives a spectral threshold separating stable retraining from unavoidable learning failure in networked performative prediction.",
+      "reason": "It gives a crisp theoretical phase transition that captures cross-agent feedback missed by scalar stability analyses."
+    },
+    {
+      "arxiv_id": "2610.29722",
+      "title": "Retrieval Augmented Generation Compositionality",
+      "abs_url": "https://arxiv.org/abs/2610.29722",
+      "pdf_url": "https://arxiv.org/pdf/2610.29722",
+      "date": "2026-10-22",
+      "rank": 6,
+      "summary": "LASAGNA evaluates 450 RAG pipelines to test how retrieval techniques compose across tasks, objectives, and corpus scales.",
+      "reason": "Its broad controlled study shows that strong component-level gains often fail to stack and can reverse as systems scale."
+    },
+    {
+      "arxiv_id": "2610.29427",
+      "title": "One Act, Many Masks: Effect-Marginal Policy Optimization for Long-Horizon Agents",
+      "abs_url": "https://arxiv.org/abs/2610.29427",
+      "pdf_url": "https://arxiv.org/pdf/2610.29427",
+      "date": "2026-10-22",
+      "rank": 7,
+      "summary": "EMPO couples policy updates across different textual responses that produce the same executable action effect.",
+      "reason": "It identifies a fundamental text-versus-action credit mismatch and fixes it without extra critics or rollouts."
+    },
+    {
+      "arxiv_id": "2610.29250",
+      "title": "Let Agents Design How They Search: Automatic Interface Optimization for Agentic Search",
+      "abs_url": "https://arxiv.org/abs/2610.29250",
+      "pdf_url": "https://arxiv.org/pdf/2610.29250",
+      "date": "2026-10-22",
+      "rank": 8,
+      "summary": "SearchWeaver automatically co-designs corpus artifacts, executable tools, and instructions using downstream search performance.",
+      "reason": "It expands agent optimization beyond prompts to the search interface itself and delivers substantial gains with a small model."
+    },
+    {
+      "arxiv_id": "2610.30103",
+      "title": "Did the Problem Actually Get Harder? Testing LLMs on Paired P and NP-Complete Problems Hardened by Adversarial Multi-Agent Rewriting",
+      "abs_url": "https://arxiv.org/abs/2610.30103",
+      "pdf_url": "https://arxiv.org/pdf/2610.30103",
+      "date": "2026-10-22",
+      "rank": 9,
+      "summary": "P2NPCBench pairs structurally similar polynomial and NP-complete coding problems after adversarially removing familiar wording cues.",
+      "reason": "The paired design cleanly separates computational difficulty from memorized presentation and exposes persistent model weaknesses."
+    },
+    {
+      "arxiv_id": "2610.28981",
+      "title": "The Butterfly Effect in LLM Social Simulations: From Architecture Sensitivity to Robustness Audits",
+      "abs_url": "https://arxiv.org/abs/2610.28981",
+      "pdf_url": "https://arxiv.org/pdf/2610.28981",
+      "date": "2026-10-22",
+      "rank": 10,
+      "summary": "The study measures how small representation and design changes propagate into divergent behavior and collective outcomes in LLM simulations.",
+      "reason": "Its large observed sensitivities and practical audit framework challenge scientific claims drawn from single simulation configurations."
+    }
+  ]
+}

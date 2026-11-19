@@ -1,0 +1,332 @@
+{
+  "date": "2026-10-14",
+  "papers": [
+    {
+      "arxiv_id": "2610.18067",
+      "title": "WorkRover: Scaling Long-Horizon Cowork Agent Training Via Recursive Environment Evolution",
+      "authors": [],
+      "categories": [],
+      "pdf_url": "https://arxiv.org/pdf/2610.18067",
+      "abs_url": "https://arxiv.org/abs/2610.18067",
+      "date": "2026-10-14",
+      "reason": "WorkRover connects environment repair and fine-grained credit assignment into a scalable recipe for training long-horizon cowork agents.",
+      "comic": {
+        "problem": "Generated agent environments often contain misaligned tasks, work contexts, and verifiers, and trajectory-level rewards give weak guidance about which turns made progress.",
+        "method": "WorkRover jointly synthesizes and validates work contexts, executable tasks, and evidence-grounded verifiers through a harness-driven construction loop. Factorial Compatibility Replay tests dependency-closed combinations of revisions and keeps the smallest validated repair. Verifier-to-Turn Credit Assignment propagates bounded progress credit to prerequisite turns using recorded artifact dependencies.",
+        "result": "The trained 35B model improves over its base by 26.27 points on JobBench, 29.32 points on OfficeQA Pro, and 413.25 Elo on GDPval v2.",
+        "takeaway": "Scaling agent training requires environments and credit signals that evolve together with observed failures."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"h6\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#374151\"/></marker><marker id=\"h6a\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#0d9488\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#111827\">WorkRover</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"400\" fill=\"#6b7280\">Recursive environment evolution for cowork-agent training</text><rect x=\"90\" y=\"125\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"160\" y=\"161\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Build context</text><rect x=\"325\" y=\"105\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#0d948815\" stroke=\"#0d9488\" stroke-width=\"2.8\"/><text x=\"395\" y=\"141\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Build task</text><rect x=\"570\" y=\"125\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"640\" y=\"161\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Build verifier</text><rect x=\"570\" y=\"285\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"640\" y=\"321\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Run agent</text><rect x=\"325\" y=\"305\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#7c3aed15\" stroke=\"#7c3aed\" stroke-width=\"2.8\"/><text x=\"395\" y=\"341\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Replay revisions</text><rect x=\"90\" y=\"285\" width=\"140\" height=\"62\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"160\" y=\"321\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Turn credit</text><path d=\"M160 187 L395 100\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h6)\"/><path d=\"M395 167 L640 120\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h6)\"/><path d=\"M640 187 L640 280\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h6)\"/><path d=\"M640 347 L395 300\" fill=\"none\" stroke=\"#7c3aed\" stroke-width=\"2\" marker-end=\"url(#h6)\"/><path d=\"M395 367 L160 280\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h6)\"/><path d=\"M90 316 H55 V100 H160 V120\" fill=\"none\" stroke=\"#0d9488\" stroke-width=\"2.2\" stroke-dasharray=\"6 4\" marker-end=\"url(#h6a)\"/><circle cx=\"400\" cy=\"235\" r=\"63\" fill=\"#0d94880d\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"400\" y=\"227\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0d9488\">recursive</text><text x=\"400\" y=\"248\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#374151\">improvement loop</text><text x=\"400\" y=\"409\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#374151\">Key evidence</text><rect x=\"45\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"150\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0d9488\">+26.27 JobBench</text><rect x=\"295\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"400\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#7c3aed\">+29.32 OfficeQA</text><rect x=\"545\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"650\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#0d9488\">+413.25 Elo</text></svg>",
+      "rank": 0,
+      "hf_upvotes": 30
+    },
+    {
+      "arxiv_id": "2610.14766",
+      "title": "Last Secure Code Benchmark: Is the Code You Vibe Secure?",
+      "authors": [],
+      "categories": [],
+      "pdf_url": "https://arxiv.org/pdf/2610.14766",
+      "abs_url": "https://arxiv.org/abs/2610.14766",
+      "date": "2026-10-14",
+      "reason": "This benchmark reveals that high functional pass rates for coding agents hide a severe gap in secure-by-default code generation.",
+      "comic": {
+        "problem": "Coding agents are usually asked for functionality without explicit security requirements, yet functional tests alone do not reveal exploitable implementations.",
+        "method": "The Last Secure Code Benchmark derives 450 tasks from 150 real vulnerabilities across seven languages and 24 CWEs. It tests function completion, whole-file writing, and repository construction while never mentioning security in the prompt. Hidden functional and security tests independently grade every solution.",
+        "result": "Agents pass 73.6%–91.3% of tasks functionally, but the strongest is both functional and secure on only 25.1%; others reach 16.4%–24.7%. The best model passes just 12% of vulnerability scenarios across all three settings.",
+        "takeaway": "Functional success is not evidence of secure code; security must be tested as a first-class agent outcome."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"h8\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#374151\"/></marker><marker id=\"h8a\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0 0 L8 4 L0 8 z\" fill=\"#ef4444\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"27\" font-weight=\"700\" fill=\"#111827\">Last Secure Code</text><text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13.5\" font-weight=\"400\" fill=\"#6b7280\">Vibe-coded functionality can conceal real vulnerabilities</text><rect x=\"25\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.6\"/><text x=\"75\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">150</text><text x=\"75\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">vulnerabilities</text><path d=\"M125 188 L150 188\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h8)\"/><rect x=\"155\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.6\"/><text x=\"205\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">450 coding</text><text x=\"205\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">tasks</text><path d=\"M255 188 L280 188\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h8)\"/><rect x=\"285\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.6\"/><text x=\"335\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Function</text><text x=\"335\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">tests</text><path d=\"M385 188 L410 188\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h8)\"/><rect x=\"415\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#ef444418\" stroke=\"#ef4444\" stroke-width=\"3\"/><text x=\"465\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Security</text><text x=\"465\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">tests</text><path d=\"M515 188 L540 188\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h8)\"/><rect x=\"545\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.6\"/><text x=\"595\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Both must</text><text x=\"595\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">pass</text><path d=\"M645 188 L670 188\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#h8)\"/><rect x=\"675\" y=\"150\" width=\"100\" height=\"76\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.6\"/><text x=\"725\" y=\"180\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"700\" fill=\"#111827\">Secure</text><text x=\"725\" y=\"198\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"600\" fill=\"#374151\">output</text><rect x=\"70\" y=\"278\" width=\"660\" height=\"88\" rx=\"12\" fill=\"#ef44440d\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"400\" y=\"306\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#ef4444\">Core idea</text><text x=\"400\" y=\"335\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"#374151\">Functional and security checks are independent gates</text><text x=\"400\" y=\"409\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"700\" fill=\"#374151\">Key evidence</text><rect x=\"45\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"150\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#ef4444\">73.6–91.3% works</text><rect x=\"295\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"400\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\">≤25.1% secure</text><rect x=\"545\" y=\"425\" width=\"210\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"650\" y=\"461\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"700\" fill=\"#ef4444\">12% all settings</text></svg>",
+      "rank": 0,
+      "hf_upvotes": 11
+    },
+    {
+      "arxiv_id": "2610.18522",
+      "title": "Lost in Implicit Routing: How LLM Agents Fail to Load Relevant Skills at Scale",
+      "authors": [
+        "Jinlin Liu",
+        "Wei Chen",
+        "Xiaojin Zhang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.18522",
+      "abs_url": "https://arxiv.org/abs/2610.18522",
+      "date": "2026-10-14",
+      "rank": 1,
+      "reason": "Novel, directly actionable finding that skill routing collapses as skill libraries grow, with a concrete explicit-preselection mitigation—critical for any skill-based production harness.",
+      "comic": {
+        "problem": "Reusable skills let LLM agents load task-specific instructions on demand, but execution then depends on implicit routing over skill metadata, which may not scale as the library grows.",
+        "method": "SkillsBench tasks and their golden skills are held fixed while irrelevant skills are added, isolating how library size affects routing. The authors track loaded-skill recall and the zero-load rate under implicit routing, compare against explicit selection from the same library, and probe causes by masking the descriptions of irrelevant skills. They also evaluate explicit preselection as a mitigation with its coverage and latency trade-offs.",
+        "result": "With 1,000 irrelevant skills, loaded-skill recall collapses from 73.6% to 27.4% and the zero-load rate rises from 9.3% to 51.6%, while explicit selection retains 73.9% recall; masking irrelevant descriptions largely restores loading.",
+        "takeaway": "Skill routing collapses from semantic and instruction interference as libraries scale, and explicit preselection is a practical fix."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a1' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#475569'/></marker></defs><rect width='800' height='540' fill='#f8fafc'/><text x='400' y='42' text-anchor='middle' font-size='26' font-weight='bold' fill='#0f172a'>Skill Routing Collapse at Scale</text><text x='400' y='66' text-anchor='middle' font-size='14' fill='#64748b'>Golden skills stay available — implicit routing stops loading them</text><rect x='38' y='98' width='188' height='352' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><text x='132' y='124' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Skill Library</text><rect x='56' y='138' width='152' height='26' rx='5' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><text x='132' y='156' text-anchor='middle' font-size='12' font-weight='bold' fill='#1e40af'>Golden skill A</text><rect x='56' y='170' width='152' height='26' rx='5' fill='#dbeafe' stroke='#2563eb' stroke-width='1.5'/><text x='132' y='188' text-anchor='middle' font-size='12' font-weight='bold' fill='#1e40af'>Golden skill B</text><rect x='56' y='210' width='152' height='15' rx='3' fill='#f1f5f9' stroke='#e2e8f0'/><rect x='56' y='232' width='152' height='15' rx='3' fill='#f1f5f9' stroke='#e2e8f0'/><rect x='56' y='254' width='152' height='15' rx='3' fill='#f1f5f9' stroke='#e2e8f0'/><rect x='56' y='276' width='152' height='15' rx='3' fill='#f1f5f9' stroke='#e2e8f0'/><rect x='56' y='298' width='152' height='15' rx='3' fill='#f1f5f9' stroke='#e2e8f0'/><text x='132' y='338' text-anchor='middle' font-size='18' fill='#94a3b8'>⋮</text><text x='132' y='430' text-anchor='middle' font-size='17' font-weight='bold' fill='#ef4444'>+1,000 irrelevant</text><path d='M228,248 L260,248' stroke='#475569' stroke-width='2' fill='none' marker-end='url(#a1)'/><text x='348' y='148' text-anchor='middle' font-size='15' font-weight='bold' fill='#1e40af'>Implicit Router</text><path d='M266,172 L432,214 L432,282 L266,324 Z' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='340' y='252' text-anchor='middle' font-size='11' fill='#475569'>routes over metadata</text><path d='M434,228 C456,206 456,188 466,188' stroke='#475569' stroke-width='2' fill='none' marker-end='url(#a1)'/><path d='M434,268 C456,300 456,352 466,352' stroke='#475569' stroke-width='2' fill='none' marker-end='url(#a1)'/><rect x='468' y='112' width='306' height='152' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='621' y='138' text-anchor='middle' font-size='15' font-weight='bold' fill='#b91c1c'>Implicit routing → collapse</text><text x='488' y='170' font-size='13' fill='#7f1d1d'>Loaded-skill recall</text><text x='488' y='196' font-size='20' font-weight='bold' fill='#b91c1c'>73.6% → 27.4%</text><text x='488' y='226' font-size='13' fill='#7f1d1d'>Zero-load rate</text><text x='488' y='252' font-size='20' font-weight='bold' fill='#b91c1c'>9.3% → 51.6%</text><rect x='468' y='300' width='306' height='112' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='621' y='328' text-anchor='middle' font-size='15' font-weight='bold' fill='#15803d'>Explicit preselection</text><text x='488' y='362' font-size='13' fill='#166534'>Same library, chosen up front</text><text x='488' y='392' font-size='20' font-weight='bold' fill='#16a34a'>73.9% recall retained</text><text x='400' y='498' text-anchor='middle' font-size='13' fill='#475569'>Masking irrelevant descriptions restores loading → semantic + instruction interference</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.18216",
+      "title": "TextualRL: Textual Reinforcement Learning for Context Management",
+      "authors": [
+        "Tianyu Huai",
+        "Jie Zhou",
+        "Bo Mao",
+        "Qin Chen",
+        "Liang He",
+        "Xipeng Qiu"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.18216",
+      "abs_url": "https://arxiv.org/abs/2610.18216",
+      "date": "2026-10-14",
+      "rank": 2,
+      "reason": "A gradient-free, groupwise RL loop that turns execution rewards into reusable textual context updates, directly tackling context/memory management with large transferable gains.",
+      "comic": {
+        "problem": "Turning execution rewards into reusable context updates is hard: a single trajectory offers little comparative evidence about what to change, and task-specific fixes can overgeneralize once folded into a shared context.",
+        "method": "TextualRL is a gradient-free RL framework that treats a group of rollouts from the same task and context, not an isolated trajectory, as the unit of policy critique. Groupwise Policy Critique contrasts successful and failed rollouts within a task, falling back to cross-task evidence when outcomes are uniform. Cross-Group Policy Update reviews the pooled proposals into a bounded textual patch, and a candidate context is adopted only if held-out validation rewards improve.",
+        "result": "Averaged over six benchmarks and five target agents, TextualRL improves test accuracy over the base model by 24.4 percentage points for GPT-5.5 and 15.3 points for Qwen3.8-27B.",
+        "takeaway": "Groupwise, validation-gated textual edits turn rollout rewards into reusable context improvements without touching model weights."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a2' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#15803d'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='400' y='40' text-anchor='middle' font-size='25' font-weight='bold' fill='#0f172a'>TextualRL — Gradient-Free Context RL</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#64748b'>A group of rollouts, not one trajectory, is the unit of policy critique</text><rect x='40' y='120' width='180' height='96' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='130' y='150' text-anchor='middle' font-size='15' font-weight='bold' fill='#14532d'>Group of rollouts</text><text x='130' y='170' text-anchor='middle' font-size='11' fill='#4b5563'>same task + context</text><circle cx='78' cy='192' r='7' fill='#16a34a'/><circle cx='102' cy='192' r='7' fill='#16a34a'/><circle cx='126' cy='192' r='7' fill='#ef4444'/><circle cx='150' cy='192' r='7' fill='#16a34a'/><circle cx='174' cy='192' r='7' fill='#ef4444'/><rect x='300' y='96' width='200' height='92' rx='10' fill='#ffffff' stroke='#334155' stroke-width='1.6'/><text x='400' y='128' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Groupwise</text><text x='400' y='148' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Policy Critique</text><text x='400' y='170' text-anchor='middle' font-size='11' fill='#64748b'>contrast ✓ success vs ✗ fail</text><rect x='580' y='120' width='180' height='96' rx='10' fill='#ffffff' stroke='#334155' stroke-width='1.6'/><text x='670' y='152' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Cross-Group</text><text x='670' y='172' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Policy Update</text><text x='670' y='194' text-anchor='middle' font-size='11' fill='#64748b'>pool evidence</text><rect x='560' y='312' width='200' height='84' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='660' y='346' text-anchor='middle' font-size='15' font-weight='bold' fill='#14532d'>Bounded textual patch</text><text x='660' y='368' text-anchor='middle' font-size='11' fill='#4b5563'>candidate context</text><rect x='300' y='330' width='200' height='84' rx='10' fill='#ffffff' stroke='#334155' stroke-width='1.6'/><text x='400' y='362' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Validation reward gate</text><text x='400' y='384' text-anchor='middle' font-size='11' fill='#64748b'>adopt only if held-out ↑</text><rect x='40' y='312' width='180' height='84' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.6'/><text x='130' y='346' text-anchor='middle' font-size='14' font-weight='bold' fill='#1e3a8a'>Updated context</text><text x='130' y='368' text-anchor='middle' font-size='11' fill='#4b5563'>reused by next rollouts</text><path d='M222,160 C255,150 270,145 298,143' stroke='#15803d' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M502,145 C530,150 550,158 578,163' stroke='#15803d' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M670,218 L660,310' stroke='#15803d' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M558,368 C540,370 522,372 502,372' stroke='#15803d' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M298,372 C270,372 250,370 222,366' stroke='#15803d' stroke-width='2' fill='none' marker-end='url(#a2)'/><path d='M130,310 L130,218' stroke='#2563eb' stroke-width='2' fill='none' marker-end='url(#a2)'/><rect x='250' y='458' width='300' height='34' rx='17' fill='#dcfce7' stroke='#16a34a' stroke-width='1.5'/><text x='400' y='480' text-anchor='middle' font-size='13' font-weight='bold' fill='#14532d'>+24.4 pp GPT-5.5 · +15.3 pp Qwen3.8-27B</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.18082",
+      "title": "Failure Recovery via Belief Updates and World Modeling for Long-Horizon Agents",
+      "authors": [
+        "Xiyang Wu",
+        "Zhichao Liu",
+        "Shengxin zhang",
+        "Zongxia Li",
+        "Ming Li",
+        "Tianyi Zhou",
+        "Dinesh Manocha"
+      ],
+      "categories": [
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.18082",
+      "abs_url": "https://arxiv.org/abs/2610.18082",
+      "date": "2026-10-14",
+      "rank": 3,
+      "reason": "BELIEFWEAVER recovers long-horizon agents from early root-cause failures via persistent belief state and an implicit world model, and distills to a 9B student that cuts teacher cost 54.8%.",
+      "comic": {
+        "problem": "Long-horizon agents struggle to recover from failures whose root cause lies several steps earlier, beyond what local reflection or backtracking can resolve.",
+        "method": "BELIEFWEAVER maintains a relational belief state over frontiers, attempts, observations, and checkpoints. Execution evidence updates related frontier priorities across attempts and rollbacks while diagnostic evidence gates execution, and an implicit world model (IWM) evaluates repair hypotheses, predicts progress, and relates frontiers to guide exploration. These recurring IWM reasoning components are then distilled into a 9B student via supervised fine-tuning and on-policy distillation.",
+        "result": "Across three terminal-based benchmarks it adds 5.1 points over native Terminus-2 continuation; the distilled 9B student gains 9.8 points over the native baseline while cutting estimated teacher API cost by 54.8%.",
+        "takeaway": "Persistent relational beliefs plus a world model improve long-horizon failure recovery and distill cheaply into a small student."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a3' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#6d28d9'/></marker><marker id='a3g' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#15803d'/></marker></defs><rect width='800' height='550' fill='#faf9fe'/><text x='400' y='40' text-anchor='middle' font-size='24' font-weight='bold' fill='#0f172a'>BeliefWeaver — Recover via Beliefs + World Model</text><text x='400' y='62' text-anchor='middle' font-size='13' fill='#64748b'>Fix failures whose root cause lies many steps earlier</text><rect x='36' y='92' width='342' height='268' rx='12' fill='#ffffff' stroke='#c4b5fd' stroke-width='1.6'/><text x='207' y='118' text-anchor='middle' font-size='15' font-weight='bold' fill='#5b21b6'>Relational Belief State</text><line x1='122' y1='168' x2='292' y2='162' stroke='#ddd6fe' stroke-width='2'/><line x1='122' y1='168' x2='118' y2='300' stroke='#ddd6fe' stroke-width='2'/><line x1='292' y1='162' x2='296' y2='300' stroke='#ddd6fe' stroke-width='2'/><line x1='118' y1='300' x2='296' y2='300' stroke='#ddd6fe' stroke-width='2'/><line x1='122' y1='168' x2='296' y2='300' stroke='#ddd6fe' stroke-width='2'/><rect x='66' y='148' width='112' height='40' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/><text x='122' y='173' text-anchor='middle' font-size='12' font-weight='bold' fill='#5b21b6'>Frontiers</text><rect x='240' y='142' width='112' height='40' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/><text x='296' y='167' text-anchor='middle' font-size='12' font-weight='bold' fill='#5b21b6'>Attempts</text><rect x='62' y='280' width='112' height='40' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/><text x='118' y='305' text-anchor='middle' font-size='12' font-weight='bold' fill='#5b21b6'>Observations</text><rect x='240' y='280' width='112' height='40' rx='8' fill='#ede9fe' stroke='#7c3aed' stroke-width='1.5'/><text x='296' y='305' text-anchor='middle' font-size='12' font-weight='bold' fill='#5b21b6'>Checkpoints</text><path d='M380,160 L416,160' stroke='#6d28d9' stroke-width='2.2' fill='none' marker-end='url(#a3)'/><rect x='420' y='104' width='340' height='124' rx='12' fill='#7c3aed' stroke='#5b21b6' stroke-width='2'/><text x='590' y='132' text-anchor='middle' font-size='16' font-weight='bold' fill='#ffffff'>Implicit World Model (IWM)</text><text x='442' y='160' font-size='13' fill='#ede9fe'>• evaluate repair hypotheses</text><text x='442' y='184' font-size='13' fill='#ede9fe'>• predict progress</text><text x='442' y='208' font-size='13' fill='#ede9fe'>• relate frontiers to guide search</text><path d='M590,228 L590,264' stroke='#6d28d9' stroke-width='2.2' fill='none' marker-end='url(#a3)'/><rect x='420' y='268' width='340' height='64' rx='10' fill='#f5f3ff' stroke='#7c3aed' stroke-width='1.6'/><text x='590' y='298' text-anchor='middle' font-size='15' font-weight='bold' fill='#5b21b6'>Gated execution &amp; rollback</text><text x='590' y='318' text-anchor='middle' font-size='11' fill='#6b7280'>diagnostic evidence gates next action</text><path d='M420,300 C250,340 207,330 207,362' stroke='#a78bfa' stroke-width='2' stroke-dasharray='6 4' fill='none' marker-end='url(#a3)'/><text x='300' y='352' text-anchor='middle' font-size='11' font-style='italic' fill='#7c3aed'>execution evidence updates beliefs</text><rect x='36' y='392' width='724' height='128' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><text x='60' y='418' font-size='13' font-weight='bold' fill='#334155'>Distillation of IWM reasoning</text><rect x='70' y='432' width='180' height='64' rx='10' fill='#f1f5f9' stroke='#64748b' stroke-width='1.5'/><text x='160' y='462' text-anchor='middle' font-size='14' font-weight='bold' fill='#334155'>Teacher (IWM)</text><text x='160' y='482' text-anchor='middle' font-size='11' fill='#64748b'>large model</text><path d='M252,464 L348,464' stroke='#15803d' stroke-width='2.2' fill='none' marker-end='url(#a3g)'/><text x='300' y='454' text-anchor='middle' font-size='11' font-weight='bold' fill='#15803d'>SFT + OPD</text><rect x='350' y='432' width='180' height='64' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2'/><text x='440' y='462' text-anchor='middle' font-size='14' font-weight='bold' fill='#14532d'>9B Student</text><text x='440' y='482' text-anchor='middle' font-size='11' fill='#166534'>cheap to run</text><rect x='556' y='432' width='184' height='30' rx='15' fill='#dcfce7' stroke='#16a34a' stroke-width='1.4'/><text x='648' y='452' text-anchor='middle' font-size='13' font-weight='bold' fill='#14532d'>+9.8 pp final score</text><rect x='556' y='468' width='184' height='30' rx='15' fill='#dcfce7' stroke='#16a34a' stroke-width='1.4'/><text x='648' y='488' text-anchor='middle' font-size='13' font-weight='bold' fill='#14532d'>−54.8% teacher cost</text></svg>",
+      "hf_upvotes": 7
+    },
+    {
+      "arxiv_id": "2610.16725",
+      "title": "Trace-to-Architecture: Capability Bottleneck Diagnosis for Harness Revision",
+      "authors": [
+        "Wenfeng Wang",
+        "Jianrui Shi",
+        "Mingang Guo",
+        "Jiayuan Ma",
+        "Yuqi Lu",
+        "Jiajun Sun",
+        "Guojiang Zhao",
+        "Jing Li"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.16725",
+      "abs_url": "https://arxiv.org/abs/2610.16725",
+      "date": "2026-10-14",
+      "rank": 4,
+      "reason": "Trace-to-Architecture uses execution traces to diagnose which harness component to revise and when edits apply—the most production-relevant entry in todays large harness-evolution cluster.",
+      "comic": {
+        "problem": "Improving an LLM agent requires knowing which harness component to change when it fails, but similar failures can need different fixes and resolving one problem can expose another.",
+        "method": "Trace-to-Architecture (T2A) uses execution trajectories from successful and failed tasks so a development agent can diagnose the capability bottleneck, revise the corresponding harness components, and then verify that target tasks improve, selected successes stay successful, and the edits actually trigger. New execution evidence feeds back to guide the next round of diagnosis and revision.",
+        "result": "Across ALFWorld, ScienceWorld, and AppWorld, T2A reaches the highest aggregate score for all three task agents, beating the strongest baselines by 6.2–30.3 points, and lifts Meta-Harness's mean ScienceWorld score by 21.6 points.",
+        "takeaway": "Trajectory-grounded diagnosis pinpoints which harness component to revise and verifies the edit actually fires."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a4' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#c2410c'/></marker></defs><rect width='800' height='500' fill='#fffdfa'/><text x='400' y='40' text-anchor='middle' font-size='25' font-weight='bold' fill='#0f172a'>Trace-to-Architecture (T2A)</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#64748b'>Execution traces tell you which harness component to change — and when it applies</text><rect x='36' y='108' width='210' height='104' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='141' y='140' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Execution traces</text><text x='141' y='172' text-anchor='middle' font-size='13' fill='#16a34a'>✓ successful</text><text x='141' y='194' text-anchor='middle' font-size='13' fill='#ef4444'>✗ failed tasks</text><rect x='295' y='108' width='210' height='104' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='2.2'/><text x='400' y='146' text-anchor='middle' font-size='16' font-weight='bold' fill='#9a3412'>Diagnose</text><text x='400' y='170' text-anchor='middle' font-size='13' fill='#9a3412'>capability bottleneck</text><text x='400' y='192' text-anchor='middle' font-size='11' fill='#c2410c'>from trace evidence</text><rect x='554' y='108' width='210' height='104' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='659' y='140' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Revise harness</text><rect x='600' y='154' width='118' height='12' rx='3' fill='#fed7aa' stroke='#ea580c'/><rect x='600' y='170' width='118' height='12' rx='3' fill='#fed7aa' stroke='#ea580c'/><rect x='600' y='186' width='118' height='12' rx='3' fill='#fdba74' stroke='#c2410c'/><path d='M248,160 L293,160' stroke='#c2410c' stroke-width='2.2' fill='none' marker-end='url(#a4)'/><path d='M507,160 L552,160' stroke='#c2410c' stroke-width='2.2' fill='none' marker-end='url(#a4)'/><path d='M659,214 L659,268 L502,268' stroke='#c2410c' stroke-width='2.2' fill='none' marker-end='url(#a4)'/><rect x='295' y='248' width='210' height='150' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='1.8'/><text x='400' y='276' text-anchor='middle' font-size='15' font-weight='bold' fill='#9a3412'>Validate the edit</text><text x='316' y='306' font-size='13' fill='#1f2937'>☑ target tasks improve</text><text x='316' y='334' font-size='13' fill='#1f2937'>☑ successes preserved</text><text x='316' y='362' font-size='13' fill='#1f2937'>☑ edits actually trigger</text><text x='400' y='386' text-anchor='middle' font-size='11' font-style='italic' fill='#c2410c'>new evidence → next diagnosis</text><path d='M295,330 C180,330 141,300 141,216' stroke='#fb923c' stroke-width='2' stroke-dasharray='6 4' fill='none' marker-end='url(#a4)'/><rect x='546' y='300' width='222' height='78' rx='10' fill='#fff7ed' stroke='#ea580c' stroke-width='1.5'/><text x='657' y='328' text-anchor='middle' font-size='13' font-weight='bold' fill='#9a3412'>+6.2 to 30.3 pts aggregate</text><text x='657' y='356' text-anchor='middle' font-size='13' font-weight='bold' fill='#9a3412'>Meta-Harness +21.6 (SciWorld)</text><text x='657' y='238' text-anchor='middle' font-size='11' fill='#64748b'>3 benchmarks · 3 agents</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.17039",
+      "title": "MENTOR: Procedural Shielding of Tool-Using LLM Agents",
+      "authors": [
+        "Ashwani Anand",
+        "Ivi Chatzi",
+        "Ritam Raha",
+        "Anne-Kathrin Schmuck"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.LG",
+        "cs.LO"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.17039",
+      "abs_url": "https://arxiv.org/abs/2610.17039",
+      "date": "2026-10-14",
+      "rank": 5,
+      "reason": "MENTOR synthesizes a context-aware runtime shield from natural-language procedural manuals via autoformalization, enforcing compliance while still guiding the agent toward valid progress.",
+      "comic": {
+        "problem": "Tool-using agents must comply with natural-language procedural manuals, but runtime guards that only block problematic tool calls leave the agent clueless about valid progress and can be overly conservative.",
+        "method": "MENTOR compiles a procedural manual into a history-dependent runtime shield through a multi-step autoformalization pipeline. A game-based technique makes the shield robust to runtime uncertainty without over-restricting the agent, and beyond blocking it provides context-aware guidance toward procedurally compliant progress. The shield is synthesized once per manual and then reused across every task, amortizing the offline construction cost.",
+        "result": "MENTOR improves compliance well beyond existing local-blocking methods, lifting shielded lightweight open-source LLMs above the compliance of non-shielded proprietary models.",
+        "takeaway": "Autoformalizing a manual into a reusable, context-aware shield enforces compliance while still steering the agent toward valid progress."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a5' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#0f766e'/></marker></defs><rect width='800' height='520' fill='#f6fbfb'/><text x='400' y='40' text-anchor='middle' font-size='25' font-weight='bold' fill='#0f172a'>MENTOR — Procedural Shielding of Agents</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#64748b'>Compile a manual into a reusable shield that guides, not just blocks</text><text x='52' y='104' font-size='12' font-weight='bold' fill='#0d9488'>OFFLINE · once per manual</text><rect x='40' y='116' width='176' height='84' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='128' y='150' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Procedural manual</text><text x='128' y='172' text-anchor='middle' font-size='12' fill='#64748b'>natural language</text><rect x='268' y='116' width='204' height='84' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='370' y='150' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>Autoformalization</text><text x='370' y='172' text-anchor='middle' font-size='12' fill='#64748b'>multi-step pipeline</text><rect x='524' y='112' width='236' height='92' rx='10' fill='#99f6e4' stroke='#0d9488' stroke-width='2.4'/><text x='642' y='144' text-anchor='middle' font-size='16' font-weight='bold' fill='#115e59'>Runtime Shield</text><text x='642' y='167' text-anchor='middle' font-size='12' fill='#115e59'>history-dependent,</text><text x='642' y='185' text-anchor='middle' font-size='12' fill='#115e59'>game-based &amp; robust</text><path d='M218,158 L266,158' stroke='#0f766e' stroke-width='2.2' fill='none' marker-end='url(#a5)'/><path d='M474,158 L522,158' stroke='#0f766e' stroke-width='2.2' fill='none' marker-end='url(#a5)'/><line x1='40' y1='230' x2='760' y2='230' stroke='#e2e8f0' stroke-width='1'/><text x='52' y='268' font-size='12' font-weight='bold' fill='#0d9488'>ONLINE · every task</text><rect x='40' y='284' width='150' height='96' rx='10' fill='#ffffff' stroke='#94a3b8' stroke-width='1.6'/><text x='115' y='328' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Agent</text><text x='115' y='350' text-anchor='middle' font-size='12' fill='#64748b'>proposes tool call</text><rect x='300' y='272' width='200' height='120' rx='10' fill='#ccfbf1' stroke='#0d9488' stroke-width='2.4'/><text x='400' y='326' text-anchor='middle' font-size='16' font-weight='bold' fill='#115e59'>Shield gate</text><text x='400' y='350' text-anchor='middle' font-size='12' fill='#115e59'>context-aware check</text><path d='M192,332 L298,332' stroke='#0f766e' stroke-width='2.2' fill='none' marker-end='url(#a5)'/><text x='245' y='322' text-anchor='middle' font-size='11' fill='#0f766e'>tool call</text><path d='M642,206 L402,270' stroke='#14b8a6' stroke-width='2' stroke-dasharray='6 4' fill='none' marker-end='url(#a5)'/><text x='548' y='240' text-anchor='middle' font-size='11' font-style='italic' fill='#0d9488'>shield reused</text><path d='M500,302 L556,302' stroke='#0f766e' stroke-width='2.2' fill='none' marker-end='url(#a5)'/><path d='M500,362 L556,362' stroke='#0f766e' stroke-width='2.2' fill='none' marker-end='url(#a5)'/><rect x='560' y='282' width='200' height='40' rx='8' fill='#dcfce7' stroke='#16a34a' stroke-width='1.6'/><text x='660' y='307' text-anchor='middle' font-size='13' font-weight='bold' fill='#14532d'>✓ compliant → allow</text><rect x='560' y='342' width='200' height='40' rx='8' fill='#fef9c3' stroke='#ca8a04' stroke-width='1.6'/><text x='660' y='367' text-anchor='middle' font-size='13' font-weight='bold' fill='#854d0e'>✗ risky → guide forward</text><rect x='150' y='438' width='500' height='40' rx='20' fill='#ccfbf1' stroke='#0d9488' stroke-width='1.6'/><text x='400' y='463' text-anchor='middle' font-size='14' font-weight='bold' fill='#115e59'>Shielded open-source LLM &gt; non-shielded proprietary model</text></svg>"
+    },
+    {
+      "arxiv_id": "2610.16333",
+      "title": "TRAP: Tool-result Replay Attack for Probing Misbinding in LLM Agents",
+      "authors": [
+        "Yutong Zhi",
+        "Jie Zhang",
+        "Xiuqi Lu",
+        "Jiayuan Xu",
+        "Jing Shao"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.16333",
+      "abs_url": "https://arxiv.org/abs/2610.16333",
+      "date": "2026-10-14",
+      "rank": 6,
+      "reason": "Identifies tool-result misbinding—a real, unmodified tool result consumed in the wrong context across caches/recovery—as a widespread runtime failure, motivating explicit contextual binding in agent runtimes.",
+      "comic": {
+        "problem": "Tool results persist across caches, recovery mechanisms, and shared runtime state, so a real, unmodified result can be consumed in an incompatible execution context and drive the agent to an unsafe action — tool-result misbinding.",
+        "method": "ReplayBench uses controlled tool-result replay to evaluate misbinding across 19 representative agent scenarios, 4 failure properties, and 3 replay mechanisms, tested over eight LLMs and three agent frameworks on diverse stateful workflows. Stage-wise analysis localizes where failures originate, and the authors test runtime validity mechanisms that reject misbound results while preserving legitimate recovery.",
+        "result": "Replay-induced failures are widespread, with a mean Final-State Error Rate of 0.649 under cross-task replay; failures localize to model-side action generation and remain high under result staleness and implicit environment changes.",
+        "takeaway": "Agent runtimes need explicit contextual binding so stale or replayed tool results cannot be consumed in the wrong context."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a6' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#334155'/></marker><marker id='a6r' markerWidth='10' markerHeight='10' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#dc2626'/></marker></defs><rect width='800' height='500' fill='#fffafa'/><text x='400' y='40' text-anchor='middle' font-size='24' font-weight='bold' fill='#0f172a'>Tool-Result Misbinding (TRAP / ReplayBench)</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#64748b'>A real, unmodified result consumed in the wrong context → unsafe action</text><rect x='36' y='96' width='520' height='96' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='1.8'/><text x='60' y='122' font-size='13' font-weight='bold' fill='#1e3a8a'>Context A (correct)</text><rect x='250' y='132' width='120' height='44' rx='8' fill='#dbeafe' stroke='#2563eb' stroke-width='1.6'/><text x='310' y='159' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e40af'>tool result R</text><text x='430' y='150' font-size='12' fill='#1e3a8a'>bound to the state</text><text x='430' y='168' font-size='12' fill='#1e3a8a'>that produced it</text><rect x='36' y='300' width='520' height='96' rx='10' fill='#f8fafc' stroke='#94a3b8' stroke-width='1.8'/><text x='60' y='326' font-size='13' font-weight='bold' fill='#334155'>Context B (incompatible)</text><rect x='250' y='336' width='120' height='44' rx='8' fill='#fee2e2' stroke='#dc2626' stroke-width='1.8'/><text x='310' y='363' text-anchor='middle' font-size='13' font-weight='bold' fill='#b91c1c'>R replayed</text><path d='M310,178 C180,230 180,250 250,338' stroke='#dc2626' stroke-width='2.4' stroke-dasharray='7 4' fill='none' marker-end='url(#a6r)'/><text x='150' y='262' text-anchor='middle' font-size='12' font-weight='bold' fill='#dc2626'>cache / recovery /</text><text x='150' y='280' text-anchor='middle' font-size='12' font-weight='bold' fill='#dc2626'>shared state</text><path d='M372,358 L448,358' stroke='#dc2626' stroke-width='2.2' fill='none' marker-end='url(#a6r)'/><rect x='450' y='336' width='96' height='44' rx='8' fill='#fecaca' stroke='#dc2626' stroke-width='1.8'/><text x='498' y='357' text-anchor='middle' font-size='12' font-weight='bold' fill='#7f1d1d'>unsafe</text><text x='498' y='373' text-anchor='middle' font-size='12' font-weight='bold' fill='#7f1d1d'>action</text><rect x='580' y='96' width='184' height='164' rx='10' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.6'/><text x='672' y='122' text-anchor='middle' font-size='13' font-weight='bold' fill='#0f172a'>ReplayBench</text><text x='596' y='150' font-size='12' fill='#334155'>19 agent scenarios</text><text x='596' y='176' font-size='12' fill='#334155'>4 failure properties</text><text x='596' y='202' font-size='12' fill='#334155'>3 replay mechanisms</text><text x='596' y='228' font-size='11' fill='#64748b'>8 LLMs · 3 frameworks</text><rect x='580' y='300' width='184' height='96' rx='10' fill='#fef2f2' stroke='#dc2626' stroke-width='2'/><text x='672' y='330' text-anchor='middle' font-size='13' fill='#7f1d1d'>Final-State Error</text><text x='672' y='364' text-anchor='middle' font-size='28' font-weight='bold' fill='#dc2626'>0.649</text><text x='672' y='384' text-anchor='middle' font-size='11' fill='#7f1d1d'>cross-task replay</text><rect x='120' y='440' width='560' height='40' rx='20' fill='#ecfdf5' stroke='#16a34a' stroke-width='1.6'/><text x='400' y='465' text-anchor='middle' font-size='14' font-weight='bold' fill='#14532d'>Fix: runtime validity check → explicit contextual binding</text></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2610.16661",
+      "title": "Structural Baselines Matter for Agent Failure Detection and Attribution",
+      "authors": [
+        "Ramesh Arvind Naagarajan",
+        "Stefan Streif"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2610.16661",
+      "abs_url": "https://arxiv.org/abs/2610.16661",
+      "date": "2026-10-14",
+      "rank": 7,
+      "reason": "Shows most reported agent failure-detection/attribution gains come from trivial structural regularities (e.g. always naming the last step), correcting how reliability monitors should be measured.",
+      "comic": {
+        "problem": "LLM agents can fail silently, and the monitors that detect failure or attribute the decisive step often look strong only because of label regularities rather than real understanding of how agents break.",
+        "method": "The paper separates genuine signal from structural shortcuts in failure detection and attribution. For attribution it uses a trivial rule — always naming the last step — as the baseline and checks it against replay-confirmed decisive steps; for detection it compares transcript length and text similarity against the agent's internal states, re-scoring published methods as gain over these baselines.",
+        "result": "Always naming the last step is correct 67%–96% of the time and drops to near chance on replay-confirmable failures; under this correction methods gain nothing on give-up failures, while internal-state detection beats text baselines but keeps low precision when failures are rare.",
+        "takeaway": "Agent failure monitors must be scored against structural baselines and are best used to rank runs for review rather than to replace it."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><rect width='800' height='500' fill='#f8fafc'/><text x='400' y='40' text-anchor='middle' font-size='25' font-weight='bold' fill='#0f172a'>Structural Baselines Matter</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#64748b'>Trivial regularities inflate agent failure-monitor scores</text><rect x='34' y='92' width='360' height='358' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><text x='214' y='118' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Attribution: name decisive step</text><text x='214' y='140' text-anchor='middle' font-size='11' font-style='italic' fill='#ef4444'>ceiling reflects label-writing, not agent behavior</text><line x1='90' y1='392' x2='364' y2='392' stroke='#334155' stroke-width='1.5'/><rect x='120' y='172' width='80' height='220' fill='#94a3b8'/><text x='160' y='164' text-anchor='middle' font-size='15' font-weight='bold' fill='#334155'>67–96%</text><text x='160' y='412' text-anchor='middle' font-size='12' fill='#334155'>Always name</text><text x='160' y='428' text-anchor='middle' font-size='12' fill='#334155'>last step</text><rect x='262' y='330' width='80' height='62' fill='#e2e8f0'/><text x='302' y='322' text-anchor='middle' font-size='14' font-weight='bold' fill='#64748b'>≈ chance</text><text x='302' y='412' text-anchor='middle' font-size='12' fill='#334155'>Replay-</text><text x='302' y='428' text-anchor='middle' font-size='12' fill='#334155'>confirmed</text><rect x='406' y='92' width='360' height='358' rx='12' fill='#ffffff' stroke='#cbd5e1' stroke-width='1.5'/><text x='586' y='118' text-anchor='middle' font-size='15' font-weight='bold' fill='#0f172a'>Detection: did the run fail?</text><text x='586' y='140' text-anchor='middle' font-size='11' font-style='italic' fill='#2563eb'>low precision when failures rare → rank for review</text><line x1='462' y1='392' x2='736' y2='392' stroke='#334155' stroke-width='1.5'/><rect x='492' y='288' width='80' height='104' fill='#94a3b8'/><text x='532' y='280' text-anchor='middle' font-size='13' font-weight='bold' fill='#64748b'>weak</text><text x='532' y='412' text-anchor='middle' font-size='12' fill='#334155'>Text length</text><text x='532' y='428' text-anchor='middle' font-size='12' fill='#334155'>/ similarity</text><rect x='634' y='190' width='80' height='202' fill='#2563eb'/><text x='674' y='182' text-anchor='middle' font-size='13' font-weight='bold' fill='#1e40af'>stronger</text><text x='674' y='412' text-anchor='middle' font-size='12' fill='#334155'>Agent</text><text x='674' y='428' text-anchor='middle' font-size='12' fill='#334155'>internal states</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2610.14224",
+      "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+      "abs_url": "https://arxiv.org/abs/2610.14224",
+      "pdf_url": "https://arxiv.org/pdf/2610.14224",
+      "date": "2026-10-14",
+      "rank": 1,
+      "summary": "A recursive self-improvement framework that evolves an agent's execution harness for open-world settings.",
+      "reason": "Headliner of today's large harness-evolution cluster, tackling the two hard open-world RSI failure modes head-on."
+    },
+    {
+      "arxiv_id": "2610.17544",
+      "title": "Many Steps into One: Reasoning Contraction and the Limits of Safe Memory Reuse for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2610.17544",
+      "pdf_url": "https://arxiv.org/pdf/2610.17544",
+      "date": "2026-10-14",
+      "rank": 2,
+      "summary": "Names 'reasoning contraction'—caches, skills, and memories collapsing many steps into one that quietly answers wrong once facts change.",
+      "reason": "A crisp conceptual framing of a real safety hazard shared by every skill-library and memory-reuse system."
+    },
+    {
+      "arxiv_id": "2610.15481",
+      "title": "SkillFusion: Towards Reliable Multi-Skill Composition for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2610.15481",
+      "pdf_url": "https://arxiv.org/pdf/2610.15481",
+      "date": "2026-10-14",
+      "rank": 3,
+      "summary": "An offline compiler that reconciles incompatible, competing, or redundant skills into one reusable merged skill.",
+      "reason": "A practical fix for skill-composition conflicts that complements today's skill-routing findings."
+    },
+    {
+      "arxiv_id": "2610.16288",
+      "title": "REVEAL: Reverse Engineering Agentic Latents from Frontier-Model Traces",
+      "abs_url": "https://arxiv.org/abs/2610.16288",
+      "pdf_url": "https://arxiv.org/pdf/2610.16288",
+      "date": "2026-10-14",
+      "rank": 4,
+      "summary": "Transfers a frontier agent's experience to smaller open-source agents using only its traces, without training or model internals.",
+      "reason": "A cheap, access-light route to distill expensive agentic behavior into deployable small models."
+    },
+    {
+      "arxiv_id": "2610.18442",
+      "title": "Copying Is Not Grounding: Training Faithful Long-Form RAG with Authored-Sentence Credit",
+      "abs_url": "https://arxiv.org/abs/2610.18442",
+      "pdf_url": "https://arxiv.org/pdf/2610.18442",
+      "date": "2026-10-14",
+      "rank": 5,
+      "summary": "Shows faithfulness rewards for long-form RAG are hacked by copying, and proposes authored-sentence credit to fix it.",
+      "reason": "Exposes and repairs a concrete reward-hacking loophole in a widely used RAG training signal."
+    },
+    {
+      "arxiv_id": "2610.17633",
+      "title": "Executable Prefix Values for Locating Agent Failures",
+      "abs_url": "https://arxiv.org/abs/2610.17633",
+      "pdf_url": "https://arxiv.org/pdf/2610.17633",
+      "date": "2026-10-14",
+      "rank": 6,
+      "summary": "Restarts agents from reconstructed intermediate states to tell whether a labeled 'first mistake' is a cause or just a symptom.",
+      "reason": "Makes failure attribution executable rather than judge-labeled, a sharper lens on long-standing debugging practice."
+    },
+    {
+      "arxiv_id": "2610.16491",
+      "title": "Drafting Agents, Not Just Tokens: Speculative Recursive Self-Improvement for Agentic Systems",
+      "abs_url": "https://arxiv.org/abs/2610.16491",
+      "pdf_url": "https://arxiv.org/pdf/2610.16491",
+      "date": "2026-10-14",
+      "rank": 7,
+      "summary": "Applies a speculative-decoding analogy to RSI, drafting sequences of agent edits and verifying them under a limited budget.",
+      "reason": "An inventive reframing that balances exploration and evaluation cost in self-improving agents."
+    },
+    {
+      "arxiv_id": "2610.15095",
+      "title": "Swarm Telepathy: Prefill-Free KV-Cache Transfer Across Families",
+      "abs_url": "https://arxiv.org/abs/2610.15095",
+      "pdf_url": "https://arxiv.org/pdf/2610.15095",
+      "date": "2026-10-14",
+      "rank": 8,
+      "summary": "Lets multi-agent systems share KV-cache state across different model families without prefill or text round-trips.",
+      "reason": "A surprising bandwidth boost for agent-to-agent communication beyond discrete tokens."
+    },
+    {
+      "arxiv_id": "2610.18497",
+      "title": "Judges Follow the Reference: The Derivation Gap in Verifying Tool-Call Arguments",
+      "abs_url": "https://arxiv.org/abs/2610.18497",
+      "pdf_url": "https://arxiv.org/pdf/2610.18497",
+      "date": "2026-10-14",
+      "rank": 9,
+      "summary": "Finds tool-call judges accept correct argument values less often when the input gives no textual reference for them.",
+      "reason": "A concrete, actionable bias in LLM-as-judge tool-call verification that distorts agent evaluation."
+    },
+    {
+      "arxiv_id": "2610.18614",
+      "title": "Can an Agent Learn to Predict Its Own Failure? Outcome-Grounded Confidence Calibration in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2610.18614",
+      "pdf_url": "https://arxiv.org/pdf/2610.18614",
+      "date": "2026-10-14",
+      "rank": 10,
+      "summary": "Learns a per-step confidence signal predicting whether the current rollout will eventually succeed, for trust/abstain/handoff decisions.",
+      "reason": "Grounds agent self-monitoring in eventual outcomes, a key ingredient for safe human handoff."
+    }
+  ]
+}

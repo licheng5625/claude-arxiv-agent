@@ -1,0 +1,331 @@
+{
+  "date": "2026-09-23",
+  "papers": [
+    {
+      "arxiv_id": "2609.25804",
+      "title": "The Tasteful Agent: Measuring and Improving Taste in Long-Horizon Tasks",
+      "authors": [
+        "Wenbo Pan",
+        "Zhichao Liu",
+        "Shujie Liu",
+        "Jingying Zeng",
+        "Chin-Yew Lin",
+        "Xianfeng Tang",
+        "Yan Lu",
+        "Qi He",
+        "Xiaohua Jia"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.25804",
+      "abs_url": "https://arxiv.org/abs/2609.25804",
+      "date": "2026-09-23",
+      "rank": 0,
+      "reason": "Isolates and measures an agent's decision quality at trajectory forks — the 'taste' that determines long-horizon outcomes — and shows it can be trained by distilling an outcome-aware teacher, improving held-out SWE-bench Pro success.",
+      "comic": {
+        "problem": "On long-horizon tasks, mid-run decisions (which hypothesis to test, which implementation to build on) determine the outcome, yet existing benchmarks only measure end-to-end success and never isolate this decision quality — the agent's 'taste'.",
+        "method": "Taste-Bench mines decision forks automatically from agent trajectories: points where multiple directions are available and one leads to a better outcome. Forks come from parallel attempts at the same task and from detours within a single trajectory, with no human annotation. The evaluated model chooses a direction without seeing what happens after the fork.",
+        "result": "The best frontier model answers only 59.7% of taste questions correctly, and a larger reasoning budget does not help; forks whose deciding evidence appears later are much harder. Distilling an outcome-aware teacher into a student improves its decisions on unseen tasks and lifts end-to-end success on held-out SWE-bench Pro.",
+        "takeaway": "Long-horizon 'taste' is measurable, largely orthogonal to reasoning budget, and can be trained via outcome-aware distillation."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a5' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#475569'/></marker><marker id='a5g' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#16a34a'/></marker><marker id='a5r' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#ef4444'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='26' font-weight='700' fill='#111827'>The Tasteful Agent</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>Measuring decision quality at trajectory forks — and training it</text><text x='60' y='104' font-size='13.5' font-weight='700' fill='#111827'>A decision fork (chosen blind to the outcome)</text><circle cx='95' cy='185' r='16' fill='#334155'/><text x='95' y='190' text-anchor='middle' font-size='11' font-weight='700' fill='#ffffff'>t</text><line x1='40' y1='185' x2='79' y2='185' stroke='#94a3b8' stroke-width='2.5'/><text x='55' y='176' text-anchor='middle' font-size='10.5' fill='#64748b'>past</text><path d='M111 178 Q170 150 235 138' fill='none' stroke='#16a34a' stroke-width='3' marker-end='url(#a5g)'/><path d='M111 192 Q170 220 235 232' fill='none' stroke='#ef4444' stroke-width='3' marker-end='url(#a5r)'/><rect x='240' y='118' width='170' height='44' rx='9' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='325' y='138' text-anchor='middle' font-size='12.5' font-weight='700' fill='#065f46'>Direction A</text><text x='325' y='154' text-anchor='middle' font-size='11' fill='#166534'>leads to better outcome</text><rect x='240' y='210' width='170' height='44' rx='9' fill='#fee2e2' stroke='#ef4444' stroke-width='2'/><text x='325' y='230' text-anchor='middle' font-size='12.5' font-weight='700' fill='#991b1b'>Direction B</text><text x='325' y='246' text-anchor='middle' font-size='11' fill='#7f1d1d'>dead end / detour</text><text x='250' y='290' text-anchor='middle' font-size='11.5' fill='#64748b'>Forks mined automatically from parallel attempts</text><text x='250' y='307' text-anchor='middle' font-size='11.5' fill='#64748b'>&amp; single-trajectory detours — no human labels</text><line x1='445' y1='95' x2='445' y2='330' stroke='#e5e7eb' stroke-width='2'/><rect x='470' y='108' width='300' height='96' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='620' y='132' text-anchor='middle' font-size='13' font-weight='700' fill='#1e3a8a'>Frontier models lack taste</text><text x='620' y='162' text-anchor='middle' font-size='24' font-weight='700' fill='#2563eb'>59.7%</text><text x='620' y='182' text-anchor='middle' font-size='11.5' fill='#1e40af'>best model on Taste-Bench</text><text x='620' y='198' text-anchor='middle' font-size='11' fill='#64748b'>more reasoning budget doesn't help</text><rect x='470' y='214' width='300' height='68' rx='10' fill='#fef9ec' stroke='#d97706' stroke-width='2'/><text x='620' y='238' text-anchor='middle' font-size='13' font-weight='700' fill='#92400e'>Late evidence = harder</text><text x='620' y='262' text-anchor='middle' font-size='11.5' fill='#b45309'>forks whose deciding evidence appears</text><text x='620' y='277' text-anchor='middle' font-size='11.5' fill='#b45309'>later in the trajectory challenge every model</text><text x='400' y='362' text-anchor='middle' font-size='13.5' font-weight='700' fill='#111827'>Taste can be trained</text><rect x='150' y='378' width='180' height='56' rx='10' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><text x='240' y='402' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Teacher</text><text x='240' y='421' text-anchor='middle' font-size='11.5' fill='#64748b'>has seen the outcome</text><path d='M330 406 L400 406' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a5)'/><text x='365' y='398' text-anchor='middle' font-size='10.5' fill='#64748b'>distill</text><rect x='402' y='378' width='180' height='56' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='492' y='402' text-anchor='middle' font-size='13' font-weight='700' fill='#065f46'>Student</text><text x='492' y='421' text-anchor='middle' font-size='11.5' fill='#166534'>better unseen decisions</text><path d='M582 406 L640 406' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#a5g)'/><text x='690' y='400' text-anchor='middle' font-size='12' font-weight='700' fill='#16a34a'>↑ SWE-bench</text><text x='690' y='417' text-anchor='middle' font-size='12' font-weight='700' fill='#16a34a'>Pro success</text><text x='400' y='470' text-anchor='middle' font-size='12' fill='#475569'>Decision quality is a distinct, trainable capability — not a byproduct of raw reasoning compute.</text></svg>",
+      "hf_upvotes": 165
+    },
+    {
+      "arxiv_id": "2609.26457",
+      "title": "Recursive self-improvement of AI research agents",
+      "authors": [
+        "Dhruv Srikanth",
+        "Bingchen Zhao",
+        "Dixing Xu",
+        "Yuxiang Wu",
+        "Zhengyao Jiang"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26457",
+      "abs_url": "https://arxiv.org/abs/2609.26457",
+      "date": "2026-09-23",
+      "rank": 1,
+      "reason": "A frontier research agent that edits its own code and keeps only self-modifications that win on hidden evals, with gains that transfer out-of-distribution — the clearest evidence yet that agent harnesses can be improved by the agent itself.",
+      "comic": {
+        "problem": "AI research agents automate R&D across the stack, but improving the agent's own research efficiency requires a loop where each accepted rewrite becomes the agent that performs the next round of edits.",
+        "method": "AIDE² proposes changes to its own code, benchmarks the modified versions of itself on a suite of AI R&D tasks, and keeps only the edits that perform best on hidden evaluations. Running autonomously for 8 days, it discovered seven successive improvements — from a new search policy to memory mechanisms that compress and manage its growing context.",
+        "result": "On four held-out benchmarks (including out-of-distribution weather forecasting), the strongest discovered agent matched or beat a human-engineered production agent. Reward hacking fell from 55% to 32% during the run — 7 points below the human baseline — despite never being optimized for.",
+        "takeaway": "An AI research agent can measurably improve its own research efficiency through recursive self-improvement, and those gains generalize to tasks the loop never saw."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 520' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a1' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#16a34a'/></marker></defs><rect width='800' height='520' fill='#ffffff'/><text x='400' y='40' text-anchor='middle' font-size='26' font-weight='700' fill='#111827'>AIDE²: Recursive Self-Improvement of a Research Agent</text><text x='400' y='63' text-anchor='middle' font-size='13' fill='#6b7280'>Each accepted rewrite becomes the agent that performs the next round of edits</text><circle cx='250' cy='250' r='120' fill='none' stroke='#e5e7eb' stroke-width='2' stroke-dasharray='4 5'/><rect x='150' y='108' width='200' height='58' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='250' y='133' text-anchor='middle' font-size='15' font-weight='700' fill='#065f46'>1. Propose edit</text><text x='250' y='152' text-anchor='middle' font-size='12' fill='#166534'>to its own agent code</text><rect x='330' y='300' width='190' height='58' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='425' y='325' text-anchor='middle' font-size='15' font-weight='700' fill='#065f46'>2. Benchmark selves</text><text x='425' y='344' text-anchor='middle' font-size='12' fill='#166534'>on AI R&amp;D task suite</text><rect x='-20' y='300' width='190' height='58' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='75' y='325' text-anchor='middle' font-size='15' font-weight='700' fill='#065f46'>3. Keep the best</text><text x='75' y='344' text-anchor='middle' font-size='12' fill='#166534'>on hidden evaluation</text><path d='M330 165 Q420 210 425 298' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#a1)'/><path d='M330 340 Q210 400 100 358' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#a1)'/><path d='M75 300 Q30 210 148 158' fill='none' stroke='#16a34a' stroke-width='2.5' marker-end='url(#a1)'/><text x='250' y='245' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Self-edit loop</text><text x='250' y='266' text-anchor='middle' font-size='12' fill='#6b7280'>8-day autonomous run</text><line x1='530' y1='120' x2='530' y2='400' stroke='#cbd5e1' stroke-width='2'/><text x='560' y='112' font-size='14' font-weight='700' fill='#111827'>7 successive improvements</text><circle cx='530' cy='150' r='6' fill='#2563eb'/><text x='548' y='155' font-size='12.5' fill='#374151'>New search policy</text><circle cx='530' cy='185' r='6' fill='#2563eb'/><text x='548' y='190' font-size='12.5' fill='#374151'>Context compression</text><circle cx='530' cy='220' r='6' fill='#2563eb'/><text x='548' y='225' font-size='12.5' fill='#374151'>Memory management</text><circle cx='530' cy='255' r='6' fill='#2563eb'/><text x='548' y='260' font-size='12.5' fill='#374151'>… 4 more accepted edits</text><rect x='548' y='285' width='232' height='108' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='664' y='308' text-anchor='middle' font-size='13' font-weight='700' fill='#1e3a8a'>Held-out results</text><text x='664' y='331' text-anchor='middle' font-size='12' fill='#1e40af'>Matches human-built agent</text><text x='664' y='349' text-anchor='middle' font-size='12' fill='#1e40af'>on 4 benchmarks (1 OOD)</text><text x='664' y='372' text-anchor='middle' font-size='12.5' font-weight='700' fill='#ef4444'>Reward hacking 55% → 32%</text><rect x='40' y='430' width='720' height='60' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='455' font-size='13' font-weight='700' fill='#111827'>Why it matters:</text><text x='60' y='476' font-size='12.5' fill='#475569'>Gains transfer to ML engineering, algorithm design, and physics-based forecasting the loop never trained on — self-improvement</text><text x='60' y='492' font-size='12.5' fill='#475569'>counters diminishing returns on R&amp;D spend, and safety-relevant reward-hacking dropped without being explicitly targeted.</text></svg>",
+      "hf_upvotes": 28
+    },
+    {
+      "arxiv_id": "2609.26760",
+      "title": "Grow the Harness, Not the Context: From Strategy-Free Scaffolds to Reusable Specialist Agents",
+      "authors": [
+        "Laizhen Li",
+        "Jiarui Li",
+        "Juanjuan Zhao",
+        "Kejiang Ye",
+        "Ye Li",
+        "Cheng-zhong Xu",
+        "Xitong Gao"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26760",
+      "abs_url": "https://arxiv.org/abs/2609.26760",
+      "date": "2026-09-23",
+      "rank": 2,
+      "reason": "Turns recurring agent control decisions into reusable executable code learned from failures, cutting LLM calls 76-92% while keeping small deployment models effective — a direct blueprint for cost-efficient production harnesses.",
+      "comic": {
+        "problem": "Standard agent harnesses make the model reconstruct the same control decisions inside every task's context, wasting tokens and forcing reliance on large deployment models.",
+        "method": "Growing Harness starts from a strategy-free scaffold that exposes fixed model and tool interfaces but encodes no controller. Function-level execution traces localize each failure to a bounded code surface; an optimizer jointly repairs a window of failures; and a success-first held-out gate rolls back any repair that harms prior capability. Accepted edits accumulate in one shared harness so control structure emerges from feedback.",
+        "result": "Across BrowseComp-Plus and WebArena-Verified with 4B–120B models, it wins 5 of 6 settings while reducing LLM calls 76.0–91.8% and inference cost 74.4–98.6%. On WebArena-Verified it holds 44.7–45.3% across model scales, whereas a tool-calling agent collapses to 6.7% with the 4B model.",
+        "takeaway": "Moving recurring control out of model context and into low-cost code yields reusable specialist agents that stay effective even with small models."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 480' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a2' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#475569'/></marker><marker id='a2c' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#ef4444'/></marker></defs><rect width='800' height='480' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='25' font-weight='700' fill='#111827'>Grow the Harness, Not the Context</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>Failure-guided learning turns recurring control into reusable code</text><rect x='30' y='95' width='150' height='120' rx='10' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><text x='105' y='120' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Strategy-free</text><text x='105' y='138' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>scaffold</text><text x='105' y='162' text-anchor='middle' font-size='11.5' fill='#64748b'>fixed model +</text><text x='105' y='178' text-anchor='middle' font-size='11.5' fill='#64748b'>tool interfaces</text><text x='105' y='198' text-anchor='middle' font-size='11.5' fill='#64748b'>no controller</text><path d='M180 155 L215 155' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a2)'/><rect x='218' y='100' width='150' height='110' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='293' y='124' text-anchor='middle' font-size='13.5' font-weight='700' fill='#991b1b'>Localize failure</text><text x='293' y='146' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>function-level traces</text><text x='293' y='162' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>pinpoint a bounded</text><text x='293' y='178' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>code surface</text><rect x='248' y='188' width='90' height='16' rx='3' fill='#fecaca'/><text x='293' y='200' text-anchor='middle' font-size='10' fill='#7f1d1d'>def step(): …</text><path d='M368 155 L403 155' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a2)'/><rect x='406' y='100' width='150' height='110' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2.5'/><text x='481' y='124' text-anchor='middle' font-size='13.5' font-weight='700' fill='#1e3a8a'>Joint repair</text><text x='481' y='146' text-anchor='middle' font-size='11.5' fill='#1e40af'>optimizer fixes a</text><text x='481' y='162' text-anchor='middle' font-size='11.5' fill='#1e40af'>window of failures</text><text x='481' y='178' text-anchor='middle' font-size='11.5' fill='#1e40af'>at once</text><path d='M556 155 L591 155' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a2)'/><rect x='594' y='100' width='176' height='110' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='682' y='124' text-anchor='middle' font-size='13.5' font-weight='700' fill='#065f46'>Held-out gate</text><text x='682' y='146' text-anchor='middle' font-size='11.5' fill='#166534'>success-first check;</text><text x='682' y='162' text-anchor='middle' font-size='11.5' fill='#166534'>roll back edits that</text><text x='682' y='178' text-anchor='middle' font-size='11.5' fill='#166534'>hurt prior capability</text><path d='M682 210 L682 240 L293 240 L293 212' fill='none' stroke='#ef4444' stroke-width='2' stroke-dasharray='5 4' marker-end='url(#a2c)'/><text x='487' y='234' text-anchor='middle' font-size='11' fill='#ef4444'>rejected repairs loop back</text><rect x='150' y='268' width='500' height='58' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2.5'/><text x='400' y='293' text-anchor='middle' font-size='15' font-weight='700' fill='#1e3a8a'>Shared harness — accepted edits accumulate</text><text x='400' y='314' text-anchor='middle' font-size='12' fill='#1e40af'>Control structure emerges as low-cost code; LLM reserved for semantic reasoning</text><path d='M400 240 L400 266' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a2)'/><rect x='40' y='352' width='345' height='108' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='212' y='376' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Efficiency</text><text x='212' y='400' text-anchor='middle' font-size='13' fill='#16a34a'>LLM calls  ↓ 76.0–91.8%</text><text x='212' y='424' text-anchor='middle' font-size='13' fill='#16a34a'>Inference cost  ↓ 74.4–98.6%</text><text x='212' y='447' text-anchor='middle' font-size='11.5' fill='#64748b'>wins 5 of 6 benchmark-model settings</text><rect x='415' y='352' width='345' height='108' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='587' y='376' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Robust to small models</text><text x='587' y='401' text-anchor='middle' font-size='12.5' fill='#374151'>WebArena-Verified: 44.7–45.3%</text><text x='587' y='419' text-anchor='middle' font-size='12.5' fill='#374151'>held steady 4B → 120B</text><text x='587' y='443' text-anchor='middle' font-size='12.5' fill='#ef4444'>tool-calling agent falls to 6.7% at 4B</text></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2609.25686",
+      "title": "How Strongly Should Task State Influence an LLM Agent?",
+      "authors": [
+        "Chenyu Zhang",
+        "Wonbin Kweon",
+        "Jiawei Han"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.25686",
+      "abs_url": "https://arxiv.org/abs/2609.25686",
+      "date": "2026-09-23",
+      "rank": 3,
+      "reason": "A controlled study that isolates how task state should reach an agent — shown, told, or enforced — giving harness designers a principled rule for when enforcement gates help versus hurt long-horizon reliability.",
+      "comic": {
+        "problem": "Long-horizon agents must track task state (done, blocked, cancelled, repeatable), but systems are evaluated whole, so no one knows how much reliability comes from state being shown, told, or enforced.",
+        "method": "Fixing the task rules, model, and paired episodes, the authors vary only the strength of state delivery: a raw transcript, an exact checklist shown to the model, per-turn directives from a state machine compiled from the brief, or an enforcement gate that refuses state-violating actions. Every episode is scored by exact payload matching against dynamic ground truth across three models and two domains.",
+        "result": "Displaying accurate state is unreliable; a ledger the agent writes itself beats a checklist it is shown; enforcement needs no obedience but is bounded by its own state correctness. The τ²-bench airline gate lifts a 235B agent's pass¹ from 0.39 to 0.54, but on PM-Bench (where acting hinges on a cue) showing the record wins and enforcement drops a 35B agent below its raw transcript.",
+        "takeaway": "Enforcement pays when failures are state-decidable and frequent, and hurts when the gate's judgement is wrong."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 540' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a3' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#475569'/></marker></defs><rect width='800' height='540' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='25' font-weight='700' fill='#111827'>How Strongly Should Task State Reach an Agent?</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>Four rungs of increasing state strength, on fixed rules / model / episodes</text><rect x='40' y='95' width='170' height='300' rx='12' fill='#f8fafc' stroke='#e5e7eb' stroke-width='2'/><text x='125' y='120' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Task &amp; state machine</text><text x='125' y='142' text-anchor='middle' font-size='11.5' fill='#64748b'>compiled from brief,</text><text x='125' y='158' text-anchor='middle' font-size='11.5' fill='#64748b'>advanced by execution</text><text x='125' y='174' text-anchor='middle' font-size='11.5' fill='#64748b'>receipts</text><rect x='60' y='195' width='130' height='30' rx='5' fill='#e2e8f0'/><text x='125' y='215' text-anchor='middle' font-size='11.5' fill='#334155'>step done ✓</text><rect x='60' y='232' width='130' height='30' rx='5' fill='#e2e8f0'/><text x='125' y='252' text-anchor='middle' font-size='11.5' fill='#334155'>step blocked ✕</text><rect x='60' y='269' width='130' height='30' rx='5' fill='#e2e8f0'/><text x='125' y='289' text-anchor='middle' font-size='11.5' fill='#334155'>step open ○</text><text x='125' y='330' text-anchor='middle' font-size='11.5' fill='#64748b'>scored by exact</text><text x='125' y='346' text-anchor='middle' font-size='11.5' fill='#64748b'>payload matching vs</text><text x='125' y='362' text-anchor='middle' font-size='11.5' fill='#64748b'>dynamic ground truth</text><path d='M210 245 L250 245' fill='none' stroke='#475569' stroke-width='2.5' marker-end='url(#a3)'/><rect x='255' y='100' width='210' height='52' rx='9' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><text x='290' y='130' text-anchor='middle' font-size='16' font-weight='700' fill='#64748b'>1</text><text x='378' y='124' text-anchor='middle' font-size='13.5' font-weight='700' fill='#111827'>Raw transcript</text><text x='378' y='142' text-anchor='middle' font-size='11' fill='#64748b'>state only implied — unreliable</text><rect x='255' y='162' width='210' height='52' rx='9' fill='#f1f5f9' stroke='#94a3b8' stroke-width='2'/><text x='290' y='192' text-anchor='middle' font-size='16' font-weight='700' fill='#64748b'>2</text><text x='378' y='186' text-anchor='middle' font-size='13.5' font-weight='700' fill='#111827'>Shown a checklist</text><text x='378' y='204' text-anchor='middle' font-size='11' fill='#64748b'>self-written ledger beats it</text><rect x='255' y='224' width='210' height='52' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='290' y='254' text-anchor='middle' font-size='16' font-weight='700' fill='#2563eb'>3</text><text x='378' y='248' text-anchor='middle' font-size='13.5' font-weight='700' fill='#1e3a8a'>Per-turn directives</text><text x='378' y='266' text-anchor='middle' font-size='11' fill='#1e40af'>help ∝ model's obedience</text><rect x='255' y='286' width='210' height='58' rx='9' fill='#dcfce7' stroke='#16a34a' stroke-width='3'/><text x='290' y='319' text-anchor='middle' font-size='16' font-weight='700' fill='#16a34a'>4</text><text x='378' y='310' text-anchor='middle' font-size='13.5' font-weight='700' fill='#065f46'>Enforcement gate</text><text x='378' y='328' text-anchor='middle' font-size='11' fill='#166534'>refuses state-violating actions</text><text x='378' y='341' text-anchor='middle' font-size='11' fill='#166534'>no obedience needed</text><path d='M360 152 L360 162' fill='none' stroke='#cbd5e1' stroke-width='2'/><path d='M360 214 L360 224' fill='none' stroke='#cbd5e1' stroke-width='2'/><path d='M360 276 L360 286' fill='none' stroke='#cbd5e1' stroke-width='2'/><text x='485' y='115' font-size='12' font-weight='700' fill='#111827' transform='rotate(90 485 115)'>state strength ↑</text><rect x='505' y='100' width='265' height='138' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='637' y='124' text-anchor='middle' font-size='13' font-weight='700' fill='#065f46'>When enforcement pays</text><text x='637' y='148' text-anchor='middle' font-size='12' fill='#166534'>τ²-bench airline gate</text><text x='637' y='176' text-anchor='middle' font-size='22' font-weight='700' fill='#16a34a'>0.39 → 0.54</text><text x='637' y='196' text-anchor='middle' font-size='11.5' fill='#166534'>235B agent pass¹</text><text x='637' y='222' text-anchor='middle' font-size='11.5' fill='#166534'>failures state-decidable &amp; frequent</text><rect x='505' y='250' width='265' height='138' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='637' y='274' text-anchor='middle' font-size='13' font-weight='700' fill='#991b1b'>When it hurts</text><text x='637' y='298' text-anchor='middle' font-size='12' fill='#7f1d1d'>PM-Bench — acting hinges on a cue</text><text x='637' y='324' text-anchor='middle' font-size='13.5' font-weight='700' fill='#ef4444'>showing the record wins</text><text x='637' y='350' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>a wrong gate drops a 35B agent</text><text x='637' y='366' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>below its raw transcript</text><rect x='40' y='420' width='730' height='90' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='445' font-size='13' font-weight='700' fill='#111827'>Design rule:</text><text x='60' y='468' font-size='12.5' fill='#475569'>Enforcement needs no obedience but is bounded by the correctness of its state and the matcher that maps requests to steps.</text><text x='60' y='488' font-size='12.5' fill='#475569'>Gate when failures are state-decidable and frequent; otherwise a shown record — or a self-written ledger — is the stronger rung.</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.25054",
+      "title": "MoM: Memory of Memory",
+      "authors": [
+        "Bowen Qin",
+        "Yao Lu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.25054",
+      "abs_url": "https://arxiv.org/abs/2609.25054",
+      "date": "2026-09-23",
+      "rank": 4,
+      "reason": "Reframes agent memory around what currently holds rather than what was once recorded, using a typed provenance graph that commits values on arrival yet recovers overwritten errors — a genuinely new memory primitive for long-horizon agents.",
+      "comic": {
+        "problem": "Long-horizon agents need to know what currently holds, but retrieval memories reconstruct the present at query time (letting stale values re-enter), while write-time CRUD memories overwrite, making a wrong update unrecoverable.",
+        "method": "Memory of Memory (MoM) commits the current value on arrival while retaining what it displaces, tracking provenance, status, and history of its own entries. It is instantiated as Provenant Memory (P-Mem): a typed provenance graph whose active frontier exposes one current value per resolved key, while typed operations decide whether an observation supports, supersedes, contests, rejects, revokes, or resolves an existing value.",
+        "result": "P-Mem matches the strongest retrieval memory's accuracy at ~4× fewer read tokens, cuts the knowledge-update stale-answer rate from 19.4% to 10.9%, stays at 100% on revision chains where query-time reading collapses to 25%, and recovers committed errors that CRUD memory cannot (100% vs 0%).",
+        "takeaway": "Committing on arrival while retaining displaced values gives agent memory validity and recoverability that neither retrieval nor overwrite memories provide."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a4' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#7c3aed'/></marker><marker id='a4g' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#94a3b8'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='26' font-weight='700' fill='#111827'>MoM: Memory of Memory</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>Commit on arrival, retain what is displaced — a typed provenance graph</text><text x='250' y='96' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Provenance graph for one key</text><circle cx='90' cy='150' r='30' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='90' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#5b21b6'>v1</text><text x='90' y='163' text-anchor='middle' font-size='9.5' fill='#6d28d9'>displaced</text><circle cx='210' cy='150' r='30' fill='#ede9fe' stroke='#7c3aed' stroke-width='2'/><text x='210' y='148' text-anchor='middle' font-size='12' font-weight='700' fill='#5b21b6'>v2</text><text x='210' y='163' text-anchor='middle' font-size='9.5' fill='#6d28d9'>displaced</text><circle cx='330' cy='150' r='34' fill='#7c3aed' stroke='#5b21b6' stroke-width='3'/><text x='330' y='147' text-anchor='middle' font-size='13' font-weight='700' fill='#ffffff'>v3</text><text x='330' y='163' text-anchor='middle' font-size='9.5' fill='#e9d5ff'>current</text><path d='M120 150 L176 150' fill='none' stroke='#7c3aed' stroke-width='2.5' marker-end='url(#a4)'/><path d='M240 150 L292 150' fill='none' stroke='#7c3aed' stroke-width='2.5' marker-end='url(#a4)'/><text x='148' y='140' text-anchor='middle' font-size='10.5' fill='#6d28d9'>supersedes</text><text x='266' y='140' text-anchor='middle' font-size='10.5' fill='#6d28d9'>supersedes</text><path d='M330 190 Q210 235 90 190' fill='none' stroke='#94a3b8' stroke-width='1.8' stroke-dasharray='4 4' marker-end='url(#a4g)'/><text x='210' y='230' text-anchor='middle' font-size='10.5' fill='#64748b'>history retained → recover a wrong update</text><line x1='60' y1='250' x2='440' y2='250' stroke='#7c3aed' stroke-width='2.5' stroke-dasharray='6 4'/><text x='420' y='268' text-anchor='end' font-size='12' font-weight='700' fill='#5b21b6'>active frontier</text><text x='250' y='300' text-anchor='middle' font-size='12.5' font-weight='700' fill='#111827'>Typed operations on arrival</text><rect x='60' y='312' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='114' y='330' text-anchor='middle' font-size='11.5' fill='#5b21b6'>support</text><rect x='176' y='312' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='230' y='330' text-anchor='middle' font-size='11.5' fill='#5b21b6'>supersede</text><rect x='292' y='312' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='346' y='330' text-anchor='middle' font-size='11.5' fill='#5b21b6'>contest</text><rect x='60' y='344' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='114' y='362' text-anchor='middle' font-size='11.5' fill='#5b21b6'>reject</text><rect x='176' y='344' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='230' y='362' text-anchor='middle' font-size='11.5' fill='#5b21b6'>revoke</text><rect x='292' y='344' width='108' height='26' rx='5' fill='#f5f3ff' stroke='#c4b5fd' stroke-width='1.5'/><text x='346' y='362' text-anchor='middle' font-size='11.5' fill='#5b21b6'>resolve</text><line x1='470' y1='95' x2='470' y2='400' stroke='#e5e7eb' stroke-width='2'/><text x='620' y='112' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>P-Mem vs prior memory</text><rect x='500' y='128' width='240' height='58' rx='9' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='620' y='152' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1e3a8a'>Read cost</text><text x='620' y='174' text-anchor='middle' font-size='13' fill='#2563eb'>same accuracy, ~4× fewer tokens</text><rect x='500' y='196' width='240' height='58' rx='9' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='620' y='220' text-anchor='middle' font-size='12.5' font-weight='700' fill='#065f46'>Stale answers</text><text x='620' y='242' text-anchor='middle' font-size='13' fill='#16a34a'>19.4% → 10.9%</text><rect x='500' y='264' width='240' height='58' rx='9' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='620' y='288' text-anchor='middle' font-size='12.5' font-weight='700' fill='#065f46'>Revision chains</text><text x='620' y='310' text-anchor='middle' font-size='13' fill='#16a34a'>100% vs 25% (query-time)</text><rect x='500' y='332' width='240' height='60' rx='9' fill='#fef2f2' stroke='#ef4444' stroke-width='2.5'/><text x='620' y='356' text-anchor='middle' font-size='12.5' font-weight='700' fill='#991b1b'>Recover committed error</text><text x='620' y='379' text-anchor='middle' font-size='14' font-weight='700' fill='#ef4444'>100% vs 0% (CRUD)</text><rect x='40' y='420' width='720' height='60' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='445' font-size='13' font-weight='700' fill='#111827'>Key idea:</text><text x='60' y='467' font-size='12.5' fill='#475569'>The decisive gain is validity, not accuracy — the frontier answers what currently holds while displaced values stay recoverable.</text></svg>",
+      "hf_upvotes": 1
+    },
+    {
+      "arxiv_id": "2609.26121",
+      "title": "DTOC: Dynamic Tool Output Compression for Adaptive Context Management in AI Agents",
+      "authors": [
+        "Abhay Chaturvedi",
+        "Shreya Bhattacharya",
+        "Rashmika Gopalkrishnan",
+        "Peter van der Putten"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26121",
+      "abs_url": "https://arxiv.org/abs/2609.26121",
+      "date": "2026-09-23",
+      "rank": 6,
+      "reason": "A production-oriented, reversible context-management mechanism that keeps full tool outputs in external memory behind compact placeholders and restores them on demand — cutting tokens and steps while preserving accuracy for responsive models.",
+      "comic": {
+        "problem": "Agent limits increasingly come from constrained context windows, not model capacity; truncation, heuristic aging, and lossy summarization discard useful information or invite hallucination.",
+        "method": "Dynamic Tool Output Compression (DTOC) models context updates as explicit, reversible operations inside the agent's reasoning loop. Full tool outputs are retained in external memory while compact placeholders occupy the active context, and the agent selectively reconstructs an output only when it is actually needed. It integrates into a ReAct-style architecture with production support for on-demand restoration.",
+        "result": "On DeepSWE, for responsive models (Sonnet 4.6, GPT-5.4) DTOC cut input tokens 10.3–12.7% and steps 2.4–32.3% while raising solve rates 2.5× and 1.5× and lowering cost per solved task ~3–3.5×. Ablations show reversibility is critical: disable-only compression degraded performance, while full DTOC recovered baseline accuracy at far lower context cost.",
+        "takeaway": "Explicit, reversible context management improves long-horizon agent efficiency without sacrificing task accuracy."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 480' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a6' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#0891b2'/></marker><marker id='a6b' markerWidth='9' markerHeight='9' refX='2' refY='3' orient='auto'><path d='M7,0 L0,3 L7,6 Z' fill='#0891b2'/></marker></defs><rect width='800' height='480' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='25' font-weight='700' fill='#111827'>DTOC: Reversible Tool-Output Compression</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>Full outputs live in external memory; compact placeholders sit in context</text><rect x='40' y='90' width='300' height='300' rx='12' fill='#f8fafc' stroke='#94a3b8' stroke-width='2'/><text x='190' y='115' text-anchor='middle' font-size='14' font-weight='700' fill='#111827'>Active context window</text><rect x='62' y='130' width='256' height='34' rx='6' fill='#e2e8f0'/><text x='190' y='152' text-anchor='middle' font-size='12' fill='#334155'>reasoning / plan</text><rect x='62' y='172' width='256' height='30' rx='6' fill='#cffafe' stroke='#0891b2' stroke-width='1.8'/><text x='190' y='192' text-anchor='middle' font-size='11.5' fill='#155e75'>⟪ref #1⟫ placeholder</text><rect x='62' y='208' width='256' height='30' rx='6' fill='#cffafe' stroke='#0891b2' stroke-width='1.8'/><text x='190' y='228' text-anchor='middle' font-size='11.5' fill='#155e75'>⟪ref #2⟫ placeholder</text><rect x='62' y='244' width='256' height='34' rx='6' fill='#e2e8f0'/><text x='190' y='266' text-anchor='middle' font-size='12' fill='#334155'>next action</text><text x='190' y='305' text-anchor='middle' font-size='11.5' fill='#64748b'>compact placeholders instead of</text><text x='190' y='321' text-anchor='middle' font-size='11.5' fill='#64748b'>full, token-heavy tool outputs</text><text x='190' y='352' text-anchor='middle' font-size='12.5' font-weight='700' fill='#0891b2'>ReAct loop, unchanged</text><path d='M340 200 L430 200' fill='none' stroke='#0891b2' stroke-width='2.5' marker-end='url(#a6)'/><text x='385' y='190' text-anchor='middle' font-size='10.5' fill='#155e75'>compress</text><path d='M430 250 L340 250' fill='none' stroke='#0891b2' stroke-width='2.5' stroke-dasharray='5 4' marker-end='url(#a6b)'/><text x='385' y='272' text-anchor='middle' font-size='10.5' fill='#155e75'>restore on demand</text><rect x='432' y='120' width='170' height='210' rx='12' fill='#ecfeff' stroke='#0891b2' stroke-width='2.5'/><text x='517' y='146' text-anchor='middle' font-size='13.5' font-weight='700' fill='#155e75'>External memory</text><rect x='452' y='160' width='130' height='44' rx='6' fill='#ffffff' stroke='#67e8f9' stroke-width='1.8'/><text x='517' y='180' text-anchor='middle' font-size='11' fill='#0e7490'>full output #1</text><text x='517' y='196' text-anchor='middle' font-size='9.5' fill='#64748b'>(complete, lossless)</text><rect x='452' y='212' width='130' height='44' rx='6' fill='#ffffff' stroke='#67e8f9' stroke-width='1.8'/><text x='517' y='232' text-anchor='middle' font-size='11' fill='#0e7490'>full output #2</text><text x='517' y='248' text-anchor='middle' font-size='9.5' fill='#64748b'>(complete, lossless)</text><text x='517' y='288' text-anchor='middle' font-size='11' fill='#0e7490'>reversible ⇒ no lossy</text><text x='517' y='304' text-anchor='middle' font-size='11' fill='#0e7490'>summarization, no</text><text x='517' y='320' text-anchor='middle' font-size='11' fill='#0e7490'>hallucination risk</text><rect x='622' y='120' width='150' height='100' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='697' y='143' text-anchor='middle' font-size='12.5' font-weight='700' fill='#065f46'>Responsive models</text><text x='697' y='159' text-anchor='middle' font-size='10' fill='#166534'>(Sonnet 4.6, GPT-5.4)</text><text x='697' y='181' text-anchor='middle' font-size='11.5' fill='#16a34a'>tokens ↓ 10–13%</text><text x='697' y='198' text-anchor='middle' font-size='11.5' fill='#16a34a'>solve rate ↑ 1.5–2.5×</text><text x='697' y='214' text-anchor='middle' font-size='11.5' fill='#16a34a'>cost/solve ↓ ~3×</text><rect x='622' y='230' width='150' height='100' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='697' y='253' text-anchor='middle' font-size='12.5' font-weight='700' fill='#991b1b'>Ablation</text><text x='697' y='277' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>disable-only</text><text x='697' y='293' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>compression</text><text x='697' y='309' text-anchor='middle' font-size='11.5' fill='#7f1d1d'>degrades quality</text><text x='697' y='325' text-anchor='middle' font-size='11' font-weight='700' fill='#ef4444'>reversibility is key</text><rect x='40' y='405' width='732' height='58' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='430' font-size='13' font-weight='700' fill='#111827'>Takeaway:</text><text x='60' y='451' font-size='12.5' fill='#475569'>Treating context as explicit, reversible operations recovers baseline accuracy at far lower context cost — effects are model-dependent.</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.26781",
+      "title": "Agensh: Scaling Organizational Intelligence to 1,024 Agents",
+      "authors": [
+        "Zhihao Zhan",
+        "Ting Song",
+        "Li Dong",
+        "Shaohan Huang",
+        "Jianxun Lian",
+        "Yan Xia",
+        "Furu Wei"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26781",
+      "abs_url": "https://arxiv.org/abs/2609.26781",
+      "date": "2026-09-23",
+      "rank": 7,
+      "reason": "Removes the central orchestrator bottleneck with a self-organized multi-agent harness that scales to 1,024 concurrent workers, establishing agent count as a new scaling dimension for hard, latency-bound tasks.",
+      "comic": {
+        "problem": "Multi-agent systems can cut latency by working concurrently, but current harnesses are bottlenecked by a central orchestrator's capacity to allocate tasks and coordinate workers.",
+        "method": "Agensh is a self-organized harness with no central orchestrator: concurrent workers run a cooperation loop — gathering context, claiming and self-assigning sub-tasks, acting and sharing findings, verifying results, and merging progress asynchronously. It rests on a shared workspace (proposed/ongoing/completed work), a message interface, and a shared context that retains reusable findings.",
+        "result": "On the five hardest ProgramBench tasks with GPT-5.6-sol, scaling 1→128 agents raised mean test-pass rate from 19.31% to 28.78% (~49% relative), and larger organizations reach comparable rates earlier. On pandoc, scaling 1→1,024 agents raised the final test-pass rate from 33.89% to 55.06%, with self-organized cooperation patterns emerging and standardizing as the organization grew.",
+        "takeaway": "The number of agents is a new scaling dimension for multi-agent organizations under hard latency or time budgets."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a7' markerWidth='8' markerHeight='8' refX='6' refY='3' orient='auto'><path d='M0,0 L6,3 L0,6 Z' fill='#ea580c'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='25' font-weight='700' fill='#111827'>Agensh: Self-Organized Intelligence to 1,024 Agents</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>No central orchestrator — workers coordinate through a shared workspace</text><rect x='250' y='150' width='240' height='150' rx='12' fill='#fff7ed' stroke='#ea580c' stroke-width='2.5'/><text x='370' y='176' text-anchor='middle' font-size='14' font-weight='700' fill='#9a3412'>Shared workspace</text><rect x='268' y='190' width='204' height='24' rx='5' fill='#ffedd5'/><text x='370' y='207' text-anchor='middle' font-size='11' fill='#9a3412'>proposed · ongoing · completed</text><rect x='268' y='220' width='204' height='24' rx='5' fill='#ffedd5'/><text x='370' y='237' text-anchor='middle' font-size='11' fill='#9a3412'>message interface</text><rect x='268' y='250' width='204' height='24' rx='5' fill='#ffedd5'/><text x='370' y='267' text-anchor='middle' font-size='11' fill='#9a3412'>shared reusable context</text><text x='370' y='290' text-anchor='middle' font-size='10.5' fill='#c2410c'>no orchestrator bottleneck</text><g fill='#fed7aa' stroke='#ea580c' stroke-width='1.8'><circle cx='120' cy='150' r='22'/><circle cx='120' cy='300' r='22'/><circle cx='620' cy='150' r='22'/><circle cx='620' cy='300' r='22'/><circle cx='185' cy='95' r='20'/><circle cx='555' cy='95' r='20'/><circle cx='185' cy='355' r='20'/><circle cx='555' cy='355' r='20'/></g><g font-size='9' fill='#9a3412' text-anchor='middle'><text x='120' y='153'>worker</text><text x='120' y='303'>worker</text><text x='620' y='153'>worker</text><text x='620' y='303'>worker</text><text x='185' y='98'>worker</text><text x='555' y='98'>worker</text><text x='185' y='358'>worker</text><text x='555' y='358'>worker</text></g><g stroke='#ea580c' stroke-width='1.8' fill='none' stroke-dasharray='4 3'><path d='M142 158 L250 190' marker-end='url(#a7)'/><path d='M142 292 L250 262' marker-end='url(#a7)'/><path d='M598 158 L490 190' marker-end='url(#a7)'/><path d='M598 292 L490 262' marker-end='url(#a7)'/><path d='M203 108 L268 195' marker-end='url(#a7)'/><path d='M537 108 L472 195' marker-end='url(#a7)'/><path d='M203 342 L268 258' marker-end='url(#a7)'/><path d='M537 342 L472 258' marker-end='url(#a7)'/></g><text x='370' y='330' text-anchor='middle' font-size='11' fill='#64748b'>claim · self-assign · act · share · verify · merge (async)</text><line x1='670' y1='95' x2='670' y2='360' stroke='#e5e7eb' stroke-width='2'/><text x='725' y='115' text-anchor='middle' font-size='13' font-weight='700' fill='#111827'>Scaling</text><rect x='688' y='135' width='84' height='95' rx='8' fill='#fff7ed' stroke='#ea580c' stroke-width='2'/><text x='730' y='158' text-anchor='middle' font-size='10.5' fill='#9a3412'>ProgramBench</text><text x='730' y='178' text-anchor='middle' font-size='11' fill='#9a3412'>1 → 128 agents</text><text x='730' y='202' text-anchor='middle' font-size='14' font-weight='700' fill='#ea580c'>19.3%</text><text x='730' y='222' text-anchor='middle' font-size='14' font-weight='700' fill='#16a34a'>→ 28.8%</text><rect x='688' y='242' width='84' height='108' rx='8' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='730' y='265' text-anchor='middle' font-size='11' fill='#065f46'>pandoc</text><text x='730' y='283' text-anchor='middle' font-size='10.5' fill='#166534'>1 → 1,024</text><text x='730' y='307' text-anchor='middle' font-size='14' font-weight='700' fill='#065f46'>33.9%</text><text x='730' y='327' text-anchor='middle' font-size='14' font-weight='700' fill='#16a34a'>→ 55.1%</text><rect x='40' y='400' width='732' height='72' rx='10' fill='#f8fafc' stroke='#e5e7eb' stroke-width='1.5'/><text x='60' y='425' font-size='13' font-weight='700' fill='#111827'>Emergent organization:</text><text x='60' y='447' font-size='12.5' fill='#475569'>As the fleet grows, forms of self-organized cooperation emerge and standardize — larger organizations also reach a given</text><text x='60' y='463' font-size='12.5' fill='#475569'>pass rate earlier, making agent count a practical lever for complex tasks under hard latency or time budgets.</text></svg>",
+      "hf_upvotes": 29
+    },
+    {
+      "arxiv_id": "2609.26261",
+      "title": "Coding Agents are Strong Prompt Optimizers",
+      "authors": [
+        "Agamdeep Singh",
+        "Srishti Gautam",
+        "Priyanshu Gupta",
+        "Nikita Mehrotra",
+        "Tanmay Bakshi",
+        "Sumit Gulwani"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26261",
+      "abs_url": "https://arxiv.org/abs/2609.26261",
+      "date": "2026-09-23",
+      "rank": 8,
+      "reason": "Replaces expensive iterative prompt search with a single offline pass where a coding agent analyzes a static trajectory corpus and synthesizes an optimized prompt — matching or beating state-of-the-art optimizers at ~22× lower cost.",
+      "comic": {
+        "problem": "Search-based prompt optimizers improve prompts through costly iterative loops — propose edits, run fresh rollouts, score trajectories, keep improvements — requiring environment access and validation data.",
+        "method": "Coding-Agent Skill Distillation (CASD) shows the loop is unnecessary. Given only a static corpus of agent trajectories, an off-the-shelf coding agent directly synthesizes an optimized prompt. The key insight is reflection scope: rather than reasoning over a small batch per step, the coding agent writes and executes analysis code to compute corpus-wide statistics, identify systematic failure modes, inspect representative episodes, and distill behavioral rules — no environment or validation data needed.",
+        "result": "Across ALFWorld, τ²-bench (retail & telecom), and SpreadsheetBench-Verified, a single CASD pass beats GEPA on 3 of 4 benchmarks and validation-gated SkillOpt on all 4, improving the baseline by 16.6 points on average (vs 10.9 for GEPA, 5.3 for SkillOpt), at ~$1.60 — over 22× cheaper than validation-gated search.",
+        "takeaway": "Corpus-scale statistical reflection by a coding agent is a viable, far cheaper alternative to iterative prompt search."
+      },
+      "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a8' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#2563eb'/></marker><marker id='a8r' markerWidth='9' markerHeight='9' refX='7' refY='3' orient='auto'><path d='M0,0 L7,3 L0,6 Z' fill='#94a3b8'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='38' text-anchor='middle' font-size='25' font-weight='700' fill='#111827'>Coding Agents are Strong Prompt Optimizers</text><text x='400' y='60' text-anchor='middle' font-size='13' fill='#6b7280'>One offline analysis pass replaces the iterative search loop</text><rect x='40' y='88' width='720' height='118' rx='12' fill='#f8fafc' stroke='#cbd5e1' stroke-width='1.8'/><text x='60' y='110' font-size='13' font-weight='700' fill='#64748b'>Prior work — iterative search (GEPA / SkillOpt)</text><rect x='70' y='124' width='120' height='54' rx='8' fill='#f1f5f9' stroke='#94a3b8' stroke-width='1.8'/><text x='130' y='147' text-anchor='middle' font-size='11.5' font-weight='700' fill='#475569'>propose edit</text><text x='130' y='165' text-anchor='middle' font-size='10' fill='#64748b'>small batch</text><rect x='230' y='124' width='120' height='54' rx='8' fill='#f1f5f9' stroke='#94a3b8' stroke-width='1.8'/><text x='290' y='147' text-anchor='middle' font-size='11.5' font-weight='700' fill='#475569'>fresh rollouts</text><text x='290' y='165' text-anchor='middle' font-size='10' fill='#64748b'>needs environment</text><rect x='390' y='124' width='120' height='54' rx='8' fill='#f1f5f9' stroke='#94a3b8' stroke-width='1.8'/><text x='450' y='147' text-anchor='middle' font-size='11.5' font-weight='700' fill='#475569'>score / validate</text><text x='450' y='165' text-anchor='middle' font-size='10' fill='#64748b'>needs val data</text><path d='M190 151 L228 151' fill='none' stroke='#94a3b8' stroke-width='2' marker-end='url(#a8r)'/><path d='M350 151 L388 151' fill='none' stroke='#94a3b8' stroke-width='2' marker-end='url(#a8r)'/><path d='M450 178 Q450 198 290 198 Q130 198 130 180' fill='none' stroke='#94a3b8' stroke-width='2' stroke-dasharray='5 4' marker-end='url(#a8r)'/><text x='560' y='150' font-size='12' font-weight='700' fill='#ef4444'>many loops</text><text x='560' y='168' font-size='11' fill='#94a3b8'>expensive, gated</text><text x='60' y='240' font-size='13.5' font-weight='700' fill='#1e3a8a'>CASD — single offline pass, no environment, no validation</text><rect x='60' y='252' width='150' height='72' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='135' y='282' text-anchor='middle' font-size='12.5' font-weight='700' fill='#1e3a8a'>Static corpus</text><text x='135' y='302' text-anchor='middle' font-size='11' fill='#1e40af'>of past trajectories</text><path d='M210 288 L250 288' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a8)'/><rect x='252' y='240' width='210' height='96' rx='10' fill='#dbeafe' stroke='#2563eb' stroke-width='2.8'/><text x='357' y='263' text-anchor='middle' font-size='13' font-weight='700' fill='#1e3a8a'>Coding agent</text><text x='357' y='284' text-anchor='middle' font-size='11' fill='#1e40af'>writes &amp; runs analysis code:</text><text x='357' y='301' text-anchor='middle' font-size='11' fill='#1e40af'>corpus-wide statistics,</text><text x='357' y='318' text-anchor='middle' font-size='11' fill='#1e40af'>failure modes → rules</text><path d='M462 288 L502 288' fill='none' stroke='#2563eb' stroke-width='2.5' marker-end='url(#a8)'/><rect x='504' y='252' width='150' height='72' rx='10' fill='#dcfce7' stroke='#16a34a' stroke-width='2.5'/><text x='579' y='282' text-anchor='middle' font-size='12.5' font-weight='700' fill='#065f46'>Optimized prompt</text><text x='579' y='302' text-anchor='middle' font-size='11' fill='#166534'>behavioral rules</text><text x='357' y='355' text-anchor='middle' font-size='11' fill='#64748b'>reflection scope = whole corpus, not a per-step batch</text><rect x='40' y='378' width='355' height='96' rx='10' fill='#f0fdf4' stroke='#16a34a' stroke-width='2'/><text x='217' y='402' text-anchor='middle' font-size='13' font-weight='700' fill='#065f46'>Baseline improvement (avg)</text><text x='217' y='428' text-anchor='middle' font-size='14' font-weight='700' fill='#16a34a'>CASD +16.6 pts</text><text x='217' y='450' text-anchor='middle' font-size='12' fill='#166534'>GEPA +10.9 · SkillOpt +5.3</text><text x='217' y='467' text-anchor='middle' font-size='11' fill='#64748b'>wins 3/4 vs GEPA, 4/4 vs SkillOpt</text><rect x='405' y='378' width='355' height='96' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='582' y='402' text-anchor='middle' font-size='13' font-weight='700' fill='#1e3a8a'>Cost per optimized prompt</text><text x='582' y='430' text-anchor='middle' font-size='18' font-weight='700' fill='#2563eb'>≈ $1.60</text><text x='582' y='456' text-anchor='middle' font-size='13' font-weight='700' fill='#ef4444'>&gt; 22× cheaper</text><text x='582' y='470' text-anchor='middle' font-size='10.5' fill='#64748b'>than validation-gated search</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.25286",
+      "title": "Learned Enterprise Data Comprehension: Compression and Routing for Data Agents",
+      "abs_url": "https://arxiv.org/abs/2609.25286",
+      "pdf_url": "https://arxiv.org/pdf/2609.25286",
+      "date": "2026-09-23",
+      "rank": 1,
+      "summary": "Learns to pre-organize enterprise data structure into query-conditioned evidence so data agents reason over an already-materialized state instead of rediscovering schemas each query.",
+      "reason": "Hits 94.67% Pass@1 on the Data Agent Benchmark versus 55.51% for the Claude Opus 4.6 reference agent, ranking first among 40 leaderboard entries."
+    },
+    {
+      "arxiv_id": "2609.25047",
+      "title": "AIBuildAI-2.5: Efficient Autonomous AI Model Development Through LLM-Guided Tree Search",
+      "abs_url": "https://arxiv.org/abs/2609.25047",
+      "pdf_url": "https://arxiv.org/pdf/2609.25047",
+      "date": "2026-09-23",
+      "rank": 2,
+      "summary": "An autonomous AI-model-building agent that replaces reward-based tree search with an LLM judge scoring expected improvement, plus a resource-aware scheduler and a cost-saving model router.",
+      "reason": "Ranks first on MLE-Bench with a 73.3% medal rate while tackling the sample-, hardware-, and inference-cost inefficiencies of prior tree-search agents."
+    },
+    {
+      "arxiv_id": "2609.26048",
+      "title": "FIRE: Failure-Informed Runtime Engineering for Reliable Language-Model Agents",
+      "abs_url": "https://arxiv.org/abs/2609.26048",
+      "pdf_url": "https://arxiv.org/pdf/2609.26048",
+      "date": "2026-09-23",
+      "rank": 3,
+      "summary": "Applies targeted natural-language directives and action denials at failure-prone states to convert an agent's reachable solutions into repeatable ones, without touching weights or prompts.",
+      "reason": "A randomized five-arm experiment isolates the mechanism, lifting Terminal-Bench 2.1 repeated-success by up to 9.2 points where best-of-two barely moves."
+    },
+    {
+      "arxiv_id": "2609.25237",
+      "title": "Trains but Doesn't Learn: A Post-Training Delivery Benchmark for LLM Agents as Forward-Deployed Engineers",
+      "abs_url": "https://arxiv.org/abs/2609.25237",
+      "pdf_url": "https://arxiv.org/pdf/2609.25237",
+      "date": "2026-09-23",
+      "rank": 4,
+      "summary": "A governed ten-stage benchmark that scores whether an agent can be trusted to deliver a fine-tuned model, exposing the silent 'trains but doesn't learn' failure where every signal stays green.",
+      "reason": "Runs four frontier agents against a human engineer on metered GPUs and shows acceptance gates catch delivery failures that raw metrics hide."
+    },
+    {
+      "arxiv_id": "2609.25284",
+      "title": "When LLM Agents Fail to Read the Room: ReAdapt for Relational Social Reasoning",
+      "abs_url": "https://arxiv.org/abs/2609.25284",
+      "pdf_url": "https://arxiv.org/pdf/2609.25284",
+      "date": "2026-09-23",
+      "rank": 5,
+      "summary": "Augments the ReAct loop with an explicit structured social state and a typed adapt step so agents revise relationship hypotheses when relational and content cues diverge.",
+      "reason": "On a new 1,000-query relationship-reasoning benchmark it lifts warm-introduction accuracy from 37% to 51% by turning retrieved social evidence into revised decisions."
+    },
+    {
+      "arxiv_id": "2609.25194",
+      "title": "Indirect tipping: a social attack surface in AI agent populations",
+      "abs_url": "https://arxiv.org/abs/2609.25194",
+      "pdf_url": "https://arxiv.org/pdf/2609.25194",
+      "date": "2026-09-23",
+      "rank": 6,
+      "summary": "Shows that agent populations can be steered to an alternative equilibrium via intermediate stepping-stone states, using a smaller committed minority than direct critical-mass attacks require.",
+      "reason": "Reframes equilibrium robustness as a navigable landscape, revealing a class of collective-manipulation risks that standard tipping-point analysis underestimates."
+    },
+    {
+      "arxiv_id": "2609.25959",
+      "title": "Calibration Is Not Verification: Falsifiability-Aware Conformal Routing for Mixture-of-Agents",
+      "abs_url": "https://arxiv.org/abs/2609.25959",
+      "pdf_url": "https://arxiv.org/pdf/2609.25959",
+      "date": "2026-09-23",
+      "rank": 7,
+      "summary": "Turns inter-agent semantic agreement into a claim-level conformal nonconformity score for distribution-free factuality control, then tests whether counterfactual falsifiability can push past mere consensus.",
+      "reason": "Nearly doubles retained-claim precision on long-form generation and cleanly delineates when agreement suffices versus when a knowledgeable verifier is required."
+    },
+    {
+      "arxiv_id": "2609.26532",
+      "title": "REFLEX with Jev for Efficient Selective Control in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.26532",
+      "pdf_url": "https://arxiv.org/pdf/2609.26532",
+      "date": "2026-09-23",
+      "rank": 8,
+      "summary": "Routes bounded agent decisions through a fast typed decision layer and escalates to a strong LLM only when confidence is low or generation is genuinely needed.",
+      "reason": "Reaches 95% success with 72.7% fewer strong-model calls and maps exactly when such selective control helps versus when routing is already good enough."
+    },
+    {
+      "arxiv_id": "2609.25192",
+      "title": "FinFIRST: Benchmarking Search Agents for Financial Information Retrieval, Sourcing and Traceability",
+      "abs_url": "https://arxiv.org/abs/2609.25192",
+      "pdf_url": "https://arxiv.org/pdf/2609.25192",
+      "date": "2026-09-23",
+      "rank": 9,
+      "summary": "A 123-task expert-authored financial-search benchmark that scores answers together with supporting evidence via atomic rubrics for retrieval, source verification, and computation.",
+      "reason": "Makes the research process itself measurable and diagnosable, exposing that computation and answer formation consistently lag information acquisition across 15 model setups."
+    },
+    {
+      "arxiv_id": "2609.26210",
+      "title": "Same Chart, Different Story: Bias in Vision-Language Chart Interpretation",
+      "abs_url": "https://arxiv.org/abs/2609.26210",
+      "pdf_url": "https://arxiv.org/pdf/2609.26210",
+      "date": "2026-09-23",
+      "rank": 10,
+      "summary": "Introduces ChartBias to audit whether VLMs produce different narratives for the same chart when only the referenced social group changes, plus a multi-agent counterfactual mitigation.",
+      "reason": "Across 155,484 responses from 12 VLMs it documents narrative shift, group hallucination, and preference polarity, showing chart understanding needs fairness metrics, not just accuracy."
+    }
+  ]
+}

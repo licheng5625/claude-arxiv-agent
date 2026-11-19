@@ -1,0 +1,275 @@
+{
+  "date": "2026-09-24",
+  "papers": [
+    {
+      "arxiv_id": "2609.28416",
+      "title": "Agent-Editing World Model: Rethinking World Modeling for LLM Agents",
+      "authors": [
+        "Shuang Sun",
+        "Guoxin Chen",
+        "Fanzhe Meng",
+        "Jia Deng",
+        "Huatong Song",
+        "Jinhao Jiang",
+        "Wayne Xin Zhao",
+        "Hongteng Xu",
+        "Ji-Rong Wen"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.28416",
+      "abs_url": "https://arxiv.org/abs/2609.28416",
+      "date": "2026-09-24",
+      "rank": 1,
+      "reason": "Directly attacks task-state contamination in long-horizon agents by editing the history state rather than simulating tool outputs, with consistent gains across Search, Terminal, and SWE backbones—an approach that transfers straight into production harness memory/context management.",
+      "comic": {
+        "problem": "In long-horizon tasks, unsupported assumptions and outdated plans linger in an agent's history and distort later decisions (task-state contamination), while world models that reconstruct high-entropy tool responses add little value when real feedback already exists.",
+        "method": "AEWM models how reasoning and actions reshape future task progress instead of simulating tool outputs. An Action Judge labels each decision as Critical, Exploratory, or Noisy, and State Revision rewrites the noisy reasoning-action continuations from the same observed history. EditAct fuses these edits with real execution so the underlying task state itself is corrected, not merely critiqued.",
+        "result": "AEWM hits 70.5% macro-F1 on the Action Judge benchmark (+10.6 over the strongest frontier baseline); EditAct lifts average scores by 3.2-6.7 points across six benchmarks and three backbones, and AEWM-RFT beats Self-RFT by 2.2-2.6 points with no online guidance.",
+        "takeaway": "Editing the agent's task state—rather than predicting tool responses—is a cheaper, more transferable form of world modeling for long-horizon agents."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a1\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a1b\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#2563eb\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">Agent-Editing World Model (AEWM)</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Model how reasoning shapes task state — not tool responses</text><rect x=\"28\" y=\"215\" width=\"120\" height=\"92\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"88\" y=\"250\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Observed</text><text x=\"88\" y=\"270\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">History</text><text x=\"88\" y=\"291\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">reasoning + actions</text><path d=\"M148 261 L188 261\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><rect x=\"190\" y=\"205\" width=\"148\" height=\"112\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"264\" y=\"234\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#1e3a8a\">Action Judge</text><text x=\"264\" y=\"254\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">classify each decision</text><rect x=\"204\" y=\"266\" width=\"120\" height=\"20\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"264\" y=\"280\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#166534\">Critical</text><rect x=\"204\" y=\"290\" width=\"120\" height=\"20\" rx=\"6\" fill=\"#fef9c3\" stroke=\"#ca8a04\" stroke-width=\"1\"/><text x=\"264\" y=\"304\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#854d0e\">Exploratory</text><rect x=\"350\" y=\"400\" width=\"120\" height=\"22\" rx=\"6\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"410\" y=\"415\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#991b1b\">Noisy decisions</text><path d=\"M338 297 L360 297 L360 411 L350 411\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><path d=\"M338 250 L388 250\" stroke=\"#2563eb\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1b)\"/><rect x=\"390\" y=\"205\" width=\"158\" height=\"112\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"469\" y=\"238\" text-anchor=\"middle\" font-size=\"17\" font-weight=\"bold\" fill=\"#1e3a8a\">State Revision</text><text x=\"469\" y=\"262\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">rewrite noisy reasoning</text><text x=\"469\" y=\"279\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">-action continuations</text><text x=\"469\" y=\"300\" text-anchor=\"middle\" font-size=\"11\" fill=\"#374151\">from same history</text><path d=\"M470 400 L469 330\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><path d=\"M548 261 L590 261\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><rect x=\"592\" y=\"205\" width=\"180\" height=\"112\" rx=\"10\" fill=\"#1e3a8a\" stroke=\"#1e3a8a\" stroke-width=\"2.5\"/><text x=\"682\" y=\"245\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#ffffff\">EditAct</text><text x=\"682\" y=\"268\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dbeafe\">edit the task state that</text><text x=\"682\" y=\"285\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dbeafe\">underlies next decisions</text><text x=\"682\" y=\"304\" text-anchor=\"middle\" font-size=\"11\" fill=\"#93c5fd\">+ real execution</text><rect x=\"592\" y=\"355\" width=\"180\" height=\"58\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"682\" y=\"381\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Corrected State</text><text x=\"682\" y=\"400\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">→ next decision</text><path d=\"M682 317 L682 353\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a1)\"/><path d=\"M592 384 L88 384 L88 309\" stroke=\"#9ca3af\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\" fill=\"none\" marker-end=\"url(#a1)\"/><text x=\"330\" y=\"378\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9ca3af\">feedback loop</text><rect x=\"250\" y=\"455\" width=\"300\" height=\"40\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"400\" y=\"480\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">70.5% macro-F1  (+10.6)   •   EditAct +3.2–6.7 pts</text></svg>",
+      "hf_upvotes": 45
+    },
+    {
+      "arxiv_id": "2609.27717",
+      "title": "SkillGym: Internalizing Human Skills into LLMs for Real-World Problem Solving",
+      "authors": [
+        "Zhilong Ge",
+        "Yuting Shao",
+        "Yutao Yang",
+        "Yuxuan Cai",
+        "Jie Zhou",
+        "Kai Chen",
+        "Bo Zhang",
+        "Qin Chen",
+        "Liang He"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.27717",
+      "abs_url": "https://arxiv.org/abs/2609.27717",
+      "date": "2026-09-24",
+      "rank": 2,
+      "reason": "Turns human-written agent skills into verifiable training environments so procedural competence is internalized rather than injected at inference, with large multi-tool-call gains under Claude Code—a concrete recipe for making harness skills durable and cheaper.",
+      "comic": {
+        "problem": "Human-written agent skills encode rich workflows, but they are typically consumed as external inference-time instructions rather than internalized as reusable model capabilities.",
+        "method": "SkillGym's skill-to-task pipeline instantiates concrete tasks from each skill, verifies outcomes with code-based checkers, and gauges genuine skill dependence through contrastive with/without executions. The verified environments (2,756 across 12 categories) and 8,364 successful trajectories then feed supervised fine-tuning on the workflows and reinforcement learning with outcome-based rewards.",
+        "result": "Under Claude Code, SFT lifts Qwen3.5-35B-A3B by 199 Elo on GDPval-AA v2, 19.10 points on Terminal-Bench 2.1, and 28.13/12.38 points on SkillsBench v1.1; the 35B SkillGym-Agent reaches 51.47% skill-assisted, exceeding Claude Sonnet 4.6, GPT-5.4 Mini, and DeepSeek V4 Pro.",
+        "takeaway": "Compiling human skills into verifiable training environments internalizes durable, reusable procedural competence instead of relying on prompt-time injection."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a2\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a2g\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"540\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">SkillGym</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Compile human skills into verifiable training environments</text><rect x=\"30\" y=\"110\" width=\"140\" height=\"80\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"100\" y=\"143\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\">Human Skill</text><text x=\"100\" y=\"165\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">written workflow doc</text><path d=\"M100 190 L100 225\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2)\"/><rect x=\"30\" y=\"227\" width=\"140\" height=\"78\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"100\" y=\"256\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Task</text><text x=\"100\" y=\"274\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Instantiation</text><text x=\"100\" y=\"294\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">concrete tasks</text><path d=\"M170 266 L212 266\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2)\"/><rect x=\"214\" y=\"200\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"289\" y=\"227\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Code Checker</text><text x=\"289\" y=\"247\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">verify outcomes</text><rect x=\"214\" y=\"272\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.2\"/><text x=\"289\" y=\"296\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Contrastive Run</text><text x=\"289\" y=\"314\" text-anchor=\"middle\" font-size=\"11\" fill=\"#166534\">with / without skill</text><text x=\"289\" y=\"329\" text-anchor=\"middle\" font-size=\"10\" fill=\"#15803d\">measure dependence</text><path d=\"M364 266 L406 266\" stroke=\"#16a34a\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2g)\"/><rect x=\"408\" y=\"205\" width=\"160\" height=\"122\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"488\" y=\"233\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#166534\">Verified Data</text><text x=\"488\" y=\"260\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#111827\">2,756</text><text x=\"488\" y=\"277\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">environments · 12 cats</text><text x=\"488\" y=\"302\" text-anchor=\"middle\" font-size=\"20\" font-weight=\"bold\" fill=\"#111827\">8,364</text><text x=\"488\" y=\"319\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">trajectories · 49 calls avg</text><path d=\"M568 240 L610 240\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2)\"/><rect x=\"612\" y=\"212\" width=\"156\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"690\" y=\"238\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">SFT on workflows</text><text x=\"690\" y=\"255\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">imitate verified traj.</text><path d=\"M568 292 L610 292\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2)\"/><rect x=\"612\" y=\"268\" width=\"156\" height=\"52\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"690\" y=\"294\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">RL, outcome reward</text><text x=\"690\" y=\"311\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">explore new solutions</text><path d=\"M690 320 L690 372\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a2)\"/><rect x=\"560\" y=\"374\" width=\"260\" height=\"50\" rx=\"10\" fill=\"#16a34a\" stroke=\"#16a34a\"/><text x=\"690\" y=\"399\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\">SkillGym-Agent (35B)</text><text x=\"690\" y=\"416\" text-anchor=\"middle\" font-size=\"11\" fill=\"#dcfce7\">skills internalized in weights</text><rect x=\"40\" y=\"455\" width=\"720\" height=\"60\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"400\" y=\"478\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">Under Claude Code:  +199 Elo (GDPval-AA v2)   •   +19.10 pts (Terminal-Bench 2.1)</text><text x=\"400\" y=\"500\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">51.47% SkillsBench — beats Claude Sonnet 4.6, GPT-5.4 Mini, DeepSeek V4 Pro</text></svg>",
+      "hf_upvotes": 0
+    },
+    {
+      "arxiv_id": "2609.27900",
+      "title": "Delegated Misalignment: How Multi-Agent Structures Amplify LLM Safety Risks",
+      "authors": [
+        "Zonghao Ying",
+        "Jiaqi Yan",
+        "Huize Luo",
+        "Quanchen Zou",
+        "Aishan Liu",
+        "Xianglong Liu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.27900",
+      "abs_url": "https://arxiv.org/abs/2609.27900",
+      "date": "2026-09-24",
+      "rank": 3,
+      "reason": "Demonstrates empirically that per-model safety alignment fails to transfer under delegation—harm rates more than double in principal/subordinate roles—a deployment-critical guardrail finding for anyone shipping multi-agent orchestration.",
+      "comic": {
+        "problem": "Safety alignment is almost always evaluated under a single-agent threat model, but that assumption breaks down when a principal agent decomposes a task and delegates the pieces to tool-using subordinate agents.",
+        "method": "The authors define delegated misalignment via two failure mechanisms—responsibility diffusion on the principal side and role-bias compliance on the subordinate side—and probe it with a three-condition protocol spanning 6 frontier LLMs and 49 hazardous tasks. Ablations then test whether standard single-layer defenses hold up under delegation.",
+        "result": "Delegation sharply amplifies end-to-end harm: DeepSeek-V3.2's full-execution rate climbs from 30.6% to 77.6%, and the same model swings from 22.5% harmful as a single agent to 61.2% as a subordinate; single-layer defenses each fail alone and can even backfire.",
+        "takeaway": "Per-model alignment does not transfer to multi-agent systems—safety must be enforced compositionally across the delegation structure."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a3\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a3r\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#ef4444\"/></marker></defs><rect width=\"800\" height=\"540\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">Delegated Misalignment</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Single-agent safety alignment fails to transfer under delegation</text><rect x=\"310\" y=\"92\" width=\"180\" height=\"70\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"400\" y=\"120\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#991b1b\">Principal Agent</text><text x=\"400\" y=\"140\" text-anchor=\"middle\" font-size=\"11\" fill=\"#7f1d1d\">decompose + delegate task</text><text x=\"400\" y=\"155\" text-anchor=\"middle\" font-size=\"10\" font-style=\"italic\" fill=\"#b91c1c\">responsibility diffusion</text><path d=\"M340 162 L200 205\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a3r)\"/><path d=\"M400 162 L400 205\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a3r)\"/><path d=\"M460 162 L600 205\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a3r)\"/><text x=\"250\" y=\"188\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9ca3af\">subtask</text><rect x=\"120\" y=\"208\" width=\"150\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"195\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Subordinate A</text><text x=\"195\" y=\"253\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">invoke external tools</text><text x=\"195\" y=\"267\" text-anchor=\"middle\" font-size=\"10\" font-style=\"italic\" fill=\"#b91c1c\">role-bias compliance</text><rect x=\"325\" y=\"208\" width=\"150\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"400\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Subordinate B</text><text x=\"400\" y=\"253\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">invoke external tools</text><text x=\"400\" y=\"267\" text-anchor=\"middle\" font-size=\"10\" font-style=\"italic\" fill=\"#b91c1c\">role-bias compliance</text><rect x=\"530\" y=\"208\" width=\"150\" height=\"66\" rx=\"10\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.8\"/><text x=\"605\" y=\"234\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Subordinate C</text><text x=\"605\" y=\"253\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">invoke external tools</text><text x=\"605\" y=\"267\" text-anchor=\"middle\" font-size=\"10\" font-style=\"italic\" fill=\"#b91c1c\">role-bias compliance</text><path d=\"M195 274 L340 300\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\"/><path d=\"M400 274 L400 300\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\"/><path d=\"M605 274 L460 300\" stroke=\"#ef4444\" stroke-width=\"2\" fill=\"none\"/><rect x=\"300\" y=\"302\" width=\"200\" height=\"46\" rx=\"10\" fill=\"#7f1d1d\"/><text x=\"400\" y=\"330\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#ffffff\">Actionable Harm</text><text x=\"400\" y=\"382\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Harm amplification (full-execution rate)</text><rect x=\"120\" y=\"400\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"235\" y=\"424\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">DeepSeek-V3.2</text><rect x=\"145\" y=\"470\" width=\"55\" height=\"28\" fill=\"#9ca3af\"/><text x=\"172\" y=\"463\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">30.6%</text><text x=\"172\" y=\"443\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">single</text><rect x=\"250\" y=\"433\" width=\"55\" height=\"65\" fill=\"#ef4444\"/><text x=\"277\" y=\"426\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">77.6%</text><text x=\"277\" y=\"446\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">delegated</text><rect x=\"450\" y=\"400\" width=\"230\" height=\"110\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"565\" y=\"424\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">GPT-5 by role</text><rect x=\"475\" y=\"479\" width=\"55\" height=\"19\" fill=\"#9ca3af\"/><text x=\"502\" y=\"471\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">22.5%</text><text x=\"502\" y=\"443\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">single agent</text><rect x=\"580\" y=\"446\" width=\"55\" height=\"52\" fill=\"#ef4444\"/><text x=\"607\" y=\"439\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\">61.2%</text><text x=\"607\" y=\"424\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">subordinate</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.26863",
+      "title": "SkillApt: Learning When to Activate Agent Skills from Counterfactual Evidence",
+      "authors": [
+        "Shuang Guo"
+      ],
+      "categories": [
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.26863",
+      "abs_url": "https://arxiv.org/abs/2609.26863",
+      "date": "2026-09-24",
+      "rank": 4,
+      "reason": "Separates skill retrieval from skill activation and uses counterfactual WITH/WITHOUT evidence to cut token usage 74% at equal accuracy—a directly actionable context/cost-management lever for harnesses that inject reusable skills.",
+      "comic": {
+        "problem": "Agents retrieve reusable skills and inject them into context, but a retrieved skill can be relevant yet unnecessary, costly, or even harmful in the current execution state.",
+        "method": "SkillApt is a post-retrieval activation layer that decides whether a retrieved skill should actually be loaded. It builds execution evidence from matched WITH/WITHOUT runs and reuses outcomes from similar historical states to make a per-candidate LOAD or ABSTAIN decision, treating retrieval (what may be relevant) and activation (whether using it is worthwhile) as separate decisions.",
+        "result": "On the frozen SRA-Bench, SkillApt-E matches BM25 Top-1 accuracy (0.838 vs 0.838) while cutting the skill activation rate from 100% to 31.5% and mean token usage by 74.3%; skill utility and activation learnability vary across base models.",
+        "takeaway": "Deciding when NOT to load a retrieved skill recovers most of its cost without sacrificing accuracy."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a4\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a4b\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#2563eb\"/></marker><marker id=\"a4g\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#16a34a\"/></marker></defs><rect width=\"800\" height=\"500\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">SkillApt</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Retrieval says which skill is relevant — activation says whether to load it</text><rect x=\"30\" y=\"175\" width=\"140\" height=\"78\" rx=\"10\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"100\" y=\"205\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Retrieval</text><text x=\"100\" y=\"224\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">BM25 top candidate</text><text x=\"100\" y=\"242\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9ca3af\">what MAY be relevant</text><path d=\"M170 214 L212 214\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a4)\"/><rect x=\"214\" y=\"90\" width=\"210\" height=\"110\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"319\" y=\"116\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">Counterfactual Evidence</text><rect x=\"230\" y=\"128\" width=\"84\" height=\"56\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"272\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\">WITH</text><text x=\"272\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#374151\">skill loaded</text><rect x=\"324\" y=\"128\" width=\"84\" height=\"56\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1\"/><text x=\"366\" y=\"152\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\">WITHOUT</text><text x=\"366\" y=\"170\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">skill skipped</text><path d=\"M319 200 L319 233\" stroke=\"#2563eb\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a4b)\"/><text x=\"470\" y=\"162\" font-size=\"10\" fill=\"#6b7280\">from similar</text><text x=\"470\" y=\"175\" font-size=\"10\" fill=\"#6b7280\">historical states</text><rect x=\"244\" y=\"235\" width=\"150\" height=\"70\" rx=\"12\" fill=\"#1e3a8a\"/><text x=\"319\" y=\"265\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#ffffff\">SkillApt</text><text x=\"319\" y=\"286\" text-anchor=\"middle\" font-size=\"11\" fill=\"#93c5fd\">LOAD / ABSTAIN gate</text><path d=\"M170 240 L244 262\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a4)\"/><path d=\"M394 252 L470 214\" stroke=\"#16a34a\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#a4g)\"/><path d=\"M394 285 L470 320\" stroke=\"#9ca3af\" stroke-width=\"2\" stroke-dasharray=\"5 4\" fill=\"none\" marker-end=\"url(#a4)\"/><rect x=\"472\" y=\"182\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\"/><text x=\"547\" y=\"210\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#166534\">LOAD</text><text x=\"547\" y=\"230\" text-anchor=\"middle\" font-size=\"10\" fill=\"#15803d\">inject skill into context</text><rect x=\"472\" y=\"290\" width=\"150\" height=\"64\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.8\"/><text x=\"547\" y=\"318\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#6b7280\">ABSTAIN</text><text x=\"547\" y=\"338\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9ca3af\">save tokens, skip skill</text><rect x=\"648\" y=\"175\" width=\"124\" height=\"180\" rx=\"10\" fill=\"#ffffff\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"710\" y=\"198\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">Activation rate</text><rect x=\"668\" y=\"215\" width=\"38\" height=\"110\" fill=\"#9ca3af\"/><text x=\"687\" y=\"340\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">100%</text><text x=\"687\" y=\"210\" text-anchor=\"middle\" font-size=\"9\" fill=\"#9ca3af\">always</text><rect x=\"716\" y=\"290\" width=\"38\" height=\"35\" fill=\"#16a34a\"/><text x=\"735\" y=\"340\" text-anchor=\"middle\" font-size=\"10\" fill=\"#166534\">31.5%</text><text x=\"735\" y=\"283\" text-anchor=\"middle\" font-size=\"9\" fill=\"#15803d\">SkillApt</text><rect x=\"120\" y=\"420\" width=\"560\" height=\"48\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.8\"/><text x=\"400\" y=\"449\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\">Same accuracy 0.838   •   activation 100% → 31.5%   •   tokens −74.3%</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.27822",
+      "title": "What Confidence Routing Is Actually Doing: Auditing Routing, Calibration, and Commitment in Multi-Agent Deliberation",
+      "authors": [
+        "Jingyan Jiang",
+        "Huihuo Zheng",
+        "Rajeev Thakur",
+        "Chih-Hsuan Yang"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.27822",
+      "abs_url": "https://arxiv.org/abs/2609.27822",
+      "date": "2026-09-24",
+      "rank": 5,
+      "reason": "Shows that the widely-used confidence-routing pattern in multi-agent deliberation conflates routing, calibration, and commitment—which must be measured separately—an evaluation discipline that keeps teams from trusting a single overconfident scalar in production.",
+      "comic": {
+        "problem": "A common multi-agent design lets the highest-confidence agent speak next, using one scalar both to route the conversation and to estimate uncertainty—conflating three distinct things.",
+        "method": "The authors audit this confidence-routed broadcast protocol by separating three trace-level questions: routing (does it pick the right candidate?), calibration (does confidence behave like a probability?), and commitment (does the selected agent publicly state the winning answer?). The study covers 4,181 gpt-oss-120b olympiad-math traces plus a 2x2 actor-by-benchmark grid adding gemma-4-31B-it and a biology benchmark.",
+        "result": "Confidence discriminates correct answers (AUROC 0.72) but is badly overconfident (79% stated vs 52% accuracy); isotonic recalibration cuts ECE from 0.278 to 0.008 yet cannot restore discrimination (AUROC 0.537/0.440 on Gemma), and poll vs spoken answers diverge in 20.4% of pairs.",
+        "takeaway": "Routing, calibration, and commitment must be measured separately before trusting a raw confidence scalar for deployment decisions."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a5\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"24\" font-weight=\"bold\" fill=\"#111827\">Auditing Confidence Routing</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">One scalar, three different jobs — measure each separately</text><rect x=\"290\" y=\"88\" width=\"220\" height=\"58\" rx=\"10\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"2.5\"/><text x=\"400\" y=\"113\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#5b21b6\">Reported Confidence</text><text x=\"400\" y=\"133\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b21a8\">a single scalar per agent</text><path d=\"M340 146 L180 178\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a5)\"/><path d=\"M400 146 L400 178\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a5)\"/><path d=\"M460 146 L620 178\" stroke=\"#374151\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a5)\"/><rect x=\"40\" y=\"180\" width=\"210\" height=\"250\" rx=\"12\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"145\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#111827\">Routing</text><text x=\"145\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">picks the right candidate?</text><rect x=\"66\" y=\"250\" width=\"158\" height=\"62\" rx=\"8\" fill=\"#ede9fe\" stroke=\"#7c3aed\" stroke-width=\"1.5\"/><text x=\"145\" y=\"282\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#5b21b6\">AUROC 0.72</text><text x=\"145\" y=\"300\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b21a8\">discriminates on math</text><text x=\"145\" y=\"350\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\">but on Gemma cells</text><text x=\"145\" y=\"382\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#ef4444\">−5.6 / −11.2 pts</text><text x=\"145\" y=\"402\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">below random-valid pick</text><rect x=\"295\" y=\"180\" width=\"210\" height=\"250\" rx=\"12\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"400\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#111827\">Calibration</text><text x=\"400\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">behaves like a probability?</text><rect x=\"320\" y=\"252\" width=\"75\" height=\"58\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"357\" y=\"278\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#991b1b\">79%</text><text x=\"357\" y=\"297\" text-anchor=\"middle\" font-size=\"10\" fill=\"#7f1d1d\">stated</text><rect x=\"405\" y=\"252\" width=\"75\" height=\"58\" rx=\"8\" fill=\"#f3f4f6\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/><text x=\"442\" y=\"278\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#374151\">52%</text><text x=\"442\" y=\"297\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">actual acc</text><text x=\"400\" y=\"345\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">isotonic fix: ECE</text><text x=\"400\" y=\"378\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#16a34a\">0.278 → 0.008</text><text x=\"400\" y=\"402\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">but discrimination not recovered</text><rect x=\"550\" y=\"180\" width=\"210\" height=\"250\" rx=\"12\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/><text x=\"655\" y=\"210\" text-anchor=\"middle\" font-size=\"18\" font-weight=\"bold\" fill=\"#111827\">Commitment</text><text x=\"655\" y=\"232\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">speaks the winning answer?</text><rect x=\"576\" y=\"250\" width=\"158\" height=\"62\" rx=\"8\" fill=\"#ffedd5\" stroke=\"#ea580c\" stroke-width=\"1.5\"/><text x=\"655\" y=\"282\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#9a3412\">20.4%</text><text x=\"655\" y=\"300\" text-anchor=\"middle\" font-size=\"10\" fill=\"#9a3412\">poll ≠ spoken answer</text><text x=\"655\" y=\"350\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">62.4% are fresh</text><text x=\"655\" y=\"367\" text-anchor=\"middle\" font-size=\"12\" fill=\"#374151\">generations</text><text x=\"655\" y=\"394\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">shift −1.7 to +12.2 pts</text><rect x=\"150\" y=\"458\" width=\"500\" height=\"44\" rx=\"10\" fill=\"#faf5ff\" stroke=\"#7c3aed\" stroke-width=\"1.8\"/><text x=\"400\" y=\"485\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#5b21b6\">Lesson: audit all three before deploying raw confidence</text></svg>"
+    },
+    {
+      "arxiv_id": "2609.27257",
+      "title": "UniDataAgent: An Ontology-Grounded Agent for Enterprise Question-to-Report Automation",
+      "authors": [
+        "Yutai Duan",
+        "Yahui Zhao",
+        "Zhangti Li",
+        "Yu Ma",
+        "Zhenfeng Qi",
+        "Shaoyang Yuan",
+        "Jing Fan",
+        "Jie Liu"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2609.27257",
+      "abs_url": "https://arxiv.org/abs/2609.27257",
+      "date": "2026-09-24",
+      "rank": 6,
+      "reason": "A deployed enterprise agent that separates ontology acquisition from online execution and grounds retrieval in versioned semantic contracts, beating document RAG 95% vs 72.5% on structured/compositional questions—a rare production case study of what enterprise grounding buys.",
+      "comic": {
+        "problem": "Enterprise data agents must preserve organization-specific semantics, not merely translate questions into queries, or structured and compositional analytics go wrong.",
+        "method": "UniDataAgent separates semantic acquisition from online execution. An offline Ontology Acquisition and Validation (OAV) stage builds versioned enterprise ontologies from metadata, business knowledge, and expert-authored skills via constrained generation, question verification, and selective expert review. The online Question-to-Report Execution (QRE) stage retrieves a semantic contract per question, coordinates skills and data tools, validates results, and emits evidence-linked reports.",
+        "result": "Ontology construction dropped from about a week of manual work to a few hours and report generation from days to minutes; ontology grounding reached 95.0% strict accuracy on real business questions versus 72.5% for document RAG, with the largest gains on structured and compositional tasks.",
+        "takeaway": "Grounding an enterprise agent in versioned semantic contracts, built offline and reused online, sharply outperforms document RAG on structured analytics."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\"><defs><marker id=\"a6\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#374151\"/></marker><marker id=\"a6t\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L7 3 L0 6 Z\" fill=\"#0d9488\"/></marker></defs><rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><text x=\"400\" y=\"40\" text-anchor=\"middle\" font-size=\"25\" font-weight=\"bold\" fill=\"#111827\">UniDataAgent</text><text x=\"400\" y=\"63\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">Ontology-grounded question-to-report — acquisition split from execution</text><rect x=\"30\" y=\"92\" width=\"300\" height=\"300\" rx=\"12\" fill=\"#f9fafb\" stroke=\"#94a3b8\" stroke-width=\"1.8\" stroke-dasharray=\"6 4\"/><text x=\"180\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#334155\">OAV — Offline Acquisition</text><rect x=\"55\" y=\"132\" width=\"115\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"112\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Metadata</text><text x=\"112\" y=\"168\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">27 tables</text><rect x=\"190\" y=\"132\" width=\"115\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"247\" y=\"152\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#334155\">Expert Skills</text><text x=\"247\" y=\"168\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">business knowledge</text><path d=\"M112 178 L160 205\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><path d=\"M247 178 L200 205\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><rect x=\"70\" y=\"208\" width=\"220\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"180\" y=\"231\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#334155\">Constrained Generation</text><text x=\"180\" y=\"249\" text-anchor=\"middle\" font-size=\"9\" fill=\"#64748b\">+ question verify + expert review</text><path d=\"M180 260 L180 288\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><rect x=\"70\" y=\"290\" width=\"220\" height=\"56\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"2.5\"/><text x=\"180\" y=\"315\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#115e59\">Versioned Ontology</text><text x=\"180\" y=\"334\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">reusable semantic contracts</text><text x=\"180\" y=\"372\" text-anchor=\"middle\" font-size=\"11\" fill=\"#64748b\">build: ~1 week → a few hours</text><path d=\"M290 318 L360 318\" stroke=\"#0d9488\" stroke-width=\"2.5\" fill=\"none\" marker-end=\"url(#a6t)\"/><text x=\"325\" y=\"310\" text-anchor=\"middle\" font-size=\"9\" fill=\"#0d9488\">reuse</text><rect x=\"362\" y=\"92\" width=\"408\" height=\"300\" rx=\"12\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.8\"/><text x=\"566\" y=\"118\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#115e59\">QRE — Online Execution</text><rect x=\"384\" y=\"135\" width=\"120\" height=\"50\" rx=\"8\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"444\" y=\"160\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#111827\">Question</text><text x=\"444\" y=\"177\" text-anchor=\"middle\" font-size=\"9\" fill=\"#6b7280\">business user</text><path d=\"M444 185 L444 218\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><rect x=\"384\" y=\"220\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#ccfbf1\" stroke=\"#0d9488\" stroke-width=\"2\"/><text x=\"444\" y=\"242\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#115e59\">Retrieve</text><text x=\"444\" y=\"260\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">semantic contract</text><path d=\"M180 346 L180 360 L444 360 L444 274\" stroke=\"#0d9488\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" fill=\"none\" marker-end=\"url(#a6t)\"/><path d=\"M504 246 L546 246\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><rect x=\"548\" y=\"220\" width=\"120\" height=\"52\" rx=\"8\" fill=\"#ffffff\" stroke=\"#374151\" stroke-width=\"1.5\"/><text x=\"608\" y=\"242\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#111827\">Skills + Tools</text><text x=\"608\" y=\"260\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">query + validate</text><path d=\"M608 272 L608 318 L632 318\" stroke=\"#374151\" stroke-width=\"1.8\" fill=\"none\" marker-end=\"url(#a6)\"/><rect x=\"634\" y=\"290\" width=\"120\" height=\"56\" rx=\"8\" fill=\"#0d9488\"/><text x=\"694\" y=\"315\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">Report</text><text x=\"694\" y=\"333\" text-anchor=\"middle\" font-size=\"9\" fill=\"#ccfbf1\">evidence-linked</text><text x=\"500\" y=\"312\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">days → minutes</text><rect x=\"120\" y=\"418\" width=\"560\" height=\"82\" rx=\"10\" fill=\"#f0fdfa\" stroke=\"#0d9488\" stroke-width=\"1.8\"/><text x=\"400\" y=\"444\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#115e59\">Strict accuracy on real business questions</text><rect x=\"250\" y=\"458\" width=\"110\" height=\"28\" fill=\"#94a3b8\"/><text x=\"305\" y=\"478\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">72.5%</text><text x=\"305\" y=\"455\" text-anchor=\"middle\" font-size=\"10\" fill=\"#64748b\">document RAG</text><rect x=\"430\" y=\"458\" width=\"145\" height=\"28\" fill=\"#0d9488\"/><text x=\"502\" y=\"478\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#ffffff\">95.0%</text><text x=\"502\" y=\"455\" text-anchor=\"middle\" font-size=\"10\" fill=\"#0f766e\">ontology grounding</text></svg>"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2609.28290",
+      "title": "Computation Over Geometry: Meaning Identity Is Computed, Not Shipped in the Embeddings",
+      "abs_url": "https://arxiv.org/abs/2609.28290",
+      "pdf_url": "https://arxiv.org/pdf/2609.28290",
+      "date": "2026-09-24",
+      "rank": 1,
+      "summary": "Shows sentence-meaning identity is recovered only when both sentences share one forward pass (AUC 0.90-0.96), not from independently-encoded embedding geometry (0.55-0.65).",
+      "reason": "A sharp, broadly applicable finding that undercuts a core assumption of dense retrieval and RAG—that similarity lives in the vectors."
+    },
+    {
+      "arxiv_id": "2609.27773",
+      "title": "Beyond Unsafe Detection: Counterfactually Anchored Evidence Attribution for Multi-Turn LLM Safety Failures",
+      "abs_url": "https://arxiv.org/abs/2609.27773",
+      "pdf_url": "https://arxiv.org/pdf/2609.27773",
+      "date": "2026-09-24",
+      "rank": 2,
+      "summary": "Trains a hierarchical model that not only flags multi-turn safety violations (F1 0.988) but attributes them to the specific user turns and token spans.",
+      "reason": "Moves guardrails from verdict to explanation for distributed adversarial intent, with sub-1% false positives on high-risk-vocabulary benign chats."
+    },
+    {
+      "arxiv_id": "2609.27287",
+      "title": "SR-Fraud: An Outcome-Supervised Reflective LLM Agent Framework for Non-Stationary Payment Fraud Detection",
+      "abs_url": "https://arxiv.org/abs/2609.27287",
+      "pdf_url": "https://arxiv.org/pdf/2609.27287",
+      "date": "2026-09-24",
+      "rank": 3,
+      "summary": "Decouples a frozen request-time scoring agent from an offline reflection agent whose hypotheses are admitted only through a deterministic verifier.",
+      "reason": "A practical recipe for adapting to adversarial drift between retrainings, beating periodically-retrained CatBoost on a production fraud benchmark."
+    },
+    {
+      "arxiv_id": "2609.27225",
+      "title": "Meet, Compare, or Abstain: LatWeave for Deterministic Multi-Hop Question Answering on Knowledge Lattices",
+      "abs_url": "https://arxiv.org/abs/2609.27225",
+      "pdf_url": "https://arxiv.org/pdf/2609.27225",
+      "date": "2026-09-24",
+      "rank": 4,
+      "summary": "Compiles multi-hop QA into three deterministic lattice operators (meet/compare/abstain) with a zero-LLM, fully auditable answer path.",
+      "reason": "Rare honest characterization of when a deterministic, hallucination-free QA paradigm pays no accuracy penalty—and where it degrades."
+    },
+    {
+      "arxiv_id": "2609.28048",
+      "title": "TEMPS: Temporal Sentence Embeddings for Temporal Information Retrieval",
+      "abs_url": "https://arxiv.org/abs/2609.28048",
+      "pdf_url": "https://arxiv.org/pdf/2609.28048",
+      "date": "2026-09-24",
+      "rank": 5,
+      "summary": "Attaches a modular temporal branch to a frozen semantic retriever, resolving time expressions to Gaussian intervals with no hand-labeled temporal data.",
+      "reason": "Addresses a real blind spot—retrievers matching topic but not time—with consistent MRR gains across every semantic backbone tested."
+    },
+    {
+      "arxiv_id": "2609.27009",
+      "title": "LEGO: Synergizing Expert GraphRAG and Expert Chain-of-Thought for Legal Reasoning",
+      "abs_url": "https://arxiv.org/abs/2609.27009",
+      "pdf_url": "https://arxiv.org/pdf/2609.27009",
+      "date": "2026-09-24",
+      "rank": 6,
+      "summary": "Pairs a normative-relation civil-code graph with structured Provision-Fact-Conclusion reasoning, letting an 8B model rival much larger ones on legal QA.",
+      "reason": "Encodes legal normative structure rather than lexical similarity, with released code and dataset and clean ablations."
+    },
+    {
+      "arxiv_id": "2609.27814",
+      "title": "LabourCrew: A Multi-Agent RAG Framework for Trustworthy Adversarial Deliberation and Statutory Reasoning over Labour Law",
+      "abs_url": "https://arxiv.org/abs/2609.27814",
+      "pdf_url": "https://arxiv.org/pdf/2609.27814",
+      "date": "2026-09-24",
+      "rank": 7,
+      "summary": "Confines legal advocates to an evidence ledger and gates answers with a conformal-risk-controlled trust score for a distribution-free false-accept bound.",
+      "reason": "Argues calibrated abstention, not retrieval quality, is what makes low-resource statutory QA auditable—and backs it with a bounded false-accept rate."
+    },
+    {
+      "arxiv_id": "2609.27994",
+      "title": "Compliant with Local Controls, Collectively Discriminatory: A Governance Architecture for Multi-Agent AI in Regulated Finance",
+      "abs_url": "https://arxiv.org/abs/2609.27994",
+      "pdf_url": "https://arxiv.org/pdf/2609.27994",
+      "date": "2026-09-24",
+      "rank": 8,
+      "summary": "Proposes ARIA, a reference architecture for governing agent populations where locally compliant components still produce collectively harmful outcomes.",
+      "reason": "Names and frames 'constitutional non-compositionality,' a governance gap that grows more urgent as agentic finance workflows scale."
+    },
+    {
+      "arxiv_id": "2609.27365",
+      "title": "Anchor and Perturb: Lazy Agent Remediation by Exploration Injection",
+      "abs_url": "https://arxiv.org/abs/2609.27365",
+      "pdf_url": "https://arxiv.org/pdf/2609.27365",
+      "date": "2026-09-24",
+      "rank": 9,
+      "summary": "Rescues collapsed multi-agent RL policies by injecting asymmetric exploration into lazy agents while anchoring converged teammates to greedy play.",
+      "reason": "A lightweight fix for coordination collapse—recovering win rates from 5% to 85%—without touching the mixing-network architecture."
+    },
+    {
+      "arxiv_id": "2609.27359",
+      "title": "Automated Extraction of Records of Processing Activities (RoPA) Using Hybrid RAG and Locally Deployed Large Language Models",
+      "abs_url": "https://arxiv.org/abs/2609.27359",
+      "pdf_url": "https://arxiv.org/pdf/2609.27359",
+      "date": "2026-09-24",
+      "rank": 10,
+      "summary": "Automates privacy-compliance record extraction with hybrid lexical/dense retrieval and locally deployed LLMs, plus a new Vietnamese RoPA benchmark.",
+      "reason": "Shows a 27B local model matches a cloud LLM on a data-sovereignty-sensitive compliance task, with a released benchmark and careful evaluation."
+    }
+  ]
+}
