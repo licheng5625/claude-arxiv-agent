@@ -9,6 +9,7 @@ name: Language Content
     - prompts/**
     - skills/**
     - search_keywords.txt
+    - .github/workflows/content.yml
   pull_request:
     branches:
     - en
@@ -51,6 +52,7 @@ jobs:
     - name: Request the shared rebuild on main
       env:
         GH_TOKEN: ${{ github.token }}
+        GH_ENTERPRISE_TOKEN: ${{ github.token }}
         GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
       run: |
         gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f language=en
