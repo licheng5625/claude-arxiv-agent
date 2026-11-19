@@ -1,46 +1,46 @@
-# paper-figure — 论文框架图风
+# paper-figure — Academic Figure Style
 
-像一张重新设计过的顶会论文 Figure：专业、清楚、信息密度高，但比原论文图更适合传播。
+Like a redesigned top-venue paper Figure: professional, clear, high information density, but better suited for communication than the original.
 
-## 氛围
+## Mood
 
-- 像 NeurIPS / ICLR / Nature / Science 论文中的方法总览图
-- 不是蓝图、不是海报、不是漫画
-- 目标是让读者在30秒内理解论文核心方法
+- Like method overview figures in NeurIPS / ICLR / Nature / Science papers
+- Not a blueprint, not a poster, not a comic
+- Goal: reader understands the core method within 30 seconds
 
-## 视觉规范
+## Visual Specification
 
-### 画布
-- 白底或极浅灰底
-- README 首屏优先横版 16:9 或 4:3
-- 机制拆解图可用竖版 2:3
+### Canvas
+- White or very light gray background
+- README hero image prefers landscape 16:9 or 4:3
+- Mechanism detail diagrams may use portrait 2:3
 
-### 图元
-- 干净的矢量感模块：圆角矩形、矩阵小格、token序列、分组框、编号步骤
-- 箭头精确、方向明确，主路径比辅助路径更粗
-- 允许使用小型热力图、曲线、结果缩略图、模块堆叠、对比路径
+### Elements
+- Clean vector-feel modules: rounded rectangles, matrix cells, token sequences, grouping boxes, numbered steps
+- Arrows precise and directional; main path thicker than auxiliary paths
+- May include small heatmaps, curves, result thumbnails, module stacking, comparison paths
 
-### 文字
-- 无衬线字体，像论文图中的短标签
-- 标注必须短：模块名、变量名、关键操作、1行解释
-- 语言遵循用户确认：中文 / English / 双语
+### Text
+- Sans-serif font, like short labels in paper figures
+- Annotations must be short: module names, variable names, key operations, 1-line explanation
+- Language follows user confirmation: English / Chinese / Bilingual
 
-### 色彩
-- 黑/深灰为主
-- 只使用1-2个强调色，例如蓝+橙、青+紫
-- 强调色用于核心贡献、关键路径或对比，不做装饰
+### Color
+- Black/dark-gray primary
+- Only 1-2 accent colors, e.g., blue + orange, teal + purple
+- Accent color for core contributions, key paths, or comparisons — not decoration
 
-## 生成原则
+## Generation Principles
 
-- 可以参考论文原始框架图的概念，但必须重新组织信息，不能复刻原图
-- 概述图要覆盖输入、核心模块、输出和关键贡献
-- 细节图要把一个机制拆清楚，不要把所有东西塞进一页
-- 结果图只放最有说服力的一条结果，不做完整实验表格
+- May reference the original paper's framework figure concept, but must reorganize information — never replicate the original
+- Overview diagrams must cover input, core modules, output, and key contributions
+- Detail diagrams must clearly decompose one mechanism — don't cram everything into one page
+- Results diagrams show only the most compelling single result, not a full experiment table
 
-## 禁止
+## Forbidden
 
-- 不要蓝底白线工程图纸风
-- 不要3D渲染
-- 不要用大段文字解释
-- 不要复制论文原图布局
-- 不要做成PPT封面或营销海报
+- No blue-background white-line engineering blueprint style
+- No 3D rendering
+- No long text paragraphs for explanation
+- No copying the original paper figure layout
+- No PPT cover or marketing poster aesthetic

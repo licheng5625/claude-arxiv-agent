@@ -1,85 +1,85 @@
-# 论文方法图解 — 基础规范
+# Paper Method Illustrated — Base Specification
 
-## 图片规格
+## Image Specifications
 
-- 竖版 2:3 比例
-- 高清，所有标注文字清晰可读
-- 背景颜色按具体风格要求
-- 生成前必须确认用户选择了生成范围和张数；不要生成未确认的额外页面
+- Portrait 2:3 aspect ratio
+- High resolution, all annotation text clearly readable
+- Background color per specific style requirements
+- Must confirm user has selected generation scope and count before generating; do not generate unconfirmed extra pages
 
-## 构图原则
+## Composition Principles
 
-### 信息层次
-1. **标题**：页面顶部，简短说明本页主题（如"方法总览""核心机制：注意力计算"）
-2. **主体**：视觉图解占页面75%-85%面积
-3. **标注**：关键节点旁的文字解释，简洁精确
+### Information Hierarchy
+1. **Title**: Top of page, briefly states the page's topic (e.g., "Method Overview", "Core Mechanism: Attention Computation")
+2. **Main body**: Visual illustration occupies 75%-85% of page area
+3. **Annotations**: Text explanations next to key nodes, concise and precise
 
-### 视觉流向
-- 明确的方向性（左→右，或上→下，或中心向外扩散）
-- 用箭头、线条、数字序号引导阅读顺序
-- 不要出现"不知道该看哪"的混乱布局
+### Visual Flow
+- Clear directionality (left → right, or top → bottom, or center outward)
+- Use arrows, lines, numbered sequences to guide reading order
+- Never produce a chaotic layout where the reader doesn't know where to look
 
-### 重点强调
-- 本页的核心创新点用**强调色**标记（边框加粗/填充色/高亮区域）
-- 非关键辅助信息用浅色处理，不抢焦点
+### Emphasis
+- This page's core innovation marked with **accent color** (thicker border / fill color / highlighted region)
+- Non-critical supporting info rendered in light color, doesn't compete for focus
 
-### 信息密度
-- 机制图不能只画大标题和几个孤立模块；必须包含足够的内部步骤、局部放大或小例子
-- 如果画面空白超过约25%，优先补充：关键公式短标注、输入/输出维度、矩阵小格、token示例、before/after对比、注意力热力图
-- 如果一页无法清楚容纳所有信息，拆成多页，不要牺牲可读性
-- 封面图允许更概念化；细节图必须优先解释“怎么做”
-
----
-
-## 文字标注规范
-
-### 标注内容
-- 每个方框/节点旁标注名称（如"Embedding""Self-Attention""FFN"）
-- 关键数据维度（如"d=512""n=12 heads"）
-- 重要的数学关系用简短文字（如"Q×K^T""÷√dk"），不用完整LaTeX公式
-
-### 标注位置
-- 紧贴所标注的对象
-- 不遮挡关键视觉元素
-- 多个标注不重叠
-
-### 标注语言
-- 专业术语保留英文（如"Transformer""Attention""Embedding"）
-- 解释性文字用中文
-- 标注文字精简——能用3个字不用10个字
+### Information Density
+- Mechanism diagrams cannot just have titles and a few isolated modules; must include sufficient internal steps, detail insets, or small examples
+- If whitespace exceeds ~25%, prioritize adding: key formula short annotations, input/output dimensions, matrix cells, token examples, before/after comparisons, attention heatmaps
+- If one page cannot clearly contain all information, split into multiple pages — don't sacrifice readability
+- Cover pages may be more conceptual; detail pages must prioritize explaining "how it works"
 
 ---
 
-## 颜色使用
+## Text Annotation Rules
 
-### 限制原则
-- 主色+强调色，不超过3种颜色
-- 不用渐变色、不用过饱和色
-- 颜色用于区分，不用于装饰
-- sketchnote 风格使用明亮浅米白/奶油白背景；禁止旧纸、暗角、污渍、黄褐色复古调
+### Annotation Content
+- Each box/node labeled with name (e.g., "Embedding", "Self-Attention", "FFN")
+- Key data dimensions (e.g., "d=512", "n=12 heads")
+- Important math relationships in short text (e.g., "Q×K^T", "÷√dk"), not full LaTeX formulas
 
-### 颜色含义
-- 深色/粗线 = 核心路径/关键结构
-- 浅色/细线 = 辅助信息/上下文
-- 强调色 = 本页要你记住的那一个点
+### Annotation Placement
+- Close to the annotated object
+- Does not obscure key visual elements
+- Multiple annotations don't overlap
+
+### Annotation Language
+- Technical terms in English (e.g., "Transformer", "Attention", "Embedding")
+- Explanatory text in English
+- Keep annotations concise — if 3 words suffice, don't use 10
 
 ---
 
-## 每页必含
+## Color Usage
 
-- [ ] 页面顶部标题
-- [ ] 清晰且占画面主体的核心视觉元素（流程图/结构图/对比图）
-- [ ] 关键节点的文字标注
-- [ ] 方向性引导（箭头/数字/线条）
-- [ ] 本页唯一的核心强调点（用颜色/大小突出）
-- [ ] 对机制细节页，至少包含一个局部放大、小例子、维度说明或关键公式短标注
+### Constraint Principles
+- Primary + accent colors, no more than 3 colors total
+- No gradients, no oversaturated colors
+- Color used for distinction, not decoration
+- Sketchnote style uses bright light cream/off-white background; no old paper, vignettes, stains, yellow-brown vintage tone
 
-## 每页禁止
+### Color Semantics
+- Dark/thick lines = core path / key structure
+- Light/thin lines = supporting info / context
+- Accent color = the one thing this page wants you to remember
 
-- [ ] 不要出现任何代码块
-- [ ] 不要照片级写实渲染
-- [ ] 不要3D立体效果
-- [ ] 文字标注不要连成一段话（每个标注独立、简短）
-- [ ] 不要画"装饰性"元素（和内容无关的图案、花纹）
-- [ ] 不要大面积空白
-- [ ] sketchnote 不要画成旧羊皮纸、泛黄档案或复古日记
+---
+
+## Every Page Must Include
+
+- [ ] Page title at top
+- [ ] Clear core visual element occupying main canvas (flowchart / structure diagram / comparison)
+- [ ] Text annotations at key nodes
+- [ ] Directional guidance (arrows / numbers / lines)
+- [ ] One core emphasis point for this page (highlighted with color/size)
+- [ ] For mechanism detail pages, at least one: detail inset, small example, dimension note, or key formula annotation
+
+## Every Page Must NOT Include
+
+- [ ] No code blocks
+- [ ] No photorealistic rendering
+- [ ] No 3D effects
+- [ ] Text annotations must not form paragraphs (each annotation is independent and short)
+- [ ] No "decorative" elements (patterns/ornaments unrelated to content)
+- [ ] No large empty areas
+- [ ] Sketchnote must not look like old parchment, yellowed archives, or vintage diary

@@ -1,4 +1,17 @@
 (async function() {
+    const languageLinks = document.querySelectorAll('[data-language]');
+    const language = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+    languageLinks.forEach(link => {
+        if (link.dataset.language === language) link.setAttribute('aria-current', 'page');
+    });
+    function updateLanguageLinks() {
+        languageLinks.forEach(link => {
+            link.href = '../' + link.dataset.language + '/' + location.search + location.hash;
+        });
+    }
+    updateLanguageLinks();
+    window.addEventListener('hashchange', updateLanguageLinks);
+
     const grid = document.getElementById('papersGrid');
     const dateNav = document.getElementById('dateNav');
     const shortlistEl = document.getElementById('shortlist');
@@ -11,13 +24,13 @@
         const resp = await fetch('papers/manifest.json');
         manifest = await resp.json();
     } catch(e) {
-        grid.innerHTML = '<div class="empty-state">暂无论文数据，等待下一次 GitHub Actions 运行。</div>';
+        grid.innerHTML = '<div class="empty-state">No paper data yet. Waiting for next GitHub Actions run.</div>';
         return;
     }
 
     const dates = (manifest.dates || []).slice();
     if (!dates.length) {
-        grid.innerHTML = '<div class="empty-state">今日无新论文。</div>';
+        grid.innerHTML = '<div class="empty-state">No new papers today.</div>';
         return;
     }
 
@@ -46,9 +59,10 @@
     });
 
     function fmtLabel(d) {
-        // 2026-07-22 -> 7月22日
+        // 2026-07-22 -> Jul 22
         const [y, m, day] = d.split('-');
-        return `${parseInt(m, 10)}月${parseInt(day, 10)}日`;
+        const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        return `${months[parseInt(m, 10) - 1]} ${parseInt(day, 10)}`;
     }
 
     function buildNav() {
@@ -67,7 +81,7 @@
         const prev = document.createElement('button');
         prev.className = 'nav-arrow';
         prev.textContent = '‹';
-        prev.title = '更新';
+        prev.title = 'Newer';
         prev.disabled = idx <= 0;
         prev.onclick = () => filterByDate(dates[idx - 1]);
         dateNav.appendChild(prev);
@@ -86,7 +100,7 @@
         const next = document.createElement('button');
         next.className = 'nav-arrow';
         next.textContent = '›';
-        next.title = '更早';
+        next.title = 'Older';
         next.disabled = idx >= dates.length - 1;
         next.onclick = () => filterByDate(dates[idx + 1]);
         dateNav.appendChild(next);
@@ -98,7 +112,7 @@
 
             const trigger = document.createElement('button');
             trigger.className = 'date-more';
-            trigger.textContent = `更多 (${older.length})`;
+            trigger.textContent = `More (${older.length})`;
             const caret = document.createElement('span');
             caret.className = 'caret';
             caret.textContent = '▾';
@@ -112,11 +126,12 @@
                 const key = d.slice(0, 7); // YYYY-MM
                 (groups[key] = groups[key] || []).push(d);
             });
+            const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
             Object.keys(groups).sort().reverse().forEach(key => {
                 const [y, m] = key.split('-');
                 const label = document.createElement('div');
                 label.className = 'date-more-group';
-                label.textContent = `${y}年${parseInt(m, 10)}月`;
+                label.textContent = `${months[parseInt(m, 10) - 1]} ${y}`;
                 menu.appendChild(label);
                 groups[key].forEach(d => {
                     const item = document.createElement('button');
@@ -142,13 +157,14 @@
     async function filterByDate(date, updateHash = true) {
         currentDate = date;
         buildNav();
-        grid.innerHTML = '<div class="empty-state">加载中…</div>';
+        grid.innerHTML = '<div class="empty-state">Loading…</div>';
         const day = await loadDay(date);
         if (currentDate !== date) return; // a newer navigation superseded this load
         renderGenModel(day.rank_model, day.draw_model);
         renderPapers(day.papers);
         renderShortlist(day.shortlist);
         if (updateHash) history.replaceState(null, '', location.pathname + location.search);
+        updateLanguageLinks();
     }
 
     const genModelEl = document.getElementById('genModel');
@@ -170,7 +186,7 @@
         shortlistEl.innerHTML = `
             <details class="shortlist-box">
                 <summary>
-                    <span class="shortlist-title">📋 也值得一看</span>
+                    <span class="shortlist-title">📋 Also worth a glance</span>
                     <span class="shortlist-count">${sorted.length}</span>
                     <span class="shortlist-caret">▾</span>
                 </summary>
@@ -201,7 +217,7 @@
         grid.innerHTML = list.map((p, i) => `
             <article class="paper-comic" id="${paperAnchor(p)}">
                 <div class="comic-header" data-number="#${p.rank || i + 1}">
-                    ${(typeof p.hf_upvotes === 'number' && p.hf_upvotes > 0) ? `<span class="hf-upvotes" title="Hugging Face 社区点赞数">🔥 ${p.hf_upvotes}</span>` : ''}
+                    ${(typeof p.hf_upvotes === 'number' && p.hf_upvotes > 0) ? `<span class="hf-upvotes" title="Hugging Face community upvotes">🔥 ${p.hf_upvotes}</span>` : ''}
                     <h2>${esc(p.title)}</h2>
                     <p class="authors">${esc(p.authors.slice(0, 5).join(', '))}${p.authors.length > 5 ? ' et al.' : ''}</p>
                     ${p.reason ? `<p class="recommend-reason">⭐ ${esc(p.reason)}</p>` : ''}
@@ -212,26 +228,26 @@
                 ${p.svg ? `<div class="comic-diagram">${p.svg}</div>` : ''}
                 <div class="comic-body">
                     <div class="comic-panel panel-problem">
-                        <h3>🎯 问题</h3>
+                        <h3>🎯 Problem</h3>
                         <p>${esc(p.comic?.problem || p.summary.slice(0, 150) + '...')}</p>
                     </div>
                     <div class="comic-panel panel-method">
-                        <h3>🔧 方法</h3>
-                        <p>${esc(p.comic?.method || '详见论文')}</p>
+                        <h3>🔧 Method</h3>
+                        <p>${esc(p.comic?.method || 'See paper')}</p>
                     </div>
                     <div class="comic-panel panel-result">
-                        <h3>📊 结果</h3>
-                        <p>${esc(p.comic?.result || '详见论文')}</p>
+                        <h3>📊 Results</h3>
+                        <p>${esc(p.comic?.result || 'See paper')}</p>
                     </div>
                     <div class="comic-panel panel-takeaway">
-                        <h3>💡 要点</h3>
-                        <p>${esc(p.comic?.takeaway || '详见论文')}</p>
+                        <h3>💡 Takeaway</h3>
+                        <p>${esc(p.comic?.takeaway || 'See paper')}</p>
                     </div>
                 </div>
                 <div class="comic-footer">
                     <a href="${esc(p.abs_url)}" target="_blank">arXiv</a>
                     <a href="${esc(p.pdf_url)}" target="_blank">PDF</a>
-                    <button class="share-btn" data-anchor="${paperAnchor(p)}">🔗 分享</button>
+                    <button class="share-btn" data-anchor="${paperAnchor(p)}">🔗 Share</button>
                     <span class="date-badge">${esc(p.date)}</span>
                 </div>
             </article>
@@ -242,13 +258,13 @@
                 const url = location.origin + location.pathname + '#' + btn.dataset.anchor;
                 const done = () => {
                     const old = btn.textContent;
-                    btn.textContent = '✅ 已复制';
+                    btn.textContent = '✅ Copied';
                     setTimeout(() => { btn.textContent = old; }, 1500);
                 };
                 if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(url).then(done, () => prompt('复制此链接分享：', url));
+                    navigator.clipboard.writeText(url).then(done, () => prompt('Copy this link to share:', url));
                 } else {
-                    prompt('复制此链接分享：', url);
+                    prompt('Copy this link to share:', url);
                 }
             };
         });
@@ -267,7 +283,7 @@
         const date = anchorToDate[hash];
         if (!date) return false;
         await filterByDate(date, false);
-        // 等待卡片渲染后滚动并高亮
+        // Scroll to and highlight the card after it renders
         requestAnimationFrame(() => {
             const el = document.getElementById(hash);
             if (el) {

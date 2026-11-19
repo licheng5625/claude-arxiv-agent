@@ -1,9 +1,8 @@
 # Claude Code Instructions — Weekly Scope Triage (HF Sync)
 
 Task instructions for the **triage** step of the weekly HF-sync pipeline. This
-file is copied into `CLAUDE.md` before the step runs. Apply the shared policy in
-`prompts/paper_scope.md`; your decisions are the **single scope decision list**
-for the whole weekly run. Both the headline-comic step and the
+file is copied into `CLAUDE.md` before the step runs. It is the **single scope
+authority** for the whole weekly run: both the headline-comic step and the
 keyword additions derive from the decisions you make here, so they stay
 consistent (we never add a keyword to catch a paper we deemed out of scope).
 
@@ -17,19 +16,15 @@ consistent (we never add a keyword to catch a paper we deemed out of scope).
 
 ## Our scope — apply the SAME bar as the daily curator
 
-先阅读 `prompts/paper_scope.md`。以模型参数微调、蒸馏或 RL 后训练为核心贡献的
-论文一律 DROP，即使主题是 Agent 或记忆、HF 点赞数很高。统一规则优先于下方主题示例。
-
 KEEP a paper only if it is **both** (a) in our LLM-agent vertical **and** (b)
-clears the daily selection bar (`prompts/rank.md`). Otherwise DROP.
+clears the daily selection bar (`prompts/comic.md`). Otherwise DROP.
 
 In our vertical (LLM agents / agentic systems):
 
 - LLM agents / multi-agent systems / agent orchestration & harness design
 - agent memory & context management, long-horizon **agent** execution
 - tool use, coding agents, computer-use / GUI agents
-- self-improving & self-evolving agents through external memory, skills, prompts,
-  or workflows with unchanged models
+- RL for agents / self-improving & self-evolving agents
 - agent evaluation, safety, guardrails, failure attribution
 - RAG **as it serves agents**; agentic search / autonomous research agents
 
@@ -59,11 +54,10 @@ DROP everything else, even at very high upvotes:
   - DROP e.g. *ZGCM-1: A Fully Open ... Foundation Model for Math and Agentic
     Search* — a math foundation model; "agentic search" is a feature, not the
     contribution.
-  - Agent-system papers are eligible only when their independent contribution
-    passes `prompts/paper_scope.md`; agentic model-training reports are OUT.
-- **model-training contributions with or without agents**, including SFT,
-  LoRA, OPD / self-distillation, RL post-training, and continual parameter
-  updates. Agent memory or file operations do not exempt a training paper.
+  - KEEP e.g. *Atria Dawn: The Dawn of Agentic Superintelligence* — the agentic
+    system is the subject of the paper.
+- **training-mechanism papers with no agent** (continual-learning /
+  catastrophic-forgetting / distillation studies), even if adjacent to "memory"
 - the daily curator's rejection criteria also apply:
   - incremental improvements on narrow benchmarks
   - domain-specific applications with no generalizable insight (e.g. "multi-agent
@@ -79,14 +73,14 @@ mentions agents?" Only the former is KEEP.
 ## Task 1 — scope decisions (for the headline candidates)
 
 For **every** paper in `/tmp/weekly_hf_headliners.json`, decide `keep` or `drop`
-and give a one-line reason **in Chinese (中文)**. Write `/tmp/scope_decisions.json`:
+and give a one-line reason. Write `/tmp/scope_decisions.json`:
 
 ```json
 [
   {"arxiv_id": "2609.15818", "title": "Atria Dawn: ...", "upvotes": 408,
-   "decision": "drop", "reason": "智能体模型训练报告，核心贡献依赖参数训练。"},
+   "decision": "keep", "reason": "Agentic foundation model + human-AI R&D partnership."},
   {"arxiv_id": "2609.06986", "title": "Continual Learning ... Long-Horizon Memorization", "upvotes": 335,
-   "decision": "drop", "reason": "持续微调 / 遗忘研究——训练机制，无 agent，属另一垂直。"}
+   "decision": "drop", "reason": "Continual-fine-tuning / forgetting study — training mechanism, no agent."}
 ]
 ```
 
@@ -130,15 +124,15 @@ Hard rules:
    produce zero keywords. Do not invent noisy keywords just to cover a paper.
 6. Cap at 5.
 
-Write `/tmp/keyword_additions.json` (`rationale` and `noise_risk` in Chinese 中文):
+Write `/tmp/keyword_additions.json`:
 
 ```json
 [
   {"keyword": "agentic search",
-   "rationale": "自主工具调用式搜索智能体，属范围内但关键词表未覆盖。",
+   "rationale": "Autonomous tool-using search agents, in-scope but not in our list.",
    "catches": "ZGCM-1: ... Math and Agentic Search",
    "catches_ids": ["2609.13356"],
-   "noise_risk": "低——该二元短语专指工具调用式搜索智能体。"}
+   "noise_risk": "Low — the two-word phrase is specific to tool-using search agents."}
 ]
 ```
 
@@ -150,22 +144,22 @@ catches (used to build review links in the PR). They must be `keep` entries in
 
 The PR must explain, for each **KEEP** paper that no proposed keyword catches,
 **why** it yielded no keyword — otherwise a reviewer can't tell whether it was a
-considered decision or an oversight. Write `/tmp/keyword_skips.json` (each
-`reason` in Chinese 中文):
+considered decision or an oversight. Write `/tmp/keyword_skips.json`:
 
 ```json
 [
   {"arxiv_id": "2609.04148", "title": "Terminal-Universe: ...",
-   "reason": "已被现有关键词 `terminal agent` 命中。"},
+   "reason": "Already caught by the existing keyword `terminal agent`."},
   {"arxiv_id": "2608.31111", "title": "Aspire: ...",
-   "reason": "仅因名称特异而漏检；没有干净可泛化的短语,任何短语都噪音过大。"}
+   "reason": "Only missed due to its idiosyncratic name; no clean generalizable phrase, and any phrase would be too noisy."}
 ]
 ```
 
 Every KEEP paper from Task 1 must appear in **exactly one** of the two lists:
 either its arxiv_id is in some keyword's `catches_ids` (Task 2), or it has an
-entry here (Task 3) with a specific reason. Good reasons: "已被现有关键词 `X`
-覆盖"、"名称特异,无可泛化短语"、"任何足以命中它的短语都噪音过大"。Account for all.
+entry here (Task 3) with a specific reason. Good reasons: "already covered by
+existing keyword `X`", "idiosyncratic name, no generalizable phrase", "any
+phrase broad enough to catch it would be too noisy". Account for all of them.
 
 Consistency check before you finish: (a) for EACH keyword, every paper in its
 `catches` is a `keep` entry in `/tmp/scope_decisions.json` (delete it otherwise);

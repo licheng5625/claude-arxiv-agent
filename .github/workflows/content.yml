@@ -1,0 +1,56 @@
+name: Language Content
+'on':
+  push:
+    branches:
+    - en
+    paths:
+    - site/**
+    - data/**
+    - prompts/**
+    - skills/**
+    - search_keywords.txt
+  pull_request:
+    branches:
+    - en
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: ${{ github.event_name == 'pull_request' && vars.BILINGUAL_ENABLED == 'true' }}
+    runs-on:
+    - self-hosted
+    - Linux
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: code
+    - uses: actions/checkout@v4
+      with:
+        path: edition
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Validate language content using main
+      run: |
+        python3 code/prepare_edition.py edition --language en --validate-only
+        node --check edition/site/assets/app.js
+        git -C edition diff --check
+  request-rebuild:
+    if: ${{ github.event_name == 'push' && vars.BILINGUAL_ENABLED == 'true' }}
+    runs-on:
+    - self-hosted
+    - Linux
+    permissions:
+      contents: read
+      actions: write
+    steps:
+    - name: Request the shared rebuild on main
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+      run: |
+        gh workflow run deploy-pages.yml --repo "$GITHUB_REPOSITORY" --ref main -f language=en

@@ -1,54 +1,54 @@
-# sketchnote — 温暖手抄报科研笔记风
+# sketchnote — Warm Research Handout Style
 
-像一张被精心整理过的研究手抄报：明亮、温暖、清爽，但仍然专业。
+Like a carefully organized research handout: bright, warm, clean, yet still professional.
 
-## 氛围
+## Mood
 
-- 温暖、个人化、有思考的温度
-- 清爽明亮，像课堂讲义/研究手抄报，而不是复古旧纸
-- 不像机器生成的冷冰冰配图
-- 让人想凑近看细节，像是在读一页认真整理过的方法笔记
+- Warm, personal, with the warmth of real thinking
+- Fresh and bright, like lecture handouts / research notes — not vintage old paper
+- Doesn't look like cold machine-generated illustrations
+- Makes people want to lean in and read the details, like a carefully organized method notebook
 
-## 视觉规范
+## Visual Specification
 
-### 底色
-- 明亮浅米白或奶油白（建议 #FFF8EA / #FAF4E6 / #FFFDF7）
-- 纸面干净，可以有极轻微纸感，但不能有明显纹理
-- 不要牛皮纸、旧羊皮纸、暗角、污渍、黄褐色边缘、泛黄旧照片感
-- 整体观感应是“温暖干净”，不是“老旧复古”
+### Background
+- Bright light cream or off-white (suggested #FFF8EA / #FAF4E6 / #FFFDF7)
+- Clean surface, may have very subtle paper feel but no obvious texture
+- No kraft paper, old parchment, vignettes, stains, yellow-brown edges, aged photo look
+- Overall impression should be "warm and clean", not "old and vintage"
 
-### 线条
-- 黑色手绘风格线条，有自然的笔触粗细变化
-- 不是完美的矢量直线——允许轻微的不规则，但不能潦草
-- 粗线 = 核心结构，细线 = 辅助连接
+### Lines
+- Black hand-drawn style lines with natural stroke thickness variation
+- Not perfectly vectorized straight lines — slight irregularity allowed, but not sloppy
+- Thick lines = core structure, thin lines = supporting connections
 
-### 文字
-- 手写体风格（英文选sketch/casual字体，中文保持可读但略带手写感）
-- 标注文字整洁，不能太潦草影响可读性
-- 标题字体比标注字稍大、稍粗
+### Text
+- Handwritten style font (English: sketch/casual font; keep readable)
+- Annotation text neat, not too messy to affect readability
+- Title font slightly larger and bolder than annotation text
 
-### 强调
-- 强调色：深蓝（#2C5F8A）、珊瑚红（#D85C4A）、橄榄绿（#5C6B4F）、柔和黄色（#F3D36B）
-- 强调方法：手绘虚线边框、淡彩填充、马克笔下划线、局部放大圈
-- 不要大面积重色块，保持轻快、清晰、手抄报感
+### Emphasis
+- Accent colors: deep blue (#2C5F8A), coral red (#D85C4A), olive green (#5C6B4F), soft yellow (#F3D36B)
+- Emphasis methods: hand-drawn dashed borders, light color fills, marker underlines, detail inset circles
+- No large heavy color blocks — keep it light, clear, handout-like
 
-### 信息密度
-- 主体机制图应占画面 75%-85%，不要只有标题和稀疏模块
-- 如果留白过多，优先补充：局部放大框、一步一步的小例子、输入/输出维度、关键公式短标注、before/after 对比
-- 一张图只讲一个主机制，但要把这个机制讲透
-- 封面图可以更概念化；机制细节图必须有足够可读细节
+### Information Density
+- Main mechanism diagram should occupy 75%-85% of canvas, not just title and sparse modules
+- If too much whitespace, prioritize adding: detail inset boxes, step-by-step small examples, input/output dimensions, key formula short annotations, before/after comparisons
+- One diagram explains one main mechanism, but explains it thoroughly
+- Cover may be more conceptual; mechanism detail diagrams must have sufficient readable detail
 
-### 理解锚点（克制使用）
-- 小箭头（手绘三角箭头）
-- 小圈/小点标注
-- 重要结论旁可以有一个星号或下划线
-- 简化小图标：放大镜、便签、灯泡、括号圈注、手绘警示线
-- 抽象小比喻：例如“注意力聚光灯”“信息路由”“记忆桥”，但必须服务机制解释
-- 右下角手写页码
+### Comprehension Anchors (use sparingly)
+- Small arrows (hand-drawn triangular arrowheads)
+- Small circles / dot annotations
+- Important conclusions may have an asterisk or underline
+- Simplified small icons: magnifying glass, sticky note, lightbulb, bracket annotation, hand-drawn alert line
+- Abstract small metaphors: e.g., "attention spotlight", "information routing", "memory bridge" — must serve mechanism explanation
+- Bottom-right handwritten page number
 
-## 注意
-- 不要真实的纸张纹理照片（太乱了）
-- 保持在"手绘的精致"和"手绘的随意"之间的平衡
-- 整洁但不冷，温暖但不乱
-- 不要变成剧情漫画，不要画人物对话框抢走论文机制
-- 不要把 sketchnote 画成旧日记、羊皮纸、藏宝图或泛黄档案
+## Notes
+- No real paper texture photographs (too noisy)
+- Balance between "hand-drawn polish" and "hand-drawn casualness"
+- Neat but not cold, warm but not messy
+- Do not become a story comic; no character dialogue boxes overshadowing the paper mechanism
+- Do not make sketchnote look like old diary, parchment, treasure map, or yellowed archive

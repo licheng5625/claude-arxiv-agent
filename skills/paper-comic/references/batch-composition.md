@@ -1,41 +1,53 @@
-# 同批次构图：先规划，再绘制，再比较
+# Batch composition: plan, draw, then compare
 
-用于日更和每周补录的单张 SVG 图解。每篇一张、语言和输入范围由当前任务提示词决定。
+For one SVG method illustration per paper in daily and weekly headliner batches.
+The active task prompt determines the language, input scope, and output paths.
 
-## 1. 先规划整批，不要先写 SVG
+## 1. Plan the whole batch before writing SVG
 
-读完全部论文，为每篇记录：`arxiv_id`、核心机制、主体构图、视觉焦点、结果放置方式。
-按当前任务指定的路径写出 JSON 规划数组，再开始绘图。
+Read every paper. For each, record `arxiv_id`, core mechanism, main composition,
+visual focal point, and placement of results. Write the JSON planning array to
+this task's specified path before drawing.
 
-- 构图先回答“这篇论文最需要看清哪种关系”：跨步骤依赖、权限边界、分支选择、
-  节点交互、状态变化，还是受控实验对比？选择能表现这种关系的主体。
-- 依赖图、资源矩阵、网络、时间轴、局部剖面和实验对照都是可选表达，
-  不是必须轮流套用的模板。流程图适合真实的顺序处理过程。
-- 比较整批规划：两张图若共享主体骨架、焦点位置和结果排布，重新设计其中一张。
-  换色、转方向、改变方框数量，不能单独算作新的构图。
-- 同主题论文也要展示各自的关键机制；不要为了填满画面虚构节点、模块或数据。
+- First identify the relationship the reader needs to see: cross-step dependencies,
+  permission boundaries, branch selection, node interactions, state changes, or
+  a controlled experiment comparison. Choose a main visual that exposes it.
+- Dependency graphs, resource matrices, networks, timelines, cutaways, and
+  experiment comparisons are options, not templates that must be rotated.
+  Flowcharts fit genuinely sequential processing.
+- Compare all plans. If two share the same main skeleton, focal position, and
+  result arrangement, redesign one. Recoloring, rotating, or changing box counts
+  alone does not constitute a different composition.
+- Papers on the same topic still need their own mechanism. Do not invent nodes,
+  modules, or data to fill the canvas.
 
-## 2. 逐篇绘制，只复用基础图元
+## 2. Draw each composition independently; reuse only primitives
 
-可以共享字体、颜色、箭头 marker、文字测量，以及基础图元绘制函数。
-每篇的主体布局和机制关系必须独立设计；不要用一个共享页面模板、布局函数或
-固定坐标骨架生成整批图。尤其不要默认“顶部标题 + 两层方框分区 + 底部指标卡片”。
+Share fonts, colors, arrow markers, text measurement, and primitive drawing
+helpers. Design each paper's main layout and mechanism relationships separately.
+Do not generate the batch with a shared page template, layout function, or fixed
+coordinate skeleton. In particular, do not default to a title above two rows of
+boxed panels with metric cards along the bottom.
 
-- 基础图元应服务含义：矩阵体现资源关系，连边体现通信或依赖，边界体现隔离，
-  时间位置体现激活时机。把方框替换成圆圈而保留相同骨架不算改进。
-- 结果可以贴近对应机制、放在侧栏、直接对比或单独短注；按内容选择，
-  不要把每篇结果都塞进同一排指标卡片。
-- 抽象示意中的节点数量、资源分配、色块和路径必须注明是示意，不能伪装成实验设定。
+- Primitives should convey meaning: matrices show resource relations, edges show
+  communication or dependencies, boundaries show isolation, and time positions
+  show activation. Replacing boxes with circles on the same skeleton is insufficient.
+- Place results beside the corresponding mechanism, in a sidebar, as a direct
+  comparison, or as a short annotation when appropriate. Do not give every paper
+  the same row of metric cards.
+- Label illustrative node counts, resource assignments, cells, and paths as
+  schematic; do not present them as experimental settings or measurements.
 
-## 3. 输出前检查整批缩略图
+## 3. Review the batch as thumbnails before final output
 
-渲染全部 SVG，生成并查看并排缩略图，然后检查：
+Render every SVG and inspect a side-by-side contact sheet. Check:
 
-1. 假想隐藏标题和标签，仅看主体轮廓，各图是否仍有可辨识的结构差异？
-2. 主体关系是否对应论文机制，还是普通流程方框加了不同文字？
-3. 是否反复出现相同分区、相同视觉焦点、相同结果卡片排布？
-4. 实际渲染中的文字、箭头和边界是否清楚，没有溢出或遮挡？
+1. If titles and labels were hidden, would the main silhouettes still differ?
+2. Does each visual expose its paper's mechanism, rather than a generic box flow?
+3. Do the same panel divisions, focal positions, or metric-card arrangements recur?
+4. Are rendered labels, arrows, and boundaries legible, without overflow or overlap?
 
-对重复构图先修改主体再重新渲染，不能只换配色。每次修改后再比较整批。
-如果没有可用的渲染工具，逐张检查 SVG 结构并明确报告未完成视觉检查；
-不要把 JSON 合法、字号检查通过写成多样性已验证。
+Redesign repetitive main compositions and render again; recoloring is insufficient.
+After each revision, compare the whole batch again. If no renderer is available,
+inspect each SVG's structure and explicitly report that visual review was not
+completed. Valid JSON or passing text-size checks does not verify visual diversity.

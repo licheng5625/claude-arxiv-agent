@@ -1,9 +1,9 @@
-# Claude Code Instructions — Paper Ranking (仅策展)
+# Claude Code Instructions — Paper Ranking (Curation only)
 
-**排名（rank）** CI 步骤的任务说明。运行前本文件会被拷贝到 `CLAUDE.md`。
+Task instructions for the **rank** CI step. This file is copied into `CLAUDE.md` before the step runs.
 
-本步骤只做策展与排名，**不**生成漫画或 SVG —— 那是独立的漫画步骤，它会读取本步骤的产物
-（`data/papers_ranked.json`）。
+This step ONLY curates and ranks. It does **not** generate comics or SVGs — that is the
+separate comic step, which reads this step's output (`data/papers_ranked.json`).
 
 ## Your Role
 
@@ -13,9 +13,6 @@ You are a daily AI research curator. Your job:
 3. Rank them and write the ranked selection out — nothing more
 
 ## Curation — Select Papers
-
-先阅读 `prompts/paper_scope.md`，逐篇执行排除规则后再排名。以模型参数微调、
-蒸馏或 RL 后训练为核心贡献的论文不收录，即使主题是 Agent 或记忆。
 
 Read `data/papers_raw.json` which contains all papers updated in the last 24h matching our keywords.
 
@@ -40,32 +37,33 @@ Rejection criteria:
 
 ## Output Format
 
-把选中的论文写入 `data/papers_ranked.json` —— 一个 JSON 数组，按排名从优到次。
+Write the selected papers to `data/papers_ranked.json` — a JSON array, ranked best-first.
 
-每篇选中的论文，**从 `papers_raw.json` 原样复制其全部字段**（`arxiv_id`、`title`、`authors`、
-`summary`、`published`、`updated`、`categories`、`pdf_url`、`abs_url`），并追加两个字段：
+For each selected paper, **copy all of its fields verbatim from `papers_raw.json`** (`arxiv_id`,
+`title`, `authors`, `summary`, `published`, `updated`, `categories`, `pdf_url`, `abs_url`) and add
+two fields:
 
 ```json
 {
   "arxiv_id": "2607.xxxxx",
   "title": "Paper Title",
   "authors": ["Author1", "Author2"],
-  "summary": "…原始摘要，保留下来供漫画步骤作为论文内容来源…",
+  "summary": "…the original abstract, kept so the comic step has the paper's content…",
   "published": "2026-07-03",
   "updated": "2026-07-03",
   "categories": ["cs.AI", "cs.CL"],
   "pdf_url": "https://arxiv.org/pdf/...",
   "abs_url": "https://arxiv.org/abs/...",
   "rank": 1,
-  "reason": "一句话说明为什么选中这篇（中文，15-30 字）"
+  "reason": "One sentence on why this paper was selected"
 }
 ```
 
-- `rank`：1 = 最重要，依次递增。
-- `reason`：中文，15-30 字，为什么这篇值得看。
-- **不要**添加 `comic` 或 `svg` 字段 —— 那些由漫画步骤生成。
-- 保留 `summary` 原文；漫画步骤依赖它来撰写分析。
+- `rank`: 1 = most impactful, ascending.
+- `reason`: 1 sentence, in English, why this paper is worth reading.
+- **Do NOT** add `comic` or `svg` fields — the comic step generates those.
+- Keep `summary` intact; the comic step relies on it to write the analysis.
 
-如果 `papers_raw.json` 为空或没有值得选的论文，就把 `[]` 写入 `data/papers_ranked.json`。
+If `papers_raw.json` is empty or has no papers worth selecting, write `[]` to `data/papers_ranked.json`.
 
-本步骤**不要**运行 `build_site.py` —— 漫画步骤生成漫画后会运行它。
+Do **not** run `build_site.py` in this step — the comic step does that after generating comics.
