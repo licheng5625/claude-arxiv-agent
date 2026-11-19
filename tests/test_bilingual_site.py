@@ -58,9 +58,10 @@ class BilingualSiteTests(unittest.TestCase):
                                      (self.output / language / path.relative_to(source)).read_bytes())
         self.assertTrue((self.output / ".nojekyll").exists())
         landing = (self.output / "index.html").read_text()
-        self.assertIn('href="zh/"', landing)
-        self.assertIn('href="en/"', landing)
-        self.assertIn("location.hash.startsWith('#paper-')", landing)
+        self.assertIn('content="0; url=en/"', landing)
+        self.assertIn("location.replace('en/' + location.search + location.hash)", landing)
+        self.assertNotIn('<a ', landing)
+        self.assertNotIn('<nav', landing)
         self.assertEqual(json.loads((self.output / "sources.json").read_text())["en"], "b" * 40)
 
     def test_missing_language_shard_prevents_partial_output(self):

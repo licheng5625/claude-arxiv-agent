@@ -13,32 +13,15 @@ LANDING_PAGE = """<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=en/">
   <title>Paper Comic Daily</title>
-  <style>
-    body { font: 18px system-ui, sans-serif; margin: 0; background: #f8fafc;
-           color: #172033; display: grid; min-height: 100vh; place-items: center; }
-    main { padding: 2rem; text-align: center; }
-    nav { display: flex; justify-content: center; gap: 1rem; margin-top: 2rem; }
-    a { color: #1557b0; background: white; padding: 1rem 2rem; border-radius: 12px;
-        border: 1px solid #dbe3ef; text-decoration: none; }
-    a:hover, a:focus { border-color: #1557b0; }
-  </style>
+  <script>
+    // The English edition is the default; preserve query parameters and anchors.
+    location.replace('en/' + location.search + location.hash);
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Paper Comic Daily</h1>
-    <p>Agent &amp; RAG research, explained visually.</p>
-    <nav aria-label="Language">
-      <a href="zh/" lang="zh-CN">中文</a>
-      <a href="en/" lang="en">English</a>
-    </nav>
-  </main>
-  <script>
-    // Preserve previously shared Chinese paper links from the site root.
-    if (location.hash.startsWith('#paper-')) {
-      location.replace('zh/' + location.search + location.hash);
-    }
-  </script>
+  <p>Opening the English edition.</p>
 </body>
 </html>
 """

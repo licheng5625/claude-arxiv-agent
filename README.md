@@ -7,7 +7,7 @@ paper-figure SVG diagrams, a runners-up shortlist, and weekly Hugging Face check
 
 | Branch | Responsibility | Published path |
 | --- | --- | --- |
-| `main` | Shared Python and shell scripts, workflows, tests, and documentation | Root language entry |
+| `main` | Shared Python and shell scripts, workflows, tests, and documentation | Root redirects to English |
 | `zh` | Chinese prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/zh/` |
 | `en` | English prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/en/` |
 
@@ -78,7 +78,7 @@ do not depend on allowing the language branch as an environment deployment ref.
 After acquiring the Pages lock, `publish_pages.sh` fetches the latest committed
 `zh` and `en` branches and extracts immutable site snapshots. `assemble_site.py`
 checks required files and dated shards, writes the snapshots under `zh/` and `en/`,
-and adds the root language entry and `sources.json` with both source commit IDs.
+and adds the root English redirect and `sources.json` with both source commit IDs.
 The publisher creates one GitHub-signed `gh-pages` commit, then explicitly requests
 and verifies its Pages build. A missing branch or incomplete edition stops before
 changing `gh-pages`. A failed generation leaves its last committed site available.
@@ -87,9 +87,9 @@ changing `gh-pages`. A failed generation leaves its last committed site availabl
 the shared publisher explicitly; human changes and merged HF PRs use the thin
 language entry point. Main code changes rebuild both editions after activation.
 
-The root offers a language choice. Existing Chinese root `#paper-...` links redirect
-to `/zh/` while preserving the anchor. Language navigation preserves paper anchors;
-a paper absent from the other edition falls back to that edition's latest day.
+The root redirects to `/en/`, preserving query parameters and paper anchors.
+Neither edition displays language-switch links. Chinese remains available directly
+at `/zh/`. A root paper anchor absent from English falls back to its latest day.
 
 For a local preview:
 
