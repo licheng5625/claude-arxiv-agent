@@ -136,6 +136,7 @@ jobs:
       if: env.SKIP_DEPLOY != 'true'
       env:
         GH_TOKEN: ${{ github.token }}
+        GH_ENTERPRISE_TOKEN: ${{ github.token }}
         ARXIV_DATE: ${{ inputs.date }}
         GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
       run: |

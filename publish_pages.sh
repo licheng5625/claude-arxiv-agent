@@ -45,7 +45,7 @@ fi
 
 branch_ref="$(git -C "$publish_dir" ls-remote --heads origin refs/heads/gh-pages)"
 if [ -z "$branch_ref" ]; then
-  GH_HOST="${GITHUB_SERVER_URL#*://}" gh api --method POST \
+  GH_HOST="${GITHUB_SERVER_URL#*://}" GH_ENTERPRISE_TOKEN="$GH_TOKEN" gh api --method POST \
     "repos/${GITHUB_REPOSITORY}/git/refs" \
     -f ref=refs/heads/gh-pages -f sha="$zh_oid" > /dev/null
 fi
