@@ -1,196 +1,68 @@
 name: Daily Paper Comic
-
-on:
+'on':
   schedule:
-    - cron: '0 6 * * *'  # UTC 08:00 = 北京时间 16:00
+  - cron: 0 6 * * *
+  - cron: 0 8 * * *
   workflow_dispatch:
     inputs:
+      language:
+        description: Language to process
+        type: choice
+        required: true
+        default: all
+        options:
+        - zh
+        - en
+        - all
       date:
-        description: 'Date to process (YYYY-MM-DD). Defaults to today (UTC).'
+        description: Date to process (YYYY-MM-DD). Defaults to today (UTC).
         required: false
         default: ''
-
+        type: string
 permissions:
   contents: write
   actions: write
   pages: write
-
 jobs:
-  search-and-generate:
-    runs-on: ["self-hosted", "Linux"]
+  select-languages:
+    runs-on:
+    - self-hosted
+    - Linux
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          clean: true
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Claude Code and Codex
-        run: npm install -g @anthropic-ai/claude-code @openai/codex
-
-      - name: Search arXiv papers
-        env:
-          ARXIV_DATE: ${{ github.event.inputs.date }}
-        run: python3 search.py
-
-      - name: Rank papers
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ARXIV_DATE: ${{ github.event.inputs.date }}
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
-        run: |
-          PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
-          if [ "$PAPER_COUNT" -eq "0" ]; then
-            echo "No new papers today."
-            echo "[]" > data/papers_comic.json
-            echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
-            exit 0
-          fi
-          echo "Found $PAPER_COUNT candidates. Curating and ranking."
-          source ./run_llm.sh
-          cp prompts/rank.md CLAUDE.md
-          cp prompts/rank.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read data/papers_raw.json — these are today's candidates.
-          Curate: select the most important/innovative papers (3-8), rank them.
-          Write the ranked selection (metadata + rank + reason, NO comic/SVG) to data/papers_ranked.json.
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_ranked.json --label rank
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Generate paper-comic
-        if: env.SKIP_DEPLOY != 'true'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ARXIV_DATE: ${{ github.event.inputs.date }}
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
-        run: |
-          source ./run_llm.sh
-          cp prompts/comic.md CLAUDE.md
-          cp prompts/comic.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read data/papers_ranked.json — these are the papers already selected and ranked for today.
-          For each paper, generate comic analysis + SVG diagram, preserving its rank and reason.
-          Write output to data/papers_comic.json, then run: python3 build_site.py
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json --label comic
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Generate shortlist
-        if: env.SKIP_DEPLOY != 'true'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          ARXIV_DATE: ${{ github.event.inputs.date }}
-          API_TIMEOUT_MS: "900000"          # 15 min per-request timeout (claude tier)
-        run: |
-          source ./run_llm.sh
-          cp prompts/shortlist.md CLAUDE.md
-          cp prompts/shortlist.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
-          Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
-          Give each a one-line summary and one-line reason.
-          Write output to data/papers_shortlist.json, then run: python3 build_site.py
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_shortlist.json
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Validate output
-        if: env.SKIP_DEPLOY != 'true'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          python3 -c "
-          import json, sys, pathlib
-          if not pathlib.Path('data/papers_comic.json').exists():
-              print('::error::papers_comic.json not generated')
-              sys.exit(1)
-          data = json.load(open('data/papers_comic.json'))
-          if not isinstance(data, list) or len(data) == 0:
-              print('::error::papers_comic.json is empty or not a list')
-              sys.exit(1)
-          required = ['comic', 'rank', 'reason', 'arxiv_id', 'title', 'svg']
-          for p in data:
-              missing = [f for f in required if f not in p or not p[f]]
-              if missing:
-                  print(f'::error::Paper {p.get(\"arxiv_id\", \"?\")} missing: {missing}')
-                  sys.exit(1)
-          print(f'Validation OK: {len(data)} papers, all fields present')
-          " || {
-            echo "Validation failed. Re-triggering workflow..."
-            curl -X POST \
-              -H "Authorization: token $GH_TOKEN" \
-              -H "Accept: application/vnd.github.v3+json" \
-              "https://github.tools.sap/api/v3/repos/${{ github.repository }}/actions/workflows/daily.yml/dispatches" \
-              -d '{"ref":"main"}'
-            exit 1
-          }
-
-      - name: Build site
-        if: env.SKIP_DEPLOY != 'true'
-        env:
-          ARXIV_DATE: ${{ github.event.inputs.date }}
-        run: python3 build_site.py
-
-      - name: Commit updated data
-        if: env.SKIP_DEPLOY != 'true'
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          # GitHub signs API-created commits to satisfy the signing ruleset.
-          python3 commit_via_api.py "chore: update papers for $(date -u +%Y-%m-%d)" \
-            data/papers_history.json \
-            site/papers/index.json \
-            site/papers/shortlist.json \
-            site/papers/manifest.json \
-            site/papers/day
-
-  # A push made with the default GITHUB_TOKEN (the commit above) does NOT trigger
-  # deploy-pages.yml's push event, so we deploy here directly instead of relying on it.
-  deploy-pages:
-    needs: search-and-generate
-    if: needs.search-and-generate.result == 'success'
-    runs-on: ["self-hosted", "Linux"]
-    # Share the 'pages' group with deploy-pages.yml so a concurrent human-push deploy
-    # doesn't clobber this one (and vice versa).
-    concurrency:
-      group: pages
-      cancel-in-progress: false
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Pull latest
-        run: git pull origin main
-
-      - name: Publish gh-pages and wait for Pages build
-        id: deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash publish_pages.sh
+    - name: Select language branches
+      id: select
+      env:
+        LANGUAGE: ${{ inputs.language || 'all' }}
+        EVENT_NAME: ${{ github.event_name }}
+        REF_NAME: ${{ github.ref_name }}
+        SCHEDULE: ${{ github.event.schedule }}
+        ZH_SCHEDULE: 0 6 * * *
+      run: |
+        python3 - <<'SELECT_LANGUAGE'
+        import json, os
+        language = os.environ['LANGUAGE']
+        if os.environ['EVENT_NAME'] == 'schedule':
+            language = 'zh' if os.environ['SCHEDULE'] == os.environ['ZH_SCHEDULE'] else 'en'
+        elif os.environ['EVENT_NAME'] == 'push':
+            language = 'zh' if os.environ['REF_NAME'] == 'main' else 'en'
+        if language not in ('zh', 'en', 'all'):
+            raise SystemExit(f'Unsupported language: {language}')
+        languages = ['zh', 'en'] if language == 'all' else [language]
+        matrix = {'include': [{'language': lang, 'branch': lang} for lang in languages]}
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('matrix=' + json.dumps(matrix) + '\n')
+        SELECT_LANGUAGE
+    if: ${{ github.event_name != 'schedule' || vars.BILINGUAL_ENABLED == 'true' }}
+  process:
+    needs: select-languages
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select-languages.outputs.matrix) }}
+    uses: ./.github/workflows/daily-worker.yml
+    with:
+      language: ${{ matrix.language }}
+      date: ${{ inputs.date || '' }}
+      edition_branch: ${{ matrix.branch }}
+    secrets: inherit

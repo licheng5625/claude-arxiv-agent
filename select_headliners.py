@@ -54,7 +54,7 @@ def main():
         title = m.get("title") or d.get("title") or aid
         upvotes = m.get("upvotes", d.get("upvotes", 0))
         abs_url = m.get("abs_url", f"https://arxiv.org/abs/{aid}" if aid else "")
-        mark = "✅ 保留" if decision == "keep" else "❌ 剔除"
+        mark = "✅ KEEP" if decision == "keep" else "❌ DROP"
         rows.append((upvotes, title, abs_url, mark, reason))
         if decision == "keep" and m:
             kept.append({
@@ -70,15 +70,15 @@ def main():
     KEPT_OUT.write_text(json.dumps(kept, ensure_ascii=False, indent=2), encoding="utf-8")
 
     rows.sort(key=lambda r: -(r[0] or 0))
-    lines = ["### Scope 决策（头条候选）", "",
-             "| 论文 | upvotes | 决策 | 理由 |", "|---|---|---|---|"]
+    lines = ["### Scope decisions (headliner candidates)", "",
+             "| paper | upvotes | decision | reason |", "|---|---|---|---|"]
     for up, title, url, mark, reason in rows:
         title_cell = f"[{title}]({url})" if url else title
         title_cell = title_cell.replace("|", "\\|")
         reason = str(reason).replace("|", "\\|")
         lines.append(f"| {title_cell} | {up} | {mark} | {reason} |")
     if not rows:
-        lines.append("| _无头条候选_ | | | |")
+        lines.append("| _no headliner candidates_ | | | |")
     TABLE_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     print(f"[INFO] kept {len(kept)}/{len(decisions)} headliner candidate(s)")

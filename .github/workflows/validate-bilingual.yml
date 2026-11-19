@@ -1,0 +1,32 @@
+name: Validate Bilingual Pipeline
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on:
+    - self-hosted
+    - Linux
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Verify behavior and syntax
+      run: |
+        python3 -m unittest discover -s tests -v
+        bash -n publish_pages.sh run_llm.sh local.sh
+        python3 -m compileall -q .
+        git diff --check
+'on':
+  pull_request:
+    branches:
+    - main
+    paths:
+    - '*.py'
+    - '*.sh'
+    - .github/workflows/**
+    - tests/**
+    - README.md

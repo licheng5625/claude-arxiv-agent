@@ -176,7 +176,7 @@ def main():
     missed.sort(key=lambda r: -r["upvotes"])
 
     # "Miss the date" guard: HF re-announces old papers that go viral again
-    # (翻红) — they carry a recent hf_date but a months-old arxiv_id, so injecting
+    # These have a recent HF date but a months-old arXiv ID, so injecting
     # them would file a June paper under a September headline. Drop anything whose
     # arxiv month predates the window (1-month slack for month boundaries).
     min_ym = yymm_int(dates[-1][2:4] + dates[-1][5:7]) - 1
@@ -198,14 +198,14 @@ def main():
 
     # Human-readable report for the PR body.
     lines = [
-        f"## 每周 HF 对齐 — {dates[-1]} .. {dates[0]}",
+        f"## Weekly HF sync — {dates[-1]} .. {dates[0]}",
         "",
-        "_从 Hugging Face Daily Papers 同步的热门论文(我们自己的流水线漏掉的)。"
-        "保留了哪些见下方 scope 决策。_",
+        "_Trending papers synced from Hugging Face Daily Papers that our own pipeline "
+        "missed. See the scope decisions below for what was kept._",
         "",
-        f"- 本周 HF 论文(去重): **{len(week)}**",
-        f"- 我们的 DB 未收录: **{len(missed)}**",
-        f"- 头条候选(upvotes > {threshold}): **{len(headliners)}**",
+        f"- HF papers this week (deduped): **{len(week)}**",
+        f"- Missing from our DB: **{len(missed)}**",
+        f"- Headliner candidates (upvotes > {threshold}): **{len(headliners)}**",
     ]
     REPORT_OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-构建静态站点：将 Claude Code 生成的 paper-comic JSON 合并到 site/papers/index.json
-供 GitHub Pages 使用。
+Build static site: merge Claude Code generated paper-comic JSON into site/papers/index.json
+for GitHub Pages consumption.
 """
 
 import json

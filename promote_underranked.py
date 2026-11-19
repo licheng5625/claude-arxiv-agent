@@ -4,8 +4,8 @@ Promote under-ranked high-attention papers to the day's headline.
 
 The weekly HF sync backfills papers we *missed* (not in our DB). This handles the
 complementary gap: papers we *did* index but the daily curator ranked below the
-top spot, even though the HF community voted them up hard. Left alone, a genuine
-爆点 we caught can sit at rank 2/3 while a quieter paper leads its day.
+top spot, even though the HF community voted them up hard. Left alone, a high-impact
+paper we caught can sit at rank 2/3 while a quieter paper leads its day.
 
 Runs AFTER enrich_hf_upvotes.py (which writes `hf_upvotes` onto the index). For
 every indexed paper whose `hf_upvotes` clears the threshold but whose `rank` is

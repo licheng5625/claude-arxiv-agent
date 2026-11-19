@@ -1,0 +1,51 @@
+name: Rebuild Language Edition
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: true
+      edition_branch:
+        type: string
+        required: true
+permissions:
+  contents: write
+jobs:
+  rebuild:
+    runs-on:
+    - self-hosted
+    - Linux
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: code
+        clean: true
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.edition_branch }}
+        path: edition
+        clean: true
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Prepare shared scripts in the language checkout
+      run: python3 "$GITHUB_WORKSPACE/code/prepare_edition.py" . --language ${{ inputs.language }}
+    - name: Rebuild site index
+      run: python3 build_site.py
+    - name: Commit rebuilt index
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        # GitHub signs the API commit; [skip ci] prevents a rebuild loop.
+        python3 commit_via_api.py "chore: rebuild site index [skip ci]" \
+          site/papers/index.json site/papers/shortlist.json \
+          site/papers/manifest.json site/papers/day
+    concurrency:
+      group: content-${{ inputs.edition_branch }}
+      cancel-in-progress: false
+    env:
+      COMMIT_BRANCH: ${{ inputs.edition_branch }}
+    defaults:
+      run:
+        working-directory: edition

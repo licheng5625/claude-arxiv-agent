@@ -1,0 +1,222 @@
+name: Weekly Paper Digest (English)
+permissions:
+  contents: read
+  issues: write
+jobs:
+  send-digest:
+    runs-on:
+    - self-hosted
+    - Linux
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: code
+        clean: true
+    - uses: actions/checkout@v4
+      with:
+        ref: en
+        path: edition
+        clean: true
+    - name: Create isolated temporary directory
+      env:
+        RUN_LANGUAGE: en
+      run: |
+        task_dir="$(mktemp -d "$RUNNER_TEMP/digest-$RUN_LANGUAGE.XXXXXX")"
+        printf 'DIGEST_DIR=%s\n' "$task_dir" >> "$GITHUB_ENV"
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Prepare shared scripts in the language checkout
+      run: python3 "$GITHUB_WORKSPACE/code/prepare_edition.py" . --language en
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install Claude Code and Codex
+      run: npm install -g @anthropic-ai/claude-code @openai/codex
+    - name: Collect weekly papers
+      id: collect
+      run: |
+        mkdir -p "$DIGEST_DIR"
+        python3 - << 'EOF'
+        import json, os
+        from datetime import datetime, timedelta, timezone
+
+        index_file = "site/papers/index.json"
+        if not os.path.exists(index_file):
+            print("No index file found.")
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("has_papers=false\n")
+            exit(0)
+
+        all_papers = json.load(open(index_file))
+
+        # Collect papers from the last 7 days
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+        weekly_papers = [p for p in all_papers if p.get("date", "") >= cutoff]
+
+        if not weekly_papers:
+            print("No papers this week.")
+            with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+                f.write("has_papers=false\n")
+            exit(0)
+
+        # Write candidates for Claude to curate
+        with open(os.path.join(os.environ["DIGEST_DIR"], "weekly_candidates.json"), "w") as f:
+            json.dump(weekly_papers, f, ensure_ascii=False, indent=2)
+
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write("has_papers=true\n")
+            f.write(f"candidate_count={len(weekly_papers)}\n")
+
+        print(f"Collected {len(weekly_papers)} candidates for Claude to curate.")
+        EOF
+    - name: Curate top 10 with punch lines
+      if: steps.collect.outputs.has_papers == 'true'
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/digest.md
+        PROMPT="$(cat <<'PROMPT'
+        Read __DIGEST_OUTPUT__/weekly_candidates.json — these are this week's AI/Agent papers already curated daily.
+
+        Your job: pick the TOP 10 most impactful papers (or fewer if not enough good ones) and write ONE punch line for each.
+
+        A punch line is a single memorable sentence that captures the paper's core insight — like a tweet that makes a researcher go "I need to read this." Not a summary, not a description — a sharp, opinionated take.
+
+        Output format — write EXACTLY this JSON to __DIGEST_OUTPUT__/digest_result.json:
+        [
+          {
+            "title": "Paper Title",
+            "authors": "First Author et al.",
+            "date": "2026-07-08",
+            "punch_line": "Your one-sentence punch line here.",
+            "abs_url": "https://arxiv.org/abs/..."
+          }
+        ]
+
+        Rules:
+        - Max 10 papers, ranked by importance (most impactful first)
+        - Each punch_line must be ONE sentence, English, under 140 characters
+        - Be opinionated and sharp, not bland
+        - Write the JSON file, nothing else
+        PROMPT
+        )"
+        PROMPT="${PROMPT//__DIGEST_OUTPUT__/$DIGEST_DIR}"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 50 --expect "$DIGEST_DIR/digest_result.json" || rc=$?
+
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit "$rc"
+    - name: Build digest issue body
+      if: steps.collect.outputs.has_papers == 'true'
+      id: digest
+      run: |
+        python3 - << 'EOF'
+        import json, os
+        from datetime import datetime, timedelta, timezone
+
+        result_file = os.path.join(os.environ["DIGEST_DIR"], "digest_result.json")
+        if not os.path.exists(result_file):
+            print("::error::Claude did not produce digest_result.json")
+            exit(1)
+
+        papers = json.load(open(result_file))
+        if not papers:
+            print("::error::digest_result.json is empty")
+            exit(1)
+
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d")
+        today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+        lines = []
+        lines.append(f"## 📚 Weekly AI Paper Digest")
+        lines.append(f"**{cutoff} ~ {today}** | Top **{len(papers)}** papers\n")
+
+        for i, p in enumerate(papers, 1):
+            lines.append(f"**{i}. [{p['title']}]({p['abs_url']})**")
+            lines.append(f"_{p.get('authors', '')}_ | {p.get('date', '')}")
+            lines.append(f"")
+            lines.append(f"> {p['punch_line']}")
+            lines.append(f"")
+
+        lines.append("---")
+        lines.append(f"*Auto-generated by claude-arxiv-agent · {len(papers)} selected from {os.environ.get('CANDIDATE_COUNT', '?')} candidates*")
+
+        body = "\n".join(lines)
+        with open(os.path.join(os.environ["DIGEST_DIR"], "digest_body.md"), "w") as f:
+            f.write(body)
+
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"paper_count={len(papers)}\n")
+
+        print(f"Digest ready: {len(papers)} papers with punch lines")
+        EOF
+      env:
+        CANDIDATE_COUNT: ${{ steps.collect.outputs.candidate_count }}
+    - name: Get repo direct members
+      if: steps.collect.outputs.has_papers == 'true'
+      id: members
+      env:
+        GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+        GH_ENTERPRISE_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        # Get only direct collaborators (not inherited from org).
+        # Tolerate failure: assignees are optional, must never break the digest.
+        if MEMBERS=$(gh api "repos/${{ github.repository }}/collaborators?affiliation=direct" --jq '.[].login' 2>/dev/null | paste -sd ',' -) && [ -n "$MEMBERS" ]; then
+          echo "assignees=$MEMBERS" >> "$GITHUB_OUTPUT"
+          echo "Will assign to: $MEMBERS"
+        else
+          echo "assignees=" >> "$GITHUB_OUTPUT"
+          echo "::warning::Could not fetch collaborators; creating issue without assignees."
+        fi
+    - name: Create digest issue
+      if: steps.collect.outputs.has_papers == 'true'
+      env:
+        GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+        GH_ENTERPRISE_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        # Ensure the label exists (no-op if already there)
+        gh label create "digest" --color "#0075ca" --description "Weekly AI paper digest" 2>/dev/null || true
+
+        gh label create "lang-en" --color 5319e7 --description "English content" --force
+
+        # Build --assignee flags for each direct member (skips cleanly if empty)
+        ASSIGNEE_FLAGS=""
+        IFS=',' read -ra MEMBERS <<< "${{ steps.members.outputs.assignees }}"
+        for member in "${MEMBERS[@]}"; do
+          [ -n "$member" ] && ASSIGNEE_FLAGS="$ASSIGNEE_FLAGS --assignee $member"
+        done
+
+        gh issue create \
+          --title "📚 Weekly Digest (en): Top ${{ steps.digest.outputs.paper_count }} papers ($(date -u +%Y-%m-%d))" \
+          --body-file "$DIGEST_DIR/digest_body.md" \
+          --label "digest" \
+          --label "lang-en" \
+          $ASSIGNEE_FLAGS
+    - name: Clean temporary digest artifacts
+      if: ${{ always() }}
+      run: |
+        if [ -n "${DIGEST_DIR:-}" ]; then
+          rm -rf -- "$DIGEST_DIR"
+        fi
+    concurrency:
+      group: digest-en
+      cancel-in-progress: false
+    if: ${{ github.event_name != 'schedule' || vars.BILINGUAL_ENABLED == 'true' }}
+    defaults:
+      run:
+        working-directory: edition
+'on':
+  schedule:
+  - cron: 0 9 * * 0
+  workflow_dispatch: {}

@@ -1,0 +1,30 @@
+name: Publish Bilingual Pages
+'on':
+  workflow_call: {}
+permissions:
+  contents: write
+  pages: write
+jobs:
+  publish:
+    runs-on:
+    - self-hosted
+    - Linux
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        clean: true
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Publish both committed language sites
+      id: deployment
+      env:
+        GH_TOKEN: ${{ github.token }}
+      run: bash publish_pages.sh

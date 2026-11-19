@@ -45,7 +45,12 @@ def catches_cell(text: str, ids) -> str:
 
 
 def skips_md() -> str:
-    """渲染"保留但未新增关键词"的论文及原因,让 PR 交代每篇 KEEP 论文的去向。"""
+    """Render the KEEP papers that intentionally yielded no keyword, with why.
+
+    The triage step writes keyword_skips.json so the PR can show that every
+    in-scope KEEP paper was accounted for — either it added a keyword, or here is
+    the reason it didn't (already covered, idiosyncratic name, too noisy).
+    """
     if not SKIPS.exists():
         return ""
     try:
@@ -55,9 +60,9 @@ def skips_md() -> str:
     rows = [it for it in items if isinstance(it, dict) and str(it.get("reason", "")).strip()]
     if not rows:
         return ""
-    out = ["", "### 保留但未新增关键词的论文", "",
-           "_下列范围内 KEEP 论文为何没有新增关键词:_", "",
-           "| 论文 | 未新增关键词的原因 |", "|---|---|"]
+    out = ["", "### Kept papers with no new keyword", "",
+           "_Why each in-scope KEEP paper below didn't add a keyword:_", "",
+           "| paper | why no new keyword |", "|---|---|"]
     for it in rows:
         aid = str(it.get("arxiv_id", "")).strip()
         title = str(it.get("title", "") or aid).replace("|", "\\|")
@@ -70,14 +75,14 @@ def skips_md() -> str:
 def main():
     if not ADDITIONS.exists():
         print("[INFO] No keyword additions proposed.")
-        CHANGES_MD.write_text("_本周无关键词变更。_\n" + skips_md(), encoding="utf-8")
+        CHANGES_MD.write_text("_No keyword changes proposed this week._\n" + skips_md(), encoding="utf-8")
         return
 
     try:
         proposed = json.loads(ADDITIONS.read_text(encoding="utf-8"))
     except (json.JSONDecodeError, ValueError):
         print("[WARN] keyword_additions.json is not valid JSON; skipping.")
-        CHANGES_MD.write_text("_关键词提议格式错误,未应用任何变更。_\n" + skips_md(), encoding="utf-8")
+        CHANGES_MD.write_text("_Keyword proposal was malformed; no changes applied._\n" + skips_md(), encoding="utf-8")
         return
     if not isinstance(proposed, list):
         proposed = []
@@ -102,20 +107,21 @@ def main():
         KEYWORDS_FILE.write_text(new_content, encoding="utf-8")
 
     lines = [
-        "### 建议新增关键词",
+        "### Proposed keyword additions",
         "",
-        "_每个关键词都链接到该短语的 arXiv 搜索——点开可预览它会匹配到什么;"
-        "合并前在本 PR 里删掉 `search_keywords.txt` 中不想要的行即可拒绝。_",
+        "_Each keyword links to an arXiv search for that phrase — click to preview "
+        "what it matches, then remove any line from `search_keywords.txt` in this PR "
+        "before merging to reject it._",
         "",
     ]
     if added_rows:
-        lines += ["| 新关键词(→ arXiv 搜索) | 命中论文 | 噪音风险 |", "|---|---|---|"]
+        lines += ["| new keyword (→ arXiv search) | catches | noise risk |", "|---|---|---|"]
         for kw, catches, ids, noise in added_rows:
             kw_cell = f"[`{kw}`]({arxiv_search_url(kw)})"
             noise = str(noise).replace("|", "\\|")
             lines.append(f"| {kw_cell} | {catches_cell(catches, ids)} | {noise} |")
     else:
-        lines.append("_本周无(非重复的)新关键词提议。_")
+        lines.append("_No new (non-duplicate) keywords proposed._")
     CHANGES_MD.write_text("\n".join(lines) + "\n" + skips_md(), encoding="utf-8")
 
     print(f"[INFO] Added {len(to_append)} keyword(s): {to_append}")

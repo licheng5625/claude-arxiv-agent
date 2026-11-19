@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
-arXiv 论文搜索（RSS feed 版）
-从 cs.AI/LG/MA/CL RSS 获取当日新论文，按关键词过滤。
-支持 ARXIV_DATE 环境变量指定日期（用于重跑历史日期）。
+Search daily arXiv papers from the cs.AI/LG/MA/CL RSS feeds.
+Filter candidates by keywords and support ARXIV_DATE for historical runs.
 """
 
 import json

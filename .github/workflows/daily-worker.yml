@@ -1,0 +1,199 @@
+name: Generate Language Papers
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: true
+      date:
+        type: string
+        required: false
+        default: ''
+      edition_branch:
+        type: string
+        required: true
+permissions:
+  contents: write
+  actions: write
+  pages: write
+jobs:
+  search-and-generate:
+    runs-on:
+    - self-hosted
+    - Linux
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: code
+        clean: true
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.edition_branch }}
+        path: edition
+        clean: true
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Prepare shared scripts in the language checkout
+      run: python3 "$GITHUB_WORKSPACE/code/prepare_edition.py" . --language ${{ inputs.language }}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install Claude Code and Codex
+      run: npm install -g @anthropic-ai/claude-code @openai/codex
+    - name: Search arXiv papers
+      env:
+        ARXIV_DATE: ${{ inputs.date }}
+      run: python3 search.py
+    - name: Rank papers
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        ARXIV_DATE: ${{ inputs.date }}
+        API_TIMEOUT_MS: '900000'
+      run: |
+        PAPER_COUNT=$(python3 -c "import json; print(len(json.load(open('data/papers_raw.json'))))")
+        if [ "$PAPER_COUNT" -eq "0" ]; then
+          echo "No new papers today."
+          echo "[]" > data/papers_comic.json
+          echo "SKIP_DEPLOY=true" >> "$GITHUB_ENV"
+          exit 0
+        fi
+        echo "Found $PAPER_COUNT candidates. Curating and ranking."
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/rank.md
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read data/papers_raw.json — these are the candidates for this run.
+        Curate: select the most important/innovative papers (3-8), rank them.
+        Write the ranked selection (metadata + rank + reason, NO comic/SVG) to data/papers_ranked.json.
+        PROMPT
+        )"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_ranked.json --label rank || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Generate paper-comic
+      if: env.SKIP_DEPLOY != 'true'
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        ARXIV_DATE: ${{ inputs.date }}
+        API_TIMEOUT_MS: '900000'
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/comic.md
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read data/papers_ranked.json — these are the papers already selected and ranked for today.
+        For each paper, generate comic analysis + SVG diagram, preserving its rank and reason.
+        Write output to data/papers_comic.json, then run: python3 build_site.py
+        PROMPT
+        )"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_comic.json --label comic || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Generate shortlist
+      if: env.SKIP_DEPLOY != 'true'
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        ARXIV_DATE: ${{ inputs.date }}
+        API_TIMEOUT_MS: '900000'
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/shortlist.md
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
+        Exclude the comic papers by arxiv_id. From the rest, pick the ~10 most notable runners-up, ranked.
+        Give each a one-line summary and one-line reason.
+        Write output to data/papers_shortlist.json, then run: python3 build_site.py
+        PROMPT
+        )"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 50 --expect data/papers_shortlist.json || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Validate output
+      if: env.SKIP_DEPLOY != 'true'
+      env:
+        GH_TOKEN: ${{ github.token }}
+        ARXIV_DATE: ${{ inputs.date }}
+        GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+      run: |
+        python3 -c "
+        import json, sys, pathlib
+        if not pathlib.Path('data/papers_comic.json').exists():
+            print('::error::papers_comic.json not generated')
+            sys.exit(1)
+        data = json.load(open('data/papers_comic.json'))
+        if not isinstance(data, list) or len(data) == 0:
+            print('::error::papers_comic.json is empty or not a list')
+            sys.exit(1)
+        required = ['comic', 'rank', 'reason', 'arxiv_id', 'title', 'svg']
+        for p in data:
+            missing = [f for f in required if f not in p or not p[f]]
+            if missing:
+                print(f'::error::Paper {p.get(\"arxiv_id\", \"?\")} missing: {missing}')
+                sys.exit(1)
+        print(f'Validation OK: {len(data)} papers, all fields present')
+        " || {
+          echo "Validation failed. Re-triggering the same language and date."
+          python3 - <<'RETRY_LANGUAGE'
+        import json, os, subprocess, tempfile
+        payload = {'ref': 'main', 'inputs': {'language': os.environ['PAPER_LANGUAGE'], 'date': os.environ['ARXIV_DATE']}}
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json') as body:
+            json.dump(payload, body)
+            body.flush()
+            subprocess.run(['gh', 'api', '--method', 'POST', f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/workflows/daily.yml/dispatches", '--input', body.name], check=True)
+        RETRY_LANGUAGE
+          exit 1
+        }
+    - name: Build site
+      if: env.SKIP_DEPLOY != 'true'
+      env:
+        ARXIV_DATE: ${{ inputs.date }}
+      run: python3 build_site.py
+    - name: Commit updated data
+      if: env.SKIP_DEPLOY != 'true'
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        # GitHub signs API-created commits to satisfy the signing ruleset.
+        python3 commit_via_api.py "chore: update papers for $(date -u +%Y-%m-%d)" \
+          data/papers_history.json \
+          site/papers/index.json \
+          site/papers/shortlist.json \
+          site/papers/manifest.json \
+          site/papers/day
+    concurrency:
+      group: content-${{ inputs.edition_branch }}
+      cancel-in-progress: false
+    env:
+      COMMIT_BRANCH: ${{ inputs.edition_branch }}
+      PAPER_LANGUAGE: ${{ inputs.language }}
+    defaults:
+      run:
+        working-directory: edition
+  deploy-pages:
+    needs: search-and-generate
+    uses: ./.github/workflows/publish-pages.yml
+    secrets: inherit

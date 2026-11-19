@@ -1,92 +1,161 @@
-# claude-arxiv-agent
+# Paper Comic Daily
 
-每日自动搜索 arXiv Agent & RAG 方向论文，用 Claude Code 生成 paper-comic 风格可视化解读，发布到 GitHub Pages。
+Daily arXiv research curation for Agent and RAG topics, with ranked explanations,
+paper-figure SVG diagrams, a runners-up shortlist, and weekly Hugging Face checks.
 
-## 收录范围
+## Branch ownership
 
-关注可用于冻结模型的 Agent 系统：编排、工具、外部记忆、上下文管理、检索、评估和
-guardrails。排除以参数微调（SFT / LoRA）、蒸馏（含 OPD）或 RL 后训练为核心贡献
-的论文，即使主题是 Agent 或记忆。无需训练的系统可以收录；提到微调基线不等于出局。
-每日精选、候补榜单和每周 HF 头条共同遵循
-[`prompts/paper_scope.md`](prompts/paper_scope.md)。
+| Branch | Responsibility | Published path |
+| --- | --- | --- |
+| `main` | Shared Python and shell scripts, workflows, tests, and documentation | Root language entry |
+| `zh` | Chinese prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/zh/` |
+| `en` | English prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/en/` |
 
-## 工作流
+The language branches contain no shared Python or shell implementation. Each owns
+its candidate history, explanations, SVGs, shortlist, HF cache, indexes, and dated
+shards. The editions can select different papers and use different scope policies.
+Repository visibility, Issues, secrets, and permissions apply to all branches.
 
-```
-GitHub Actions (daily cron)
-    │
-    ├── 1. search.py — 搜索 arXiv 最近 24h 论文
-    │
-    ├── 2. Claude Code — 为每篇论文生成 paper-comic 分析
-    │       (问题 / 方法 / 结果 / 要点，全中文)
-    │
-    ├── 3. build_site.py — 合并数据到静态站
-    │
-    └── 4. Deploy → GitHub Pages
-```
+A worker checks out `main` into `code/` and its language branch into `edition/`.
+`prepare_edition.py` validates the edition and copies shared scripts into that
+language working directory as Git-ignored runtime files. Existing prompt commands
+such as `python3 build_site.py` and imports between scripts continue to work;
+script-relative data paths resolve inside the selected edition. Commits explicitly
+target `zh` or `en` and include only the allowed content paths. Shared scripts are
+never committed to a language branch. A tracked script is rejected before it can
+be overwritten. Updating a script on `main` applies to both editions on their next run.
 
-## 快速开始
+The only language-branch workflow is a small `content.yml` entry point. GitHub
+reads push workflows from the pushed branch, so this entry point forwards relevant
+human content changes to `deploy-pages.yml` on `main` using `workflow_dispatch`.
+It also validates content PRs with `prepare_edition.py` from `main`. Generation,
+rebuild, publication, and scheduling logic remain on `main`.
 
-### 1. Fork 本仓库
+## Automation
 
-### 2. 配置 Secrets
+All schedules are defined on the default branch, `main`. Set the repository
+variable `BILINGUAL_ENABLED=true` after all migration PRs have merged. Until then,
+scheduled generation and language-branch forwarding are disabled. Manual previews
+remain available without activating production workflows.
 
-在仓库 Settings → Secrets and variables → Actions 中添加：
+| Workflow | Chinese schedule (UTC) | English schedule (UTC) | Manual inputs |
+| --- | --- | --- | --- |
+| Daily Paper Comic | 06:00 daily | 08:00 daily | `language`: `zh`, `en`, or `all`; optional `date` |
+| Weekly HF Sync | Sunday 05:30 | Sunday 06:00 | `language`, optional `week_end`, `upvote_threshold` |
+| Rebuild & Deploy Pages | Relevant code/content changes | Same | `language`; read-only `preview` inputs |
+| Weekly Paper Digest | Not scheduled | Sunday 09:00 | Manual English digest |
 
-| Secret | 说明 |
-|--------|------|
-| `ANTHROPIC_API_KEY` | Anthropic API Key，用于 Claude Code Action |
+Trigger manual workflows from `main`; `language` selects the content branch.
+Daily generation retains search, ranking, comic/SVG generation, shortlist, output
+validation, historical date reruns, and the model fallback chain. HF synchronization
+retains the default window ending four days ago, its eight-day span, the upvote
+threshold of 50, KEEP/DROP triage, optional keyword proposals, additive headline
+injection, recent-200 upvote refresh, and promotion of under-ranked papers.
 
-### 3. 启用 GitHub Pages
+HF changes remain subject to human PR review. Weekly branches use
+`weekly-hf-sync/zh/<date>` or `weekly-hf-sync/en/<date>`, with base `zh` or `en` and
+labels `hf-sync` and `lang-zh`/`lang-en`. GitHub review and Issue text is English;
+site content follows its language. The English weekly digest reads `en`, retains
+Top-10 curation and optional collaborator assignment, and creates Issues in this
+repository with `digest` and `lang-en` labels.
 
-Settings → Pages → Source 选择 `GitHub Actions`
+Generation, HF synchronization, and rebuild jobs share `content-<branch>`
+concurrency groups. Editions can run independently while writes to one edition
+are serialized by Actions. API commits check the expected remote HEAD; a racing
+human commit can reject generation rather than being overwritten. Actions can
+replace a pending job when another run joins the same group; this is not a durable
+queue. Model steps restore tracked Claude/Codex instruction slots after a reported
+model failure; abrupt process termination remains outside that restoration path.
 
-### 4. 手动触发一次
+## Pages publication
 
-Actions → Daily Paper Comic → Run workflow
+Configure GHES Pages to build from the root of `gh-pages` (`legacy` build type).
+The shared publish job runs on `main`, using one `github-pages` environment and
+one `pages` concurrency group. The environment must permit `main` and `gh-pages`.
+Language push forwarding runs the publishing workflow on `main`, so deployments
+do not depend on allowing the language branch as an environment deployment ref.
 
-## 自定义关键词
+After acquiring the Pages lock, `publish_pages.sh` fetches the latest committed
+`zh` and `en` branches and extracts immutable site snapshots. `assemble_site.py`
+checks required files and dated shards, writes the snapshots under `zh/` and `en/`,
+and adds the root language entry and `sources.json` with both source commit IDs.
+The publisher creates one GitHub-signed `gh-pages` commit, then explicitly requests
+and verifies its Pages build. A missing branch or incomplete edition stops before
+changing `gh-pages`. A failed generation leaves its last committed site available.
 
-编辑 `search_keywords.txt`，每行一个关键词：
+`GITHUB_TOKEN` commits do not trigger another push workflow. Daily workers invoke
+the shared publisher explicitly; human changes and merged HF PRs use the thin
+language entry point. Main code changes rebuild both editions after activation.
 
-```
-agent orchestration
-LLM agent
-multi-agent
-RAG
-retrieval augmented generation
-```
+The root offers a language choice. Existing Chinese root `#paper-...` links redirect
+to `/zh/` while preserving the anchor. Language navigation preserves paper anchors;
+a paper absent from the other edition falls back to that edition's latest day.
 
-## 项目结构
-
-```
-├── .github/workflows/daily.yml  — GitHub Actions 每日工作流
-├── CLAUDE.md                    — Claude Code 在 CI 中的指令
-├── search.py                    — arXiv 搜索脚本
-├── build_site.py                — 静态站构建脚本
-├── search_keywords.txt          — 监控关键词
-├── data/                        — 数据目录（自动生成）
-│   ├── papers_raw.json          — 搜索原始结果
-│   ├── papers_comic.json        — Claude 生成的 comic 数据
-│   └── papers_history.json      — 历史去重记录
-└── site/                        — GitHub Pages 静态站
-    ├── index.html
-    ├── assets/
-    └── papers/index.json        — 前端数据源
-```
-
-## 本地开发
+For a local preview:
 
 ```bash
-# 搜索论文
+python3 assemble_site.py /path/to/zh/site /path/to/en/site /tmp/paper-comic-preview
+python3 -m http.server --directory /tmp/paper-comic-preview 8765
+```
+
+For a read-only Actions preview before merging the migration PRs:
+
+```bash
+gh workflow run deploy-pages.yml --repo github.tools.sap/yrdy/claude-arxiv-agent \
+  --ref feat/bilingual-branches \
+  -f preview=true \
+  -f preview_zh_branch=feat/chinese-language-content \
+  -f preview_en_branch=feat/import-english-edition
+```
+
+The preview runs behavior/syntax checks, materializes the same scripts into both
+content checkouts, exercises isolated rebuilds, and assembles the committed remote
+snapshots. Its token is read-only; it skips rebuild commits and production Pages.
+`publish_pages.sh` also supports `PAGES_PREVIEW_DIR`, `PAGES_ZH_BRANCH`, and
+`PAGES_EN_BRANCH` for committed-snapshot previews with the usual repository/API
+environment and `GH_TOKEN`.
+
+## Migration order
+
+1. Merge the Chinese content PR into `zh` and the English import PR into `en`.
+   Both destination branches start from an existing signed `main` commit to keep
+   the PRs reviewable. Their forwarding entry points stay disabled until activation.
+2. Merge the shared implementation PR into `main`. This removes Chinese content
+   from `main` only after it has been preserved on `zh`.
+3. Confirm Pages publishes `gh-pages` and the environment permits `main` and
+   `gh-pages`. Set `BILINGUAL_ENABLED=true`, then run `Rebuild & Deploy Pages` from
+   `main` with `language=all`. Verify both paths, history, anchors, and model/upvote fields.
+4. After successful live validation, disable the old vTen daily/HF/digest schedules.
+   An old English Pages URL redirect and old-repository schedule cutover are separate
+   changes. The migration PRs do not publish production Pages or disable those tasks.
+
+English Git history remains in the original repository; its complete content
+snapshot is imported from the recorded source revision. Do not merge `main`
+wholesale into a language branch or merge language branches into each other.
+Code fixes belong on `main`; prompts and content fixes belong on the edition branch.
+
+## Local development
+
+Keep separate checkouts for `main`, `zh`, and `en`. Configure `ANTHROPIC_API_KEY`
+and `ANTHROPIC_BASE_URL` as repository Actions secrets or local environment values.
+The existing fallback models and timeout settings remain available.
+
+```bash
+# Run from the main code checkout.
+python3 -m unittest discover -s tests -v
+python3 prepare_edition.py /path/to/zh --language zh
+python3 prepare_edition.py /path/to/en --language en
+bash local.sh /path/to/zh
+bash local.sh /path/to/en
+
+# Use individual shared tools after preparation.
+cd /path/to/en
 python3 search.py
-
-# 手动用 Claude Code 生成 comic（按 CLAUDE.md 指令）
-claude "按 CLAUDE.md 里的指令处理 data/papers_raw.json"
-
-# 构建站点
 python3 build_site.py
-
-# 本地预览
 cd site && python3 -m http.server 8765
 ```
+
+`activate_prompt.py` fills Claude and Codex instruction slots from the selected
+edition, maps weekly paths into the run's isolated temporary directory, and requires
+English review fields without changing the comic language or edition scope policy.
+The local launcher restores instruction slots and does not push to GitHub.

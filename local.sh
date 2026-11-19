@@ -1,16 +1,36 @@
 #!/bin/bash
-# 本地复刻 GitHub Actions 工作流，用于调试和开发
-# 不会 push 到远端
+# Run the workflow locally for development and debugging.
+# This script does not push to the remote repository.
 
-set -uo pipefail
+set -euo pipefail
 
 export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 
-# --- 配置 ---
-REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
-cd "$REPO_DIR"
+# Local configuration.
+CODE_DIR="$(cd "$(dirname "$0")" && pwd)"
+if [ "$#" -ne 1 ]; then
+  echo "Usage: bash /path/to/main/local.sh /path/to/zh-or-en" >&2
+  exit 2
+fi
+EDITION_DIR="$(cd "$1" && pwd)"
+if [ -f "$EDITION_DIR/prompts/digest.md" ]; then
+  EDITION_LANGUAGE=en
+else
+  EDITION_LANGUAGE=zh
+fi
+python3 "$CODE_DIR/prepare_edition.py" "$EDITION_DIR" --language "$EDITION_LANGUAGE"
+cd "$EDITION_DIR"
+restore_prompts() {
+  git checkout -- CLAUDE.md
+  if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+    git checkout -- AGENTS.md
+  else
+    rm -f AGENTS.md
+  fi
+}
+trap restore_prompts EXIT
 
-# 支持标准 API key 或本地代理 token
+# Support an API key or a local proxy token.
 if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${ANTHROPIC_AUTH_TOKEN:-}" ]; then
   echo "ERROR: ANTHROPIC_API_KEY or ANTHROPIC_AUTH_TOKEN not set"
   echo "Usage:"
@@ -19,7 +39,7 @@ if [ -z "${ANTHROPIC_API_KEY:-}" ] && [ -z "${ANTHROPIC_AUTH_TOKEN:-}" ]; then
   exit 1
 fi
 
-# 确保环境变量对 claude 子进程可见
+# Export credentials and model settings to CLI subprocesses.
 export ANTHROPIC_API_KEY="${ANTHROPIC_API_KEY:-}"
 export ANTHROPIC_AUTH_TOKEN="${ANTHROPIC_AUTH_TOKEN:-}"
 export ANTHROPIC_BASE_URL="${ANTHROPIC_BASE_URL:-}"
@@ -38,8 +58,7 @@ if [ "$PAPER_COUNT" -eq "0" ]; then
 else
   echo "=== [2/4] Curate + generate paper-comic (fallback chain) ==="
   source ./run_llm.sh
-  cp prompts/comic.md CLAUDE.md
-  cp prompts/comic.md AGENTS.md
+  python3 activate_prompt.py prompts/comic.md
   IFS= read -r -d '' PROMPT <<'PROMPT' || true
 Read CLAUDE.md for full instructions.
 Read data/papers_raw.json — these are today's candidates.
@@ -48,11 +67,10 @@ For each selected paper, generate comic analysis + SVG diagram.
 Write output to data/papers_comic.json, then run: python3 build_site.py
 PROMPT
   run_llm_step --prompt "$PROMPT" --max-turns 30 --expect data/papers_comic.json --label comic
-  git checkout -- CLAUDE.md AGENTS.md 2>/dev/null || true
+  restore_prompts
 
   echo "=== [2b/4] Generate shortlist (runners-up) ==="
-  cp prompts/shortlist.md CLAUDE.md
-  cp prompts/shortlist.md AGENTS.md
+  python3 activate_prompt.py prompts/shortlist.md
   IFS= read -r -d '' PROMPT <<'PROMPT' || true
 Read CLAUDE.md for full instructions.
 Read data/papers_raw.json (all candidates) and data/papers_comic.json (already selected for comics).
@@ -61,7 +79,7 @@ Give each a one-line summary and one-line reason.
 Write output to data/papers_shortlist.json, then run: python3 build_site.py
 PROMPT
   run_llm_step --prompt "$PROMPT" --max-turns 20 --expect data/papers_shortlist.json
-  git checkout -- CLAUDE.md AGENTS.md 2>/dev/null || true
+  restore_prompts
 fi
 
 echo "=== [3/4] Validate output ==="

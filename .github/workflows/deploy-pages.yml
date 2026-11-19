@@ -1,58 +1,167 @@
 name: Rebuild & Deploy Pages
-
-# Rebuilds site/papers/index.json from committed data and redeploys Pages.
-# Does NOT re-run arXiv search or Claude curation — safe to trigger anytime
-# after editing data/papers_comic.json or site/ content.
-
-on:
-  push:
-    branches: [main]
-    paths:            # only rebuild when files that affect the published page change
-      - 'site/**'
-      - 'data/papers_comic.json'
-      - 'data/papers_shortlist.json'
-      - 'build_site.py'
-  workflow_dispatch:
-
 permissions:
   contents: write
   pages: write
-
-# Avoid clobbering a concurrent daily run's deploy
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
-  rebuild-and-deploy:
-    runs-on: ["self-hosted", "Linux"]
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  select-languages:
+    runs-on:
+    - self-hosted
+    - Linux
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          clean: true
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - name: Rebuild site index
-        run: python3 build_site.py
-
-      - name: Commit rebuilt index
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          # GitHub signs the API commit; [skip ci] prevents a rebuild loop.
-          python3 commit_via_api.py "chore: rebuild site index [skip ci]" \
-            site/papers/index.json site/papers/shortlist.json \
-            site/papers/manifest.json site/papers/day
-
-      - name: Publish gh-pages and wait for Pages build
-        id: deployment
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash publish_pages.sh
+    - name: Select language branches
+      id: select
+      env:
+        LANGUAGE: ${{ inputs.language || 'all' }}
+        EVENT_NAME: ${{ github.event_name }}
+        REF_NAME: ${{ github.ref_name }}
+        SCHEDULE: ${{ github.event.schedule }}
+        ZH_SCHEDULE: ''
+      run: |
+        python3 - <<'SELECT_LANGUAGE'
+        import json, os
+        language = os.environ['LANGUAGE']
+        if os.environ['EVENT_NAME'] == 'schedule':
+            language = 'zh' if os.environ['SCHEDULE'] == os.environ['ZH_SCHEDULE'] else 'en'
+        elif os.environ['EVENT_NAME'] == 'push':
+            language = os.environ['REF_NAME'] if os.environ['REF_NAME'] in ('zh', 'en') else 'all'
+        if language not in ('zh', 'en', 'all'):
+            raise SystemExit(f'Unsupported language: {language}')
+        languages = ['zh', 'en'] if language == 'all' else [language]
+        matrix = {'include': [{'language': lang, 'branch': lang} for lang in languages]}
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('matrix=' + json.dumps(matrix) + '\n')
+        SELECT_LANGUAGE
+    if: ${{ !inputs.preview && (github.event_name != 'push' || vars.BILINGUAL_ENABLED == 'true') }}
+  rebuild-and-deploy:
+    needs: select-languages
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select-languages.outputs.matrix) }}
+    uses: ./.github/workflows/rebuild-edition.yml
+    with:
+      language: ${{ matrix.language }}
+      edition_branch: ${{ matrix.branch }}
+    secrets: inherit
+  publish:
+    needs: rebuild-and-deploy
+    if: ${{ always() && needs.rebuild-and-deploy.result != 'cancelled' && needs.rebuild-and-deploy.result != 'skipped' }}
+    uses: ./.github/workflows/publish-pages.yml
+    secrets: inherit
+  preview:
+    if: ${{ inputs.preview }}
+    runs-on:
+    - self-hosted
+    - Linux
+    permissions:
+      contents: read
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ github.sha }}
+        clean: true
+        path: code
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.preview_zh_branch }}
+        path: zh-preview
+        clean: true
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.preview_en_branch }}
+        path: en-preview
+        clean: true
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Validate branch behavior
+      run: |
+        python3 -m unittest discover -s tests -v
+        python3 prepare_edition.py "$GITHUB_WORKSPACE/zh-preview" --language zh
+        python3 prepare_edition.py "$GITHUB_WORKSPACE/en-preview" --language en
+        python3 -m compileall -q "$GITHUB_WORKSPACE/zh-preview" "$GITHUB_WORKSPACE/en-preview"
+        node --check "$GITHUB_WORKSPACE/zh-preview/site/assets/app.js"
+        node --check "$GITHUB_WORKSPACE/en-preview/site/assets/app.js"
+        bash -n publish_pages.sh run_llm.sh local.sh
+    - name: Verify shared rebuilds remain isolated to their edition
+      run: |
+        python3 - <<'VERIFY_REBUILDS'
+        import os, subprocess
+        from pathlib import Path
+        workspace = Path(os.environ['GITHUB_WORKSPACE'])
+        code = workspace / 'code'
+        before = {path.relative_to(code): path.read_bytes() for path in code.rglob('*') if path.is_file() and '.git' not in path.parts and '__pycache__' not in path.parts}
+        for language in ['zh', 'en']:
+            edition = workspace / (language + '-preview')
+            subprocess.run(['python3', 'build_site.py', '--reshard-only'], cwd=edition, check=True)
+            subprocess.run(['git', 'diff', '--exit-code', '--', 'prompts', 'skills', 'search_keywords.txt', 'data'], cwd=edition, check=True)
+            status = subprocess.run(['git', 'status', '--porcelain', '--untracked-files=all'], cwd=edition, check=True, capture_output=True, text=True).stdout
+            if any(line[3:].endswith(('.py', '.sh')) for line in status.splitlines()):
+                raise RuntimeError('Runtime scripts must remain ignored: ' + status)
+        after = {path.relative_to(code): path.read_bytes() for path in code.rglob('*') if path.is_file() and '.git' not in path.parts and '__pycache__' not in path.parts}
+        if before != after:
+            raise RuntimeError('A language rebuild changed the shared code checkout')
+        print('Both content-only branches used one shared implementation without changing code or prompts')
+        VERIFY_REBUILDS
+    - name: Assemble committed preview
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PAGES_ZH_BRANCH: ${{ inputs.preview_zh_branch }}
+        PAGES_EN_BRANCH: ${{ inputs.preview_en_branch }}
+        PAGES_PREVIEW_DIR: ${{ runner.temp }}/bilingual-preview
+      run: |
+        bash publish_pages.sh
+        python3 - <<'PREVIEW_SUMMARY'
+        import json, os
+        from pathlib import Path
+        root = Path(os.environ['PAGES_PREVIEW_DIR'])
+        for language in ['zh', 'en']:
+            manifest = json.loads((root / language / 'papers/manifest.json').read_text())
+            print(f"{language}: {len(manifest['dates'])} days, {len(manifest['locate'])} papers")
+        print((root / 'sources.json').read_text())
+        PREVIEW_SUMMARY
+    - name: Clean preview files
+      if: ${{ always() }}
+      run: |
+        rm -rf -- "$RUNNER_TEMP/bilingual-preview"
+    defaults:
+      run:
+        working-directory: code
+'on':
+  push:
+    branches:
+    - main
+    paths:
+    - '*.py'
+    - '*.sh'
+    - .github/workflows/**
+  workflow_dispatch:
+    inputs:
+      language:
+        description: Language to process
+        type: choice
+        required: true
+        default: all
+        options:
+        - zh
+        - en
+        - all
+      preview:
+        description: Validate and assemble a preview without commits or publishing
+        type: boolean
+        required: false
+        default: false
+      preview_zh_branch:
+        description: Chinese source branch for preview only
+        type: string
+        required: false
+        default: zh
+      preview_en_branch:
+        description: English source branch for preview only
+        type: string
+        required: false
+        default: en

@@ -1,204 +1,73 @@
 name: Weekly HF Sync
-
-# Weekly cross-check against Hugging Face Daily Papers.
-# Uses HF community upvotes (an orthogonal signal to our keyword prefilter) to
-# catch high-attention agent papers we missed. A single triage step is the scope
-# authority: it decides KEEP/DROP for the headliner candidates AND proposes
-# keyword additions from the SAME in-scope set, so the two never contradict.
-# Injects kept headliners as headline comics, applies keywords, opens a PR
-# (with the KEEP/DROP table) for human review — never auto-pushes.
-
-on:
+'on':
   schedule:
-    - cron: '30 5 * * 0'   # Every Sunday UTC 05:30 (before the digest at 09:00)
+  - cron: 30 5 * * 0
+  - cron: 0 6 * * 0
   workflow_dispatch:
     inputs:
+      language:
+        description: Language to process
+        type: choice
+        required: true
+        default: all
+        options:
+        - zh
+        - en
+        - all
       week_end:
-        description: 'Week end date (YYYY-MM-DD), inclusive. Leave empty (default) to end 4 days before today (UTC) so upvotes can accumulate — window then covers 4–11 days ago.'
+        description: Week end date (YYYY-MM-DD), inclusive. Leave empty (default) to end 4 days before today (UTC) so upvotes can accumulate — window then covers 4–11 days ago.
         required: false
         default: ''
+        type: string
       upvote_threshold:
-        description: 'Headliner upvote cutoff.'
+        description: Headliner upvote cutoff.
         required: false
         default: '50'
-
+        type: string
 permissions:
   contents: write
   pull-requests: write
-
 jobs:
-  hf-sync:
-    runs-on: ["self-hosted", "Linux"]
-    env:
-      WEEKLY_OUT_DIR: /tmp
-      WEEK_END: ${{ github.event.inputs.week_end }}
-      UPVOTE_THRESHOLD: ${{ github.event.inputs.upvote_threshold || '50' }}
+  select-languages:
+    runs-on:
+    - self-hosted
+    - Linux
+    outputs:
+      matrix: ${{ steps.select.outputs.matrix }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-          clean: true
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '20'
-
-      - name: Install Claude Code and Codex
-        run: npm install -g @anthropic-ai/claude-code @openai/codex
-
-      - name: Sync against HF Daily Papers
-        id: sync
-        run: |
-          python3 weekly_hf_sync.py
-          HEADLINERS=$(python3 -c "import json; print(len(json.load(open('/tmp/weekly_hf_headliners.json'))))")
-          echo "headliner_count=$HEADLINERS" >> "$GITHUB_OUTPUT"
-          echo "Headliner candidates (>threshold): $HEADLINERS"
-
-      # Single scope authority: decides KEEP/DROP for the headliner candidates
-      # AND proposes keywords drawn ONLY from the KEPT headliners, so the two
-      # never contradict (writes scope_decisions.json + keyword_additions.json).
-      - name: Triage scope (keep/drop)
-        if: steps.sync.outputs.headliner_count != '0'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          API_TIMEOUT_MS: 120000
-        run: |
-          source ./run_llm.sh
-          cp prompts/scope_triage.md CLAUDE.md
-          cp prompts/scope_triage.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read /tmp/weekly_hf_headliners.json and search_keywords.txt (do NOT read the full missed list).
-          Task 1: for every headliner candidate, decide keep/drop with a one-line reason -> /tmp/scope_decisions.json.
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 20 --expect /tmp/scope_decisions.json
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Triage keywords
-        if: steps.sync.outputs.headliner_count != '0'
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          API_TIMEOUT_MS: 120000
-        run: |
-          source ./run_llm.sh
-          cp prompts/scope_triage.md CLAUDE.md
-          cp prompts/scope_triage.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read /tmp/scope_decisions.json and search_keywords.txt.
-          Task 2: propose at most 5 high-precision keywords, each justified ONLY by a paper you marked KEEP
-          (never a dropped or sub-threshold paper); zero is fine -> /tmp/keyword_additions.json.
-          Task 3: for every KEEP paper that no proposed keyword catches, explain why it got no keyword
-          (already covered / idiosyncratic name / too noisy) -> /tmp/keyword_skips.json.
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 20 --expect /tmp/keyword_additions.json --allow-empty
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Select kept headliners
-        id: select
-        if: steps.sync.outputs.headliner_count != '0'
-        run: |
-          python3 select_headliners.py
-          KEPT=$(python3 -c "import json; print(len(json.load(open('/tmp/headliners_kept.json'))))")
-          echo "kept_count=$KEPT" >> "$GITHUB_OUTPUT"
-          echo "Kept headliners: $KEPT"
-
-      - name: Generate headliner comics
-        if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
-          API_TIMEOUT_MS: 120000
-        run: |
-          source ./run_llm.sh
-          cp prompts/hf_headline_comic.md CLAUDE.md
-          cp prompts/hf_headline_comic.md AGENTS.md
-          PROMPT="$(cat <<'PROMPT'
-          Read CLAUDE.md for full instructions.
-          Read /tmp/headliners_kept.json — scope-approved high-upvote papers our daily pipeline missed.
-          Generate a headline paper-comic (analysis + SVG) for each, following the skill rules.
-          Write the array to /tmp/headliner_comics.json.
-          PROMPT
-          )"
-          run_llm_step --prompt "$PROMPT" --max-turns 50 --expect /tmp/headliner_comics.json
-          rc=$?
-          git checkout -- CLAUDE.md AGENTS.md
-          exit $rc
-
-      - name: Inject headliner comics
-        if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
-        run: python3 inject_headliners.py
-
-      - name: Rebuild per-date shards
-        run: python3 build_site.py --reshard-only
-
-      # Tag every indexed paper with its HF community upvotes (🔥 badge on the
-      # card) and promote any high-upvote paper the daily curator under-ranked to
-      # that day's headline. Only the ~200 newest papers are re-fetched (older
-      # upvote counts have stabilized), so this stays cheap.
-      - name: Enrich HF upvotes
-        run: python3 enrich_hf_upvotes.py
-
-      - name: Promote under-ranked headliners
-        run: python3 promote_underranked.py
-
-      - name: Apply keyword additions
-        run: python3 append_keywords.py
-
-      - name: Open pull request
-        env:
-          GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
-          GH_ENTERPRISE_TOKEN: ${{ github.token }}
-          GH_TOKEN: ${{ github.token }}
-          GITHUB_TOKEN: ${{ github.token }}
-        run: |
-          # Only these files may change; stage them if present.
-          git add search_keywords.txt data/papers_history.json data/hf_upvotes.json site/papers/index.json site/papers/manifest.json site/papers/day 2>/dev/null || true
-
-          if git diff --cached --quiet; then
-            echo "No changes this week (no in-scope headliners, no keyword gaps). Skipping PR."
-            exit 0
-          fi
-
-          DATE=$(date -u +%Y-%m-%d)
-          BRANCH="weekly-hf-sync/$DATE"
-
-          # Seed the branch with the existing signed HEAD, adding no new commit.
-          git push -f origin "HEAD:refs/heads/$BRANCH"
-
-          # GitHub signs the API commit on the weekly branch.
-          COMMIT_BRANCH="$BRANCH" python3 commit_via_api.py "chore: weekly HF sync for $DATE" \
-            search_keywords.txt data/papers_history.json data/hf_upvotes.json \
-            site/papers/index.json site/papers/manifest.json site/papers/day
-
-          # Assemble PR body: summary + KEEP/DROP table + keyword changes.
-          {
-            cat /tmp/weekly_hf_report.md 2>/dev/null || echo "## Weekly HF sync"
-            echo
-            cat /tmp/scope_table.md 2>/dev/null || true
-            echo
-            cat /tmp/keyword_changes.md 2>/dev/null || true
-            echo
-            echo "---"
-            echo "_Auto-generated by the Weekly HF Sync workflow. Review the KEEP/DROP decisions, injected headline comics, and keyword additions before merging._"
-          } > /tmp/pr_body.md
-
-          gh pr create \
-            --title "Weekly HF sync — $DATE" \
-            --body-file /tmp/pr_body.md \
-            --base main \
-            --head "$BRANCH" \
-            --reviewer "D067229" \
-            --label "hf-sync" || echo "::warning::gh pr create failed (branch pushed; open the PR manually)."
+    - name: Select language branches
+      id: select
+      env:
+        LANGUAGE: ${{ inputs.language || 'all' }}
+        EVENT_NAME: ${{ github.event_name }}
+        REF_NAME: ${{ github.ref_name }}
+        SCHEDULE: ${{ github.event.schedule }}
+        ZH_SCHEDULE: 30 5 * * 0
+      run: |
+        python3 - <<'SELECT_LANGUAGE'
+        import json, os
+        language = os.environ['LANGUAGE']
+        if os.environ['EVENT_NAME'] == 'schedule':
+            language = 'zh' if os.environ['SCHEDULE'] == os.environ['ZH_SCHEDULE'] else 'en'
+        elif os.environ['EVENT_NAME'] == 'push':
+            language = 'zh' if os.environ['REF_NAME'] == 'main' else 'en'
+        if language not in ('zh', 'en', 'all'):
+            raise SystemExit(f'Unsupported language: {language}')
+        languages = ['zh', 'en'] if language == 'all' else [language]
+        matrix = {'include': [{'language': lang, 'branch': lang} for lang in languages]}
+        with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+            output.write('matrix=' + json.dumps(matrix) + '\n')
+        SELECT_LANGUAGE
+    if: ${{ github.event_name != 'schedule' || vars.BILINGUAL_ENABLED == 'true' }}
+  process:
+    needs: select-languages
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.select-languages.outputs.matrix) }}
+    uses: ./.github/workflows/weekly-hf-worker.yml
+    with:
+      language: ${{ matrix.language }}
+      week_end: ${{ inputs.week_end || '' }}
+      upvote_threshold: ${{ inputs.upvote_threshold || '50' }}
+      edition_branch: ${{ matrix.branch }}
+    secrets: inherit

@@ -1,0 +1,226 @@
+name: Sync Language HF Papers
+'on':
+  workflow_call:
+    inputs:
+      language:
+        type: string
+        required: true
+      week_end:
+        type: string
+        required: false
+        default: ''
+      upvote_threshold:
+        type: string
+        required: false
+        default: '50'
+      edition_branch:
+        type: string
+        required: true
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  hf-sync:
+    runs-on:
+    - self-hosted
+    - Linux
+    env:
+      WEEK_END: ${{ inputs.week_end }}
+      UPVOTE_THRESHOLD: ${{ inputs.upvote_threshold }}
+      PAPER_LANGUAGE: ${{ inputs.language }}
+      BASE_BRANCH: ${{ inputs.edition_branch }}
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        ref: main
+        path: code
+        clean: true
+    - uses: actions/checkout@v4
+      with:
+        ref: ${{ inputs.edition_branch }}
+        path: edition
+        clean: true
+    - name: Create isolated temporary directory
+      env:
+        RUN_LANGUAGE: ${{ inputs.language }}
+      run: |
+        task_dir="$(mktemp -d "$RUNNER_TEMP/weekly-$RUN_LANGUAGE.XXXXXX")"
+        printf 'WEEKLY_OUT_DIR=%s\n' "$task_dir" >> "$GITHUB_ENV"
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.12'
+    - name: Prepare shared scripts in the language checkout
+      run: python3 "$GITHUB_WORKSPACE/code/prepare_edition.py" . --language ${{ inputs.language }}
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+    - name: Install Claude Code and Codex
+      run: npm install -g @anthropic-ai/claude-code @openai/codex
+    - name: Sync against HF Daily Papers
+      id: sync
+      run: |
+        mkdir -p "$WEEKLY_OUT_DIR"
+        python3 weekly_hf_sync.py
+        HEADLINERS=$(python3 -c "import json, os; print(len(json.load(open(os.path.join(os.environ['WEEKLY_OUT_DIR'], 'weekly_hf_headliners.json')))))")
+        echo "headliner_count=$HEADLINERS" >> "$GITHUB_OUTPUT"
+        echo "Headliner candidates (>threshold): $HEADLINERS"
+    - name: Triage scope (keep/drop)
+      if: steps.sync.outputs.headliner_count != '0'
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        API_TIMEOUT_MS: 120000
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/scope_triage.md --review
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read __WEEKLY_OUTPUT__/weekly_hf_headliners.json and search_keywords.txt (do NOT read the full missed list).
+        Task 1: for every headliner candidate, decide keep/drop with a one-line reason -> __WEEKLY_OUTPUT__/scope_decisions.json.
+        PROMPT
+        )"
+        PROMPT="${PROMPT//__WEEKLY_OUTPUT__/$WEEKLY_OUT_DIR}"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 20 --expect "$WEEKLY_OUT_DIR/scope_decisions.json" || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Triage keywords
+      if: steps.sync.outputs.headliner_count != '0'
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        API_TIMEOUT_MS: 120000
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/scope_triage.md --review
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read __WEEKLY_OUTPUT__/scope_decisions.json and search_keywords.txt.
+        Task 2: propose at most 5 high-precision keywords, each justified ONLY by a paper you marked KEEP
+        (never a dropped or sub-threshold paper); zero is fine -> __WEEKLY_OUTPUT__/keyword_additions.json.
+        Task 3: for every KEEP paper that no proposed keyword catches, explain why it got no keyword
+        (already covered / idiosyncratic name / too noisy) -> __WEEKLY_OUTPUT__/keyword_skips.json.
+        PROMPT
+        )"
+        PROMPT="${PROMPT//__WEEKLY_OUTPUT__/$WEEKLY_OUT_DIR}"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 20 --expect "$WEEKLY_OUT_DIR/keyword_additions.json" --allow-empty || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Select kept headliners
+      id: select
+      if: steps.sync.outputs.headliner_count != '0'
+      run: |
+        python3 select_headliners.py
+        KEPT=$(python3 -c "import json, os; print(len(json.load(open(os.path.join(os.environ['WEEKLY_OUT_DIR'], 'headliners_kept.json')))))")
+        echo "kept_count=$KEPT" >> "$GITHUB_OUTPUT"
+        echo "Kept headliners: $KEPT"
+    - name: Generate headliner comics
+      if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
+      env:
+        ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        ANTHROPIC_BASE_URL: ${{ secrets.ANTHROPIC_BASE_URL }}
+        API_TIMEOUT_MS: 120000
+      run: |
+        source ./run_llm.sh
+        python3 activate_prompt.py prompts/hf_headline_comic.md
+        PROMPT="$(cat <<'PROMPT'
+        Read CLAUDE.md for full instructions.
+        Read __WEEKLY_OUTPUT__/headliners_kept.json — scope-approved high-upvote papers our daily pipeline missed.
+        Generate a headline paper-comic (analysis + SVG) for each, following the skill rules.
+        Write the array to __WEEKLY_OUTPUT__/headliner_comics.json.
+        PROMPT
+        )"
+        PROMPT="${PROMPT//__WEEKLY_OUTPUT__/$WEEKLY_OUT_DIR}"
+        rc=0
+        run_llm_step --prompt "$PROMPT" --max-turns 50 --expect "$WEEKLY_OUT_DIR/headliner_comics.json" || rc=$?
+        git checkout -- CLAUDE.md
+        if git ls-files --error-unmatch AGENTS.md > /dev/null 2>&1; then
+          git checkout -- AGENTS.md
+        else
+          rm -f AGENTS.md
+        fi
+        exit $rc
+    - name: Inject headliner comics
+      if: steps.select.outputs.kept_count != '0' && steps.select.outputs.kept_count != ''
+      run: python3 inject_headliners.py
+    - name: Rebuild per-date shards
+      run: python3 build_site.py --reshard-only
+    - name: Enrich HF upvotes
+      run: python3 enrich_hf_upvotes.py
+    - name: Promote under-ranked headliners
+      run: python3 promote_underranked.py
+    - name: Apply keyword additions
+      run: python3 append_keywords.py
+    - name: Open pull request
+      env:
+        GH_HOST: ${{ github.server_url == 'https://github.com' && 'github.com' || 'github.tools.sap' }}
+        GH_ENTERPRISE_TOKEN: ${{ github.token }}
+        GH_TOKEN: ${{ github.token }}
+        GITHUB_TOKEN: ${{ github.token }}
+      run: |
+        # Only these files may change; stage them if present.
+        git add search_keywords.txt data/papers_history.json data/hf_upvotes.json site/papers/index.json site/papers/shortlist.json site/papers/manifest.json site/papers/day 2>/dev/null || true
+
+        if git diff --cached --quiet; then
+          echo "No changes this week (no in-scope headliners, no keyword gaps). Skipping PR."
+          exit 0
+        fi
+
+        DATE=$(date -u +%Y-%m-%d)
+        BRANCH="weekly-hf-sync/$PAPER_LANGUAGE/$DATE"
+
+        # Seed the branch with the existing signed HEAD, adding no new commit.
+        REMOTE_OID="$(git ls-remote --heads origin "refs/heads/$BRANCH" | cut -f1)"
+        git push --force-with-lease="refs/heads/$BRANCH:$REMOTE_OID" origin "HEAD:refs/heads/$BRANCH"
+
+        # GitHub signs the API commit on the weekly branch.
+        COMMIT_BRANCH="$BRANCH" python3 commit_via_api.py "chore: weekly HF sync for $DATE" \
+          search_keywords.txt data/papers_history.json data/hf_upvotes.json \
+          site/papers/index.json site/papers/shortlist.json site/papers/manifest.json site/papers/day
+
+        gh label create "hf-sync" --description "Weekly Hugging Face synchronization" --color 0075ca --force
+        gh label create "lang-$PAPER_LANGUAGE" --description "Language branch: $PAPER_LANGUAGE" --color 5319e7 --force
+
+        # Assemble PR body: summary + KEEP/DROP table + keyword changes.
+        {
+          cat "$WEEKLY_OUT_DIR/weekly_hf_report.md" 2>/dev/null || echo "## Weekly HF sync"
+          echo
+          cat "$WEEKLY_OUT_DIR/scope_table.md" 2>/dev/null || true
+          echo
+          cat "$WEEKLY_OUT_DIR/keyword_changes.md" 2>/dev/null || true
+          echo
+          echo "---"
+          echo "_Auto-generated by the Weekly HF Sync workflow. Review the KEEP/DROP decisions, injected headline comics, and keyword additions before merging._"
+        } > "$WEEKLY_OUT_DIR/pr_body.md"
+
+        gh pr create \
+          --title "Weekly HF sync ($PAPER_LANGUAGE) — $DATE" \
+          --body-file "$WEEKLY_OUT_DIR/pr_body.md" \
+          --base "$BASE_BRANCH" \
+          --head "$BRANCH" \
+          --reviewer "D067229" \
+          --label "hf-sync" \
+          --label "lang-$PAPER_LANGUAGE" || echo "::warning::gh pr create failed (branch pushed; open the PR manually)."
+    - name: Clean temporary weekly artifacts
+      if: ${{ always() }}
+      run: |
+        if [ -n "${WEEKLY_OUT_DIR:-}" ]; then
+          rm -rf -- "$WEEKLY_OUT_DIR"
+        fi
+    concurrency:
+      group: content-${{ inputs.edition_branch }}
+      cancel-in-progress: false
+    defaults:
+      run:
+        working-directory: edition
