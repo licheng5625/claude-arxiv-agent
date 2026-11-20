@@ -1,5 +1,294 @@
 [
   {
+    "arxiv_id": "2611.25380",
+    "title": "Beyond Weight Updates: Evolving Agent Harnesses for Domain Specialization",
+    "authors": [
+      "BoHao Chen"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25380",
+    "abs_url": "https://arxiv.org/abs/2611.25380",
+    "rank": 1,
+    "reason": "冻结模型演化编排框架，以低成本实现领域适配",
+    "comic": {
+      "problem": "领域智能体如何在不更新模型权重的前提下，获得可部署的专业能力？",
+      "method": "保持策略模型冻结，用反思式进化优化器迭代系统提示、工具描述、技能库与规划支架。根据任务反馈改进外层配置，形成可按领域加载的适配器，并能与权重强化学习结合。",
+      "result": "三个基准呈现一致趋势：外层进化以少量算力追回权重更新的大部分增益，两者结合最佳；摘要未给具体分数。",
+      "takeaway": "领域专长也能沉淀在模型外部，外层配置值得作为独立优化对象。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title-2611.25380 desc-2611.25380\"><title id=\"title-2611.25380\">Harness 进化：把专长放在模型外</title><desc id=\"desc-2611.25380\">GEPA 优化外部配置 · 策略模型保持冻结 · 无需 GPU 训练</desc><defs><marker id=\"a-2611.25380\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Harness 进化：把专长放在模型外</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">GEPA 优化外部配置 · 策略模型保持冻结 · 无需 GPU 训练</text><rect x=\"32\" y=\"98\" width=\"506\" height=\"352\" rx=\"16\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.6\" stroke-dasharray=\"6 5\"/><text x=\"50\" y=\"125\" font-size=\"17\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">可变外层 / Domain adapter</text><rect x=\"54\" y=\"145\" width=\"205\" height=\"71\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"70\" y=\"173\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">System prompt</text><text x=\"70\" y=\"198\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">领域约束与执行指令</text><rect x=\"306\" y=\"145\" width=\"208\" height=\"71\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"322\" y=\"173\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Tool schemas</text><text x=\"322\" y=\"198\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">工具接口与调用描述</text><rect x=\"169\" y=\"245\" width=\"230\" height=\"82\" rx=\"12\" fill=\"white\" stroke=\"#202938\" stroke-width=\"2\"/><text x=\"284\" y=\"278\" font-size=\"23\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">Frozen policy</text><text x=\"284\" y=\"306\" font-size=\"16\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">模型权重不变</text><rect x=\"54\" y=\"357\" width=\"205\" height=\"70\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"70\" y=\"385\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Skill library</text><text x=\"70\" y=\"410\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">可加载的领域技能</text><rect x=\"306\" y=\"357\" width=\"208\" height=\"70\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"322\" y=\"385\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Planning</text><text x=\"322\" y=\"410\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">计划与执行支架</text><path d=\"M157 216 L195 244\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M410 216 L374 244\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M157 357 L195 329\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M410 357 L374 329\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M538 279 H560 V455 H420 V477\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25380)\"/><text x=\"463\" y=\"477\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">任务反馈</text><rect x=\"164\" y=\"479\" width=\"292\" height=\"46\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"310\" y=\"509\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">GEPA · 反思与进化</text><path d=\"M164 502 H17 V264 H32\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25380)\"/><text x=\"590\" y=\"119\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">实验观察</text><text x=\"590\" y=\"152\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">3 类任务基准</text><path d=\"M590 170 H765\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"590\" y=\"201\" font-size=\"15\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">01</text><text x=\"620\" y=\"201\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">仅权重更新</text><text x=\"590\" y=\"230\" font-size=\"14\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">单路径增益最强</text><text x=\"590\" y=\"292\" font-size=\"15\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">02</text><text x=\"620\" y=\"292\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">仅外层进化</text><text x=\"590\" y=\"321\" font-size=\"14\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">少量算力追回多数增益</text><text x=\"590\" y=\"387\" font-size=\"15\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">03</text><text x=\"620\" y=\"387\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">两条路径结合</text><text x=\"590\" y=\"416\" font-size=\"14\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">总体效果最佳</text><text x=\"590\" y=\"485\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">摘要未提供具体分数</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.25429",
+    "title": "Evolve Where It Matters: Coverage-Guided Self-Evolution of Agent Skills",
+    "authors": [
+      "Boyin Tan",
+      "Jiadong Zhang",
+      "Xiaosong Ma",
+      "Chun Jason Xue",
+      "Xiaowei Huang",
+      "Youcheng Sun"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25429",
+    "abs_url": "https://arxiv.org/abs/2611.25429",
+    "rank": 2,
+    "reason": "逐条追踪指令执行，区分技能缺陷与执行偏差",
+    "comic": {
+      "problem": "技能执行失败时，如何区分指令写错与智能体未按指令执行，从而精准修订？",
+      "method": "为每条指令标注已遵循、未遵循或未覆盖，把标签转化为修订问题。持续根因分析智能体保留调查状态，并用下一轮执行验证修改；维护者把跨任务调查整理为共享策略库。",
+      "result": "三基准、三执行器的完成率为64.7%至70.5%，比最强基线高8.7至14.0个百分点。",
+      "takeaway": "先看每条指令是否真正执行，才能把技能修订对准实际故障。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title-2611.25429 desc-2611.25429\"><title id=\"title-2611.25429\">SkillPlumber：先定位，再改技能</title><desc id=\"desc-2611.25429\">Coverage 把“指令有误”与“没有照做”分开诊断</desc><defs><marker id=\"a-2611.25429\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">SkillPlumber：先定位，再改技能</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">Coverage 把“指令有误”与“没有照做”分开诊断</text><text x=\"36\" y=\"115\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">指令级覆盖</text><text x=\"232\" y=\"115\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">修订问题</text><text x=\"548\" y=\"115\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">持续验证</text><rect x=\"32\" y=\"139\" width=\"173\" height=\"66\" rx=\"7\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"46\" y=\"165\" font-size=\"17\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">Follow</text><text x=\"46\" y=\"190\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">已遵循</text><path d=\"M205 172 H226\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><text x=\"237\" y=\"177\" font-size=\"17\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">指令本身是否正确？</text><path d=\"M429 172 H469\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32\" y=\"220\" width=\"173\" height=\"66\" rx=\"7\" fill=\"#fff2f1\" stroke=\"#ef4444\" stroke-width=\"1.4\"/><text x=\"46\" y=\"246\" font-size=\"17\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"start\">Not-follow</text><text x=\"46\" y=\"271\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">未遵循</text><path d=\"M205 253 H226\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><text x=\"237\" y=\"258\" font-size=\"17\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">为何没按指令执行？</text><path d=\"M429 253 H469\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"32\" y=\"301\" width=\"173\" height=\"66\" rx=\"7\" fill=\"#f6f8fb\" stroke=\"#667085\" stroke-width=\"1.4\"/><text x=\"46\" y=\"327\" font-size=\"17\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"start\">Not covered</text><text x=\"46\" y=\"352\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">未覆盖</text><path d=\"M205 334 H226\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><text x=\"237\" y=\"339\" font-size=\"17\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">该指令是否被触达？</text><path d=\"M429 334 H469\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M469 172 V334 M469 253 H520\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><rect x=\"523\" y=\"144\" width=\"242\" height=\"218\" rx=\"12\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"543\" y=\"177\" font-size=\"19\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">Root cause agent</text><text x=\"543\" y=\"205\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">保留跨轮调查状态</text><path d=\"M543 222 H745\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"544\" y=\"250\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">提出修订</text><path d=\"M650 245 H720 V284 H664\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><text x=\"544\" y=\"302\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">下一轮复核</text><path d=\"M543 288 H534 V243 H542\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><text x=\"543\" y=\"341\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">对照覆盖与执行结果</text><path d=\"M642 362 V389 H275 V414\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25429)\"/><rect x=\"32\" y=\"415\" width=\"390\" height=\"99\" rx=\"10\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"51\" y=\"445\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Maintainer → 共享策略库</text><text x=\"51\" y=\"474\" font-size=\"15\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">汇总跨任务调查，沉淀后续修订策略</text><text x=\"51\" y=\"497\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">将局部故障变成可复用的改进经验</text><text x=\"470\" y=\"429\" font-size=\"32\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">64.7–70.5%</text><text x=\"470\" y=\"454\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">三基准 × 三执行器：任务完成率</text><text x=\"470\" y=\"487\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">较最强基线 +8.7–14.0 个百分点</text><text x=\"470\" y=\"514\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">较初始技能 +25.6–30.4 个百分点</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.25673",
+    "title": "CompAct-Bench: A Benchmark for Working-Context Compaction in Long-Horizon Agent Tasks",
+    "authors": [
+      "Jiayi Chen",
+      "Lizhe Chen",
+      "Yujia Chen",
+      "Shihan Dou",
+      "Ming Zhang",
+      "Chendi Ge",
+      "Shiguang Ni",
+      "Tao Gui",
+      "Qi Zhang",
+      "Xuanjing Huang",
+      "Maxm Pan"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25673",
+    "abs_url": "https://arxiv.org/abs/2611.25673",
+    "rank": 3,
+    "reason": "以任务续执行评估压缩，揭示上下文状态失真",
+    "comic": {
+      "problem": "长任务中压缩工作上下文后，智能体能否保留正确任务状态并顺利完成后续工作？",
+      "method": "从成功执行轨迹出发，在不同阶段插入压缩边界，压缩此前上下文后由同一执行器续跑。用轻量迭代程序控制保留比例，以后续任务完成情况比较压缩器，并分析状态失真。",
+      "result": "即使前沿模型在激进压缩下也出现明显准确率损失；除信息遗漏外，任务状态扭曲同样致错，摘要未给具体降幅。",
+      "takeaway": "上下文压缩的质量应由续跑效果衡量，尤其要检查未决事项与已知结论。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" role=\"img\" aria-labelledby=\"title-2611.25673 desc-2611.25673\"><title id=\"title-2611.25673\">CompAct-Bench：压缩后，还能继续吗？</title><desc id=\"desc-2611.25673\">从成功轨迹出发，用后续任务完成情况评估工作上下文压缩</desc><defs><marker id=\"a-2611.25673\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">CompAct-Bench：压缩后，还能继续吗？</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">从成功轨迹出发，用后续任务完成情况评估工作上下文压缩</text><text x=\"38\" y=\"115\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">历史工作上下文</text><text x=\"489\" y=\"115\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">同一执行器继续任务</text><rect x=\"38\" y=\"136\" width=\"94\" height=\"68\" rx=\"10\" fill=\"#f6f8fb\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"85\" y=\"164\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">交互</text><text x=\"85\" y=\"188\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">History</text><rect x=\"147\" y=\"136\" width=\"94\" height=\"68\" rx=\"10\" fill=\"#f6f8fb\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"194\" y=\"164\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">工具</text><text x=\"194\" y=\"188\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">Tools</text><rect x=\"256\" y=\"136\" width=\"94\" height=\"68\" rx=\"10\" fill=\"#f6f8fb\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"303\" y=\"164\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">决策</text><text x=\"303\" y=\"188\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">State</text><path d=\"M353 171 H467\" fill=\"none\" stroke=\"#202938\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25673)\"/><path d=\"M410 116 V236\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"5 5\"/><text x=\"410\" y=\"256\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">压缩边界</text><rect x=\"492\" y=\"136\" width=\"270\" height=\"68\" rx=\"10\" fill=\"white\" stroke=\"#202938\" stroke-width=\"1.4\"/><text x=\"627\" y=\"165\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">继续执行 → 任务完成？</text><text x=\"627\" y=\"190\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">评估下游准确率</text><text x=\"39\" y=\"237\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">在不同执行阶段插入边界</text><path d=\"M410 266 V286 H230 V305\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25673)\"/><rect x=\"33\" y=\"308\" width=\"352\" height=\"182\" rx=\"12\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"53\" y=\"339\" font-size=\"23\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">Compactor</text><text x=\"53\" y=\"367\" font-size=\"17\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">保留比例 r = 压缩后 / 压缩前</text><rect x=\"54\" y=\"388\" width=\"309\" height=\"42\" rx=\"6\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"208\" y=\"415\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">压缩 → 检查比例 → 迭代调整</text><text x=\"54\" y=\"462\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">让不同压缩器在受控比例下比较</text><path d=\"M386 385 H421\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25673)\"/><text x=\"443\" y=\"302\" font-size=\"19\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"start\">状态失真 · 示意</text><rect x=\"443\" y=\"324\" width=\"318\" height=\"53\" rx=\"6\" fill=\"#f6f8fb\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"459\" y=\"356\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">原状态：问题仍未解决</text><path d=\"M602 378 V398\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25673)\"/><rect x=\"443\" y=\"403\" width=\"318\" height=\"53\" rx=\"6\" fill=\"#fff2f1\" stroke=\"#ef4444\" stroke-width=\"1.4\"/><text x=\"459\" y=\"435\" font-size=\"18\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"start\">压缩后：似乎已有结论</text><text x=\"443\" y=\"481\" font-size=\"14\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">遗漏之外，状态扭曲也会导致错误决策</text><text x=\"33\" y=\"520\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">观察：激进压缩仍显著损害任务准确率；摘要未给出具体降幅。</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.25534",
+    "title": "How Feedback-Free Self-Evolution Reshapes Agent Skills: A Systematic Study",
+    "authors": [
+      "Litao Guo",
+      "Man Chen",
+      "Xinli Xu",
+      "Jinsong Zhou",
+      "Zixin Zhang",
+      "Ying-Cong Chen"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25534",
+    "abs_url": "https://arxiv.org/abs/2611.25534",
+    "rank": 4,
+    "reason": "揭示无反馈技能重写退化，并保护专家独有知识",
+    "comic": {
+      "problem": "没有任务反馈的反复技能重写，究竟是在适配模型，还是在丢失专家知识？",
+      "method": "让模型在无任务、运行结果或评价的条件下反复重写专家技能，并与仅按主题生成的模型先验比较。发现独有知识优先流失后，用技能差异标记方法原位突出这些知识，保持正文不变。",
+      "result": "无反馈重写三十轮后，技能基准通过率平均下降15个百分点；原位知识标记使通过率平均提高4.8个百分点。",
+      "takeaway": "专家技能的关键价值，常是模型不会主动写出的知识，应优先保留。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title-2611.25534 desc-2611.25534\"><title id=\"title-2611.25534\">SkillDiff：保住模型自己写不出的知识</title><desc id=\"desc-2611.25534\">无反馈重写会向模型先验靠拢；原位标记专家独有知识</desc><defs><marker id=\"a-2611.25534\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">SkillDiff：保住模型自己写不出的知识</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">无反馈重写会向模型先验靠拢；原位标记专家独有知识</text><text x=\"33\" y=\"115\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">专家技能</text><text x=\"279\" y=\"115\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">操作</text><text x=\"482\" y=\"115\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">技能中的知识</text><rect x=\"34\" y=\"145\" width=\"158\" height=\"126\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M50 168 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 188 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 227 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"49\" y=\"196\" width=\"128\" height=\"20\" rx=\"2\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"49\" y=\"255\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">专家独有片段</text><rect x=\"34\" y=\"334\" width=\"158\" height=\"126\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M50 357 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 377 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M50 416 H172\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"49\" y=\"385\" width=\"128\" height=\"20\" rx=\"2\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1\"/><text x=\"49\" y=\"444\" font-size=\"13\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">专家独有片段</text><path d=\"M193 207 H259\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25534)\"/><text x=\"219\" y=\"187\" font-size=\"14\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"middle\">A</text><rect x=\"275\" y=\"165\" width=\"162\" height=\"85\" rx=\"9\" fill=\"#fff2f1\" stroke=\"#ef4444\" stroke-width=\"1.4\"/><text x=\"356\" y=\"197\" font-size=\"19\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"middle\">无反馈重写</text><text x=\"356\" y=\"228\" font-size=\"16\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">连续 30 轮</text><path d=\"M438 207 H476\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25534)\"/><rect x=\"492\" y=\"145\" width=\"114\" height=\"127\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M507 169 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M507 190 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M507 231 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"507\" y=\"201\" width=\"83\" height=\"17\" rx=\"2\" fill=\"white\" stroke=\"#ef4444\" stroke-width=\"1\" stroke-dasharray=\"6 5\"/><text x=\"628\" y=\"187\" font-size=\"36\" font-weight=\"700\" fill=\"#ef4444\" text-anchor=\"start\">−15</text><text x=\"628\" y=\"216\" font-size=\"15\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">平均百分点</text><text x=\"628\" y=\"245\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">SkillsBench</text><text x=\"278\" y=\"296\" font-size=\"16\" font-weight=\"400\" fill=\"#ef4444\" text-anchor=\"start\">知识流失 → 更接近模型先验</text><path d=\"M193 398 H259\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25534)\"/><text x=\"219\" y=\"378\" font-size=\"14\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"middle\">B</text><rect x=\"275\" y=\"354\" width=\"162\" height=\"85\" rx=\"9\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"356\" y=\"386\" font-size=\"23\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">SkillDiff</text><text x=\"356\" y=\"417\" font-size=\"16\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">原位标记</text><path d=\"M438 397 H476\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25534)\"/><rect x=\"492\" y=\"334\" width=\"114\" height=\"127\" rx=\"5\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M507 358 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M507 379 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M507 420 H591\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"507\" y=\"390\" width=\"83\" height=\"17\" rx=\"2\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><path d=\"M499 387 V410 M598 387 V410\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"628\" y=\"376\" font-size=\"36\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">+4.8</text><text x=\"628\" y=\"405\" font-size=\"15\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">平均百分点</text><text x=\"628\" y=\"434\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">SkillsBench</text><text x=\"34\" y=\"503\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">图中色块仅示意知识组成</text><text x=\"330\" y=\"503\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">不改写技能正文 · 不使用任务反馈</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.26361",
+    "title": "How Much Should an Agent Remember? Deployment Lessons from Self-Distilled Memory for LLM Agents",
+    "authors": [
+      "K. R. Jayaram",
+      "Vatche Isahagian",
+      "Aswath Vaithinathan Aravindan",
+      "Vinod Muthusamy",
+      "Punleuk Oum",
+      "Gaodan Fang",
+      "Michal Ulewicz",
+      "Gegi Thomas",
+      "Evelyn Duesterwald"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.AI"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.26361",
+    "abs_url": "https://arxiv.org/abs/2611.26361",
+    "rank": 5,
+    "reason": "真实部署揭示记忆容量取舍与经验合并的隐患",
+    "comic": {
+      "problem": "从历史轨迹提炼的外部记忆，是全部塞入上下文更好，还是精选少量指南更有效？",
+      "method": "每段执行经历提炼一至三条经验，再合并成记录支持数量的指南。推理时注入全部指南或筛选子集，并在真实部署中检查来源丢失、错误吞没与对照混淆等问题。",
+      "result": "弱模型任务完成率从39.9%升至全量记忆的51.2%，约29条精选指南达55.4%；强模型全量记忆提升9.5个百分点。",
+      "takeaway": "记忆容量应按模型实测选择，合并经验时也必须保留来源并验证效果。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 560\" role=\"img\" aria-labelledby=\"title-2611.26361 desc-2611.26361\"><title id=\"title-2611.26361\">记忆该放多少？答案取决于模型</title><desc id=\"desc-2611.26361\">Self-distilled memory：从执行历史整理外部指南，在推理时注入</desc><defs><marker id=\"a-2611.26361\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">记忆该放多少？答案取决于模型</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">Self-distilled memory：从执行历史整理外部指南，在推理时注入</text><text x=\"36\" y=\"113\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">经历 → 经验 → 指南</text><rect x=\"39\" y=\"139\" width=\"64\" height=\"65\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M49 155 H93\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M49 169 H93\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M49 183 H93\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"116\" y=\"139\" width=\"64\" height=\"65\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M126 155 H170\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M126 169 H170\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M126 183 H170\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"193\" y=\"139\" width=\"64\" height=\"65\" rx=\"5\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><path d=\"M203 155 H247\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M203 169 H247\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M203 183 H247\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"39\" y=\"228\" font-size=\"14\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">每个 episode 提炼 1–3 条经验</text><path d=\"M58 243 L146 283 M147 243 V283 M232 243 L146 283\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><rect x=\"38\" y=\"292\" width=\"230\" height=\"92\" rx=\"12\" fill=\"#eefaf1\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"153\" y=\"323\" font-size=\"23\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">Guidelines</text><text x=\"153\" y=\"350\" font-size=\"16\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"middle\">合并相似经验</text><text x=\"153\" y=\"373\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">记录每条指南的支持数</text><path d=\"M152 385 V417\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.26361)\"/><text x=\"152\" y=\"446\" font-size=\"20\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"middle\">全量 / 选择子集</text><text x=\"39\" y=\"479\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">保留来源，警惕高支持数误导</text><path d=\"M300 102 V510\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"330\" y=\"115\" font-size=\"22\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">gpt-oss-120b</text><text x=\"330\" y=\"142\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">AppWorld 任务完成率</text><text x=\"330\" y=\"177\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">无记忆</text><rect x=\"462\" y=\"159\" width=\"171.57\" height=\"25\" rx=\"2\" fill=\"#667085\" stroke=\"#667085\" stroke-width=\"0\"/><text x=\"643.5699999999999\" y=\"178\" font-size=\"18\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"start\">39.9%</text><text x=\"330\" y=\"247\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">全部 199 条</text><rect x=\"462\" y=\"229\" width=\"220.16\" height=\"25\" rx=\"2\" fill=\"#667085\" stroke=\"#667085\" stroke-width=\"0\"/><text x=\"692.16\" y=\"248\" font-size=\"18\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"start\">51.2%</text><text x=\"330\" y=\"317\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">约 29 条</text><rect x=\"462\" y=\"299\" width=\"238.21999999999997\" height=\"25\" rx=\"2\" fill=\"#16a34a\" stroke=\"#16a34a\" stroke-width=\"0\"/><text x=\"710.22\" y=\"318\" font-size=\"18\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"start\">55.4%</text><text x=\"462\" y=\"359\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">精选子集：两次运行均值</text><rect x=\"329\" y=\"389\" width=\"433\" height=\"124\" rx=\"10\" fill=\"#eefaf1\" stroke=\"#16a34a\" stroke-width=\"1.4\"/><text x=\"349\" y=\"421\" font-size=\"19\" font-weight=\"700\" fill=\"#16a34a\" text-anchor=\"start\">DeepSeek-V3.2 · 全部 191 条</text><text x=\"349\" y=\"454\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">任务完成率 +9.5 个百分点</text><text x=\"349\" y=\"486\" font-size=\"18\" font-weight=\"400\" fill=\"#202938\" text-anchor=\"start\">场景完成率 +16.1 个百分点</text><text x=\"38\" y=\"540\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">部署于 CUGA / watsonx Orchestrate；外部记忆整理不更新模型权重。</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.26296",
+    "title": "SKILL.PNG: Learning Agent Skills in Pixel Space",
+    "authors": [
+      "Maximilian Seeth",
+      "Chengzhi Martin Hu",
+      "Marie Kempkes",
+      "Paul R\\\"ottger",
+      "Leo Schwinn"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.LG",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.26296",
+    "abs_url": "https://arxiv.org/abs/2611.26296",
+    "rank": 6,
+    "reason": "冻结模型优化像素技能，大幅降低指令令牌开销",
+    "comic": {
+      "problem": "文本技能难以连续优化，如何让技能可用梯度改进，同时保留跨模型迁移能力？",
+      "method": "把技能表示为图像输入，经冻结视觉语言模型的视觉编码器反传梯度，只更新像素。可为多个模型联合优化同一图像，也可把图像与文本技能结合，模型本身的权重保持不变。",
+      "result": "16个设置中有9个显著优于先进文本技能；推理仅需64至256个图像令牌，而文本约需900至2000个。",
+      "takeaway": "可优化的技能也能存在于输入像素中，冻结模型仍可获得紧凑的任务提示。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title-2611.26296 desc-2611.26296\"><title id=\"title-2611.26296\">Skill.png：梯度更新像素，模型保持冻结</title><desc id=\"desc-2611.26296\">把可优化技能放进图像输入；也可联合多个视觉语言模型优化</desc><defs><marker id=\"a-2611.26296\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Skill.png：梯度更新像素，模型保持冻结</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">把可优化技能放进图像输入；也可联合多个视觉语言模型优化</text><text x=\"37\" y=\"115\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">可变：输入图像</text><rect x=\"39\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#6d99f0\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#b7cdfb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"139\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#6d99f0\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"39\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"161\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"39\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#b7cdfb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#6d99f0\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"183\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#b7cdfb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"39\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"205\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"39\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#6d99f0\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#b7cdfb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"227\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#6d99f0\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"39\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"61\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"83\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"105\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"127\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><rect x=\"149\" y=\"249\" width=\"19\" height=\"19\" rx=\"1\" fill=\"#e6efff\" stroke=\"none\" stroke-width=\"0\"/><text x=\"38\" y=\"299\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">像素矩阵 · 示意</text><path d=\"M181 204 H243\" fill=\"none\" stroke=\"#667085\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.26296)\"/><rect x=\"261\" y=\"115\" width=\"297\" height=\"245\" rx=\"14\" fill=\"#f6f8fb\" stroke=\"#202938\" stroke-width=\"1.7\" stroke-dasharray=\"6 5\"/><text x=\"281\" y=\"146\" font-size=\"23\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Frozen VLM</text><text x=\"281\" y=\"173\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">所有模型权重保持不变</text><rect x=\"283\" y=\"196\" width=\"253\" height=\"58\" rx=\"7\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"410\" y=\"232\" font-size=\"21\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">Vision encoder</text><path d=\"M410 255 V280\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.26296)\"/><rect x=\"283\" y=\"283\" width=\"253\" height=\"55\" rx=\"7\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"410\" y=\"317\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">任务输出 / 优化目标</text><path d=\"M410 360 V405 H205 V267 H177\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.26296)\"/><text x=\"232\" y=\"435\" font-size=\"18\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">反向传播：仅调整输入像素</text><path d=\"M558 225 H586\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.26296)\"/><text x=\"604\" y=\"129\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">推理令牌开销</text><text x=\"604\" y=\"181\" font-size=\"31\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">64–256</text><text x=\"604\" y=\"208\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">图像 tokens</text><path d=\"M604 236 H764\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"604\" y=\"276\" font-size=\"25\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">约 900</text><text x=\"604\" y=\"309\" font-size=\"25\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">–2,000</text><text x=\"604\" y=\"339\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">文本 tokens</text><rect x=\"37\" y=\"465\" width=\"725\" height=\"60\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"55\" y=\"502\" font-size=\"23\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">9 / 16 设置优于先进文本技能</text><text x=\"505\" y=\"501\" font-size=\"16\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">4 个 VLM × 4 个基准</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.25228",
+    "title": "MKA: Evaluating Multimodal Knowledge Agents on end-to-end professional tasks",
+    "authors": [
+      "Anima Singh",
+      "Suhas Yogin",
+      "Weicheng Kuo",
+      "Ivor Rendulic",
+      "Ivan Jurin",
+      "Antoine Yang",
+      "Oran Kelly",
+      "Rohan Doshi",
+      "Hammad Ayyubi",
+      "Ioana Bica",
+      "Sergi Caelles",
+      "Matthew Conniff",
+      "Dan Graur",
+      "Anastasija Ili\\'c",
+      "Ahmet Iscen",
+      "Chao Jia",
+      "Tomasz K\\k{e}pa",
+      "Chunyuan Li",
+      "Noah \\'O Donnaile",
+      "Filip Pavetic",
+      "Goran Petrovic",
+      "Khalid Salama",
+      "Zhicheng Wang",
+      "Polina Zablotskaia",
+      "Yiqian Zhang",
+      "Ming Zhao",
+      "Benjamin Caine",
+      "Mario Lu\\v{c}i\\'c",
+      "Melvin Johnson",
+      "Radu Soricut",
+      "Jean-Baptiste Alayrac"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.AI",
+      "cs.CV"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25228",
+    "abs_url": "https://arxiv.org/abs/2611.25228",
+    "rank": 7,
+    "reason": "跨文件多模态交付评测，检验真实专业任务能力",
+    "comic": {
+      "problem": "智能体能否综合多个视觉密集文件，完成专业知识工作并输出独立可用的交付物？",
+      "method": "构建覆盖十个经济领域的两百项任务，要求智能体跨图纸、图表等文件整合信息并生成交付物。沙箱中的自动评分智能体依据专家加权标准，分别评估整体与尚未饱和的前沿标准。",
+      "result": "自动评分与专家判定一致率96.2%；最强模型前沿标准加权满足率56.6%，整体为73.3%。",
+      "takeaway": "评估专业智能体，应同时检验跨文件视觉理解与最终交付物质量。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 580\" role=\"img\" aria-labelledby=\"title-2611.25228 desc-2611.25228\"><title id=\"title-2611.25228\">MKA：看懂多个文件，交付专业成果</title><desc id=\"desc-2611.25228\">200 项任务 · 10 个经济领域 · 专家加权标准评估端到端知识工作</desc><defs><marker id=\"a-2611.25228\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"580\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">MKA：看懂多个文件，交付专业成果</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">200 项任务 · 10 个经济领域 · 专家加权标准评估端到端知识工作</text><rect x=\"33\" y=\"129\" width=\"199\" height=\"85\" rx=\"6\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"49\" y=\"159\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">CAD / 电路图</text><text x=\"49\" y=\"189\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">结构与连接</text><path d=\"M232 172 L288 292\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25228)\"/><rect x=\"33\" y=\"249\" width=\"199\" height=\"85\" rx=\"6\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"49\" y=\"279\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">影像 / 图表</text><text x=\"49\" y=\"309\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">视觉证据</text><path d=\"M232 292 L288 292\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25228)\"/><rect x=\"33\" y=\"369\" width=\"199\" height=\"85\" rx=\"6\" fill=\"white\" stroke=\"#d8dee7\" stroke-width=\"1.4\"/><text x=\"49\" y=\"399\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">地图 / 其他文件</text><text x=\"49\" y=\"429\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">空间与跨文件信息</text><path d=\"M232 412 L288 292\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25228)\"/><circle cx=\"351\" cy=\"292\" r=\"62\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"351\" y=\"286\" font-size=\"25\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">Agent</text><text x=\"351\" y=\"314\" font-size=\"18\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">综合信息</text><text x=\"275\" y=\"402\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">跨模态 · 跨文件</text><text x=\"275\" y=\"429\" font-size=\"13\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">文件类型为示例</text><path d=\"M414 292 H447\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25228)\"/><rect x=\"458\" y=\"197\" width=\"126\" height=\"189\" rx=\"5\" fill=\"white\" stroke=\"#202938\" stroke-width=\"1.6\"/><text x=\"521\" y=\"229\" font-size=\"21\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">交付物</text><text x=\"521\" y=\"264\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">.xlsx / .pptx</text><text x=\"521\" y=\"298\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">.pdf / .docx</text><text x=\"521\" y=\"332\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">.html / .png</text><path d=\"M585 292 H616\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25228)\"/><rect x=\"630\" y=\"130\" width=\"132\" height=\"321\" rx=\"10\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"1.4\"/><text x=\"696\" y=\"161\" font-size=\"21\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">加权评分</text><text x=\"696\" y=\"190\" font-size=\"18\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"middle\">WSR</text><path d=\"M652 218 V407\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M652 300 V407\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"675\" y=\"232\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">100%</text><text x=\"674\" y=\"304\" font-size=\"23\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">&lt;57%</text><text x=\"674\" y=\"335\" font-size=\"14\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"start\">Climb</text><text x=\"675\" y=\"408\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">0%</text><text x=\"630\" y=\"480\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">前沿标准仍未饱和</text><path d=\"M33 498 H764\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"33\" y=\"529\" font-size=\"30\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">96.2%</text><text x=\"178\" y=\"526\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">自动评分与专家的标准判定一致率</text><text x=\"178\" y=\"552\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">专家评分研究：Cohen’s κ = 0.91</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
+    "arxiv_id": "2611.25582",
+    "title": "AutoRAGBench: A Benchmark for LLM Agents Automating RAG System Development",
+    "authors": [
+      "Hang Zhang",
+      "Yuzhi Pan",
+      "Ziyao Zhong",
+      "Chaokun Wang",
+      "Shuo Cao",
+      "Zeyu Huang",
+      "Yue Xue",
+      "Fang Niu",
+      "Bofan Xie",
+      "Guanchen Ge",
+      "Zecheng Li",
+      "Leqi Zheng",
+      "Ziyang Liu",
+      "Wei Wang",
+      "Miao Gu"
+    ],
+    "published": "2026-11-20",
+    "updated": "2026-11-20",
+    "categories": [
+      "cs.CL",
+      "cs.AI",
+      "cs.IR"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2611.25582",
+    "abs_url": "https://arxiv.org/abs/2611.25582",
+    "rank": 8,
+    "reason": "开放代码空间评测智能体自主构建与迭代检索系统",
+    "comic": {
+      "problem": "智能体能否在有限时间和算力内，从零构建检索增强生成系统并靠实验持续改进？",
+      "method": "在九项任务中开放代码空间，不提供起始代码或指定策略，每项限时六小时、使用单张计算卡。智能体分析数据、实现检索增强生成系统，再依据实验反馈迭代，并记录开发轨迹。",
+      "result": "最佳配置平均分56.1，高于人工最佳复合基线44.4；另在七项任务中从人工系统起步，平均提高16.6分。",
+      "takeaway": "检索系统开发可交给智能体形成实验闭环，但应同时考察系统质量与迭代过程。"
+    },
+    "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title-2611.25582 desc-2611.25582\"><title id=\"title-2611.25582\">AutoRAGBench：让智能体自己造 RAG</title><desc id=\"desc-2611.25582\">开放代码空间 · 无起始代码、无指定策略 · 9 项系统开发任务</desc><defs><marker id=\"a-2611.25582\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><polygon points=\"0,0 10,5 0,10\" fill=\"#667085\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"43\" font-size=\"26\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">AutoRAGBench：让智能体自己造 RAG</text><text x=\"32\" y=\"72\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">开放代码空间 · 无起始代码、无指定策略 · 9 项系统开发任务</text><rect x=\"32\" y=\"103\" width=\"412\" height=\"408\" rx=\"14\" fill=\"#f6f8fb\" stroke=\"#d8dee7\" stroke-width=\"1.5\" stroke-dasharray=\"6 5\"/><text x=\"52\" y=\"135\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">开发预算：6 小时 / 单张 H800</text><rect x=\"143\" y=\"174\" width=\"188\" height=\"62\" rx=\"9\" fill=\"white\" stroke=\"#202938\" stroke-width=\"1.4\"/><text x=\"237\" y=\"212\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">分析任务数据</text><rect x=\"61\" y=\"326\" width=\"151\" height=\"74\" rx=\"9\" fill=\"#eff5ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"137\" y=\"357\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">实现系统</text><text x=\"137\" y=\"382\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">自由编写代码</text><rect x=\"266\" y=\"326\" width=\"151\" height=\"74\" rx=\"9\" fill=\"white\" stroke=\"#202938\" stroke-width=\"1.4\"/><text x=\"342\" y=\"357\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"middle\">运行实验</text><text x=\"342\" y=\"382\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"middle\">获取评估反馈</text><path d=\"M183 237 L141 311\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25582)\"/><path d=\"M214 363 H250\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25582)\"/><path d=\"M343 312 L302 240\" fill=\"none\" stroke=\"#667085\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" marker-end=\"url(#a-2611.25582)\"/><text x=\"238\" y=\"290\" font-size=\"20\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"middle\">迭代</text><text x=\"52\" y=\"448\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">检索与生成设计随任务调整</text><text x=\"52\" y=\"480\" font-size=\"15\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">同时评估系统质量与开发轨迹</text><text x=\"479\" y=\"125\" font-size=\"20\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">从零构建 · 平均分</text><text x=\"479\" y=\"163\" font-size=\"16\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">GPT-6.1 Sol + Codex CLI</text><rect x=\"479\" y=\"179\" width=\"258.06\" height=\"35\" rx=\"3\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"0\"/><text x=\"479\" y=\"245\" font-size=\"31\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">56.1</text><text x=\"479\" y=\"285\" font-size=\"16\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">Human-SOTA 复合基线</text><rect x=\"479\" y=\"302\" width=\"204.23999999999998\" height=\"26\" rx=\"3\" fill=\"#9aa4b2\" stroke=\"#9aa4b2\" stroke-width=\"0\"/><text x=\"479\" y=\"357\" font-size=\"25\" font-weight=\"700\" fill=\"#667085\" text-anchor=\"start\">44.4</text><path d=\"M479 385 H762\" fill=\"none\" stroke=\"#d8dee7\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><text x=\"479\" y=\"419\" font-size=\"19\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">已有人工系统再改进</text><text x=\"479\" y=\"465\" font-size=\"34\" font-weight=\"700\" fill=\"#2563eb\" text-anchor=\"start\">+16.6</text><text x=\"615\" y=\"462\" font-size=\"17\" font-weight=\"700\" fill=\"#202938\" text-anchor=\"start\">平均分</text><text x=\"479\" y=\"496\" font-size=\"14\" font-weight=\"400\" fill=\"#667085\" text-anchor=\"start\">另测 7 项任务，从人工系统起步</text></g></svg>",
+    "date": "2026-11-20",
+    "rank_model": "gpt-6-astra",
+    "draw_model": "gpt-6-astra"
+  },
+  {
     "arxiv_id": "2611.24357",
     "title": "Semantic Context Handoff with On-Demand Evidence for Long-Horizon Agents",
     "authors": [
