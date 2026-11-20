@@ -223,56 +223,5 @@
       "svg": "<svg viewBox=\"0 0 800 470\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Helvetica, Arial, sans-serif\">\n  <rect width=\"800\" height=\"470\" fill=\"#ffffff\"/>\n  <text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"bold\" fill=\"#111827\">GACA: granularity-adaptive credit for long-horizon agent RL</text>\n\n  <!-- trajectory -->\n  <text x=\"70\" y=\"88\" font-size=\"14\" font-weight=\"bold\" fill=\"#6b7280\">Trajectory (dozens of steps &#8594; 1 sparse reward)</text>\n  <g>\n    <rect x=\"70\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n    <text x=\"105\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"#111827\">step 1</text>\n    <rect x=\"160\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n    <text x=\"195\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">pivotal</text>\n    <text x=\"195\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\">high NLL</text>\n    <rect x=\"250\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n    <text x=\"285\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" fill=\"#6b7280\">routine</text>\n    <text x=\"285\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#6b7280\">low NLL</text>\n    <rect x=\"340\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n    <text x=\"375\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">routine</text>\n    <rect x=\"430\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n    <text x=\"465\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#ef4444\">pivotal</text>\n    <text x=\"465\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#ef4444\">high NLL</text>\n    <rect x=\"520\" y=\"100\" width=\"70\" height=\"42\" rx=\"7\" fill=\"#f3f4f6\" stroke=\"#374151\" stroke-width=\"1.5\"/>\n    <text x=\"555\" y=\"126\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">routine</text>\n    <rect x=\"640\" y=\"100\" width=\"90\" height=\"42\" rx=\"7\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n    <text x=\"685\" y=\"120\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#16a34a\">reward</text>\n    <text x=\"685\" y=\"135\" text-anchor=\"middle\" font-size=\"11\" fill=\"#16a34a\">sparse</text>\n  </g>\n\n  <!-- problem note -->\n  <text x=\"400\" y=\"172\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">GRPO broadcasts one scalar to every step; GiGPO mixes step/episode at one fixed weight</text>\n\n  <!-- GACA core -->\n  <rect x=\"90\" y=\"196\" width=\"620\" height=\"150\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n  <text x=\"400\" y=\"222\" text-anchor=\"middle\" font-size=\"16\" font-weight=\"bold\" fill=\"#2563eb\">GACA: per-step adaptive granularity (critic-free)</text>\n\n  <rect x=\"115\" y=\"238\" width=\"270\" height=\"44\" rx=\"7\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"250\" y=\"257\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Criticality proxy = NLL of own rollout</text>\n  <text x=\"250\" y=\"274\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">no extra model, already recorded</text>\n\n  <rect x=\"415\" y=\"238\" width=\"270\" height=\"44\" rx=\"7\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/>\n  <text x=\"550\" y=\"257\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">Per-step weight grows with NLL</text>\n  <text x=\"550\" y=\"274\" text-anchor=\"middle\" font-size=\"11.5\" fill=\"#6b7280\">blends step + episode advantage</text>\n\n  <path d=\"M250 282 V300\" stroke=\"#2563eb\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a7)\"/>\n  <path d=\"M550 282 V300\" stroke=\"#2563eb\" stroke-width=\"2\" fill=\"none\" marker-end=\"url(#a7)\"/>\n\n  <rect x=\"150\" y=\"302\" width=\"230\" height=\"34\" rx=\"6\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"1.5\"/>\n  <text x=\"265\" y=\"324\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#ea580c\">above-avg NLL &#8594; fine step signal</text>\n  <rect x=\"420\" y=\"302\" width=\"230\" height=\"34\" rx=\"6\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/>\n  <text x=\"535\" y=\"324\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#16a34a\">below-avg &#8594; episode-level signal</text>\n\n  <!-- theory / takeaway -->\n  <rect x=\"90\" y=\"366\" width=\"620\" height=\"80\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" stroke-width=\"1.5\"/>\n  <text x=\"400\" y=\"394\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">Exact risk decomposition: small modulation provably beats fixed mixing</text>\n  <text x=\"400\" y=\"418\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">spend resolution where decisions branch, not on near-deterministic transitions</text>\n  <text x=\"400\" y=\"437\" text-anchor=\"middle\" font-size=\"12.5\" fill=\"#374151\">under positive directional alignment (NLL bounds local action-value variation)</text>\n\n  <defs>\n    <marker id=\"a7\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\" markerUnits=\"strokeWidth\"><path d=\"M0,0 L8,3 L0,6 z\" fill=\"#2563eb\"/></marker>\n  </defs>\n</svg>"
     }
   ],
-  "shortlist": [
-    {
-      "arxiv_id": "2609.12818",
-      "title": "Online Video Agent Harness for Long Video Understanding",
-      "abs_url": "https://arxiv.org/abs/2609.12818",
-      "pdf_url": "https://arxiv.org/pdf/2609.12818",
-      "date": "2026-09-14",
-      "rank": 1,
-      "summary": "A purely online video agent that plans, calls expert tools (VLMs, OCR, ASR, detection) on demand, and aggregates evidence instead of packing frames into one context.",
-      "reason": "Matches frontier models on hour-long video with ~15% of a dense-packing baseline's context, even with a text-only orchestrator."
-    },
-    {
-      "arxiv_id": "2605.29271",
-      "title": "CoHyDE: Iterative Co-Training of LLM Rewriter & Dense Encoder for Tool Retrieval",
-      "abs_url": "https://arxiv.org/abs/2605.29271",
-      "pdf_url": "https://arxiv.org/pdf/2605.29271",
-      "date": "2026-09-14",
-      "rank": 2,
-      "summary": "Co-trains a query rewriter and a dense encoder as one loop so colloquial user queries bridge to technical API vocabulary.",
-      "reason": "Tool retrieval over large catalogs is a core agent bottleneck, and the paper shows co-training beats either component alone by up to +8 pp on vague queries."
-    },
-    {
-      "arxiv_id": "2606.10388",
-      "title": "Right Family, Wrong Skill: Evaluating Risk Exposure in Agent Skill Retrieval",
-      "abs_url": "https://arxiv.org/abs/2606.10388",
-      "pdf_url": "https://arxiv.org/pdf/2606.10388",
-      "date": "2026-09-14",
-      "rank": 3,
-      "summary": "A benchmark for when skill retrieval finds the right capability family but returns a risky same-capability sibling with the wrong execution contract.",
-      "reason": "Names a specific, measurable failure mode of routable skill libraries and gives a harmful-sibling-rate metric to certify against it."
-    },
-    {
-      "arxiv_id": "2602.17990",
-      "title": "WorkflowPerturb: Calibrated Stress Tests for Evaluating Multi-Agent Workflow Metrics",
-      "abs_url": "https://arxiv.org/abs/2602.17990",
-      "pdf_url": "https://arxiv.org/pdf/2602.17990",
-      "date": "2026-09-14",
-      "rank": 4,
-      "summary": "A Microsoft benchmark of ~5k golden workflows with graded perturbations to test whether workflow-eval metrics are calibrated to real degradation.",
-      "reason": "Directly targets the production change-management question of whether a workflow diff is safe to ship, which current metrics answer poorly."
-    },
-    {
-      "arxiv_id": "2609.12655",
-      "title": "LifeMem: Enabling Lifelong Experience Reuse for LLM Agents",
-      "abs_url": "https://arxiv.org/abs/2609.12655",
-      "pdf_url": "https://arxiv.org/pdf/2609.12655",
-      "date": "2026-09-14",
-      "rank": 5,
-      "summary": "Clusters past trajectories by workflow to extract reusable skills, then recalls them for new tasks to enable cross-environment transfer.",
-      "reason": "Tackles catastrophic forgetting and cross-environment transfer at scale across 10 environments and 13k+ tasks."
-    }
-  ]
+  "shortlist": []
 }
