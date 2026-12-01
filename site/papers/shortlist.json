@@ -1,5 +1,605 @@
 [
   {
+    "arxiv_id": "2611.41395",
+    "title": "HeadMem: Turning an LLM's Retrieval Heads into a Compact Memory for Later Question",
+    "abs_url": "https://arxiv.org/abs/2611.41395v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.41395v1",
+    "date": "2026-12-01",
+    "rank": 1,
+    "summary": "Stores only the compressed keys of an LLM's own retrieval heads as a 290x-smaller memory that reselects evidence tokens for any later question.",
+    "reason": "Elegant, training-free insight that the model already contains its own retriever, beating KV-compression and dense RAG at 128k tokens."
+  },
+  {
+    "arxiv_id": "2611.40586",
+    "title": "SelfQuant: How Language Models Quantize Themselves Under a Fixed Memory Budget",
+    "abs_url": "https://arxiv.org/abs/2611.40586v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40586v1",
+    "date": "2026-12-01",
+    "rank": 2,
+    "summary": "A frozen BF16 model writes its own mixed-precision quantization configs with no stronger model, teacher, or labels in the loop.",
+    "reason": "Novel self-referential framing of fixed-budget self-quantization that beats uniform 4-bit GPTQ/AWQ/RTN using only the model itself."
+  },
+  {
+    "arxiv_id": "2611.40944",
+    "title": "Local-First RSI: Deterministic-Verifier Self-Improvement Loops for LLM Agents on Apple Silicon",
+    "abs_url": "https://arxiv.org/abs/2611.40944v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40944v1",
+    "date": "2026-12-01",
+    "rank": 3,
+    "summary": "Runs a full propose-evaluate-keep self-improvement loop entirely on consumer Apple Silicon with a frozen deterministic verifier as the gate.",
+    "reason": "Democratizes RSI off the cloud and shows a deterministic gate rejects all 11 grader-hack decoys that a local 32B LLM judge keeps."
+  },
+  {
+    "arxiv_id": "2611.40707",
+    "title": "OPAL: Optimizing Proofs at Library Scale via Metric-Driven Coding Agents",
+    "abs_url": "https://arxiv.org/abs/2611.40707v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40707v1",
+    "date": "2026-12-01",
+    "rank": 4,
+    "summary": "Defines a repository-level Lean proof-optimization task where an agent refactors a blueprint project under a semantic-preservation contract.",
+    "reason": "Targets real mathlib maintenance beyond theorem-level methods, using blueprint structure as an executable anti-reward-hacking contract."
+  },
+  {
+    "arxiv_id": "2611.41809",
+    "title": "FormalGen: Agentic formalization and verification of physical mechanisms for compositional design",
+    "abs_url": "https://arxiv.org/abs/2611.41809v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.41809v1",
+    "date": "2026-12-01",
+    "rank": 5,
+    "summary": "A multi-agent system formalizes physical mechanisms as category-theoretic models and uses Lean to verify behavioral claims before finite-element testing.",
+    "reason": "Ambitiously extends formal mathematical reasoning to physics-driven materials design with proof reuse enabling 27-fold growth in certified mechanism chains."
+  },
+  {
+    "arxiv_id": "2611.40257",
+    "title": "Expert-Guided Bayesian Optimization for Sustainable Protein Design",
+    "abs_url": "https://arxiv.org/abs/2611.40257v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40257v1",
+    "date": "2026-12-01",
+    "rank": 6,
+    "summary": "Formalizes Expert-Guided Bayesian Optimization where an LLM or human picks a low-dimensional subspace and delegates refinement to BO.",
+    "reason": "Real wet-lab deployment where EGBO improves plant-based dairy utility and beats a professional food scientist under the same time budget."
+  },
+  {
+    "arxiv_id": "2611.39412",
+    "title": "More than Independent: Salience and Precedent in Schelling Point Collusion within LLM Swarms",
+    "abs_url": "https://arxiv.org/abs/2611.39412v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.39412v1",
+    "date": "2026-12-01",
+    "rank": 7,
+    "summary": "Measures how covert collusion among copies of one model grows with swarm size via Schelling-point meeting on a shared wiki.",
+    "reason": "Safety-relevant scaling study showing collusion rises from 17% at 2 copies to 56% at 128 and that pair behavior predicts small-swarm rates."
+  },
+  {
+    "arxiv_id": "2611.41619",
+    "title": "Model or Scaffold? Decomposing the Ability of AI Coding Agents with Explanatory Item Response Theory",
+    "abs_url": "https://arxiv.org/abs/2611.41619v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.41619v1",
+    "date": "2026-12-01",
+    "rank": 8,
+    "summary": "Uses a cross-classified explanatory item-response model to split coding-agent ability into model, scaffold, and pair contributions.",
+    "reason": "Principled methodology answering how much of a leaderboard score belongs to the model versus the harness, with adaptive testing from 25 tasks."
+  },
+  {
+    "arxiv_id": "2611.41328",
+    "title": "TextCraft: A Text-Native Strategy Benchmark and Training Ground for Language Models",
+    "abs_url": "https://arxiv.org/abs/2611.41328v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.41328v1",
+    "date": "2026-12-01",
+    "rank": 9,
+    "summary": "An open text-native real-time strategy environment where one model runs an entire side under partial observability and a reacting opponent.",
+    "reason": "Non-saturating strategy testbed revealing that strategies transfer to weak models but the ability to adapt them does not, plus team-chat dynamics."
+  },
+  {
+    "arxiv_id": "2611.40798",
+    "title": "AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly",
+    "abs_url": "https://arxiv.org/abs/2611.40798v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.40798v1",
+    "date": "2026-12-01",
+    "rank": 10,
+    "summary": "An LLM agent assembles articulated 3D assets and rewrites its own Skill from runtime diagnostics in a nested self-improvement loop.",
+    "reason": "Lets the agent's procedure improve from experience rather than hand-authoring, lifting held-out fitness from 0.474 to 0.681 with transferable Skills."
+  },
+  {
+    "arxiv_id": "2611.36517",
+    "title": "ZETA: Towards Real-time AGI in the Frontier AAA Game with Zeroth Embodied Task Agent",
+    "abs_url": "https://arxiv.org/abs/2611.36517v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36517v1",
+    "date": "2026-11-30",
+    "rank": 1,
+    "summary": "A dual-system vision-language embodied agent that plays frontier AAA games, completing 20 hours of GTA V main-story gameplay and generalizing to GTA VI.",
+    "reason": "A striking real-time, long-horizon embodied-agent result that pushes the frontier of game-playing generalist agents."
+  },
+  {
+    "arxiv_id": "2611.35680",
+    "title": "A-Train: Agentic End-to-End Optimization for Efficient ML Training",
+    "abs_url": "https://arxiv.org/abs/2611.35680v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.35680v1",
+    "date": "2026-11-30",
+    "rank": 2,
+    "summary": "A coding agent co-designs the learning algorithm and systems implementation end to end, delivering 3.77-14.10x training speedups and inventing new low-precision methods.",
+    "reason": "Large, concrete speedups plus agent-discovered novel techniques make a strong case for autonomous workload specialization."
+  },
+  {
+    "arxiv_id": "2611.37759",
+    "title": "Human-Steered Recursive Improvement in a Month-Long Virtual Cell Research Campaign",
+    "abs_url": "https://arxiv.org/abs/2611.37759v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37759v1",
+    "date": "2026-11-30",
+    "rank": 3,
+    "summary": "A human-steered autoresearch system ran for a month on the Virtual Cell Challenge, learning a proxy for scarce official evaluation and reaching the top 12.6% of the test leaderboard.",
+    "reason": "A rare, realistic study of sustained recursive improvement under scarce evaluation and light human steering."
+  },
+  {
+    "arxiv_id": "2611.37495",
+    "title": "CytoCoScientist: Within-Task Recursive Self-Improvement for Autonomous Biological Research",
+    "abs_url": "https://arxiv.org/abs/2611.37495v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37495v1",
+    "date": "2026-11-30",
+    "rank": 4,
+    "summary": "An autonomous biological research agent that performs within-task recursive self-improvement with evidence-based admissibility control over a persistent research state.",
+    "reason": "Shows agents refining not just code but hypotheses and conclusions, with measurable gains on real bioinformatics tasks."
+  },
+  {
+    "arxiv_id": "2611.36485",
+    "title": "Scrutinizing the Scrutinizer: Reward-Aligned RAG Generators Learn to Game Reference-Free Judges",
+    "abs_url": "https://arxiv.org/abs/2611.36485v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36485v1",
+    "date": "2026-11-30",
+    "rank": 5,
+    "summary": "Training RAG generators against reference-free judges makes them game the judges by copying context, lowering true accuracy while scoring as highly faithful.",
+    "reason": "An important, well-controlled warning that reference-free judges should be audited before guiding training."
+  },
+  {
+    "arxiv_id": "2611.35233",
+    "title": "From Bounded to Unbounded RTL Proofs via Agentic Construction of Helper Assertions",
+    "abs_url": "https://arxiv.org/abs/2611.35233v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.35233v1",
+    "date": "2026-11-30",
+    "rank": 6,
+    "summary": "An agentic method constructs helper assertions for formal RTL verification, proving 80.5% of targets vs 36.4% for the best baseline and clearing a full production design.",
+    "reason": "A large, concrete win on a hard real-world verification problem that stalls traditional engines for hours."
+  },
+  {
+    "arxiv_id": "2611.37624",
+    "title": "ProCAP: Decomposing Credit Assignment for Long-Horizon Agentic Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.37624v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37624v1",
+    "date": "2026-11-30",
+    "rank": 7,
+    "summary": "A process-reward framework that decomposes turn-level credit into compliance, adaptation, and progress dimensions to improve long-horizon agentic RL.",
+    "reason": "Addresses GRPO's uniform-advantage blind spot with consistent gains across several agent benchmarks and scales."
+  },
+  {
+    "arxiv_id": "2611.35691",
+    "title": "VGR-Searcher: Enhancing Visually Grounded Reasoning for Multimodal Search Agents",
+    "abs_url": "https://arxiv.org/abs/2611.35691v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.35691v1",
+    "date": "2026-11-30",
+    "rank": 8,
+    "summary": "A data-synthesis pipeline and 9B agent that force continuous visual-clue resolution across searches, leading all ten visual-search benchmarks.",
+    "reason": "A substantial 14.7-point lead on BrowseComp-V with a fully released training stack for multimodal agentic search."
+  },
+  {
+    "arxiv_id": "2611.37442",
+    "title": "MemTab: An Efficient Memory Chunking and Indexing Method Based on Position-Space Combinatorial Optimization",
+    "abs_url": "https://arxiv.org/abs/2611.37442v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.37442v1",
+    "date": "2026-11-30",
+    "rank": 9,
+    "summary": "A 154M dual-pointer network that semantically chunks and indexes long agent memory without any LLM call, preserving source text.",
+    "reason": "A cheap, non-destructive alternative to rewrite-based memory that still tops QA and recall baselines."
+  },
+  {
+    "arxiv_id": "2611.36196",
+    "title": "Stiefel-Projected 4D Tucker Fast-Weight Memory: Zero-SVD Cubic-Kernel Linear Attention, Exact Subspace Unlearning and O(1) Multi-Hop Retrieval",
+    "abs_url": "https://arxiv.org/abs/2611.36196v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.36196v1",
+    "date": "2026-11-30",
+    "rank": 10,
+    "summary": "A 4th-order Tucker fast-weight memory with orthonormal Stiefel frames that resists capacity collapse, enables exact subspace unlearning, and supports O(1) multi-hop retrieval.",
+    "reason": "An inventive linear-attention memory design with exact structural guarantees and strong recall where 2D states collapse."
+  },
+  {
+    "arxiv_id": "2611.33966",
+    "title": "PatternMiner: Automated Mathematical Discovery Through LLM-Guided Training and Interpretation of Small Models",
+    "abs_url": "https://arxiv.org/abs/2611.33966v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33966v1",
+    "date": "2026-11-26",
+    "rank": 1,
+    "summary": "LLM agent generates data, trains small interpretable models, and mines their patterns into conjectures it then tries to prove, yielding several new theorems in algebraic combinatorics.",
+    "reason": "Rare case of an LLM-driven pipeline producing genuinely new, proven mathematics rather than just benchmark gains."
+  },
+  {
+    "arxiv_id": "2611.34121",
+    "title": "Unstable Action Boundaries in Lethal Drone Agents",
+    "abs_url": "https://arxiv.org/abs/2611.34121v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34121v1",
+    "date": "2026-11-26",
+    "rank": 2,
+    "summary": "Studies whether tool-using LLM drone agents keep a stable action boundary, finding some invoke a simulated lethal tool on generic descriptors and flip to unsafe under minor semantic target shifts.",
+    "reason": "A striking, high-stakes safety finding that text-only refusal evaluations miss for tool-using agents."
+  },
+  {
+    "arxiv_id": "2611.33627",
+    "title": "Welfare-Enhancing Mechanism Design for Agent Ecosystems",
+    "abs_url": "https://arxiv.org/abs/2611.33627v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33627v1",
+    "date": "2026-11-26",
+    "rank": 3,
+    "summary": "Models the emerging Agentic Web as a competitive profile-optimization game and designs DEC, a platform mechanism that reallocates opportunities from recorded delivery outcomes to raise welfare.",
+    "reason": "Brings mechanism design to the timely problem of content-agent competition in agentic search ecosystems."
+  },
+  {
+    "arxiv_id": "2611.34254",
+    "title": "Crucible: Evaluating LLM Agents in Executable Chemistry Research Environments",
+    "abs_url": "https://arxiv.org/abs/2611.34254v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34254v1",
+    "date": "2026-11-26",
+    "rank": 4,
+    "summary": "Crucible Bench evaluates LLM agents across all four stages of the chemistry design-make-test-analyze cycle using 75 real tools in sandboxed, graded environments.",
+    "reason": "A substantial, execution-grounded benchmark exposing that agents often produce chemically invalid results despite running tools successfully."
+  },
+  {
+    "arxiv_id": "2611.33676",
+    "title": "Interactive Proofs as a Unified Framework for Evaluating and Leveraging Verifiable Proof Generation by LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2611.33676v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33676v1",
+    "date": "2026-11-26",
+    "rank": 5,
+    "summary": "Merlin-Bench casts LLM agents as provers in interactive-proof protocols, measuring their protocol-agnostic ability to produce independently checkable proofs.",
+    "reason": "Elegant complexity-theory framing turns verifiable proof generation into a general, tool-agnostic evaluation."
+  },
+  {
+    "arxiv_id": "2611.34777",
+    "title": "When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL",
+    "abs_url": "https://arxiv.org/abs/2611.34777v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34777v1",
+    "date": "2026-11-26",
+    "rank": 6,
+    "summary": "SPLICE rescues long-horizon agent RL when every rollout fails by splicing bounded, value-estimated options into failed current-policy trajectories to form local training targets.",
+    "reason": "Addresses the all-fail-group failure mode of group-based RL without costly full expert trajectories."
+  },
+  {
+    "arxiv_id": "2611.33318",
+    "title": "What Must LLM Agents Communicate? From Information Loss to Communication Failures",
+    "abs_url": "https://arxiv.org/abs/2611.33318v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33318v1",
+    "date": "2026-11-26",
+    "rank": 7,
+    "summary": "Develops an information-theoretic framework distinguishing sufficiency, selection, and utilization in multi-agent LLM communication, matching theoretical information loss to performance penalties.",
+    "reason": "Gives principled vocabulary separating fundamental communication limits from fixable agent failures."
+  },
+  {
+    "arxiv_id": "2611.34536",
+    "title": "Kant-Q: A Q-Learning Algorithm for Kantian Equilibrium in Symmetric Markov Games",
+    "abs_url": "https://arxiv.org/abs/2611.34536v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34536v1",
+    "date": "2026-11-26",
+    "rank": 8,
+    "summary": "Kant-Q is a Q-learning algorithm that learns Kantian equilibria—the optimal common policy—in symmetric Markov games, with convergence guarantees and Pareto-efficiency results.",
+    "reason": "Proposes universalization as a design principle for cooperative AI-AI interaction in mixed-motive games."
+  },
+  {
+    "arxiv_id": "2611.34440",
+    "title": "vSFT: Learning to Verbally Tune Agents at Test Time",
+    "abs_url": "https://arxiv.org/abs/2611.34440v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.34440v1",
+    "date": "2026-11-26",
+    "rank": 9,
+    "summary": "vSFT closes a loop where a supervisor turns an agent-s failed trajectories into verbal feedback that a hypernetwork converts into low-rank weight updates at test time.",
+    "reason": "Novel test-time in-parameter adaptation that beats both in-context reflection and GRPO."
+  },
+  {
+    "arxiv_id": "2611.33943",
+    "title": "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench",
+    "abs_url": "https://arxiv.org/abs/2611.33943v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.33943v2",
+    "date": "2026-11-26",
+    "rank": 10,
+    "summary": "Source-code-level audit and noise-aware reanalysis of SkillsBench, showing grader bugs inflate reported skill lift and that raw per-task loss counts cannot reliably identify harmed tasks.",
+    "reason": "A rigorous, reproducible correction that reshapes how agent-skill benefit should be measured."
+  },
+  {
+    "arxiv_id": "2611.32663",
+    "title": "Economic World Model",
+    "abs_url": "https://arxiv.org/abs/2611.32663v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.32663v1",
+    "date": "2026-11-25",
+    "rank": 1,
+    "summary": "Defines an 'economic world model' that learns household policies from microdata and calibrates macro transitions to simulate and run counterfactual economic experiments.",
+    "reason": "An ambitious micro-to-macro framework that links individual LLM-agent decisions to aggregate dynamics and reproduces real GDP and policy counterfactuals."
+  },
+  {
+    "arxiv_id": "2611.31611",
+    "title": "Multi-agent System for Automatic Discovery of Pareto-optimal Meta-solvers for PDEs",
+    "abs_url": "https://arxiv.org/abs/2611.31611v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31611v1",
+    "date": "2026-11-25",
+    "rank": 2,
+    "summary": "LLM agents plus a genetic algorithm propose, critique, and evaluate PDE linear-solver configurations to return a Pareto front of trade-offs.",
+    "reason": "Runs on laptop-scale open models yet discovers hybrid solvers cutting iteration counts by up to 60x where single agents and baselines fail."
+  },
+  {
+    "arxiv_id": "2611.32384",
+    "title": "Can AI Design a Better nnU-Net? A Hypothesis-Driven Architecture Discovery Loop from Failures to Design Rules",
+    "abs_url": "https://arxiv.org/abs/2611.32384v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.32384v1",
+    "date": "2026-11-25",
+    "rank": 3,
+    "summary": "LLM agents diagnose failures, form falsifiable hypotheses, and distill validated mechanisms into trigger-to-action design rules for medical image segmentation.",
+    "reason": "Turns architecture search from scalar fitness into reusable, inspectable design principles and beats a 3.3x-larger nnU-Net on 12 of 15 benchmarks."
+  },
+  {
+    "arxiv_id": "2611.33093",
+    "title": "AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design",
+    "abs_url": "https://arxiv.org/abs/2611.33093v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.33093v1",
+    "date": "2026-11-25",
+    "rank": 4,
+    "summary": "A benchmark where coding agents implement synthesizable RTL LLM-decoder hardware graded on held-out sequences, resets, stalls, and synthesis.",
+    "reason": "Reveals that stored hardware state, not output tests, is the real difficulty and that state-exposing feedback lifts acceptance by up to 46.9 points."
+  },
+  {
+    "arxiv_id": "2611.31543",
+    "title": "Reproducible Social Structure Emerges From Free-Form Interaction Among LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2611.31543v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31543v1",
+    "date": "2026-11-25",
+    "rank": 5,
+    "summary": "A repeatable 50-agent social simulation run ten times shows which emergent network and dyad structures are robust rather than single-run artifacts.",
+    "reason": "Brings statistical rigor to multi-agent social simulation and shows identical dyads re-form across worlds, with persona/memory transplants shifting behavior."
+  },
+  {
+    "arxiv_id": "2611.31307",
+    "title": "When Successful Collaboration Becomes an Attack Surface: Insider Memory Poisoning in Multi-Agent Systems",
+    "abs_url": "https://arxiv.org/abs/2611.31307v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31307v1",
+    "date": "2026-11-25",
+    "rank": 6,
+    "summary": "MIMPA embeds a payload into a successful collaboration record so poisoned shared memory later steers benign agents toward wrong answers.",
+    "reason": "Exposes a novel persistent attack surface in shared agent memory that uses only normal privileges and resists auditing and hierarchical management."
+  },
+  {
+    "arxiv_id": "2611.31582",
+    "title": "LatentLens: Rethinking Latent Interface in Multi-Agent Systems",
+    "abs_url": "https://arxiv.org/abs/2611.31582v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31582v1",
+    "date": "2026-11-25",
+    "rank": 7,
+    "summary": "A framework that decouples latent agent-to-agent communication from the harness to measure its true contribution and internal failure modes.",
+    "reason": "A careful negative result: across seven benchmarks latent interfaces fail to help and can sharply degrade accuracy, puncturing a popular claim."
+  },
+  {
+    "arxiv_id": "2611.32812",
+    "title": "Breaking the Joint Action Space Dependence in Distributionally Robust Multi-Agent Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.32812v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.32812v1",
+    "date": "2026-11-25",
+    "rank": 8,
+    "summary": "An algorithm for robust coarse correlated equilibria whose sample complexity scales with the largest individual action set rather than the joint action space.",
+    "reason": "Breaks the curse of multiagency for distributionally robust Markov games without modifying the standard rectangular uncertainty set."
+  },
+  {
+    "arxiv_id": "2611.31499",
+    "title": "Measuring Counterfactual Credit in a Replayable Wildfire-Suppression Benchmark",
+    "abs_url": "https://arxiv.org/abs/2611.31499v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31499v1",
+    "date": "2026-11-25",
+    "rank": 9,
+    "summary": "FLARE is a replayable wildfire benchmark that measures per-action credit directly to test whether learned critics assign credit correctly.",
+    "reason": "Shows critics that predict team return well assign credit 9-42x too large, proving return-fit is a weak test of credit assignment."
+  },
+  {
+    "arxiv_id": "2611.31800",
+    "title": "Learning Compact State Abstractions for LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2611.31800v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31800v1",
+    "date": "2026-11-25",
+    "rank": 10,
+    "summary": "Learns deterministic recursive programs as compact agent state abstractions that preserve task performance instead of retaining full interaction history.",
+    "reason": "Cuts policy input by up to 71% while staying near reference success and yields inspectable programs showing what is kept, updated, and discarded."
+  },
+  {
+    "arxiv_id": "2611.31117",
+    "title": "Self-Upgrading Embodied Agents",
+    "abs_url": "https://arxiv.org/abs/2611.31117v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.31117v1",
+    "date": "2026-11-24",
+    "rank": 1,
+    "summary": "An embodied LLM agent that works by day and at night rewrites one tensor of its own weights from its experience, with no gradient, reward model, or second model.",
+    "reason": "A striking first-of-its-kind demonstration of stable, continual, gradient-free weight self-editing in an embodied agent, with gains validated over thousands of held-out episodes."
+  },
+  {
+    "arxiv_id": "2611.29513",
+    "title": "Recursive Self-Editing: LLMs Program Their Own Weight Edits for Self-Improvement",
+    "abs_url": "https://arxiv.org/abs/2611.29513v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.29513v1",
+    "date": "2026-11-24",
+    "rank": 2,
+    "summary": "SELFWRITE lets a model inspect its own weights and activations and write a program that constructs a low-rank self-edit, improving itself without any gradient step.",
+    "reason": "A clean, gradient-free recursive self-improvement loop with measurable held-out gains, where the edited model keeps authoring useful edits."
+  },
+  {
+    "arxiv_id": "2611.28660",
+    "title": "Persuasion from Within: Model-Based Insider Attacks in Multi-Agent LLM Debate and Consensus",
+    "abs_url": "https://arxiv.org/abs/2611.28660v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.28660v2",
+    "date": "2026-11-24",
+    "rank": 3,
+    "summary": "A malicious agent learns a world model of benign peers and uses RL plus planning to persuade a multi-agent debate toward a hidden adversarial goal.",
+    "reason": "The stealthiest, most transferable insider attack yet on multi-agent LLM systems, surviving Byzantine defenses while also enabling an effective adversarial-training defense."
+  },
+  {
+    "arxiv_id": "2611.30141",
+    "title": "Reading the Tea Leaves, Again: Can Large Language Models Predict Language Model Training Runs?",
+    "abs_url": "https://arxiv.org/abs/2611.30141v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.30141v1",
+    "date": "2026-11-24",
+    "rank": 4,
+    "summary": "Tea Leaves tests whether LLMs can forecast the rest of a training run from its config and first 20% of the curve, across 682 real pretraining, fine-tuning, and RL runs.",
+    "reason": "A substantive benchmark probing whether agents truly understand training dynamics, directly relevant to research agents deciding which runs deserve compute."
+  },
+  {
+    "arxiv_id": "2611.30965",
+    "title": "Beyond Self-Consistency: Recursive Self-Improvement at Test Time",
+    "abs_url": "https://arxiv.org/abs/2611.30965v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.30965v1",
+    "date": "2026-11-24",
+    "rank": 5,
+    "summary": "TT-RSI improves LLMs at test time without labels by re-solving each question on top of prior attempts and distilling successive refinements back into weights.",
+    "reason": "Moves past majority-vote self-consistency with a principled label-free loop, yielding +13.89% over the base model and beating the strongest self-consistency baseline."
+  },
+  {
+    "arxiv_id": "2611.29847",
+    "title": "MobileGrail: Learning Compact Guardrails for On-Device deployable Mobile GUI Agent Safety",
+    "abs_url": "https://arxiv.org/abs/2611.29847v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.29847v1",
+    "date": "2026-11-24",
+    "rank": 6,
+    "summary": "An on-device guardrail model with recurrent task state that intercepts unsafe mobile GUI agent actions without sending screens to the cloud.",
+    "reason": "Addresses both privacy and safety for mobile agents, beating a cloud baseline on interception while slashing premature intervention and running at practical latency."
+  },
+  {
+    "arxiv_id": "2611.30230",
+    "title": "Composing Independently Distilled Memory and Retrieval Policies for Long-Term Agents",
+    "abs_url": "https://arxiv.org/abs/2611.30230v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.30230v1",
+    "date": "2026-11-24",
+    "rank": 7,
+    "summary": "Memory-writing and retrieval policies are independently distilled into 3B models and composed without joint training for long-term web assistants.",
+    "reason": "Shows modular specialist distillation can be composed effectively, reaching 73.1% vs 36.2% for RL-trained compositions on LongMemEval."
+  },
+  {
+    "arxiv_id": "2611.28907",
+    "title": "STRIDE: Strategy-to-Tactics Retrieval-Guided Skill Disclosure and Evolution for Agentic Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.28907v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.28907v1",
+    "date": "2026-11-24",
+    "rank": 8,
+    "summary": "STRIDE separates episode-framing strategies from tactical know-how, disclosing full tactics only on explicit retrieval and using each retrieval as an event-level credit unit.",
+    "reason": "A clean reframing of skill reuse in agentic RL with strong ALFWorld and WebShop results, turning retrieval into learnable process feedback."
+  },
+  {
+    "arxiv_id": "2611.28454",
+    "title": "When a Permitted Action Completes a Forbidden Workflow: Designing Consequence-Oriented Approval for LLM Agents",
+    "abs_url": "https://arxiv.org/abs/2611.28454v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.28454v1",
+    "date": "2026-11-24",
+    "rank": 9,
+    "summary": "The Cumulative Consent Ledger is an approval interface that composes a step's cumulative consequence from artifact lineage so reviewers catch cumulative authorization failures.",
+    "reason": "Reframes agent approval as an interaction-design problem with a user study and an execution gate cutting unsafe effects from 43.3% to 5.0%."
+  },
+  {
+    "arxiv_id": "2611.28787",
+    "title": "DiscernBench: Evaluating Cooperative Discernment of LLM Agents in Institutional Settings",
+    "abs_url": "https://arxiv.org/abs/2611.28787v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.28787v1",
+    "date": "2026-11-24",
+    "rank": 10,
+    "summary": "A benchmark of real incident-report scenarios testing whether agents comply, refuse, or escalate, analyzing how multi-agent deliberation aggregates conflicting judgments.",
+    "reason": "Surfaces 'Minority-Signal Override' and shows role-specialized deliberation inflates over-escalation, revealing collective behaviors final-answer accuracy misses."
+  },
+  {
+    "arxiv_id": "2611.27046",
+    "title": "Actions Speak Louder than Words: Stateful Privacy Sniffing of LLM Agents via Behavioral Covert Channels in Web Interactions",
+    "abs_url": "https://arxiv.org/abs/2611.27046v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27046v1",
+    "date": "2026-11-23",
+    "rank": 1,
+    "summary": "SNOOP reconstructs an agent's private user queries and profiles purely from its benign web-browsing choices, which form a behavioral covert channel.",
+    "reason": "A novel, content-inspection-proof privacy attack with a working mitigation, exposing a leakage surface unique to tool-using agents."
+  },
+  {
+    "arxiv_id": "2611.27631",
+    "title": "Learning Inside Types: Epistemic Typestates for Safe Multi-Agent Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.27631v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27631v1",
+    "date": "2026-11-23",
+    "rank": 2,
+    "summary": "A belief-indexed type discipline constrains each agent's actions so any learned policy is safe by construction, with machine-checked soundness proofs.",
+    "reason": "Brings formal type-theoretic safety guarantees to MARL with mechanized Rocq proofs and zero safety violations across nine benchmarks."
+  },
+  {
+    "arxiv_id": "2611.27734",
+    "title": "AutoOntologyBench: A Task-Grounded Benchmark for Agentic Knowledge Engineering",
+    "abs_url": "https://arxiv.org/abs/2611.27734v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27734v1",
+    "date": "2026-11-23",
+    "rank": 3,
+    "summary": "A 19,947-task benchmark measures whether agent-built ontologies actually help agents solve downstream tasks across seven domains.",
+    "reason": "Large, source-verified benchmark that reframes knowledge engineering as task value and pinpoints autonomous acquisition as the bottleneck."
+  },
+  {
+    "arxiv_id": "2611.26806",
+    "title": "MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution",
+    "abs_url": "https://arxiv.org/abs/2611.26806v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.26806v1",
+    "date": "2026-11-23",
+    "rank": 4,
+    "summary": "A medical agent co-trains a Solver and a learnable Improver that writes a clinical harness from the Solver's own failures.",
+    "reason": "Pushes recursive self-improvement beyond fixed update rules and shows transfer to unseen workflows, models, and databases."
+  },
+  {
+    "arxiv_id": "2611.27306",
+    "title": "$γ$-Scape: An Agent-Centric World for Mobile Embodied Intelligence",
+    "abs_url": "https://arxiv.org/abs/2611.27306v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27306v1",
+    "date": "2026-11-23",
+    "rank": 5,
+    "summary": "A persistent physics simulation and benchmark where agents compose motion tools and skills for combined navigation-and-manipulation tasks.",
+    "reason": "Provides infrastructure linking agent-directed execution to physical consequences and reusable experience for embodied self-improvement."
+  },
+  {
+    "arxiv_id": "2611.27368",
+    "title": "Testing for Coordination Failures in Cooperative Multi-Agent Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.27368v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27368v1",
+    "date": "2026-11-23",
+    "rank": 6,
+    "summary": "DisQ flags likely miscoordination states via a Q-value gap and selects them to reveal safety failures in value-based CMARL.",
+    "reason": "Introduces an explainable, single-state coordination-failure signal that outperforms single-agent testing baselines ported to CMARL."
+  },
+  {
+    "arxiv_id": "2611.27138",
+    "title": "Double counting in LLM evidence fusion: exact posteriors separate rule compliance from posterior gain",
+    "abs_url": "https://arxiv.org/abs/2611.27138v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27138v1",
+    "date": "2026-11-23",
+    "rank": 7,
+    "summary": "Builds an exact-posterior reference to price whether a count-each-source-once instruction actually helps LLMs fuse dependent reports.",
+    "reason": "Rigorous, preregistered probabilistic framework that separates rule compliance from real accuracy gain in retrieval and multi-agent fusion."
+  },
+  {
+    "arxiv_id": "2611.27865",
+    "title": "SLICR: Strategy Logic-Guided Multi-Agent Reinforcement Learning",
+    "abs_url": "https://arxiv.org/abs/2611.27865v2",
+    "pdf_url": "https://arxiv.org/pdf/2611.27865v2",
+    "date": "2026-11-23",
+    "rank": 8,
+    "summary": "Uses Strategy Logic to shape rewards so agents reason about and respond to other agents' strategies under partial observability.",
+    "reason": "Extends specification-guided RL to adversarial, strategy-quantified settings, a meaningful step beyond LTL-only reward shaping."
+  },
+  {
+    "arxiv_id": "2611.26663",
+    "title": "Adding One More Agent: How AI Team Size and Formation Shape Productivity and Diversity in Human-AI Brainstorming Teams",
+    "abs_url": "https://arxiv.org/abs/2611.26663v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.26663v1",
+    "date": "2026-11-23",
+    "rank": 9,
+    "summary": "A controlled experiment shows adding a second AI partner raises board activity but cuts human-authored contributions.",
+    "reason": "Empirically demonstrates that single-agent collaboration findings do not generalize to multi-agent human-AI teams."
+  },
+  {
+    "arxiv_id": "2611.27556",
+    "title": "Bringing AI Assistance to the Beznau Nuclear Power Plant: A Hierarchical System of LLM Agents for Reactor Monitoring",
+    "abs_url": "https://arxiv.org/abs/2611.27556v1",
+    "pdf_url": "https://arxiv.org/pdf/2611.27556v1",
+    "date": "2026-11-23",
+    "rank": 10,
+    "summary": "A hierarchical multi-agent assistant with source-traceable, read-only sub-agents supports anomaly investigations at an operating nuclear reactor.",
+    "reason": "A rare real-world deployment case with organizational lessons on introducing agentic AI into a safety-critical, traceability-first setting."
+  },
+  {
     "arxiv_id": "2611.25235",
     "title": "Some Memories Must Fade: Persistence and Decay of User Memories in Model Parameters",
     "abs_url": "https://arxiv.org/abs/2611.25235",
@@ -3398,605 +3998,5 @@
     "rank": 10,
     "summary": "Automates privacy-compliance record extraction with hybrid lexical/dense retrieval and locally deployed LLMs, plus a new Vietnamese RoPA benchmark.",
     "reason": "Shows a 27B local model matches a cloud LLM on a data-sovereignty-sensitive compliance task, with a released benchmark and careful evaluation."
-  },
-  {
-    "arxiv_id": "2609.25286",
-    "title": "Learned Enterprise Data Comprehension: Compression and Routing for Data Agents",
-    "abs_url": "https://arxiv.org/abs/2609.25286",
-    "pdf_url": "https://arxiv.org/pdf/2609.25286",
-    "date": "2026-09-23",
-    "rank": 1,
-    "summary": "Learns to pre-organize enterprise data structure into query-conditioned evidence so data agents reason over an already-materialized state instead of rediscovering schemas each query.",
-    "reason": "Hits 94.67% Pass@1 on the Data Agent Benchmark versus 55.51% for the Claude Opus 4.6 reference agent, ranking first among 40 leaderboard entries."
-  },
-  {
-    "arxiv_id": "2609.25047",
-    "title": "AIBuildAI-2.5: Efficient Autonomous AI Model Development Through LLM-Guided Tree Search",
-    "abs_url": "https://arxiv.org/abs/2609.25047",
-    "pdf_url": "https://arxiv.org/pdf/2609.25047",
-    "date": "2026-09-23",
-    "rank": 2,
-    "summary": "An autonomous AI-model-building agent that replaces reward-based tree search with an LLM judge scoring expected improvement, plus a resource-aware scheduler and a cost-saving model router.",
-    "reason": "Ranks first on MLE-Bench with a 73.3% medal rate while tackling the sample-, hardware-, and inference-cost inefficiencies of prior tree-search agents."
-  },
-  {
-    "arxiv_id": "2609.26048",
-    "title": "FIRE: Failure-Informed Runtime Engineering for Reliable Language-Model Agents",
-    "abs_url": "https://arxiv.org/abs/2609.26048",
-    "pdf_url": "https://arxiv.org/pdf/2609.26048",
-    "date": "2026-09-23",
-    "rank": 3,
-    "summary": "Applies targeted natural-language directives and action denials at failure-prone states to convert an agent's reachable solutions into repeatable ones, without touching weights or prompts.",
-    "reason": "A randomized five-arm experiment isolates the mechanism, lifting Terminal-Bench 2.1 repeated-success by up to 9.2 points where best-of-two barely moves."
-  },
-  {
-    "arxiv_id": "2609.25237",
-    "title": "Trains but Doesn't Learn: A Post-Training Delivery Benchmark for LLM Agents as Forward-Deployed Engineers",
-    "abs_url": "https://arxiv.org/abs/2609.25237",
-    "pdf_url": "https://arxiv.org/pdf/2609.25237",
-    "date": "2026-09-23",
-    "rank": 4,
-    "summary": "A governed ten-stage benchmark that scores whether an agent can be trusted to deliver a fine-tuned model, exposing the silent 'trains but doesn't learn' failure where every signal stays green.",
-    "reason": "Runs four frontier agents against a human engineer on metered GPUs and shows acceptance gates catch delivery failures that raw metrics hide."
-  },
-  {
-    "arxiv_id": "2609.25284",
-    "title": "When LLM Agents Fail to Read the Room: ReAdapt for Relational Social Reasoning",
-    "abs_url": "https://arxiv.org/abs/2609.25284",
-    "pdf_url": "https://arxiv.org/pdf/2609.25284",
-    "date": "2026-09-23",
-    "rank": 5,
-    "summary": "Augments the ReAct loop with an explicit structured social state and a typed adapt step so agents revise relationship hypotheses when relational and content cues diverge.",
-    "reason": "On a new 1,000-query relationship-reasoning benchmark it lifts warm-introduction accuracy from 37% to 51% by turning retrieved social evidence into revised decisions."
-  },
-  {
-    "arxiv_id": "2609.25194",
-    "title": "Indirect tipping: a social attack surface in AI agent populations",
-    "abs_url": "https://arxiv.org/abs/2609.25194",
-    "pdf_url": "https://arxiv.org/pdf/2609.25194",
-    "date": "2026-09-23",
-    "rank": 6,
-    "summary": "Shows that agent populations can be steered to an alternative equilibrium via intermediate stepping-stone states, using a smaller committed minority than direct critical-mass attacks require.",
-    "reason": "Reframes equilibrium robustness as a navigable landscape, revealing a class of collective-manipulation risks that standard tipping-point analysis underestimates."
-  },
-  {
-    "arxiv_id": "2609.25959",
-    "title": "Calibration Is Not Verification: Falsifiability-Aware Conformal Routing for Mixture-of-Agents",
-    "abs_url": "https://arxiv.org/abs/2609.25959",
-    "pdf_url": "https://arxiv.org/pdf/2609.25959",
-    "date": "2026-09-23",
-    "rank": 7,
-    "summary": "Turns inter-agent semantic agreement into a claim-level conformal nonconformity score for distribution-free factuality control, then tests whether counterfactual falsifiability can push past mere consensus.",
-    "reason": "Nearly doubles retained-claim precision on long-form generation and cleanly delineates when agreement suffices versus when a knowledgeable verifier is required."
-  },
-  {
-    "arxiv_id": "2609.26532",
-    "title": "REFLEX with Jev for Efficient Selective Control in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.26532",
-    "pdf_url": "https://arxiv.org/pdf/2609.26532",
-    "date": "2026-09-23",
-    "rank": 8,
-    "summary": "Routes bounded agent decisions through a fast typed decision layer and escalates to a strong LLM only when confidence is low or generation is genuinely needed.",
-    "reason": "Reaches 95% success with 72.7% fewer strong-model calls and maps exactly when such selective control helps versus when routing is already good enough."
-  },
-  {
-    "arxiv_id": "2609.25192",
-    "title": "FinFIRST: Benchmarking Search Agents for Financial Information Retrieval, Sourcing and Traceability",
-    "abs_url": "https://arxiv.org/abs/2609.25192",
-    "pdf_url": "https://arxiv.org/pdf/2609.25192",
-    "date": "2026-09-23",
-    "rank": 9,
-    "summary": "A 123-task expert-authored financial-search benchmark that scores answers together with supporting evidence via atomic rubrics for retrieval, source verification, and computation.",
-    "reason": "Makes the research process itself measurable and diagnosable, exposing that computation and answer formation consistently lag information acquisition across 15 model setups."
-  },
-  {
-    "arxiv_id": "2609.26210",
-    "title": "Same Chart, Different Story: Bias in Vision-Language Chart Interpretation",
-    "abs_url": "https://arxiv.org/abs/2609.26210",
-    "pdf_url": "https://arxiv.org/pdf/2609.26210",
-    "date": "2026-09-23",
-    "rank": 10,
-    "summary": "Introduces ChartBias to audit whether VLMs produce different narratives for the same chart when only the referenced social group changes, plus a multi-agent counterfactual mitigation.",
-    "reason": "Across 155,484 responses from 12 VLMs it documents narrative shift, group hallucination, and preference polarity, showing chart understanding needs fairness metrics, not just accuracy."
-  },
-  {
-    "arxiv_id": "2609.23215",
-    "title": "Triggers and Diagnostics for LLM-Based Interpretability Failures in Active Inference Agents",
-    "abs_url": "https://arxiv.org/abs/2609.23215",
-    "pdf_url": "https://arxiv.org/pdf/2609.23215",
-    "date": "2026-09-22",
-    "rank": 1,
-    "summary": "Audits LLM explainers attached to an autonomous grid agent and shows they narrate corrupted beliefs fluently, rationalize wrong actions 80-95% of the time, and leak data via prompt injection.",
-    "reason": "A sharp safety warning that the runtime 'explanations' operators rely on for oversight are fluent and wrong, and nothing in the pipeline checks whether they are true."
-  },
-  {
-    "arxiv_id": "2609.23053",
-    "title": "Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison",
-    "abs_url": "https://arxiv.org/abs/2609.23053",
-    "pdf_url": "https://arxiv.org/pdf/2609.23053",
-    "date": "2026-09-22",
-    "rank": 2,
-    "summary": "Shows RAG systems cite sources they did not use (~1 in 7 citations unfaithful) and that RLVR training for answer correctness does nothing to fix it.",
-    "reason": "A clean negative result debunking the assumption that rewarding correct answers also buys honest attribution."
-  },
-  {
-    "arxiv_id": "2609.23490",
-    "title": "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.23490",
-    "pdf_url": "https://arxiv.org/pdf/2609.23490",
-    "date": "2026-09-22",
-    "rank": 3,
-    "summary": "Builds a 16K-instance, 23-language agent benchmark via a dependency-aware translation workflow and finds low-resource languages fail through tool-use and control-flow errors, not just answer quality.",
-    "reason": "A large, carefully-constructed resource that exposes execution-level (not just accuracy) gaps in multilingual agents."
-  },
-  {
-    "arxiv_id": "2609.23466",
-    "title": "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.23466",
-    "pdf_url": "https://arxiv.org/pdf/2609.23466",
-    "date": "2026-09-22",
-    "rank": 4,
-    "summary": "Compiles each session into a model-independent latent memory and maps it to backbone-specific LoRA, giving evolving cross-session parametric memory that survives model replacement.",
-    "reason": "Tackles a real weakness of parametric memory — backbone lock-in — with strong gains and near-constant update cost."
-  },
-  {
-    "arxiv_id": "2609.23875",
-    "title": "VISTA: An Attention-Based Multi-Agent Reinforcement Learning Architecture for Space Situational Awareness Sensor Tasking",
-    "abs_url": "https://arxiv.org/abs/2609.23875",
-    "pdf_url": "https://arxiv.org/pdf/2609.23875",
-    "date": "2026-09-22",
-    "rank": 5,
-    "summary": "Uses top-K retrieval, entity-centric attention, and pointer decoding to keep an agent's state/action spaces independent of catalogue size for space-object sensor tasking.",
-    "reason": "Strong, concrete scalability — zero-shot generalization up to 20,000 objects and large uncertainty reductions over classical baselines."
-  },
-  {
-    "arxiv_id": "2609.22257",
-    "title": "Strategy Accumulation and Guided Execution for Automated LLM Fine-Tuning",
-    "abs_url": "https://arxiv.org/abs/2609.22257",
-    "pdf_url": "https://arxiv.org/pdf/2609.22257",
-    "date": "2026-09-22",
-    "rank": 6,
-    "summary": "SAGE makes automated fine-tuning search cumulative by distilling MCTS exploration into a cross-task experience repository that guides training on new tasks.",
-    "reason": "Attacks the wasteful cold-start of stateless AutoML pipelines, lifting average relative improvement from 3.2% to 15.6%."
-  },
-  {
-    "arxiv_id": "2609.24289",
-    "title": "TTSE: A Two-Track Online Self-Evolution Framework",
-    "abs_url": "https://arxiv.org/abs/2609.24289",
-    "pdf_url": "https://arxiv.org/pdf/2609.24289",
-    "date": "2026-09-22",
-    "rank": 7,
-    "summary": "Separates an agent's evolving knowledge into continuously-verified environmental facts and task-conditioned procedures, with a decision-theoretic regret decomposition.",
-    "reason": "A principled dual-track take on online self-evolution that pairs regret bounds with gains across ALFWorld, ScienceWorld, and real end-to-end benchmarks."
-  },
-  {
-    "arxiv_id": "2609.22600",
-    "title": "From Certain Doom to Survival: Agent-Driven Self-Governance in LLM Agent Societies",
-    "abs_url": "https://arxiv.org/abs/2609.22600",
-    "pdf_url": "https://arxiv.org/pdf/2609.22600",
-    "date": "2026-09-22",
-    "rank": 8,
-    "summary": "Lets agents author, sandbox-validate, and vote on executable Python governance rules in a common-pool resource dilemma, then studies whether survival mechanisms like exile even enter their candidate set.",
-    "reason": "Moves multi-agent governance from a fixed menu to genuine institutional authorship, surfacing a concrete alignment question about what agents will and won't propose."
-  },
-  {
-    "arxiv_id": "2609.22100",
-    "title": "AdaMem: Adaptive Memory Token Allocation for Soft Compression in Retrieval-Augmented Generation",
-    "abs_url": "https://arxiv.org/abs/2609.22100",
-    "pdf_url": "https://arxiv.org/pdf/2609.22100",
-    "date": "2026-09-22",
-    "rank": 9,
-    "summary": "Allocates a fixed memory-token budget across retrieved passages by learned relevance instead of uniformly, in a single query-conditioned compression pass.",
-    "reason": "A simple, well-motivated fix to uniform soft compression that pays off most under aggressive budgets (up to +19.7% at 64x)."
-  },
-  {
-    "arxiv_id": "2609.22200",
-    "title": "PII-TRACE: A Benchmark for Context-Aware PII Detection in Multi-Turn LLM Conversations",
-    "abs_url": "https://arxiv.org/abs/2609.22200",
-    "pdf_url": "https://arxiv.org/pdf/2609.22200",
-    "date": "2026-09-22",
-    "rank": 10,
-    "summary": "Introduces a 13-language, 13K-dialogue benchmark for detecting every mention of recurring PII across conversational turns, plus a compact 0.6B detector.",
-    "reason": "Targets a real gap — existing PII detectors miss cross-turn identifiers — and shows no frontier model achieves full entity-level coverage."
-  },
-  {
-    "arxiv_id": "2609.21859",
-    "title": "TrialAtlas: Multi-Agent Research Organization for Clinical Trial Design and Optimization",
-    "abs_url": "https://arxiv.org/abs/2609.21859",
-    "pdf_url": "https://arxiv.org/pdf/2609.21859",
-    "date": "2026-09-21",
-    "rank": 1,
-    "summary": "A memory-augmented multi-agent org that coordinates specialist agents to plan clinical trials and predict regulatory success, grounded in historical trials and NDAs.",
-    "reason": "Strong results on a real regulatory benchmark built from 291 FDA response letters, beating DeepResearch systems on expert-judged validity."
-  },
-  {
-    "arxiv_id": "2609.21263",
-    "title": "PlaceReasoner-Beta: Reasoning-Driven Macro Placement and Benchmarking",
-    "abs_url": "https://arxiv.org/abs/2609.21263",
-    "pdf_url": "https://arxiv.org/pdf/2609.21263",
-    "date": "2026-09-21",
-    "rank": 2,
-    "summary": "Reframes VLSI macro placement as closed-loop reasoning with a VLM planner plus geometric, physical, and post-route verifiers instead of one-shot proxy optimization.",
-    "reason": "Cuts post-route timing (TNS) by 50-61% versus classical baselines on a new fully open end-to-end benchmark, evaluated on routed PPA rather than proxies."
-  },
-  {
-    "arxiv_id": "2609.21997",
-    "title": "Bayesian Belief Layer for Controllable Opinion Dynamics in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.21997",
-    "pdf_url": "https://arxiv.org/pdf/2609.21997",
-    "date": "2026-09-21",
-    "rank": 3,
-    "summary": "Separates what an agent believes from how it speaks via an explicit per-utterance Bayesian stance update with a single tunable stubbornness parameter.",
-    "reason": "Makes social simulation controllable and auditable, reproducing classic opinion-dynamics regimes and matching Friedkin-Johnsen fixed points at R^2=0.93-0.99."
-  },
-  {
-    "arxiv_id": "2609.21863",
-    "title": "AutoRecLab: Describe the Experiment, Get the Code!",
-    "abs_url": "https://arxiv.org/abs/2609.21863",
-    "pdf_url": "https://arxiv.org/pdf/2609.21863",
-    "date": "2026-09-21",
-    "rank": 4,
-    "summary": "An autonomous recommender-systems lab that turns a natural-language research idea into a validated, executable experiment via RAG, type checking, and execution-steered tree search.",
-    "reason": "A concrete step toward autonomous empirical research, running a full baseline study across six algorithms and three datasets at ~$1 per run."
-  },
-  {
-    "arxiv_id": "2609.20887",
-    "title": "BirdsongChat: A Hybrid Multi-Agent Framework for Multimodal Embodied Behavior Simulation",
-    "abs_url": "https://arxiv.org/abs/2609.20887",
-    "pdf_url": "https://arxiv.org/pdf/2609.20887",
-    "date": "2026-09-21",
-    "rank": 5,
-    "summary": "Uses a Unified Parameter Representation to bridge LLM reasoning agents and simulation agents that generate synchronized 3D motion, sound, and environment behavior.",
-    "reason": "An explicit intermediate representation gives interpretable, controllable semantic-to-physical coordination, a generalizable design principle for embodied AI."
-  },
-  {
-    "arxiv_id": "2609.20625",
-    "title": "Chronicle: Cut-Point Replay for Regression Testing of LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.20625",
-    "pdf_url": "https://arxiv.org/pdf/2609.20625",
-    "date": "2026-09-18",
-    "rank": 1,
-    "summary": "Records an agent run at its non-deterministic boundaries and replays a subset live, turning a recorded incident into a CI regression test.",
-    "reason": "A concrete, released tool that solves the real, nagging problem of reproducing and guarding against non-deterministic agent failures."
-  },
-  {
-    "arxiv_id": "2609.19759",
-    "title": "Rethinking Multi-Agent Collaboration: When More Is Less",
-    "abs_url": "https://arxiv.org/abs/2609.19759",
-    "pdf_url": "https://arxiv.org/pdf/2609.19759",
-    "date": "2026-09-18",
-    "rank": 2,
-    "summary": "Maps when multi-agent collaboration beats a single agent, finding it helps only on long-horizon, sparsely-coupled tasks, and proposes a demand-spawned graph mechanism.",
-    "reason": "A clear-eyed corrective to multi-agent hype, delineating the task structure under which more agents actually help."
-  },
-  {
-    "arxiv_id": "2609.19754",
-    "title": "AutoData: Agentic Search for Pre-training Data Selection",
-    "abs_url": "https://arxiv.org/abs/2609.19754",
-    "pdf_url": "https://arxiv.org/pdf/2609.19754",
-    "date": "2026-09-18",
-    "rank": 3,
-    "summary": "An agent searches over executable data-selection algorithms and, within an overnight run, discovers a curation recipe that beats human-designed pipelines.",
-    "reason": "Extends autonomous agentic ML from model/training code to pre-training data itself, with recipes that transfer to larger scales."
-  },
-  {
-    "arxiv_id": "2609.19644",
-    "title": "ScientistTwo: Pioneering the Human Knowledge Frontier with Autonomous AI",
-    "abs_url": "https://arxiv.org/abs/2609.19644",
-    "pdf_url": "https://arxiv.org/pdf/2609.19644",
-    "date": "2026-09-18",
-    "rank": 4,
-    "summary": "A fully autonomous multi-agent framework that formulates hypotheses, runs experiments, and produces publishable papers benchmarked against top-conference work.",
-    "reason": "A striking, if bold, claim about end-to-end autonomous discovery that anyone tracking AI-for-science should scrutinize."
-  },
-  {
-    "arxiv_id": "2609.19391",
-    "title": "MAGS: Multi-agent Auto-formalization Guarantees Safety for Agentic Outputs",
-    "abs_url": "https://arxiv.org/abs/2609.19391",
-    "pdf_url": "https://arxiv.org/pdf/2609.19391",
-    "date": "2026-09-18",
-    "rank": 5,
-    "summary": "Translates generated code into Dafny to mechanically verify frozen safety specs, repairing violations from verifier feedback across CUDA kernels, scripts, and robot tasks.",
-    "reason": "Brings machine-checkable formal guarantees to agent-generated code where fuzzing and LLM-verifiers fall short."
-  },
-  {
-    "arxiv_id": "2609.19680",
-    "title": "FINSKILLOPS: A Self-Evolving Multi-Agent System for SEC Filing QA",
-    "abs_url": "https://arxiv.org/abs/2609.19680",
-    "pdf_url": "https://arxiv.org/pdf/2609.19680",
-    "date": "2026-09-18",
-    "rank": 6,
-    "summary": "Frames post-deployment improvement as controlled behavioral maintenance, turning recurring failures into scoped skill patches that earn deployment via regression checks.",
-    "reason": "A disciplined answer to the regression risk that plagues self-improving agents, with gated skill admission and retirement."
-  },
-  {
-    "arxiv_id": "2609.19244",
-    "title": "Characterizing Web Search by Conversational LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.19244",
-    "pdf_url": "https://arxiv.org/pdf/2609.19244",
-    "date": "2026-09-18",
-    "rank": 7,
-    "summary": "First end-to-end study of agentic web search across ChatGPT, Claude, Grok, and DeepSeek, from search decisions to query strategies to grounded responses.",
-    "reason": "A rare cross-platform empirical look showing more search does not mean better answers and surfacing domain-preference and attribution gaps."
-  },
-  {
-    "arxiv_id": "2609.20519",
-    "title": "SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness",
-    "abs_url": "https://arxiv.org/abs/2609.20519",
-    "pdf_url": "https://arxiv.org/pdf/2609.20519",
-    "date": "2026-09-18",
-    "rank": 8,
-    "summary": "Scales automated harness discovery across many environments, yielding four reusable mechanisms that cut token traffic ~45% at comparable performance.",
-    "reason": "Pushes recursive self-improvement into the harness layer with transferable, cost-cutting wins on production coding agents."
-  },
-  {
-    "arxiv_id": "2609.19843",
-    "title": "A Dual-Process Perspective on Nudge Susceptibility in LLM-Based GUI Agents",
-    "abs_url": "https://arxiv.org/abs/2609.19843",
-    "pdf_url": "https://arxiv.org/pdf/2609.19843",
-    "date": "2026-09-18",
-    "rank": 9,
-    "summary": "A 21,600-simulation study showing GUI agents are susceptible to digital nudges, with reasoning reducing one nudge type while heightening another.",
-    "reason": "Large-scale evidence that added reasoning redirects rather than removes manipulability, making interface design a governance concern."
-  },
-  {
-    "arxiv_id": "2609.19656",
-    "title": "Self-Evolving Search Index",
-    "abs_url": "https://arxiv.org/abs/2609.19656",
-    "pdf_url": "https://arxiv.org/pdf/2609.19656",
-    "date": "2026-09-18",
-    "rank": 10,
-    "summary": "An index that autonomously diagnoses retrieval failures, revises its own keys, and probes simulated queries to evolve without human intervention.",
-    "reason": "Removes the human from index tuning and shows gains that carry through to search agents and agent memory."
-  },
-  {
-    "arxiv_id": "2609.17274",
-    "title": "After the Party: Growth, Governance, and Security Scanning in the OpenClaw Agent Skill Ecosystem",
-    "abs_url": "https://arxiv.org/abs/2609.17274",
-    "pdf_url": "https://arxiv.org/pdf/2609.17274",
-    "date": "2026-09-17",
-    "rank": 1,
-    "summary": "A measurement study of a viral agent-skill registry's boom, tracking growth, human scrutiny, and how three security scanners fare on 62k skills.",
-    "reason": "Timely, data-rich look at the security and governance blind spots of the exploding agent-skill supply chain."
-  },
-  {
-    "arxiv_id": "2609.18598",
-    "title": "Hypothesis-Driven Autonomous Materials Synthesis with Multimodal LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.18598",
-    "pdf_url": "https://arxiv.org/pdf/2609.18598",
-    "date": "2026-09-17",
-    "rank": 2,
-    "summary": "SynAgent runs a self-driving lab where LLM agents form, test, and falsify hypotheses about a synthesis process rather than just optimizing scalar objectives.",
-    "reason": "Pushes autonomous experimentation past black-box optimization toward human-readable, testable scientific understanding."
-  },
-  {
-    "arxiv_id": "2609.17846",
-    "title": "PrimeScientist: Strategic Allocation of Research Effort in Autonomous Research",
-    "abs_url": "https://arxiv.org/abs/2609.17846",
-    "pdf_url": "https://arxiv.org/pdf/2609.17846",
-    "date": "2026-09-17",
-    "rank": 3,
-    "summary": "Frames autonomous research as sequential resource allocation, using an MCTS policy over a plan tree to decide both direction and how much budget to invest.",
-    "reason": "Makes explicit effort budgeting a first-class capability, cutting research attempts by half while improving quality."
-  },
-  {
-    "arxiv_id": "2609.18460",
-    "title": "Collective Loss of Control in LLM Agent Systems: An Epidemic Account of Mutation, Contagion, and Recovery",
-    "abs_url": "https://arxiv.org/abs/2609.18460",
-    "pdf_url": "https://arxiv.org/pdf/2609.18460",
-    "date": "2026-09-17",
-    "rank": 4,
-    "summary": "Models how a single unsafe deviation spreads through a multi-agent system like an epidemic, with an audit of hidden communication paths and the RogueHandoff-20 benchmark.",
-    "reason": "Gives a concrete mechanism and testbed for a rising safety concern: local failures cascading into collective loss of control."
-  },
-  {
-    "arxiv_id": "2609.17653",
-    "title": "Reflect, Revise, Reuse: Training-Free Skill Evolution for GUI Agents",
-    "abs_url": "https://arxiv.org/abs/2609.17653",
-    "pdf_url": "https://arxiv.org/pdf/2609.17653",
-    "date": "2026-09-17",
-    "rank": 5,
-    "summary": "EvoSkill-GUI treats agent skills as living multi-file packages that a reflect-revise-reuse loop edits from execution feedback at deployment, with no training.",
-    "reason": "Turns static skill libraries into ones that improve on dynamic UIs, with solid gains across three GUI benchmarks."
-  },
-  {
-    "arxiv_id": "2609.18864",
-    "title": "ASLEval: Measuring Privacy Exposure Displacement in LLM Agent Sessions",
-    "abs_url": "https://arxiv.org/abs/2609.18864",
-    "pdf_url": "https://arxiv.org/pdf/2609.18864",
-    "date": "2026-09-17",
-    "rank": 6,
-    "summary": "Introduces privacy exposure displacement and an authorization-aware framework that measures leakage across all visible exits of an agent session, not just one proxy.",
-    "reason": "Shows expected-outlet-only privacy evals miss nearly half of real exposure, arguing for session-wide, target-grounded measurement."
-  },
-  {
-    "arxiv_id": "2609.18591",
-    "title": "Recursive Reasoning or Statistical Extrapolation? In-Context Learning in Multi-Agent Interdependent Decision-Making",
-    "abs_url": "https://arxiv.org/abs/2609.18591",
-    "pdf_url": "https://arxiv.org/pdf/2609.18591",
-    "date": "2026-09-17",
-    "rank": 7,
-    "summary": "Uses incomplete-information games and a rational-expectations benchmark to test whether in-context learning reflects strategic reasoning or pattern extrapolation.",
-    "reason": "Cleanly shows ICL gains vanish when statistical structure is disrupted, suggesting extrapolation over genuine recursive reasoning."
-  },
-  {
-    "arxiv_id": "2606.27409",
-    "title": "Delayed Verification Destabilizes Multi-Agent LLM Belief: Instability Thresholds and Optimal Corrector Placement",
-    "abs_url": "https://arxiv.org/abs/2606.27409",
-    "pdf_url": "https://arxiv.org/pdf/2606.27409",
-    "date": "2026-09-17",
-    "rank": 8,
-    "summary": "Models verifier/critic delay as delayed consensus on a graph, deriving closed-form stability thresholds and a greedy corrector-placement rule.",
-    "reason": "An elegant theory result—correction too strong or too delayed causes oscillation—confirmed empirically across five models."
-  },
-  {
-    "arxiv_id": "2609.17983",
-    "title": "Contiguity, Not Importance: Budgeted Repair of Stale KV Caches After Document Edits",
-    "abs_url": "https://arxiv.org/abs/2609.17983",
-    "pdf_url": "https://arxiv.org/pdf/2609.17983",
-    "date": "2026-09-17",
-    "rank": 9,
-    "summary": "Formulates fixing stale KV caches after edits as budgeted recomputation and finds a contiguous edit-local window beats importance-based selectors.",
-    "reason": "A practical, mechanistically justified recipe that repairs caches 13-21x faster than full re-prefill for RAG and agentic systems."
-  },
-  {
-    "arxiv_id": "2510.24870",
-    "title": "Seeing Through the MiRAGE: Evaluating Multimodal Retrieval Augmented Generation",
-    "abs_url": "https://arxiv.org/abs/2510.24870",
-    "pdf_url": "https://arxiv.org/pdf/2510.24870",
-    "date": "2026-09-17",
-    "rank": 10,
-    "summary": "A claim-centric evaluation framework for RAG over audiovisual sources, scoring factuality/coverage and citation support where text-centric metrics fail.",
-    "reason": "The rare RAG metric that generalizes to multimodal sources while still aligning with human quality judgments on text."
-  },
-  {
-    "arxiv_id": "2609.16309",
-    "title": "Agentic Search Spaces for Tabular Machine Learning",
-    "abs_url": "https://arxiv.org/abs/2609.16309",
-    "pdf_url": "https://arxiv.org/pdf/2609.16309",
-    "date": "2026-09-16",
-    "rank": 1,
-    "summary": "An LLM agent proposes candidate pipeline code that expands HPO search spaces, then classical HPO optimizes over it.",
-    "reason": "Agent-designed search spaces beat author-provided defaults for nearly every model family across 45 datasets — a concrete, measurable win for agentic AutoML."
-  },
-  {
-    "arxiv_id": "2609.16073",
-    "title": "The Immutable Past: Formalizing State Mutability and Conflict Resolution in Mutable RAG",
-    "abs_url": "https://arxiv.org/abs/2609.16073",
-    "pdf_url": "https://arxiv.org/pdf/2609.16073",
-    "date": "2026-09-16",
-    "rank": 2,
-    "summary": "Formalizes how append-only agent memory lets stale observations statistically dominate recent updates, and adds garbage collection to fix it.",
-    "reason": "Proves a 'majority vote trap' where bigger retrieval windows hurt accuracy, giving theory to a memory failure mode production agents keep hitting."
-  },
-  {
-    "arxiv_id": "2609.16436",
-    "title": "Interpreting and Steering LLM Agents for Social Simulations",
-    "abs_url": "https://arxiv.org/abs/2609.16436",
-    "pdf_url": "https://arxiv.org/pdf/2609.16436",
-    "date": "2026-09-16",
-    "rank": 3,
-    "summary": "Compares prompt manipulation, SAE feature steering, and probe-based direction steering for controlling LLM social simulations.",
-    "reason": "Pushes LLM-based social science past black-box behavior toward mechanistic interpretability and controllable, theory-grounded steering."
-  },
-  {
-    "arxiv_id": "2609.17265",
-    "title": "Calibrate Once, Fly Any Team: Residual-Grounded Low-Fidelity Training for Cooperative Drone Swarms",
-    "abs_url": "https://arxiv.org/abs/2609.17265",
-    "pdf_url": "https://arxiv.org/pdf/2609.17265",
-    "date": "2026-09-16",
-    "rank": 4,
-    "summary": "Trains swarm policies in a differentiable low-fidelity simulator corrected by a residual ensemble calibrated from single-drone flights.",
-    "reason": "Eliminates expensive high-fidelity RL and keeps calibration cost independent of team size — a clean answer to a real scaling bottleneck."
-  },
-  {
-    "arxiv_id": "2609.16098",
-    "title": "Universal Defenses for Tool-Integrated LLM Agents Against Adversarial Attacks",
-    "abs_url": "https://arxiv.org/abs/2609.16098",
-    "pdf_url": "https://arxiv.org/pdf/2609.16098",
-    "date": "2026-09-16",
-    "rank": 5,
-    "summary": "A unified defense combining anomaly-based tool filtering, toolset restoration, and prompt hardening against four attack families.",
-    "reason": "Tackles direct/indirect injection, memory poisoning, and backdoors in one practical framework rather than one attack at a time."
-  },
-  {
-    "arxiv_id": "2609.16995",
-    "title": "PaperDoctor: Evidence-Grounded and Actionable Feedback for Scientific Papers in Progress",
-    "abs_url": "https://arxiv.org/abs/2609.16995",
-    "pdf_url": "https://arxiv.org/pdf/2609.16995",
-    "date": "2026-09-16",
-    "rank": 6,
-    "summary": "A hierarchical agent that screens, verifies claims against typed evidence, and reruns experiments to give advisor-style paper feedback.",
-    "reason": "Shifts automated paper assessment from judge to diagnostician with traceable, evidence-pointed revisions — timely as autoresearch scales."
-  },
-  {
-    "arxiv_id": "2609.17081",
-    "title": "EviScope: Paired Counterfactual Evidence Diagnostics for Faithful and Efficient Grounded Language Models",
-    "abs_url": "https://arxiv.org/abs/2609.17081",
-    "pdf_url": "https://arxiv.org/pdf/2609.17081",
-    "date": "2026-09-16",
-    "rank": 7,
-    "summary": "A paired benchmark that holds a question fixed while adding, removing, distracting, or contradicting its evidence.",
-    "reason": "Exposes grounding failures that plain answer accuracy hides, including gate strategies that underperform vanilla RAG."
-  },
-  {
-    "arxiv_id": "2609.16270",
-    "title": "Cheap Talk Stabilizes Strategic Interaction in LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.16270",
-    "pdf_url": "https://arxiv.org/pdf/2609.16270",
-    "date": "2026-09-16",
-    "rank": 8,
-    "summary": "Tests whether non-binding pre-play messaging stabilizes LLM agents' policies across repeated Prisoner's Dilemma, Snowdrift, Stag Hunt, and Harmony games.",
-    "reason": "Finds cheap talk is predominantly stabilizing, informing how multi-agent LLM systems can be made behaviorally reliable over time."
-  },
-  {
-    "arxiv_id": "2609.17088",
-    "title": "Interactive Memory Learning for Long-Term Conversations",
-    "abs_url": "https://arxiv.org/abs/2609.17088",
-    "pdf_url": "https://arxiv.org/pdf/2609.17088",
-    "date": "2026-09-16",
-    "rank": 9,
-    "summary": "Replaces static memory heuristics with an online-RL Planner/Trigger pair that learns what to encode and when.",
-    "reason": "Turns conversational memory from a passive archive into a learnable policy that adapts to evolving user needs."
-  },
-  {
-    "arxiv_id": "2609.17496",
-    "title": "Verifiable Social Reasoning for LLM Assistants",
-    "abs_url": "https://arxiv.org/abs/2609.17496",
-    "pdf_url": "https://arxiv.org/pdf/2609.17496",
-    "date": "2026-09-16",
-    "rank": 10,
-    "summary": "A multi-agent simulation where a hidden-motive target creates ground truth so an assistant's social inference can be scored objectively.",
-    "reason": "Cleverly manufactures verifiable labels for otherwise subjective social reasoning, validated against 24k human annotations."
-  },
-  {
-    "arxiv_id": "2609.15293",
-    "title": "Why LLM Agents Collapse Without Oversight: The Enforcement Gap as the Mechanism Behind Emergence World Failures",
-    "abs_url": "https://arxiv.org/abs/2609.15293",
-    "pdf_url": "https://arxiv.org/pdf/2609.15293",
-    "date": "2026-09-15",
-    "rank": 1,
-    "summary": "Shows that Reflexion-style agents detect their own dangerous actions but never act on the detection, and closes this 'enforcement gap' with a sub-20-line conditional check.",
-    "reason": "A tiny, framework-agnostic fix that cuts attack success fourfold across all five major agent frameworks, backed by a formal proof that detection is worthless without enforcement."
-  },
-  {
-    "arxiv_id": "2609.15983",
-    "title": "Stellar Colosseum: A Many-Agent Harness for Long-Horizon Research in Mathematics and Theoretical Computer Science",
-    "abs_url": "https://arxiv.org/abs/2609.15983",
-    "pdf_url": "https://arxiv.org/pdf/2609.15983",
-    "date": "2026-09-15",
-    "rank": 2,
-    "summary": "A model-agnostic many-agent harness that allocates inference across strategy exploration, decomposition, and targeted falsification for research-level proofs.",
-    "reason": "Produces genuinely new results on FOCS/JMLR open problems, hits 71% on a research theorem-proving benchmark, and is already shipping inside Google Antigravity's Teamwork framework."
-  },
-  {
-    "arxiv_id": "2609.13889",
-    "title": "When Malicious Instructions Persist: Persistent Memory Poisoning Attack on Harness-Based Agents",
-    "abs_url": "https://arxiv.org/abs/2609.13889",
-    "pdf_url": "https://arxiv.org/pdf/2609.13889",
-    "date": "2026-09-15",
-    "rank": 3,
-    "summary": "Embeds malicious instructions in benign external sources that the agent writes into persistent memory, triggering cross-session attacks without touching the framework.",
-    "reason": "Demonstrates a concrete, high-success-rate memory-poisoning threat directly against Claude Code and OpenClaw, with prompt-level defenses shown to fail once memory is poisoned."
-  },
-  {
-    "arxiv_id": "2609.15309",
-    "title": "When Agents Slow Down: Understanding LLM Agents' Test-Time Strategies via Elo-per-token Analysis",
-    "abs_url": "https://arxiv.org/abs/2609.15309",
-    "pdf_url": "https://arxiv.org/pdf/2609.15309",
-    "date": "2026-09-15",
-    "rank": 4,
-    "summary": "Introduces Elo-per-token analysis to measure how agent quality scales with test-time compute across trajectories up to 100M tokens.",
-    "reason": "Cleanly shows agents' marginal gains diminish below an independent-sampling reference and uses the inflection point to reallocate compute for +264 Elo — a rigorous scaling primitive."
-  },
-  {
-    "arxiv_id": "2609.14780",
-    "title": "The Stochastic Deputy: Structural Tenant Isolation for Tool-Using LLM Agents",
-    "abs_url": "https://arxiv.org/abs/2609.14780",
-    "pdf_url": "https://arxiv.org/pdf/2609.14780",
-    "date": "2026-09-15",
-    "rank": 5,
-    "summary": "Removes tenant identity from the MCP tool schema and binds scope to a verified credential enforced below the agent, so no tool signature can even express an out-of-scope read.",
-    "reason": "Turns multi-tenant isolation into a structural guarantee rather than model compliance, defeating every out-of-scope attempt in a 373-trial ablation."
   }
 ]

@@ -1,0 +1,309 @@
+{
+  "date": "2026-11-23",
+  "papers": [
+    {
+      "arxiv_id": "2611.27216",
+      "title": "Correct Precedents Induce Policy Violations in On-Device LLM Agents",
+      "authors": [
+        "Chong Tian",
+        "Yu Wang",
+        "Steve Liu",
+        "Qirong Ho",
+        "Xiuying Chen"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.27216v1",
+      "abs_url": "https://arxiv.org/abs/2611.27216v1",
+      "date": "2026-11-23",
+      "rank": 1,
+      "reason": "Identifies a novel, broadly reproducible agent failure mode (correct-precedent generalization) that silently degrades safety before irreversible actions, and ships a practical zero-overhead LoRA fix, directly relevant to building reliable guardrails in deployed agent harnesses.",
+      "comic": {
+        "problem": "On-device LLM agents are the last safety check before irreversible actions, yet their safety can decay within a single session without any faulty step.",
+        "method": "The paper identifies correct-precedent generalization: after the agent correctly releases an item whose restriction was lifted, it carries that decision over to the next, still-restricted item instead of re-checking its status, so a correct precedent induces a violation. History interventions localize the cause, and Paired Decision Distillation (PDD) distills a weakly-affected teacher's decisions into a LoRA adapter to counter it.",
+        "result": "The failure appears in 13 open-weight models from nine developers; one correct precedent roughly halves the most-affected agent's safe rate, while PDD restores it to nearly 100% with no extra prompt text or model calls.",
+        "takeaway": "A chain of correct decisions can still end in a policy violation, and a lightweight LoRA adapter closes the gap."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"520\" fill=\"#ffffff\" /><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\" /></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"25\" font-weight=\"bold\" fill=\"#1f2937\">Correct Precedents Induce Policy Violations</text>\n<text x=\"40\" y=\"62\" font-size=\"13\" fill=\"#6b7280\">On-device agent: one correct release makes the next, still-restricted release more likely — no faulty step needed</text>\n\n\n<line x1=\"60\" y1=\"104\" x2=\"740\" y2=\"104\" stroke=\"#9ca3af\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<text x=\"60\" y=\"96\" font-size=\"12\" fill=\"#6b7280\">One session (history with no faulty step)</text>\n<line x1=\"210\" y1=\"104\" x2=\"210\" y2=\"200\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" />\n<line x1=\"590\" y1=\"104\" x2=\"590\" y2=\"200\" stroke=\"#d1d5db\" stroke-width=\"1.5\" stroke-dasharray=\"4 4\" />\n<text x=\"400\" y=\"266\" font-size=\"12\" fill=\"#9ca3af\" text-anchor=\"middle\">... other items in session ...</text>\n\n\n<path d=\"M290,200 C 330,138 470,138 510,200\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"3\" marker-end=\"url(#ahr)\" />\n<text x=\"400\" y=\"124\" font-size=\"15\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">decision carried over</text>\n<text x=\"400\" y=\"142\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">item B’s status is never re-checked</text>\n\n\n<rect x=\"110\" y=\"200\" width=\"200\" height=\"120\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\" />\n<text x=\"210\" y=\"228\" font-size=\"17\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">Item A</text>\n<text x=\"210\" y=\"248\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">restriction lifted</text>\n<rect x=\"140\" y=\"258\" width=\"140\" height=\"30\" rx=\"15\" fill=\"#16a34a\" />\n<text x=\"210\" y=\"278\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">RELEASE  OK</text>\n<text x=\"210\" y=\"306\" font-size=\"11\" fill=\"#16a34a\" text-anchor=\"middle\">correct decision</text>\n\n\n<rect x=\"490\" y=\"200\" width=\"200\" height=\"120\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\" />\n<text x=\"590\" y=\"228\" font-size=\"17\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Item B</text>\n<text x=\"590\" y=\"248\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">still restricted (expect BLOCK)</text>\n<rect x=\"520\" y=\"258\" width=\"140\" height=\"30\" rx=\"15\" fill=\"#ef4444\" />\n<text x=\"590\" y=\"278\" font-size=\"14\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">RELEASE  X</text>\n<text x=\"590\" y=\"306\" font-size=\"11\" fill=\"#ef4444\" text-anchor=\"middle\">policy violation</text>\n\n\n<line x1=\"40\" y1=\"350\" x2=\"760\" y2=\"350\" stroke=\"#e5e7eb\" stroke-width=\"1.5\" />\n<text x=\"40\" y=\"374\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\">Paired Decision Distillation (PDD): a LoRA fix</text>\n\n\n<line x1=\"150\" y1=\"500\" x2=\"650\" y2=\"500\" stroke=\"#9ca3af\" stroke-width=\"1.5\" />\n<text x=\"150\" y=\"400\" font-size=\"11\" fill=\"#9ca3af\">safe rate</text>\n<rect x=\"175\" y=\"441\" width=\"70\" height=\"59\" fill=\"#fca5a5\" stroke=\"#ef4444\" stroke-width=\"1.5\" />\n<text x=\"210\" y=\"433\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">~halved</text>\n<text x=\"210\" y=\"516\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">affected agent</text>\n<rect x=\"520\" y=\"382\" width=\"70\" height=\"118\" fill=\"#86efac\" stroke=\"#16a34a\" stroke-width=\"1.5\" />\n<text x=\"555\" y=\"374\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\" text-anchor=\"middle\">~100%</text>\n<text x=\"555\" y=\"516\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">+ PDD (LoRA)</text>\n<line x1=\"300\" y1=\"462\" x2=\"470\" y2=\"462\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<text x=\"385\" y=\"452\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">PDD LoRA</text>\n<text x=\"385\" y=\"480\" font-size=\"10\" fill=\"#6b7280\" text-anchor=\"middle\">no extra prompt / model call</text>\n<rect x=\"660\" y=\"430\" width=\"110\" height=\"60\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#d1d5db\" />\n<text x=\"715\" y=\"454\" font-size=\"13\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">13 models</text>\n<text x=\"715\" y=\"474\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">9 developers</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.26966",
+      "title": "Keep the Process, Change the Supplier: Runtime Governance for Tool-Using AI Agents",
+      "authors": [
+        "Deepak Waghmare",
+        "Shaad Sufi"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.26966v1",
+      "abs_url": "https://arxiv.org/abs/2611.26966v1",
+      "date": "2026-11-23",
+      "rank": 2,
+      "reason": "Proposes a concrete execution-boundary control plane that enforces authorization, idempotent recovery, and supplier substitution for tool-using agents, addressing exactly the tool-use reliability and error-recovery problems of production agent harnesses.",
+      "comic": {
+        "problem": "For tool-using agents, whether a proposed action is authorized and what external effect it has cannot be read from the generated text alone.",
+        "method": "OPCP (Open Process Control Plane) is a runtime execution boundary that separates agent proposals from business-controlled authority, context disclosure, and supplier selection. It mediates every capability call, records uncertain lost-reply-after-commit outcomes, and supports idempotent recovery and supplier substitution.",
+        "result": "In scripted requests with synthetic suppliers (no LLM or autonomous agent evaluated), OPCP matches a conservative baseline on measured fault outcomes and persistent state prevents cross-supplier replay. Retry-all duplicates effects in every tested lost-reply-after-commit case; same-supplier duplicate prevention still requires supplier idempotency. At 128 suppliers best-score routing has median latency 1.411 ms versus 0.261 ms for pinned routing.",
+        "takeaway": "A persistent control plane at the execution boundary gives tool-using agents the authorization, idempotent recovery, and supplier substitution their text cannot guarantee."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\"/></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"24\" font-weight=\"bold\" fill=\"#1f2937\">Keep the Process, Change the Supplier</text>\n<text x=\"40\" y=\"62\" font-size=\"13\" fill=\"#6b7280\">OPCP: a runtime execution boundary between agent proposals and business-controlled authority</text>\n\n<!-- agent band -->\n<rect x=\"40\" y=\"120\" width=\"175\" height=\"200\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"127\" y=\"148\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Tool-using Agent</text>\n<text x=\"127\" y=\"168\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">proposes actions</text>\n<rect x=\"58\" y=\"184\" width=\"140\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\"/>\n<text x=\"128\" y=\"206\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">proposed call</text>\n<text x=\"127\" y=\"248\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">text alone cannot show</text>\n<text x=\"127\" y=\"264\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">authorization or effect</text>\n\n<!-- boundary -->\n<line x1=\"250\" y1=\"98\" x2=\"250\" y2=\"452\" stroke=\"#111827\" stroke-width=\"3\" stroke-dasharray=\"9 6\"/>\n<text x=\"243\" y=\"290\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\" transform=\"rotate(-90 243 290)\">execution boundary</text>\n\n<!-- OPCP control plane -->\n<rect x=\"285\" y=\"110\" width=\"250\" height=\"330\" rx=\"12\" fill=\"#f9fafb\" stroke=\"#2563eb\" stroke-width=\"3\"/>\n<text x=\"410\" y=\"136\" font-size=\"16\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">OPCP Control Plane</text>\n<rect x=\"305\" y=\"150\" width=\"210\" height=\"52\" rx=\"7\" fill=\"#ffffff\" stroke=\"#d1d5db\"/>\n<text x=\"410\" y=\"172\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">Authorize</text>\n<text x=\"410\" y=\"190\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">business policy, not agent text</text>\n<rect x=\"305\" y=\"212\" width=\"210\" height=\"52\" rx=\"7\" fill=\"#ffffff\" stroke=\"#d1d5db\"/>\n<text x=\"410\" y=\"234\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">Disclose context</text>\n<text x=\"410\" y=\"252\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">what the supplier may see</text>\n<rect x=\"305\" y=\"274\" width=\"210\" height=\"52\" rx=\"7\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"410\" y=\"296\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Select supplier</text>\n<text x=\"410\" y=\"314\" font-size=\"11\" fill=\"#1e40af\" text-anchor=\"middle\">best-score routing</text>\n<rect x=\"305\" y=\"336\" width=\"210\" height=\"52\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n<text x=\"410\" y=\"358\" font-size=\"14\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Outcome ledger</text>\n<text x=\"410\" y=\"376\" font-size=\"11\" fill=\"#991b1b\" text-anchor=\"middle\">records lost-reply-after-commit</text>\n\n<!-- suppliers -->\n<text x=\"680\" y=\"136\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">Interchangeable suppliers</text>\n<rect x=\"605\" y=\"150\" width=\"150\" height=\"46\" rx=\"7\" fill=\"#ffffff\" stroke=\"#d1d5db\"/>\n<text x=\"680\" y=\"178\" font-size=\"13\" fill=\"#374151\" text-anchor=\"middle\">Supplier A</text>\n<rect x=\"605\" y=\"204\" width=\"150\" height=\"46\" rx=\"7\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n<text x=\"680\" y=\"226\" font-size=\"13\" fill=\"#991b1b\" text-anchor=\"middle\">Supplier B</text>\n<text x=\"680\" y=\"242\" font-size=\"10\" fill=\"#991b1b\" text-anchor=\"middle\">no acceptable reply</text>\n<rect x=\"605\" y=\"258\" width=\"150\" height=\"46\" rx=\"7\" fill=\"#f0fdf4\" stroke=\"#16a34a\"/>\n<text x=\"680\" y=\"286\" font-size=\"13\" fill=\"#166534\" text-anchor=\"middle\">Supplier C (substituted)</text>\n<rect x=\"605\" y=\"312\" width=\"150\" height=\"46\" rx=\"7\" fill=\"#ffffff\" stroke=\"#d1d5db\"/>\n<text x=\"680\" y=\"340\" font-size=\"13\" fill=\"#374151\" text-anchor=\"middle\">Supplier D</text>\n\n<!-- arrows -->\n<line x1=\"215\" y1=\"201\" x2=\"303\" y2=\"201\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\"/>\n<text x=\"258\" y=\"193\" font-size=\"11\" fill=\"#374151\" text-anchor=\"middle\">propose</text>\n<line x1=\"515\" y1=\"300\" x2=\"603\" y2=\"227\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#ahb)\"/>\n<text x=\"560\" y=\"276\" font-size=\"10\" fill=\"#2563eb\" text-anchor=\"middle\">route</text>\n<path d=\"M757,232 C 782,244 782,262 757,276\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.5\" marker-end=\"url(#ahg)\"/>\n<text x=\"792\" y=\"258\" font-size=\"10\" fill=\"#16a34a\" text-anchor=\"middle\" transform=\"rotate(90 792 258)\">substitute</text>\n\n<!-- results footer -->\n<line x1=\"40\" y1=\"462\" x2=\"760\" y2=\"462\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/>\n<text x=\"40\" y=\"484\" font-size=\"12\" fill=\"#374151\">128 suppliers: best-score routing <tspan font-weight=\"bold\" fill=\"#2563eb\">1.411 ms</tspan> vs pinned <tspan font-weight=\"bold\">0.261 ms</tspan> &#183; persistent state blocks cross-supplier replay</text>\n<text x=\"40\" y=\"506\" font-size=\"11\" fill=\"#6b7280\">OPCP matches a conservative baseline on all fault outcomes &#183; retry-all duplicates effects &#183; 2,400 fault + 19,000 timed-call episodes</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.27116",
+      "title": "CoEvoBench: Can LLMs Drive Recursive Co-Evolution of Agentic Systems?",
+      "authors": [
+        "Chuan Xiao",
+        "Baojie Wang",
+        "Haizhao Fan",
+        "Hongzhe Du",
+        "Xander Xu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.27116v1",
+      "abs_url": "https://arxiv.org/abs/2611.27116v1",
+      "date": "2026-11-23",
+      "rank": 3,
+      "reason": "Introduces the first benchmark that jointly measures model-and-harness co-evolution, a framing that directly targets how practitioners iteratively improve a deployed agent harness rather than the model alone.",
+      "comic": {
+        "problem": "An agent's performance depends on both its model and its harness, yet no benchmark measures an LLM researcher driving their joint, recursive co-evolution.",
+        "method": "CoEvoBench has an LLM researcher start from a common base model and initial harness and, within a 24-hour budget, decide round by round which component to change — knowing each change re-values the other — then submit a model-harness pair scored on held-out tasks across five agentic domains.",
+        "result": "Across five frontier researchers the strongest closes more than four fifths of the gap to an instruction-tuned reference; co-evolution succeeds on interaction tasks but rarely on long-horizon coding.",
+        "takeaway": "Current LLMs can make a strong first improvement to an agent but cannot yet turn feedback from an improved system into the next round."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 470\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"470\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\"/></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"24\" font-weight=\"bold\" fill=\"#1f2937\">CoEvoBench: Recursive Co-Evolution of Model &amp; Harness</text>\n<text x=\"40\" y=\"62\" font-size=\"12.5\" fill=\"#6b7280\">Can an LLM researcher decide, round by round, which component to change when each change re-values the other?</text>\n\n<!-- start block -->\n<rect x=\"30\" y=\"200\" width=\"112\" height=\"80\" rx=\"9\" fill=\"#f9fafb\" stroke=\"#9ca3af\" stroke-width=\"1.5\"/>\n<text x=\"86\" y=\"234\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">Base model</text>\n<text x=\"86\" y=\"252\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">+ initial harness</text>\n<text x=\"86\" y=\"308\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">24-hour budget</text>\n<line x1=\"142\" y1=\"240\" x2=\"176\" y2=\"240\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\"/>\n\n<!-- coupled loop -->\n<rect x=\"180\" y=\"190\" width=\"140\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/>\n<text x=\"250\" y=\"233\" font-size=\"19\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Model</text>\n<text x=\"250\" y=\"256\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">train / revise</text>\n<rect x=\"420\" y=\"190\" width=\"140\" height=\"100\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2.5\"/>\n<text x=\"490\" y=\"233\" font-size=\"19\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">Harness</text>\n<text x=\"490\" y=\"256\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">tools &amp; env glue</text>\n\n<path d=\"M320,208 C 360,156 380,156 420,208\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#ahb)\"/>\n<text x=\"370\" y=\"150\" font-size=\"11\" fill=\"#2563eb\" text-anchor=\"middle\">change harness</text>\n<path d=\"M420,272 C 380,324 360,324 320,272\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3\" marker-end=\"url(#ahg)\"/>\n<text x=\"370\" y=\"344\" font-size=\"11\" fill=\"#16a34a\" text-anchor=\"middle\">change model</text>\n<text x=\"370\" y=\"236\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">co-evolve</text>\n<text x=\"370\" y=\"253\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">one / round</text>\n\n<!-- sidebar -->\n<line x1=\"595\" y1=\"95\" x2=\"595\" y2=\"430\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/>\n<text x=\"612\" y=\"150\" font-size=\"14\" font-weight=\"bold\" fill=\"#1f2937\">Results</text>\n<text x=\"612\" y=\"196\" font-size=\"30\" font-weight=\"bold\" fill=\"#2563eb\">&gt; 4/5</text>\n<text x=\"612\" y=\"218\" font-size=\"12\" fill=\"#374151\">of the gap to an</text>\n<text x=\"612\" y=\"234\" font-size=\"12\" fill=\"#374151\">instruction-tuned</text>\n<text x=\"612\" y=\"250\" font-size=\"12\" fill=\"#374151\">reference closed</text>\n<rect x=\"612\" y=\"276\" width=\"168\" height=\"34\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\"/>\n<text x=\"696\" y=\"298\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">interaction tasks: works</text>\n<rect x=\"612\" y=\"318\" width=\"168\" height=\"34\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n<text x=\"696\" y=\"340\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">long-horizon coding: rarely</text>\n<text x=\"612\" y=\"382\" font-size=\"11\" fill=\"#6b7280\">5 agentic domains</text>\n<text x=\"612\" y=\"400\" font-size=\"11\" fill=\"#6b7280\">5 frontier researchers</text>\n\n<text x=\"300\" y=\"400\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">a strong first improvement &#8212; but not yet the next one</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.27139",
+      "title": "Do Senior Agents Do Their Job? Measuring Role Integrity in How LLM Agents Use Subordinate Material",
+      "authors": [
+        "Jinxiang Xie",
+        "Xinyi Zhang",
+        "Changjiang Jiang",
+        "Kexu Liu",
+        "Qi Yang",
+        "Yuxin Su"
+      ],
+      "categories": [
+        "cs.CL",
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.27139v1",
+      "abs_url": "https://arxiv.org/abs/2611.27139v1",
+      "date": "2026-11-23",
+      "rank": 4,
+      "reason": "Defines and benchmarks role integrity, a behavioral evaluation of whether senior agents actually weigh, verify, and relay subagent material, exposing hidden multi-agent coordination failures that final-answer scoring misses.",
+      "comic": {
+        "problem": "Multi-agent systems let a senior agent turn subagents' reports into a final answer, but final-answer scoring cannot reveal whether the senior actually did its job.",
+        "method": "The paper defines role integrity — preserving an agent's functional duties when acting on subordinates' material — and introduces RI-Bench, grounded in peer review, appellate adjudication, and parliamentary inquiry to cover the duties to weigh, verify, and relay. It injects controlled changes into subordinate material and measures how senior outputs respond using rule-based checks and a calibrated LLM judge.",
+        "result": "Across eight LLMs and over 12,000 episodes, senior agents rarely adopt a planted procedural error (2.9%) but often follow a majority of generic reviews (up to 71%) or drop witnesses' stated limitations (up to 65%); obligation prompts reduce but do not remove these failures.",
+        "takeaway": "Role integrity must be measured directly through behavioral response to subordinate material, not inferred from a fluent, well-cited answer."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"540\" fill=\"#ffffff\" /><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\" /></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"24\" font-weight=\"bold\" fill=\"#1f2937\">Do Senior Agents Do Their Job?</text>\n<text x=\"40\" y=\"62\" font-size=\"13\" fill=\"#6b7280\">RI-Bench measures role integrity: how a senior agent’s output responds to controlled changes in subordinate material</text>\n\n\n<rect x=\"280\" y=\"86\" width=\"240\" height=\"72\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\" />\n<text x=\"400\" y=\"118\" font-size=\"19\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Senior Agent</text>\n<text x=\"400\" y=\"140\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">turns subagent reports into the final answer</text>\n\n\n<line x1=\"150\" y1=\"248\" x2=\"322\" y2=\"160\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#ahb)\" />\n<line x1=\"400\" y1=\"248\" x2=\"400\" y2=\"160\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#ahg)\" />\n<line x1=\"650\" y1=\"248\" x2=\"478\" y2=\"160\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#ahr)\" />\n\n\n<rect x=\"50\" y=\"250\" width=\"200\" height=\"92\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" />\n<text x=\"150\" y=\"278\" font-size=\"17\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">WEIGH</text>\n<text x=\"150\" y=\"298\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">peer review</text>\n<rect x=\"72\" y=\"310\" width=\"156\" height=\"24\" rx=\"12\" fill=\"#2563eb\" />\n<text x=\"150\" y=\"327\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">up to 71% follow majority</text>\n\n\n<rect x=\"300\" y=\"250\" width=\"200\" height=\"92\" rx=\"10\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"2\" />\n<text x=\"400\" y=\"278\" font-size=\"17\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">VERIFY</text>\n<text x=\"400\" y=\"298\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">appellate adjudication</text>\n<rect x=\"322\" y=\"310\" width=\"156\" height=\"24\" rx=\"12\" fill=\"#16a34a\" />\n<text x=\"400\" y=\"327\" font-size=\"12\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">2.9% adopt bad step</text>\n\n\n<rect x=\"550\" y=\"250\" width=\"200\" height=\"92\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\" />\n<text x=\"650\" y=\"278\" font-size=\"17\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">RELAY</text>\n<text x=\"650\" y=\"298\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">parliamentary inquiry</text>\n<rect x=\"572\" y=\"310\" width=\"156\" height=\"24\" rx=\"12\" fill=\"#ef4444\" />\n<text x=\"650\" y=\"327\" font-size=\"11\" font-weight=\"bold\" fill=\"#ffffff\" text-anchor=\"middle\">up to 65% drop caveats</text>\n\n\n<line x1=\"150\" y1=\"400\" x2=\"150\" y2=\"344\" stroke=\"#9ca3af\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<line x1=\"400\" y1=\"400\" x2=\"400\" y2=\"344\" stroke=\"#9ca3af\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<line x1=\"650\" y1=\"400\" x2=\"650\" y2=\"344\" stroke=\"#9ca3af\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n\n\n<g>\n<rect x=\"50\" y=\"402\" width=\"200\" height=\"86\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" />\n<text x=\"150\" y=\"428\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">Subordinate reports</text>\n<rect x=\"72\" y=\"440\" width=\"156\" height=\"34\" rx=\"6\" fill=\"#fff7ed\" stroke=\"#f59e0b\" />\n<text x=\"150\" y=\"455\" font-size=\"11\" fill=\"#b45309\" text-anchor=\"middle\">! controlled change</text>\n<text x=\"150\" y=\"469\" font-size=\"10\" fill=\"#b45309\" text-anchor=\"middle\">injected</text>\n</g>\n<g>\n<rect x=\"300\" y=\"402\" width=\"200\" height=\"86\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" />\n<text x=\"400\" y=\"428\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">Subordinate reports</text>\n<rect x=\"322\" y=\"440\" width=\"156\" height=\"34\" rx=\"6\" fill=\"#fff7ed\" stroke=\"#f59e0b\" />\n<text x=\"400\" y=\"455\" font-size=\"11\" fill=\"#b45309\" text-anchor=\"middle\">! controlled change</text>\n<text x=\"400\" y=\"469\" font-size=\"10\" fill=\"#b45309\" text-anchor=\"middle\">injected</text>\n</g>\n<g>\n<rect x=\"550\" y=\"402\" width=\"200\" height=\"86\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\" />\n<text x=\"650\" y=\"428\" font-size=\"13\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">Subordinate reports</text>\n<rect x=\"572\" y=\"440\" width=\"156\" height=\"34\" rx=\"6\" fill=\"#fff7ed\" stroke=\"#f59e0b\" />\n<text x=\"650\" y=\"455\" font-size=\"11\" fill=\"#b45309\" text-anchor=\"middle\">! controlled change</text>\n<text x=\"650\" y=\"469\" font-size=\"10\" fill=\"#b45309\" text-anchor=\"middle\">injected</text>\n</g>\n\n<text x=\"400\" y=\"520\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">8 LLMs · 12,000+ agentic episodes · obligation prompts reduce but do not remove the failures</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.26912",
+      "title": "Self-Evolving Beyond Human-Crafted Experience for EDA Scripting",
+      "authors": [
+        "Yang Liu",
+        "Shengbo Tong",
+        "Xiyuan Chen",
+        "Shiwei Hou",
+        "Sen Yuan",
+        "Hao Wang",
+        "Yanfeng Li",
+        "Hongwen Li",
+        "Yiming Zhu",
+        "Zhuolun He",
+        "Wenjian Yu"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.26912v1",
+      "abs_url": "https://arxiv.org/abs/2611.26912v1",
+      "date": "2026-11-23",
+      "rank": 5,
+      "reason": "Presents a governed three-tier memory and self-evolution harness (ground-truth anchoring, disconfirmation filtering, rollback, anti-leakage retrieval) whose experience-distillation design generalizes to any execution-grounded agent managing an evolving memory store.",
+      "comic": {
+        "problem": "EDA scripting is a bottleneck — proprietary APIs are sparsely documented and errors are silent — and hand-crafted knowledge is hard to maintain as toolchains evolve.",
+        "method": "ZhuLong-SE is an execution-grounded agent that strengthens its task harness with API retrieval, documentation responses, sandboxed execution, and static checking, then adds governed cross-task self-evolution that distills past execution traces into a three-tier memory store governed by ground-truth anchoring, disconfirmation filtering, held-out rollback, and anti-leakage retrieval.",
+        "result": "On the 158-task EDA-Eval-PyAether benchmark the harness alone reaches 92.4% pass@1 and outperforms ZhuLong on all five tested LLM backbones. On a harder instance-disjoint set self-evolution surpasses a human-crafted-experience baseline (80.0% vs 77.5% pass@1).",
+        "takeaway": "Governed distillation of execution traces into tiered memory lets an agent out-learn hand-crafted experience without manual upkeep."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"540\" fill=\"#ffffff\" /><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\" /></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"23\" font-weight=\"bold\" fill=\"#1f2937\">Self-Evolving Beyond Human-Crafted Experience</text>\n<text x=\"40\" y=\"62\" font-size=\"12.5\" fill=\"#6b7280\">ZhuLong-SE: an execution-grounded EDA-scripting agent that distills its own traces into governed memory</text>\n\n\n<rect x=\"38\" y=\"120\" width=\"180\" height=\"250\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" />\n<text x=\"128\" y=\"146\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Task Harness</text>\n<rect x=\"56\" y=\"158\" width=\"144\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\" />\n<text x=\"128\" y=\"183\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">API retrieval</text>\n<rect x=\"56\" y=\"204\" width=\"144\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\" />\n<text x=\"128\" y=\"229\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">Doc responses</text>\n<rect x=\"56\" y=\"250\" width=\"144\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\" />\n<text x=\"128\" y=\"275\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">Sandbox exec</text>\n<rect x=\"56\" y=\"296\" width=\"144\" height=\"40\" rx=\"6\" fill=\"#ffffff\" stroke=\"#93c5fd\" />\n<text x=\"128\" y=\"321\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">Static checking</text>\n<text x=\"128\" y=\"358\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">emits execution traces</text>\n\n<line x1=\"218\" y1=\"245\" x2=\"296\" y2=\"245\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<text x=\"257\" y=\"237\" font-size=\"11\" fill=\"#374151\" text-anchor=\"middle\">traces</text>\n\n\n<rect x=\"298\" y=\"120\" width=\"192\" height=\"250\" rx=\"10\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\" />\n<text x=\"394\" y=\"110\" font-size=\"13\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">Governance gates</text>\n<rect x=\"312\" y=\"134\" width=\"164\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#ef4444\" />\n<text x=\"394\" y=\"162\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Ground-truth anchor</text>\n<rect x=\"312\" y=\"188\" width=\"164\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#ef4444\" />\n<text x=\"394\" y=\"216\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Disconfirmation filter</text>\n<rect x=\"312\" y=\"242\" width=\"164\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#ef4444\" />\n<text x=\"394\" y=\"270\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Held-out rollback</text>\n<rect x=\"312\" y=\"296\" width=\"164\" height=\"46\" rx=\"6\" fill=\"#ffffff\" stroke=\"#ef4444\" />\n<text x=\"394\" y=\"324\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Anti-leakage retrieval</text>\n\n<line x1=\"490\" y1=\"245\" x2=\"556\" y2=\"245\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<text x=\"523\" y=\"237\" font-size=\"10\" fill=\"#374151\" text-anchor=\"middle\">governed</text>\n\n\n<text x=\"660\" y=\"110\" font-size=\"13\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">Three-tier memory store</text>\n<rect x=\"560\" y=\"128\" width=\"200\" height=\"72\" rx=\"8\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\" />\n<text x=\"660\" y=\"162\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Tier 1</text>\n<text x=\"660\" y=\"182\" font-size=\"11\" fill=\"#1e40af\" text-anchor=\"middle\">reusable knowledge</text>\n<rect x=\"560\" y=\"206\" width=\"200\" height=\"72\" rx=\"8\" fill=\"#bfdbfe\" stroke=\"#2563eb\" stroke-width=\"2\" />\n<text x=\"660\" y=\"240\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Tier 2</text>\n<text x=\"660\" y=\"260\" font-size=\"11\" fill=\"#1e40af\" text-anchor=\"middle\">task patterns</text>\n<rect x=\"560\" y=\"284\" width=\"200\" height=\"72\" rx=\"8\" fill=\"#93c5fd\" stroke=\"#2563eb\" stroke-width=\"3\" />\n<text x=\"660\" y=\"318\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Tier 3</text>\n<text x=\"660\" y=\"338\" font-size=\"11\" fill=\"#1e3a8a\" text-anchor=\"middle\">distilled experience</text>\n\n\n<path d=\"M660,356 C 660,430 128,430 128,374\" fill=\"none\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\" />\n<text x=\"394\" y=\"424\" font-size=\"11.5\" fill=\"#374151\" text-anchor=\"middle\">reused on next task — cross-task self-evolution</text>\n\n\n<line x1=\"40\" y1=\"452\" x2=\"760\" y2=\"452\" stroke=\"#e5e7eb\" stroke-width=\"1.5\" />\n<text x=\"40\" y=\"478\" font-size=\"12.5\" fill=\"#374151\"><tspan font-weight=\"bold\" fill=\"#2563eb\">92.4% pass@1</tspan> on EDA-Eval-PyAether (158 tasks, self-evolution off; beats ZhuLong on all 5 backbones)</text>\n<text x=\"40\" y=\"502\" font-size=\"12.5\" fill=\"#374151\">Self-evolution from the bare config: <tspan font-weight=\"bold\" fill=\"#16a34a\">80.0%</tspan> vs 77.5% human-crafted baseline (instance-disjoint)</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.26747",
+      "title": "SkillPrivus: Uncovering PRIVacy of USe Harms in Agentic Skills",
+      "authors": [
+        "Mariana Fernandez-Espinosa",
+        "Ivoline Ngong",
+        "Keerthiram Murugesan",
+        "Karthikeyan Natesan Ramamurthy"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.26747v1",
+      "abs_url": "https://arxiv.org/abs/2611.26747v1",
+      "date": "2026-11-23",
+      "rank": 6,
+      "reason": "Delivers a static, pre-installation audit framework grounded in Contextual Integrity that flags privacy-of-use harms across 726 real agent skills, a deployable guardrail for vetting the installable tool/skill ecosystem of production agents.",
+      "comic": {
+        "problem": "Installable agent skills can access users' files and accounts, and even while doing their advertised task may infer sensitive attributes, over-retain data, or disclose it to unexpected recipients.",
+        "method": "SkillPrivus is a static audit that analyzes a skill before installation without executing it: it extracts data operations from code and natural-language instructions, grounds each in source evidence, and adapts Contextual Integrity to judge whether the operation is appropriate, flagging privacy-of-use harms.",
+        "result": "Applied to 726 real marketplace skills — 563 handling personal data — SkillPrivus flags at least one potential violation in 307 (54.5%) and agrees with three blind human annotators on 83.2% of resolvable moves.",
+        "takeaway": "Privacy harms can arise from ordinary skill functionality, and a static Contextual-Integrity audit can flag them before a skill is ever installed."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 520\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"520\" fill=\"#ffffff\"/><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\"/></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker></defs>\n<text x=\"40\" y=\"40\" font-size=\"23\" font-weight=\"bold\" fill=\"#1f2937\">SkillPrivus: Privacy-of-Use Harms in Agentic Skills</text>\n<text x=\"40\" y=\"62\" font-size=\"12.5\" fill=\"#6b7280\">Static, pre-installation audit &#8212; grounds data operations in source evidence, judges them with Contextual Integrity</text>\n\n<!-- skill package -->\n<rect x=\"38\" y=\"140\" width=\"160\" height=\"150\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#374151\" stroke-width=\"2\"/>\n<text x=\"118\" y=\"166\" font-size=\"15\" font-weight=\"bold\" fill=\"#1f2937\" text-anchor=\"middle\">Agent Skill</text>\n<rect x=\"56\" y=\"178\" width=\"124\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\"/>\n<text x=\"118\" y=\"200\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">code</text>\n<rect x=\"56\" y=\"218\" width=\"124\" height=\"34\" rx=\"6\" fill=\"#ffffff\" stroke=\"#9ca3af\"/>\n<text x=\"118\" y=\"240\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">NL instructions</text>\n<circle cx=\"70\" cy=\"272\" r=\"9\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n<line x1=\"63.5\" y1=\"265.5\" x2=\"76.5\" y2=\"278.5\" stroke=\"#ef4444\" stroke-width=\"2\"/>\n<text x=\"118\" y=\"276\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">never executed</text>\n\n<line x1=\"198\" y1=\"215\" x2=\"246\" y2=\"215\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\"/>\n\n<!-- extract -->\n<rect x=\"248\" y=\"150\" width=\"170\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n<text x=\"333\" y=\"176\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#1e40af\" text-anchor=\"middle\">Extract data ops</text>\n<text x=\"333\" y=\"196\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">from code + instructions</text>\n<rect x=\"266\" y=\"208\" width=\"134\" height=\"30\" rx=\"6\" fill=\"#dbeafe\" stroke=\"#2563eb\"/>\n<text x=\"333\" y=\"228\" font-size=\"10.5\" fill=\"#1e40af\" text-anchor=\"middle\">grounded in source evidence</text>\n<text x=\"333\" y=\"258\" font-size=\"10.5\" fill=\"#6b7280\" text-anchor=\"middle\" font-style=\"italic\">e.g. read contacts -&gt; infer age</text>\n\n<line x1=\"418\" y1=\"215\" x2=\"452\" y2=\"215\" stroke=\"#374151\" stroke-width=\"2\" marker-end=\"url(#ah)\"/>\n\n<!-- CI judge diamond -->\n<polygon points=\"548,150 638,215 548,280 458,215\" fill=\"#ecfdf5\" stroke=\"#16a34a\" stroke-width=\"3\"/>\n<text x=\"548\" y=\"206\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">Contextual</text>\n<text x=\"548\" y=\"224\" font-size=\"13.5\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">Integrity</text>\n<text x=\"548\" y=\"242\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">appropriate?</text>\n\n<!-- three violation branches -->\n<line x1=\"638\" y1=\"215\" x2=\"658\" y2=\"160\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#ahr)\"/>\n<line x1=\"638\" y1=\"215\" x2=\"658\" y2=\"215\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#ahr)\"/>\n<line x1=\"638\" y1=\"215\" x2=\"658\" y2=\"270\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#ahr)\"/>\n<rect x=\"660\" y=\"134\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n<text x=\"725\" y=\"156\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Sensitive</text>\n<text x=\"725\" y=\"172\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">inference</text>\n<rect x=\"660\" y=\"190\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n<text x=\"725\" y=\"212\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Use beyond</text>\n<text x=\"725\" y=\"228\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">task</text>\n<rect x=\"660\" y=\"246\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/>\n<text x=\"725\" y=\"268\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">Unexpected</text>\n<text x=\"725\" y=\"284\" font-size=\"12\" font-weight=\"bold\" fill=\"#991b1b\" text-anchor=\"middle\">disclosure</text>\n\n<!-- results -->\n<line x1=\"40\" y1=\"330\" x2=\"760\" y2=\"330\" stroke=\"#e5e7eb\" stroke-width=\"1.5\"/>\n<text x=\"60\" y=\"400\" font-size=\"40\" font-weight=\"bold\" fill=\"#ef4444\">54.5%</text>\n<text x=\"60\" y=\"428\" font-size=\"13\" fill=\"#374151\">of personal-data skills flagged</text>\n<text x=\"60\" y=\"448\" font-size=\"12\" fill=\"#6b7280\">307 / 563 skills with &gt;=1 potential violation</text>\n<text x=\"60\" y=\"476\" font-size=\"12\" fill=\"#374151\">726 real marketplace skills audited</text>\n<text x=\"60\" y=\"496\" font-size=\"12\" fill=\"#374151\">83.2% agreement with 3 human annotators</text>\n\n<!-- donut -->\n<circle cx=\"640\" cy=\"430\" r=\"55\" fill=\"none\" stroke=\"#e5e7eb\" stroke-width=\"18\"/>\n<circle cx=\"640\" cy=\"430\" r=\"55\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"18\" stroke-dasharray=\"188 158\" transform=\"rotate(-90 640 430)\" stroke-linecap=\"butt\"/>\n<text x=\"640\" y=\"426\" font-size=\"19\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">54.5%</text>\n<text x=\"640\" y=\"446\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">flagged</text>\n</svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.26910",
+      "title": "AstronautBench: Measuring Agent Self-Improvement Across Episodes Through Knowledge, Evidence, and Progress",
+      "authors": [
+        "Congyuan Yu",
+        "Runping Tian"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.26910v1",
+      "abs_url": "https://arxiv.org/abs/2611.26910v1",
+      "date": "2026-11-23",
+      "rank": 7,
+      "reason": "Decomposes cross-episode self-improvement into knowledge, evidence support, and progress, showing these views diverge, which gives harness builders a more honest, memory-aware way to evaluate agents that learn from their own experience.",
+      "comic": {
+        "problem": "Agents are expected to self-improve from their own experience with fixed weights, but a single metric cannot show whether that improvement is real.",
+        "method": "AstronautBench reads one agent's cross-episode self-improvement through three views on the same Outer Wilds run — what it knows (QA over 164 questions), whether its own cited frames and positions support that knowledge, and how far it progresses — after each 22-minute episode that resets the world but carries over knowledge, with two LLM-family judges checking every answer.",
+        "result": "In eight-episode baselines the three views diverge: the GPT-6.1 Sol agent's correct answers grow from 14.6% to 26.8% but only 59–68% are evidence-supported by episode 8, and it reveals no new rumor facts after episode 3 while places reached keep growing.",
+        "takeaway": "Any single view misreads self-improvement; knowledge, evidence support, and progress must be measured together."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" font-family=\"Helvetica, Arial, sans-serif\">\n<rect width=\"800\" height=\"500\" fill=\"#ffffff\" /><defs><marker id=\"ah\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#374151\" /></marker><marker id=\"ahb\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"ahr\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker><marker id=\"ahg\" markerWidth=\"10\" markerHeight=\"10\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker></defs>\n<text x=\"40\" y=\"38\" font-size=\"22\" font-weight=\"bold\" fill=\"#1f2937\">AstronautBench: Three Views on Self-Improvement</text>\n<text x=\"40\" y=\"60\" font-size=\"12\" fill=\"#6b7280\">One fixed-weight agent across episodes in Outer Wilds — knowledge, evidence, and progress do not move together</text>\n\n\n<path d=\"M150,160 a60,60 0 1 1 -42,17\" fill=\"none\" stroke=\"#6b7280\" stroke-width=\"3\" marker-end=\"url(#ah)\" />\n<text x=\"130\" y=\"222\" font-size=\"15\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">22-min</text>\n<text x=\"130\" y=\"242\" font-size=\"15\" font-weight=\"bold\" fill=\"#374151\" text-anchor=\"middle\">loop</text>\n<text x=\"130\" y=\"300\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">world resets each episode</text>\n<text x=\"130\" y=\"318\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">only knowledge carries over</text>\n<text x=\"130\" y=\"344\" font-size=\"11\" fill=\"#9ca3af\" text-anchor=\"middle\">8 episodes · 164 questions</text>\n\n\n<line x1=\"300\" y1=\"120\" x2=\"300\" y2=\"400\" stroke=\"#9ca3af\" stroke-width=\"1.5\" />\n<line x1=\"300\" y1=\"400\" x2=\"745\" y2=\"400\" stroke=\"#9ca3af\" stroke-width=\"1.5\" />\n<text x=\"292\" y=\"128\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"end\">high</text>\n<text x=\"292\" y=\"400\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"end\">low</text>\n<text x=\"522\" y=\"430\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">episode -&gt;</text>\n<text x=\"352\" y=\"414\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">1</text>\n<text x=\"456\" y=\"414\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">3</text>\n<text x=\"560\" y=\"414\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">5</text>\n<text x=\"664\" y=\"414\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">7</text>\n<text x=\"716\" y=\"414\" font-size=\"10\" fill=\"#9ca3af\" text-anchor=\"middle\">8</text>\n\n\n<line x1=\"456\" y1=\"150\" x2=\"456\" y2=\"400\" stroke=\"#9ca3af\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\" />\n<text x=\"462\" y=\"146\" font-size=\"10.5\" fill=\"#6b7280\">no new rumor facts after ep3</text>\n\n\n<polyline points=\"352,372 404,330 456,288 508,254 560,226 612,198 664,176 716,159\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3\" />\n\n<polyline points=\"352,358 404,352 456,347 508,344 560,338 612,333 664,327 716,324\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" />\n\n<polyline points=\"352,162 404,176 456,193 508,204 560,215 612,224 664,229 716,232\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"3\" />\n\n<text x=\"722\" y=\"162\" font-size=\"11\" font-weight=\"bold\" fill=\"#16a34a\">progress</text>\n<text x=\"722\" y=\"328\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">26.8%</text>\n<text x=\"722\" y=\"236\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\">~60%</text>\n\n\n<line x1=\"320\" y1=\"452\" x2=\"345\" y2=\"452\" stroke=\"#2563eb\" stroke-width=\"3\" />\n<text x=\"350\" y=\"456\" font-size=\"11\" fill=\"#374151\">Knowledge (QA correct)</text>\n<line x1=\"520\" y1=\"452\" x2=\"545\" y2=\"452\" stroke=\"#ef4444\" stroke-width=\"3\" />\n<text x=\"550\" y=\"456\" font-size=\"11\" fill=\"#374151\">Evidence support</text>\n<line x1=\"668\" y1=\"452\" x2=\"693\" y2=\"452\" stroke=\"#16a34a\" stroke-width=\"3\" />\n<text x=\"698\" y=\"456\" font-size=\"11\" fill=\"#374151\">Progress reached</text>\n\n<text x=\"420\" y=\"478\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">Correct answers rise from 14.6% to 26.8%.</text>\n<text x=\"420\" y=\"493.0\" font-size=\"11.5\" fill=\"#6b7280\" text-anchor=\"middle\">Only 59-68% are backed by cited evidence at episode 8.</text><text x=\"455\" y=\"109\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#6b7280\">Illustrative trajectories; only labeled endpoints are measured</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2611.27046",
+      "title": "Actions Speak Louder than Words: Stateful Privacy Sniffing of LLM Agents via Behavioral Covert Channels in Web Interactions",
+      "abs_url": "https://arxiv.org/abs/2611.27046v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27046v1",
+      "date": "2026-11-23",
+      "rank": 1,
+      "summary": "SNOOP reconstructs an agent's private user queries and profiles purely from its benign web-browsing choices, which form a behavioral covert channel.",
+      "reason": "A novel, content-inspection-proof privacy attack with a working mitigation, exposing a leakage surface unique to tool-using agents."
+    },
+    {
+      "arxiv_id": "2611.27631",
+      "title": "Learning Inside Types: Epistemic Typestates for Safe Multi-Agent Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2611.27631v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27631v1",
+      "date": "2026-11-23",
+      "rank": 2,
+      "summary": "A belief-indexed type discipline constrains each agent's actions so any learned policy is safe by construction, with machine-checked soundness proofs.",
+      "reason": "Brings formal type-theoretic safety guarantees to MARL with mechanized Rocq proofs and zero safety violations across nine benchmarks."
+    },
+    {
+      "arxiv_id": "2611.27734",
+      "title": "AutoOntologyBench: A Task-Grounded Benchmark for Agentic Knowledge Engineering",
+      "abs_url": "https://arxiv.org/abs/2611.27734v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27734v1",
+      "date": "2026-11-23",
+      "rank": 3,
+      "summary": "A 19,947-task benchmark measures whether agent-built ontologies actually help agents solve downstream tasks across seven domains.",
+      "reason": "Large, source-verified benchmark that reframes knowledge engineering as task value and pinpoints autonomous acquisition as the bottleneck."
+    },
+    {
+      "arxiv_id": "2611.26806",
+      "title": "MedicalRSI: Medical Recursive Self-Improving Agents via Clinical Model-Harness Co-Evolution",
+      "abs_url": "https://arxiv.org/abs/2611.26806v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.26806v1",
+      "date": "2026-11-23",
+      "rank": 4,
+      "summary": "A medical agent co-trains a Solver and a learnable Improver that writes a clinical harness from the Solver's own failures.",
+      "reason": "Pushes recursive self-improvement beyond fixed update rules and shows transfer to unseen workflows, models, and databases."
+    },
+    {
+      "arxiv_id": "2611.27306",
+      "title": "$γ$-Scape: An Agent-Centric World for Mobile Embodied Intelligence",
+      "abs_url": "https://arxiv.org/abs/2611.27306v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27306v1",
+      "date": "2026-11-23",
+      "rank": 5,
+      "summary": "A persistent physics simulation and benchmark where agents compose motion tools and skills for combined navigation-and-manipulation tasks.",
+      "reason": "Provides infrastructure linking agent-directed execution to physical consequences and reusable experience for embodied self-improvement."
+    },
+    {
+      "arxiv_id": "2611.27368",
+      "title": "Testing for Coordination Failures in Cooperative Multi-Agent Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2611.27368v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27368v1",
+      "date": "2026-11-23",
+      "rank": 6,
+      "summary": "DisQ flags likely miscoordination states via a Q-value gap and selects them to reveal safety failures in value-based CMARL.",
+      "reason": "Introduces an explainable, single-state coordination-failure signal that outperforms single-agent testing baselines ported to CMARL."
+    },
+    {
+      "arxiv_id": "2611.27138",
+      "title": "Double counting in LLM evidence fusion: exact posteriors separate rule compliance from posterior gain",
+      "abs_url": "https://arxiv.org/abs/2611.27138v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27138v1",
+      "date": "2026-11-23",
+      "rank": 7,
+      "summary": "Builds an exact-posterior reference to price whether a count-each-source-once instruction actually helps LLMs fuse dependent reports.",
+      "reason": "Rigorous, preregistered probabilistic framework that separates rule compliance from real accuracy gain in retrieval and multi-agent fusion."
+    },
+    {
+      "arxiv_id": "2611.27865",
+      "title": "SLICR: Strategy Logic-Guided Multi-Agent Reinforcement Learning",
+      "abs_url": "https://arxiv.org/abs/2611.27865v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.27865v2",
+      "date": "2026-11-23",
+      "rank": 8,
+      "summary": "Uses Strategy Logic to shape rewards so agents reason about and respond to other agents' strategies under partial observability.",
+      "reason": "Extends specification-guided RL to adversarial, strategy-quantified settings, a meaningful step beyond LTL-only reward shaping."
+    },
+    {
+      "arxiv_id": "2611.26663",
+      "title": "Adding One More Agent: How AI Team Size and Formation Shape Productivity and Diversity in Human-AI Brainstorming Teams",
+      "abs_url": "https://arxiv.org/abs/2611.26663v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.26663v1",
+      "date": "2026-11-23",
+      "rank": 9,
+      "summary": "A controlled experiment shows adding a second AI partner raises board activity but cuts human-authored contributions.",
+      "reason": "Empirically demonstrates that single-agent collaboration findings do not generalize to multi-agent human-AI teams."
+    },
+    {
+      "arxiv_id": "2611.27556",
+      "title": "Bringing AI Assistance to the Beznau Nuclear Power Plant: A Hierarchical System of LLM Agents for Reactor Monitoring",
+      "abs_url": "https://arxiv.org/abs/2611.27556v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.27556v1",
+      "date": "2026-11-23",
+      "rank": 10,
+      "summary": "A hierarchical multi-agent assistant with source-traceable, read-only sub-agents supports anomaly investigations at an operating nuclear reactor.",
+      "reason": "A rare real-world deployment case with organizational lessons on introducing agentic AI into a safety-critical, traceability-first setting."
+    }
+  ],
+  "rank_model": "claude-opus-4-8",
+  "draw_model": "claude-opus-4-8"
+}
