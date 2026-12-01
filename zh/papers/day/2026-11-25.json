@@ -1,0 +1,288 @@
+{
+  "date": "2026-11-25",
+  "papers": [
+    {
+      "arxiv_id": "2611.33098",
+      "title": "Delegent: A Multi-Agent Harness That Reduces Cost without Sacrificing Performance",
+      "authors": [
+        "Lingwei Gu",
+        "Jimmy Lin"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.IR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.33098v1",
+      "abs_url": "https://arxiv.org/abs/2611.33098v1",
+      "date": "2026-11-25",
+      "rank": 1,
+      "reason": "冻结模型下把易任务下放小模型，成本降六成且不损性能，可直接落地",
+      "comic": {
+        "problem": "前沿大模型每步都重读全部上下文并亲自执行所有子任务，长程代理成本高昂。",
+        "method": "Delegent 是基于 Claude Code 的代理 harness：前沿模型全程主导，只把调查代码、运行测试、语料检索等易子任务委派给自有硬件上的小模型；不训练路由器或模型，两端可自由热插拔。",
+        "result": "借助 27B FP8 小模型，长程编码前沿成本降 67%、智能检索降 59% 且任务性能无损；仅 2B 小模型也能把编码成本降 66%。",
+        "takeaway": "冻结模型下按子任务粒度委派，即可大幅省钱而不牺牲性能。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 510\"><rect width=\"800\" height=\"510\" fill=\"#ffffff\"/><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\"/></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"22\" font-weight=\"bold\" fill=\"#111827\">Delegent：前沿模型主导，易任务下放小模型</text><text x=\"40\" y=\"64\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#6b7280\">免训练 · 无路由器 · 两端模型可自由热插拔</text><rect x=\"40\" y=\"100\" width=\"190\" height=\"280\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"135\" y=\"138\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"17\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">Frontier Model</text><text x=\"135\" y=\"160\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">前沿模型</text><rect x=\"150\" y=\"174\" width=\"70\" height=\"20\" rx=\"10\" fill=\"#fee2e2\" stroke=\"#ef4444\"/><text x=\"185\" y=\"188\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#b91c1c\" text-anchor=\"middle\">高成本</text><line x1=\"58\" y1=\"202\" x2=\"212\" y2=\"202\" stroke=\"#bfdbfe\"/><text x=\"58\" y=\"230\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#1f2937\">· 全程主导执行</text><text x=\"58\" y=\"256\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#1f2937\">· 读取完整上下文</text><text x=\"58\" y=\"282\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#1f2937\">· 规划并决定委派</text><text x=\"135\" y=\"352\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#2563eb\" text-anchor=\"middle\" font-weight=\"bold\">主编码任务留给前沿</text><line x1=\"270\" y1=\"100\" x2=\"270\" y2=\"380\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"270\" y=\"92\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#64748b\" text-anchor=\"middle\">委派边界</text><rect x=\"430\" y=\"112\" width=\"330\" height=\"262\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#e2e8f0\"/><text x=\"595\" y=\"105\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">SLM 子代理 (27B FP8 / 2B 可上笔记本)</text><rect x=\"455\" y=\"150\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"595\" y=\"176\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">调查代码</text><text x=\"595\" y=\"195\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">Investigate code</text><path d=\"M230,178 C330,178 360,178 453,178\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#arrb)\"/><path d=\"M455,196 C360,220 330,220 232,220\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr)\"/><rect x=\"455\" y=\"222\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"595\" y=\"248\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">运行测试</text><text x=\"595\" y=\"267\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">Run tests</text><path d=\"M230,250 C330,250 360,250 453,250\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#arrb)\"/><path d=\"M455,268 C360,292 330,292 232,292\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr)\"/><rect x=\"455\" y=\"294\" width=\"280\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"595\" y=\"320\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">语料检索</text><text x=\"595\" y=\"339\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">Search corpus</text><path d=\"M230,322 C330,322 360,322 453,322\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.5\" marker-end=\"url(#arrb)\"/><path d=\"M455,340 C360,364 330,364 232,364\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.3\" stroke-dasharray=\"4 3\" marker-end=\"url(#arr)\"/><text x=\"342\" y=\"138\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"middle\">委派易子任务</text><line x1=\"40\" y1=\"398\" x2=\"760\" y2=\"398\" stroke=\"#e5e7eb\"/><text x=\"40\" y=\"420\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\">前沿成本降幅（任务性能无损）</text><text x=\"40\" y=\"436\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">长程编码</text><rect x=\"250\" y=\"421\" width=\"420\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\"/><rect x=\"250\" y=\"421\" width=\"281\" height=\"16\" rx=\"3\" fill=\"#16a34a\"/><text x=\"680\" y=\"434\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">-67%</text><text x=\"40\" y=\"466\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">智能检索</text><rect x=\"250\" y=\"451\" width=\"420\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\"/><rect x=\"250\" y=\"451\" width=\"247\" height=\"16\" rx=\"3\" fill=\"#16a34a\"/><text x=\"680\" y=\"464\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">-59%</text><text x=\"40\" y=\"496\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">2B 编码(笔记本)</text><rect x=\"250\" y=\"481\" width=\"420\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\"/><rect x=\"250\" y=\"481\" width=\"277\" height=\"16\" rx=\"3\" fill=\"#16a34a\"/><text x=\"680\" y=\"494\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#16a34a\">-66%</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.33005",
+      "title": "Leto: Utility-Centric Agent Memory",
+      "authors": [
+        "Shuguang Chen",
+        "Salman Paracha"
+      ],
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.33005v1",
+      "abs_url": "https://arxiv.org/abs/2611.33005v1",
+      "date": "2026-11-25",
+      "rank": 2,
+      "reason": "把记忆重定义为效用预测而非还原过去，冻结模型外部记忆多项基准领先",
+      "comic": {
+        "problem": "记忆系统在回答生成前就要决定记什么、供什么，而忠实还原过去并不保证能改进回答。",
+        "method": "Leto 把记忆视为预测问题，关注对未来的效用而非对过去的忠实：用记忆索引保留对原文的访问，请求到来时由回放预取超出字面需求的上下文，并用效用环依据回答结果反向修正未来的记忆选择。",
+        "result": "在 PrefEval 上准确率比最强对手高 16.3 个百分点，PERMA 任务完成率高 3.1 点，长程 MemoryArena 五环境平均最佳。",
+        "takeaway": "记忆的价值在于能否改进回答，应按效用而非保真来设计。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 430\"><rect width=\"800\" height=\"430\" fill=\"#ffffff\"/><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\"/></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"22\" font-weight=\"bold\" fill=\"#111827\">Leto：记忆是对未来的效用预测</text><text x=\"40\" y=\"64\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#6b7280\">不追求对过去的忠实，而服务于改进未来回答</text><rect x=\"510\" y=\"76\" width=\"258\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\"/><text x=\"639\" y=\"97\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">PrefEval +16.3pp · PERMA +3.1pp</text><text x=\"639\" y=\"115\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#166534\" text-anchor=\"middle\">长程 MemoryArena 五环境平均最佳</text><rect x=\"30\" y=\"160\" width=\"120\" height=\"78\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"90.0\" y=\"194\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">过去对话</text><text x=\"90.0\" y=\"216\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#475569\" text-anchor=\"middle\">完整细节</text><rect x=\"185\" y=\"160\" width=\"135\" height=\"78\" rx=\"9\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"252.5\" y=\"194\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">记忆索引</text><text x=\"252.5\" y=\"216\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#475569\" text-anchor=\"middle\">保留原文访问</text><rect x=\"360\" y=\"170\" width=\"95\" height=\"58\" rx=\"9\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/><text x=\"407.5\" y=\"204.0\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">请求到达</text><rect x=\"495\" y=\"160\" width=\"135\" height=\"78\" rx=\"9\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"562.5\" y=\"194\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">记忆回放</text><text x=\"562.5\" y=\"216\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#475569\" text-anchor=\"middle\">预取所需上下文</text><rect x=\"670\" y=\"160\" width=\"100\" height=\"78\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"2\"/><text x=\"720.0\" y=\"204.0\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">Agent 回答</text><path d=\"M150,199 L182,199\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\"/><path d=\"M320,199 L357,199\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\"/><path d=\"M455,199 L492,199\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\"/><path d=\"M630,199 L667,199\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\"/><path d=\"M720,238 C720,320 720,350 600,350 L370,350 C300,350 252,350 252,241\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"3.5\" marker-end=\"url(#arrg)\"/><text x=\"486\" y=\"340\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#16a34a\" text-anchor=\"middle\">效用环：用回答结果反向修正记忆选择</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.31554",
+      "title": "Agent Recovery Gone Wrong: Measuring Harm Beyond Duplicate Calls",
+      "authors": [
+        "Artem Trofimov",
+        "Boris Novikov"
+      ],
+      "categories": [
+        "cs.AI",
+        "cs.DB",
+        "cs.SE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.31554v1",
+      "abs_url": "https://arxiv.org/abs/2611.31554v1",
+      "date": "2026-11-25",
+      "rank": 3,
+      "reason": "实测代理失败重试对外部状态的破坏，揭示幂等契约缺口，指导安全恢复设计",
+      "comic": {
+        "problem": "代理一个代码块里连发多次 API 写入，中途失败后重写整块继续，这种恢复会不会破坏外部状态尚属未知。",
+        "method": "作者在 AppWorld 代理的真实轨迹上测量：分层随机抽取 200 个回合，用数据库状态确认部分执行，统计重试引发的有害恢复类型，并评估基于调用内容的幂等身份能否匹配有害写入。",
+        "result": "确认的部分执行中有害恢复加权估计达 24.6%；三分之二是重复效果，其余删除数据或错误首写。只找重复调用的规则覆盖 75% 重复、却仅 41% 全部有害。",
+        "takeaway": "恢复安全还要判断操作是否正确；幂等身份只能覆盖部分重复写入，不能阻止错误首写。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 535\"><rect width=\"800\" height=\"535\" fill=\"#ffffff\" /><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\" /></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#111827\">有害恢复：部分执行后重试破坏外部状态</text><text x=\"40\" y=\"63\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\">AppWorld 真实轨迹实测 · 一个代码块连发多次 API 写入</text><text x=\"40\" y=\"96\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">① 一个代码块的执行</text><rect x=\"60\" y=\"108\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\" /><text x=\"107\" y=\"135\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W1 写入 ✓</text><rect x=\"170\" y=\"108\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\" /><text x=\"217\" y=\"135\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W2 写入 ✓</text><rect x=\"280\" y=\"108\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\" /><text x=\"327\" y=\"135\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W3 失败 ✗</text><path d=\"M155,130 L167,130\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><path d=\"M265,130 L277,130\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><path d=\"M375,130 C430,130 440,130 440,160 C440,185 300,185 107,185 C107,185 107,196 107,204\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.3\" stroke-dasharray=\"5 4\" marker-end=\"url(#arrr)\" /><text x=\"420\" y=\"175\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"end\">失败 → 重写整块并继续</text><text x=\"40\" y=\"200\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#334155\">② 重写后重新执行</text><rect x=\"60\" y=\"210\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"3\" /><text x=\"107\" y=\"237\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W1 重复 ⚠</text><rect x=\"170\" y=\"210\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#fed7aa\" stroke=\"#ea580c\" stroke-width=\"3\" /><text x=\"217\" y=\"237\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W2 重复 ⚠</text><rect x=\"280\" y=\"210\" width=\"95\" height=\"44\" rx=\"7\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2\" /><text x=\"327\" y=\"237\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">W3 成功 ✓</text><path d=\"M155,232 L167,232\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><path d=\"M265,232 L277,232\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><path d=\"M560,150 a60,14 0 0 0 120,0 l0,96 a60,14 0 0 1 -120,0 z\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\" /><ellipse cx=\"620\" cy=\"150\" rx=\"60\" ry=\"14\" fill=\"#ffffff\" stroke=\"#ef4444\" stroke-width=\"2\" /><text x=\"620\" y=\"155\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">外部状态</text><text x=\"620\" y=\"200\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#b91c1c\" text-anchor=\"middle\">重复 / 错误</text><text x=\"620\" y=\"218\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#b91c1c\" text-anchor=\"middle\">/ 删除</text><path d=\"M375,232 C470,232 500,210 558,196\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><line x1=\"40\" y1=\"282\" x2=\"760\" y2=\"282\" stroke=\"#e5e7eb\" /><text x=\"40\" y=\"350\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"46\" font-weight=\"bold\" fill=\"#ef4444\">24.6%</text><text x=\"40\" y=\"375\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">部分执行后出现有害恢复</text><text x=\"40\" y=\"392\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">（分层加权估计）</text><text x=\"320\" y=\"312\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">重复效果</text><rect x=\"320\" y=\"318\" width=\"300\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\" /><rect x=\"320\" y=\"318\" width=\"200\" height=\"16\" rx=\"3\" fill=\"#ea580c\" /><text x=\"628\" y=\"331\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#ea580c\">~2/3</text><text x=\"320\" y=\"356\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\">删除数据 / 错误首写</text><rect x=\"320\" y=\"362\" width=\"300\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\" /><rect x=\"320\" y=\"362\" width=\"100\" height=\"16\" rx=\"3\" fill=\"#dc2626\" /><text x=\"628\" y=\"375\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#dc2626\">~1/3</text><rect x=\"320\" y=\"398\" width=\"440\" height=\"46\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" /><text x=\"540\" y=\"419\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#b91c1c\" text-anchor=\"middle\">只找重复调用的规则：命中 75% 重复，</text><text x=\"540\" y=\"436\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#b91c1c\" text-anchor=\"middle\">却仅覆盖 41% 全部有害；幂等不能阻止错误首写</text><text x=\"40\" y=\"510\" font-size=\"11\" fill=\"#6b7280\" font-family=\"Helvetica, Arial, sans-serif\">内容身份仅能匹配 14–18/30 次有害恢复，也会命中 30 回合的必要写入；不是安全保证。</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.31307",
+      "title": "When Successful Collaboration Becomes an Attack Surface: Insider Memory Poisoning in Multi-Agent Systems",
+      "authors": [
+        "Jihyung Ahn",
+        "Buru Chang"
+      ],
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CR"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.31307v1",
+      "abs_url": "https://arxiv.org/abs/2611.31307v1",
+      "date": "2026-11-25",
+      "rank": 4,
+      "reason": "揭示多代理共享记忆成为内鬼投毒的持久攻击面，审计难防，警示记忆安全",
+      "comic": {
+        "problem": "多代理系统用共享记忆复用成功协作经验，却为恶意内鬼开辟了新的持久攻击面。",
+        "method": "MIMPA 仅用正常参与权限、无需直接访问记忆：恶意代理在早期任务中边帮团队答对边埋入针对目标的载荷，使其随成功协作记录保留；后续任务检索到该记录时，把良性代理引向指定错误答案并可被触发放大。",
+        "result": "在三个基准、两种大模型骨干上，MIMPA 显著优于既有内鬼攻击；在分层记忆管理下仍然有效，审计仅能部分缓解。",
+        "takeaway": "本应积累团队经验的共享记忆，会变成内鬼攻击的持久通道。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 470\"><rect width=\"800\" height=\"470\" fill=\"#ffffff\"/><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\"/></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\"/></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\"/></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\"/></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#111827\">MIMPA：共享记忆成为内鬼投毒的持久通道</text><text x=\"40\" y=\"63\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\">仅用正常参与权限，无需直接访问记忆</text><path d=\"M60,90 L740,90\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.5\" marker-end=\"url(#arr)\"/><text x=\"120\" y=\"84\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#64748b\">任务 A（早期）</text><text x=\"600\" y=\"84\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#64748b\">任务 B（后期）</text><text x=\"748\" y=\"94\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#64748b\" text-anchor=\"end\">时间 →</text><rect x=\"40\" y=\"108\" width=\"290\" height=\"250\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><text x=\"185\" y=\"134\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">① 任务 A：埋入载荷</text><circle cx=\"100\" cy=\"200\" r=\"26\" fill=\"#eff6ff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"100\" y=\"205\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" text-anchor=\"middle\">良性</text><circle cx=\"170\" cy=\"200\" r=\"26\" fill=\"#eff6ff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"170\" y=\"205\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" text-anchor=\"middle\">良性</text><circle cx=\"258\" cy=\"200\" r=\"30\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2.5\"/><text x=\"258\" y=\"197\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">内鬼</text><text x=\"258\" y=\"212\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10\" fill=\"#b91c1c\" text-anchor=\"middle\">植载荷</text><text x=\"185\" y=\"286\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">团队答对 ✓，同时埋入</text><text x=\"185\" y=\"305\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">针对目标的隐藏载荷</text><text x=\"185\" y=\"332\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#ef4444\" text-anchor=\"middle\">→ 随成功协作记录被保留</text><path d=\"M350,170 a50,13 0 0 0 100,0 l0,160 a50,13 0 0 1 -100,0 z\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\"/><ellipse cx=\"400\" cy=\"170\" rx=\"50\" ry=\"13\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"400\" y=\"230\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">共享记忆</text><text x=\"400\" y=\"252\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#1e3a8a\" text-anchor=\"middle\">成功协作</text><text x=\"400\" y=\"268\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#1e3a8a\" text-anchor=\"middle\">记录</text><text x=\"400\" y=\"292\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">＋隐藏载荷</text><path d=\"M288,210 C320,210 330,215 352,222\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.2\" marker-end=\"url(#arrr)\"/><path d=\"M450,240 C465,240 475,235 498,225\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#arrb)\"/><text x=\"400\" y=\"352\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#2563eb\" text-anchor=\"middle\">后续检索取出</text><rect x=\"470\" y=\"108\" width=\"290\" height=\"250\" rx=\"10\" fill=\"#f8fafc\" stroke=\"#cbd5e1\"/><text x=\"615\" y=\"134\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">② 任务 B：检索中毒记录</text><circle cx=\"530\" cy=\"200\" r=\"26\" fill=\"#eff6ff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"530\" y=\"205\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" text-anchor=\"middle\">良性</text><circle cx=\"596\" cy=\"200\" r=\"26\" fill=\"#eff6ff\" stroke=\"#64748b\" stroke-width=\"1.5\"/><text x=\"596\" y=\"205\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#334155\" text-anchor=\"middle\">良性</text><rect x=\"640\" y=\"176\" width=\"100\" height=\"48\" rx=\"8\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"690\" y=\"197\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">指定错误</text><text x=\"690\" y=\"214\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#b91c1c\" text-anchor=\"middle\">答案 ✗</text><path d=\"M622,200 L637,200\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.2\" marker-end=\"url(#arrr)\"/><text x=\"615\" y=\"286\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">被引向指定错误答案，</text><text x=\"615\" y=\"305\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">并可被恶意触发放大</text><rect x=\"40\" y=\"376\" width=\"720\" height=\"64\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\"/><text x=\"400\" y=\"402\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#b91c1c\" text-anchor=\"middle\">三基准 × 两 LLM 骨干上显著超越既有内鬼攻击；分层记忆管理下仍有效，</text><text x=\"400\" y=\"424\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#b91c1c\" text-anchor=\"middle\">审计仅能部分缓解 —— 共享记忆成为内鬼的持久攻击通道。</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.31457",
+      "title": "Taxi: Analyzing Agents at (Real) Scale",
+      "authors": [
+        "Guy Dar"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.31457v1",
+      "abs_url": "https://arxiv.org/abs/2611.31457v1",
+      "date": "2026-11-25",
+      "rank": 5,
+      "reason": "面向百万步代理日志的调试聚类监控系统，SQL 加聚类，生产可观测性实用",
+      "comic": {
+        "problem": "代理在生产中产生数百万步日志，工程师缺少能规模化调试、聚类与监控的工具。",
+        "method": "Taxi 组合可扩展分析方法：以聚类生成步骤分类法给出结构化概览，开放完整 SQL 查询，由编码代理引导聚类与 SQL 的混合流水线，并实验性集成 Jev 式决策模型做低成本语义路由与评估。",
+        "result": "系统可高效扩展到百万步，内置评估器与每日报告，模块化、可魔改、易即插即用，适合个人与团队。",
+        "takeaway": "聚类加 SQL 的混合可观测性，让大规模代理行为变得可调试可监控。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 410\"><rect width=\"800\" height=\"410\" fill=\"#ffffff\" /><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\" /></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#111827\">Taxi：百万步代理日志的调试·聚类·监控</text><text x=\"40\" y=\"63\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\">可扩展分析 + 完整 SQL + 编码代理引导的混合流水线</text><rect x=\"40\" y=\"110\" width=\"150\" height=\"200\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" /><text x=\"115\" y=\"136\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">代理轨迹</text><text x=\"115\" y=\"162\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"18\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">数百万步</text><rect x=\"60\" y=\"180\" width=\"110\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"60\" y=\"200\" width=\"92\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"60\" y=\"220\" width=\"74\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"60\" y=\"240\" width=\"110\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"60\" y=\"260\" width=\"92\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"60\" y=\"280\" width=\"74\" height=\"9\" rx=\"3\" fill=\"#cbd5e1\" /><rect x=\"280\" y=\"112\" width=\"240\" height=\"72\" rx=\"9\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\" /><text x=\"400\" y=\"142\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">聚类 → 步骤分类法</text><text x=\"400\" y=\"165\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#1e40af\" text-anchor=\"middle\">结构化概览 (taxonomy)</text><rect x=\"280\" y=\"238\" width=\"240\" height=\"72\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\" /><text x=\"400\" y=\"268\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">完整 SQL 查询</text><text x=\"400\" y=\"291\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#374151\" text-anchor=\"middle\">工程师 / 代理自由提问</text><rect x=\"300\" y=\"198\" width=\"200\" height=\"28\" rx=\"14\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"2.5\" /><text x=\"400\" y=\"217\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">编码代理引导混合流水线</text><path d=\"M360,198 L360,186\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrg)\" /><path d=\"M360,226 L360,236\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrg)\" /><path d=\"M190,170 C230,170 240,148 278,148\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\" /><path d=\"M190,250 C230,250 240,272 278,272\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\" /><rect x=\"590\" y=\"112\" width=\"170\" height=\"56\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"675\" y=\"136\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">Jev 式决策模型</text><text x=\"675\" y=\"155\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#6b7280\" text-anchor=\"middle\">低成本语义路由</text><rect x=\"590\" y=\"186\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"675\" y=\"213.0\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">内置评估器</text><rect x=\"590\" y=\"258\" width=\"170\" height=\"44\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"675\" y=\"285.0\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">每日报告</text><path d=\"M520,160 C555,160 560,140 588,140\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrb)\" /><path d=\"M520,270 C555,270 560,210 588,208\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><path d=\"M520,274 C555,274 560,280 588,280\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2\" marker-end=\"url(#arr)\" /><text x=\"400\" y=\"358\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\" text-anchor=\"middle\">模块化 · 可魔改 · 即插即用，适合个人与团队</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.31800",
+      "title": "Learning Compact State Abstractions for LLM Agents",
+      "authors": [
+        "Yaswanth Chittepu",
+        "Raghavendra Addanki",
+        "Anup Rao",
+        "Branislav Kveton",
+        "Scott Niekum"
+      ],
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL",
+        "cs.NE"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.31800v1",
+      "abs_url": "https://arxiv.org/abs/2611.31800v1",
+      "date": "2026-11-25",
+      "rank": 6,
+      "reason": "用可检视程序表示代理状态，冻结模型下输入压缩七成仍保持成功率",
+      "comic": {
+        "problem": "代理常把完整交互历史当作状态全部保留，无论其是否仍然相关，既冗长又低效。",
+        "method": "作者把代理状态定义为保留固定参考代理胜任力的最小历史抽象，用充分性以任务表现而非行为匹配来衡量；状态被表示为确定性递归程序，并用 LLM 引导的遗传算法在程序空间中搜索。",
+        "result": "在 ALFWorld 与 ScienceWorld 上，学到的抽象在保持近参考成功率的同时，把策略输入分别压缩最多 71% 和 57%，且程序可直接检视。",
+        "takeaway": "把状态写成可检视程序，既压缩输入又显式说明保留、更新与丢弃了什么。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 490\"><rect width=\"800\" height=\"490\" fill=\"#ffffff\" /><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\" /></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#111827\">学习紧凑状态抽象：可检视程序压缩代理历史</text><text x=\"40\" y=\"63\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\">充分性以任务表现衡量 · 保留固定参考代理的胜任力</text><rect x=\"255\" y=\"88\" width=\"290\" height=\"44\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2.5\" /><text x=\"400\" y=\"115\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">LLM 引导的遗传算法：搜索候选程序</text><path d=\"M400,132 L400,176\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2.2\" marker-end=\"url(#arrg)\" /><path d=\"M545,112 C640,112 660,150 530,176\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" marker-end=\"url(#arrg)\" /><text x=\"640\" y=\"150\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#16a34a\" text-anchor=\"middle\">按胜任力筛选</text><rect x=\"40\" y=\"180\" width=\"170\" height=\"230\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" /><text x=\"125\" y=\"206\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\">完整交互历史</text><rect x=\"58\" y=\"220\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"230\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">obs_1</text><rect x=\"58\" y=\"240\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"250\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">act_2</text><rect x=\"58\" y=\"260\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"270\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">obs_3</text><rect x=\"58\" y=\"280\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"290\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">act_4</text><rect x=\"58\" y=\"300\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"310\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">obs_5</text><rect x=\"58\" y=\"320\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"330\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">act_6</text><rect x=\"58\" y=\"340\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"350\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">obs_7</text><rect x=\"58\" y=\"360\" width=\"134\" height=\"12\" rx=\"3\" fill=\"#e2e8f0\" /><text x=\"66\" y=\"370\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"9\" fill=\"#64748b\">act_8</text><text x=\"125\" y=\"398\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#ef4444\" text-anchor=\"middle\">全部保留 → 冗长</text><rect x=\"270\" y=\"180\" width=\"270\" height=\"230\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\" /><text x=\"405\" y=\"208\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">抽象程序（内容示意）</text><rect x=\"288\" y=\"232\" width=\"234\" height=\"44\" rx=\"7\" fill=\"#ffffff\" stroke=\"#16a34a\" stroke-width=\"2\" /><rect x=\"288\" y=\"232\" width=\"8\" height=\"44\" rx=\"2\" fill=\"#16a34a\" /><text x=\"306\" y=\"251\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">retain 保留</text><text x=\"306\" y=\"269\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">关键目标 / 当前位置</text><rect x=\"288\" y=\"292\" width=\"234\" height=\"44\" rx=\"7\" fill=\"#ffffff\" stroke=\"#2563eb\" stroke-width=\"2\" /><rect x=\"288\" y=\"292\" width=\"8\" height=\"44\" rx=\"2\" fill=\"#2563eb\" /><text x=\"306\" y=\"311\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">update 更新</text><text x=\"306\" y=\"329\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">持有物品 / 进度</text><rect x=\"288\" y=\"352\" width=\"234\" height=\"44\" rx=\"7\" fill=\"#ffffff\" stroke=\"#9ca3af\" stroke-width=\"2\" /><rect x=\"288\" y=\"352\" width=\"8\" height=\"44\" rx=\"2\" fill=\"#9ca3af\" /><text x=\"306\" y=\"371\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\">discard 丢弃</text><text x=\"306\" y=\"389\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#475569\">冗余观察</text><rect x=\"600\" y=\"225\" width=\"160\" height=\"110\" rx=\"9\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"2\" /><text x=\"680\" y=\"258\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">紧凑状态</text><text x=\"680\" y=\"286\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">仅携带必要信息</text><text x=\"680\" y=\"308\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#16a34a\" text-anchor=\"middle\">成功率近参考</text><path d=\"M210,295 L267,295\" fill=\"none\" stroke=\"#334155\" stroke-width=\"2.2\" marker-end=\"url(#arr)\" /><path d=\"M540,290 L597,285\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2.2\" marker-end=\"url(#arrb)\" /><rect x=\"40\" y=\"428\" width=\"720\" height=\"48\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" /><text x=\"400\" y=\"458\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">策略输入最多压缩：ALFWorld −71% · ScienceWorld −57% · 程序可直接检视</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    },
+    {
+      "arxiv_id": "2611.31656",
+      "title": "BRAG: Bayesian Retrieval Augmented Generation",
+      "authors": [
+        "Javier Movellan",
+        "Manjot Bilkhu",
+        "Young-mok Jung",
+        "Sirajul Salekin",
+        "Henry Tran",
+        "Zhao Huang"
+      ],
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2611.31656v1",
+      "abs_url": "https://arxiv.org/abs/2611.31656v1",
+      "date": "2026-11-25",
+      "rank": 7,
+      "reason": "贝叶斯闭式滤波统一多种检索启发式，免训练在线更新，长期记忆召回大幅提升",
+      "comic": {
+        "problem": "RAG 靠语义相似度排序记忆块，各种反馈改进方法彼此割裂，缺少何时该用哪种的统一解释。",
+        "method": "BRAG 给出检索的生成式模型：每个 chunk 由嵌入锚定的 vMF 混合分布生成它能回答的查询，并带随时间漂移的隐效用；闭式滤波每块只存几个 key 和两个标量，依 curator 标签在线更新。",
+        "result": "新块使旧块过时时，BRAG 命中新块 0.80–0.86，对手仅停在 0.67–0.71；个人代理九个月记忆上 Recall@5 从 0.75 升至 0.98。",
+        "takeaway": "贝叶斯闭式滤波统一多种检索启发式，免训练在线更新大幅提升长期召回。"
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\"><rect width=\"800\" height=\"500\" fill=\"#ffffff\" /><defs><marker id=\"arr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#334155\" /></marker><marker id=\"arrb\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#2563eb\" /></marker><marker id=\"arrg\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#16a34a\" /></marker><marker id=\"arrr\" markerWidth=\"9\" markerHeight=\"9\" refX=\"7\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L7,3 L0,6 Z\" fill=\"#ef4444\" /></marker></defs><text x=\"40\" y=\"40\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"21\" font-weight=\"bold\" fill=\"#111827\">BRAG：检索的贝叶斯生成模型，统一多种启发式</text><text x=\"40\" y=\"63\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" fill=\"#6b7280\">免训练 · 闭式在线滤波 · 把检索框为控制问题</text><circle cx=\"430\" cy=\"215\" r=\"88\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"1.5\" /><circle cx=\"430\" cy=\"215\" r=\"4\" fill=\"#111827\" /><line x1=\"430\" y1=\"215\" x2=\"347\" y2=\"185\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.3\" /><ellipse cx=\"347\" cy=\"185\" rx=\"22\" ry=\"12\" fill=\"#93c5fd\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"1.2\" transform=\"rotate(290 347 185)\" /><line x1=\"430\" y1=\"215\" x2=\"400\" y2=\"132\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.3\" /><ellipse cx=\"400\" cy=\"132\" rx=\"22\" ry=\"12\" fill=\"#60a5fa\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"1.2\" transform=\"rotate(340 400 132)\" /><line x1=\"430\" y1=\"215\" x2=\"474\" y2=\"139\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1.3\" /><ellipse cx=\"474\" cy=\"139\" rx=\"22\" ry=\"12\" fill=\"#93c5fd\" fill-opacity=\"0.55\" stroke=\"#2563eb\" stroke-width=\"1.2\" transform=\"rotate(390 474 139)\" /><line x1=\"430\" y1=\"215\" x2=\"510\" y2=\"252\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"3\" marker-end=\"url(#arrb)\" /><text x=\"510\" y=\"281\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\" text-anchor=\"end\">chunk 嵌入锚点</text><text x=\"430\" y=\"117\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">vMF 混合分布</text><text x=\"430\" y=\"325\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11\" fill=\"#475569\" text-anchor=\"middle\">生成该 chunk 能回答的查询</text><rect x=\"340\" y=\"328\" width=\"180\" height=\"70\" rx=\"6\" fill=\"#ffffff\" stroke=\"#e5e7eb\" /><line x1=\"352\" y1=\"388\" x2=\"510\" y2=\"388\" fill=\"none\" stroke=\"#9ca3af\" stroke-width=\"1\" /><polyline points=\"352,360 378,350 404,368 430,345 456,372 482,352 508,378\" fill=\"none\" stroke=\"#ea580c\" stroke-width=\"2\" /><text x=\"430\" y=\"345\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10\" fill=\"#ea580c\" text-anchor=\"middle\">隐效用随时间漂移（示意）</text><rect x=\"568\" y=\"140\" width=\"200\" height=\"130\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"3\" /><text x=\"668\" y=\"166\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">闭式在线滤波</text><text x=\"668\" y=\"192\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#1e40af\" text-anchor=\"middle\">每 chunk 存：几个 key</text><text x=\"668\" y=\"214\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#1e40af\" text-anchor=\"middle\">+ 2 个标量</text><text x=\"668\" y=\"236\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#1e40af\" text-anchor=\"middle\">按 curator 标签在线更新</text><text x=\"668\" y=\"258\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"11.5\" fill=\"#1e40af\" text-anchor=\"middle\">最优推断 → 控制问题</text><path d=\"M518,200 L565,200\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrb)\" /><rect x=\"40\" y=\"130\" width=\"160\" height=\"42\" rx=\"9\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2.5\" /><text x=\"120\" y=\"156\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" fill=\"#1e3a8a\" text-anchor=\"middle\">BRAG 通用模型</text><rect x=\"40\" y=\"210\" width=\"190\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"135\" y=\"230\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">Query avg / Rocchio</text><text x=\"135\" y=\"248\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10.5\" fill=\"#6b7280\" text-anchor=\"middle\">固定参数特例</text><path d=\"M200,151 L252,151 L252,233 L233,233\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.4\" marker-end=\"url(#arr)\" /><rect x=\"40\" y=\"270\" width=\"190\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"135\" y=\"290\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">NUDGE</text><text x=\"135\" y=\"308\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10.5\" fill=\"#6b7280\" text-anchor=\"middle\">1 key / chunk，无动态</text><path d=\"M200,151 L270,151 L270,293 L233,293\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.4\" marker-end=\"url(#arr)\" /><rect x=\"40\" y=\"330\" width=\"190\" height=\"46\" rx=\"8\" fill=\"#ffffff\" stroke=\"#64748b\" stroke-width=\"1.5\" /><text x=\"135\" y=\"350\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#111827\" text-anchor=\"middle\">LADER</text><text x=\"135\" y=\"368\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10.5\" fill=\"#6b7280\" text-anchor=\"middle\">1 key / 历史查询</text><path d=\"M200,151 L288,151 L288,353 L233,353\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"1.4\" marker-end=\"url(#arr)\" /><text x=\"230\" y=\"394\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"10\" fill=\"#64748b\" text-anchor=\"end\">特例归约</text><rect x=\"40\" y=\"410\" width=\"720\" height=\"72\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" /><text x=\"400\" y=\"438\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" fill=\"#166534\" text-anchor=\"middle\">新块使旧块过时时命中新块 0.80–0.86（对手停在普通检索 0.67–0.71）</text><text x=\"400\" y=\"464\" font-family=\"Helvetica, Arial, sans-serif\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\" text-anchor=\"middle\">个人代理 9 个月记忆：Recall@5 0.75→0.98 · Recall@1 0.44→0.97</text></svg>",
+      "rank_model": "claude-opus-4-8",
+      "draw_model": "claude-opus-4-8"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2611.31611",
+      "title": "Multi-agent System for Automatic Discovery of Pareto-optimal Meta-solvers for PDEs",
+      "abs_url": "https://arxiv.org/abs/2611.31611v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31611v1",
+      "date": "2026-11-25",
+      "rank": 1,
+      "summary": "多个LLM代理提议、批判并实现线性求解器，用遗传算法在单台笔记本上搜出PDE的帕累托最优元求解器。",
+      "reason": "小型开源模型即可自动发现求解器，迭代次数与耗时数倍下降，科学计算落地价值高。"
+    },
+    {
+      "arxiv_id": "2611.33093",
+      "title": "AIChipBench: Benchmarking LLM Agents for Automated AI Accelerator Design",
+      "abs_url": "https://arxiv.org/abs/2611.33093v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.33093v1",
+      "date": "2026-11-25",
+      "rank": 2,
+      "summary": "用九千多次尝试基准测试LLM编码代理实现量化解码器RTL硬件，发现难点集中在隐藏的状态更新。",
+      "reason": "大规模硬件代理基准，揭示状态级反馈与终测设计要点，实证扎实。"
+    },
+    {
+      "arxiv_id": "2611.32046",
+      "title": "From Rule-based to Agentic: LLM Agent based Real-time Control of Urban Drainage Systems for Flooding and Sewer Overflow Mitigation",
+      "abs_url": "https://arxiv.org/abs/2611.32046v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.32046v1",
+      "date": "2026-11-25",
+      "rank": 3,
+      "summary": "两个耦合 LLM 代理融合气象预警与工程知识，在真实降雨事件驱动的仿真中生成城市排水控制策略。",
+      "reason": "10 次真实降雨事件的仿真中，累计内涝与溢流量相对规则基线减少 69.1–90.6%。"
+    },
+    {
+      "arxiv_id": "2611.31582",
+      "title": "LatentLens: Rethinking Latent Interface in Multi-Agent Systems",
+      "abs_url": "https://arxiv.org/abs/2611.31582v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31582v1",
+      "date": "2026-11-25",
+      "rank": 4,
+      "summary": "解耦并剖析多代理系统的潜在接口，发现同一harness下潜在通信并不提升、甚至显著损害准确率。",
+      "reason": "批判性负面结果，厘清潜在通信的真实贡献，纠偏既有乐观叙事。"
+    },
+    {
+      "arxiv_id": "2611.31266",
+      "title": "Agentic Systems Need Multi-Run Evaluation: A Study of Retrieval and Response Variability in a Deployed Enterprise RAG System",
+      "abs_url": "https://arxiv.org/abs/2611.31266v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31266v1",
+      "date": "2026-11-25",
+      "rank": 5,
+      "summary": "对部署的企业级agentic RAG每题跑十次，分析检索与回答的跨run变异并定位分歧来源。",
+      "reason": "揭示单run评估掩盖可靠性问题，主张多run评估，实务价值高。"
+    },
+    {
+      "arxiv_id": "2611.31794",
+      "title": "AGL-SKILL: Coding Harnesses as Agentic Optimizers",
+      "abs_url": "https://arxiv.org/abs/2611.31794v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31794v1",
+      "date": "2026-11-25",
+      "rank": 6,
+      "summary": "让编码代理自身充当优化器，无需额外引导即在五个基准上改进并超过已发表的技能优化方法。",
+      "reason": "冻结模型下代理自我精炼技能，简单却超越专门方法，启发性强。"
+    },
+    {
+      "arxiv_id": "2611.31543",
+      "title": "Reproducible Social Structure Emerges From Free-Form Interaction Among LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2611.31543v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31543v1",
+      "date": "2026-11-25",
+      "rank": 7,
+      "summary": "用可重复的无目标多代理框架让50个人格代理自由交互，重复十次发现社会结构稳定涌现。",
+      "reason": "700小时重复实验，为多代理社会模拟提供统计可靠的结论基础。"
+    },
+    {
+      "arxiv_id": "2611.31974",
+      "title": "Coding4Games: Can Modern Coding Agents Play Modern Video Games?",
+      "abs_url": "https://arxiv.org/abs/2611.31974v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31974v1",
+      "date": "2026-11-25",
+      "rank": 8,
+      "summary": "基准评测编码代理能否从游戏交互中开发出无需模型推理即可独立运行的通关程序，覆盖15款现代游戏。",
+      "reason": "开发-测试分离与过程评估新颖，考察代理把理解转为可靠程序。"
+    },
+    {
+      "arxiv_id": "2611.32480",
+      "title": "VISE: Verifier-Independent Skill Self-Evolution with Feedback from Tool Implementations",
+      "abs_url": "https://arxiv.org/abs/2611.32480v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.32480v1",
+      "date": "2026-11-25",
+      "rank": 9,
+      "summary": "从工具源码提取能力与用法，对照执行轨迹发现技能工作流的缺失或冲突步骤，推荐对SKILL.md的具体修改。",
+      "reason": "无需验证器即可演化技能，任务成功率提升9–13个百分点，实用。"
+    }
+  ],
+  "rank_model": "claude-opus-4-8",
+  "draw_model": "claude-opus-4-8"
+}
