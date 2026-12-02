@@ -18,9 +18,7 @@ permissions:
 jobs:
   validate:
     if: ${{ github.event_name == 'pull_request' && vars.BILINGUAL_ENABLED == 'true' }}
-    runs-on:
-    - self-hosted
-    - Linux
+    runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
@@ -42,9 +40,7 @@ jobs:
         git -C edition diff --check
   request-rebuild:
     if: ${{ github.event_name == 'push' && vars.BILINGUAL_ENABLED == 'true' }}
-    runs-on:
-    - self-hosted
-    - Linux
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       actions: write

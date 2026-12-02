@@ -2,7 +2,8 @@
 
 This `zh` branch owns its language-specific prompts, paper-comic skill,
 keywords, candidate history, Hugging Face cache, and localized site with full
-historical data. Its published path is `/yrdy/claude-arxiv-agent/zh/`.
+historical data. It is published at
+[https://licheng5625.github.io/claude-arxiv-agent/zh/](https://licheng5625.github.io/claude-arxiv-agent/zh/).
 
 Shared Python and shell scripts, generation workflows, tests, and publication
 logic are maintained only on `main`. Run manual workflows from `main` with
@@ -18,5 +19,5 @@ bash /path/to/main/local.sh /path/to/zh
 The launcher materializes ignored runtime scripts from `main` into this checkout
 so existing prompt commands such as `python3 build_site.py` remain usable. Do not
 commit runtime scripts here or merge `main` wholesale into a language branch.
-See the [main documentation](https://github.tools.sap/yrdy/claude-arxiv-agent/blob/main/README.md)
-for schedules, setup, previews, and migration instructions.
+See the [main documentation](https://github.com/licheng5625/claude-arxiv-agent/blob/main/README.md)
+for schedules, setup, previews, and publication instructions.
