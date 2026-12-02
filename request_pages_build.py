@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Request and verify a GHES branch-based Pages build for a published commit."""
+"""Request and verify a branch-based GitHub Pages build for a published commit."""
 
 import json
 import os

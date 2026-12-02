@@ -25,9 +25,7 @@ permissions:
   pages: write
 jobs:
   select-languages:
-    runs-on:
-    - self-hosted
-    - Linux
+    runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.select.outputs.matrix }}
     steps:

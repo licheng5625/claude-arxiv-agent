@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Assemble committed language branches and publish one signed GHES Pages tree.
+# Assemble committed language branches and publish one signed GitHub Pages tree.
 set -euo pipefail
 
 : "${GH_TOKEN:?GH_TOKEN is required}"

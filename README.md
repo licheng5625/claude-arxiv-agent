@@ -8,8 +8,8 @@ paper-figure SVG diagrams, a runners-up shortlist, and weekly Hugging Face check
 | Branch | Responsibility | Published path |
 | --- | --- | --- |
 | `main` | Shared Python and shell scripts, workflows, tests, and documentation | Root redirects to English |
-| `zh` | Chinese prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/zh/` |
-| `en` | English prompts, skill/style instructions, keywords, data, and localized site | `/yrdy/claude-arxiv-agent/en/` |
+| `zh` | Chinese prompts, skill/style instructions, keywords, data, and localized site | `/claude-arxiv-agent/zh/` |
+| `en` | English prompts, skill/style instructions, keywords, data, and localized site | `/claude-arxiv-agent/en/` |
 
 The language branches contain no shared Python or shell implementation. Each owns
 its candidate history, explanations, SVGs, shortlist, HF cache, indexes, and dated
@@ -33,10 +33,10 @@ rebuild, publication, and scheduling logic remain on `main`.
 
 ## Automation
 
-All schedules are defined on the default branch, `main`. Set the repository
-variable `BILINGUAL_ENABLED=true` after all migration PRs have merged. Until then,
-scheduled generation and language-branch forwarding are disabled. Manual previews
-remain available without activating production workflows.
+All schedules are defined on the default branch, `main`. Workflows run on GitHub-hosted `ubuntu-latest` runners. Set the repository
+variable `BILINGUAL_ENABLED=true` after configuring and validating the model
+secrets described below. Until then, scheduled generation and language-branch
+forwarding are disabled. Manual previews and Pages rebuilds remain available.
 
 | Workflow | Chinese schedule (UTC) | English schedule (UTC) | Manual inputs |
 | --- | --- | --- | --- |
@@ -69,7 +69,7 @@ model failure; abrupt process termination remains outside that restoration path.
 
 ## Pages publication
 
-Configure GHES Pages to build from the root of `gh-pages` (`legacy` build type).
+Configure GitHub Pages to build from the root of `gh-pages` (`legacy` build type).
 The shared publish job runs on `main`, using one `github-pages` environment and
 one `pages` concurrency group. The environment must permit `main` and `gh-pages`.
 Language push forwarding runs the publishing workflow on `main`, so deployments
@@ -98,14 +98,11 @@ python3 assemble_site.py /path/to/zh/site /path/to/en/site /tmp/paper-comic-prev
 python3 -m http.server --directory /tmp/paper-comic-preview 8765
 ```
 
-For a read-only Actions preview before merging the migration PRs:
+For a read-only Actions preview:
 
 ```bash
-gh workflow run deploy-pages.yml --repo github.tools.sap/yrdy/claude-arxiv-agent \
-  --ref feat/bilingual-branches \
-  -f preview=true \
-  -f preview_zh_branch=feat/chinese-language-content \
-  -f preview_en_branch=feat/import-english-edition
+gh workflow run deploy-pages.yml --repo licheng5625/claude-arxiv-agent \
+  --ref main -f preview=true
 ```
 
 The preview runs behavior/syntax checks, materializes the same scripts into both
@@ -115,24 +112,31 @@ snapshots. Its token is read-only; it skips rebuild commits and production Pages
 `PAGES_EN_BRANCH` for committed-snapshot previews with the usual repository/API
 environment and `GH_TOKEN`.
 
-## Migration order
+## Public GitHub setup
 
-1. Merge the Chinese content PR into `zh` and the English import PR into `en`.
-   Both destination branches start from an existing signed `main` commit to keep
-   the PRs reviewable. Their forwarding entry points stay disabled until activation.
-2. Merge the shared implementation PR into `main`. This removes Chinese content
-   from `main` only after it has been preserved on `zh`.
-3. Confirm Pages publishes `gh-pages` and the environment permits `main` and
-   `gh-pages`. Set `BILINGUAL_ENABLED=true`, then run `Rebuild & Deploy Pages` from
-   `main` with `language=all`. Verify both paths, history, anchors, and model/upvote fields.
-4. After successful live validation, disable the old vTen daily/HF/digest schedules.
-   An old English Pages URL redirect and old-repository schedule cutover are separate
-   changes. The migration PRs do not publish production Pages or disable those tasks.
+The public repository is [licheng5625/claude-arxiv-agent](https://github.com/licheng5625/claude-arxiv-agent).
+The published site is [Paper Comic Daily](https://licheng5625.github.io/claude-arxiv-agent/).
+The `main`, `zh`, `en`, and `gh-pages` branches retain the existing repository history.
 
-English Git history remains in the original repository; its complete content
-snapshot is imported from the recorded source revision. Do not merge `main`
-wholesale into a language branch or merge language branches into each other.
-Code fixes belong on `main`; prompts and content fixes belong on the edition branch.
+1. Configure Actions secrets `ANTHROPIC_API_KEY` and `ANTHROPIC_BASE_URL`.
+   The base URL must be reachable from a GitHub-hosted runner and provide both
+   Anthropic Messages and OpenAI Responses endpoints for the configured models.
+   A local `localhost` proxy cannot be used by hosted runners. GitHub does not
+   export secret values from another repository; configure them separately.
+2. Allow GitHub Actions to create pull requests. Weekly HF synchronization
+   requests review from `licheng5625`.
+3. Configure Pages to publish the root of `gh-pages` with the `legacy` build type.
+   If the `github-pages` environment restricts deployment branches, permit
+   `main` and `gh-pages`.
+4. Run a read-only preview, then run `Rebuild & Deploy Pages` from `main` with
+   `language=all`. These workflows do not require model secrets.
+5. Validate model generation, then set `BILINGUAL_ENABLED=true` to activate
+   the daily and weekly schedules and language-branch publication forwarding.
+
+The source repository and its schedules are managed separately. Shared code fixes
+belong on `main`; prompts and content fixes belong on the corresponding edition
+branch. Do not merge `main` wholesale into a language branch or merge the language
+branches into each other.
 
 ## Local development
 
