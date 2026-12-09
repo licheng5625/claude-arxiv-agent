@@ -178,7 +178,7 @@ function render(items, mode) {
         if (paper.original_title && paper.original_title !== paper.title) {
             card.append(create('p', 'search-original-title', paper.original_title));
         }
-        for (const snippet of result.snippets) {
+        for (const snippet of result.snippets.slice(0, 1)) {
             const block = create('div', 'search-snippet');
             block.append(create('p', 'search-snippet-label', `${snippet.source === 'arxiv' ? 'arXiv' : copy.editorial} · ${copy.sections[snippet.section] || snippet.section}`),
                 create('p', 'search-snippet-text', snippet.text));
