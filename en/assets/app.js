@@ -92,7 +92,9 @@
 
   function metadata(paper) {
     const authors = Array.isArray(paper.authors) ? paper.authors : [];
-    return authors.slice(0, 4).join(', ') + (authors.length > 4 ? copy.authorsMore : '');
+    const authorNames = authors.slice(0, 4).join(', ') + (authors.length > 4 ? copy.authorsMore : '');
+    const categories = Array.isArray(paper.categories) ? paper.categories.join(' · ') : '';
+    return [authorNames, categories].filter(Boolean).join(' · ');
   }
 
   function modelCredit(issue) {
@@ -114,12 +116,11 @@
   function renderPaper(paper, index) {
     const eager = renderNumber++ < 2;
     const svg = typeof paper.svg === 'string' ? paper.svg : '';
-    const categories = Array.isArray(paper.categories) ? paper.categories.join(' · ') : '';
     return `<article class="paper" id="${paperAnchor(paper)}">
       <div class="paper-topline"><div class="paper-kicker"><span class="paper-index">${copy.selected} ${pad(index + 1)} <span>/</span> ${escapeHTML(paper.arxiv_id)}</span></div>
       <div class="paper-links">${hfHeat(paper)}<a href="${escapeHTML(safeArxivURL(paper.abs_url, paper, 'abs'))}" target="_blank" rel="noopener noreferrer">${copy.original}</a>${paper.pdf_url ? `<a href="${escapeHTML(safeArxivURL(paper.pdf_url, paper, 'pdf'))}" target="_blank" rel="noopener noreferrer">PDF ↗</a>` : ''}${shareButton(paper)}</div></div>
       <h3>${escapeHTML(paper.title)}</h3>${paper.reason ? `<p class="paper-reason">${escapeHTML(paper.reason)}</p>` : ''}<div class="paper-meta">${escapeHTML(metadata(paper))}</div>
-      <div class="paper-content ${svg ? '' : 'no-diagram'}">${svg ? `<figure class="method-figure"><div class="diagram-surface"><img style="aspect-ratio:${figureRatio(paper)}" loading="${eager ? 'eager' : 'lazy'}" src="data:image/svg+xml;charset=utf-8,${escapeHTML(encodeURIComponent(svg))}" alt="${escapeHTML(copy.diagram(paper.title || paper.arxiv_id))}"></div><figcaption><span>${escapeHTML(categories)}</span></figcaption></figure>` : ''}<div class="notes">${renderNotes(paper)}</div></div>
+      <div class="paper-content ${svg ? '' : 'no-diagram'}">${svg ? `<figure class="method-figure"><div class="diagram-surface"><img style="aspect-ratio:${figureRatio(paper)}" loading="${eager ? 'eager' : 'lazy'}" src="data:image/svg+xml;charset=utf-8,${escapeHTML(encodeURIComponent(svg))}" alt="${escapeHTML(copy.diagram(paper.title || paper.arxiv_id))}"></div></figure>` : ''}<div class="notes">${renderNotes(paper)}</div></div>
     </article>`;
   }
 
