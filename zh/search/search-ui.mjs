@@ -1,6 +1,65 @@
 import { canonicalId, createSearchIndex, retrieve, search, tokenize } from './search-core.mjs';
 
 const language = document.documentElement.lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
+const copy = language === 'zh' ? {
+    heading: '检索历史论文',
+    description: '输入问题、主题或 arXiv ID，检索论文原始摘要和站内解读。',
+    label: '检索中文版论文', placeholder: '智能体如何记住之前的任务？',
+    search: '搜索', clear: '清除结果', retry: '重试语义检索', cancel: '停止加载',
+    indexUnavailable: '暂时无法加载论文索引，请重试。',
+    editionMismatch: '检索索引与当前页面不一致，请刷新页面。',
+    unknown: '未知', empty: '没有找到匹配的论文，请尝试更具体的主题或 arXiv ID。',
+    count: count => `${count} 篇论文`, shortlist: '候补', featured: '精选',
+    published: '发表', curated: '收录', editorial: '站内解读', original: '原始摘要',
+    upvotes: count => `HF 点赞 ${count}`, unknownUpvotes: 'HF 点赞暂无数据',
+    historical: '（历史数据）', checked: '更新', exact: 'arXiv ID 精确匹配',
+    ranking: '排序得分', relevance: '相关性', freshness: '时间', popularity: '热度',
+    penalty: '候补扣分', scoreHelp: '此分数用于排序，不代表准确率。',
+    exactMode: '精确匹配', keywordMode: '关键词结果', semanticMode: '语义检索结果',
+    rerankedMode: '语义检索与相关性重排',
+    timeout: '语义检索超时，仍可使用关键词检索。',
+    preparing: '已显示关键词结果，正在准备语义检索……',
+    termsMatched: '已找到匹配的关键词，暂无更多语义检索结果。',
+    rerankUnavailable: '已显示语义检索结果，相关性重排暂不可用，可重试。',
+    ready: '已按相关性、发表时间和热度排序。',
+    unavailable: '语义检索暂不可用，仍可使用关键词检索。',
+    startFailed: '无法启动语义检索，仍可使用关键词检索。',
+    finding: '已显示关键词结果，正在查找语义匹配……',
+    loading: '正在加载论文索引……', exactDone: 'arXiv ID 精确查找完成。',
+    retryPrompt: '已显示关键词结果，可重试语义检索。',
+    searchFailed: '检索暂不可用，请重试。', stopped: '已停止加载，仍可使用关键词检索。',
+    sections: { 'Original title': '原始标题', Abstract: '摘要', Reason: '入选理由',
+        'Editorial summary': '内容简介', Problem: '问题', Method: '方法', Result: '结果',
+        Takeaway: '结论', Title: '标题' },
+} : {
+    heading: 'Search the paper archive',
+    description: 'Find papers by question, topic, or arXiv ID. Search covers original abstracts and published editorial notes.',
+    label: 'Search the English edition', placeholder: 'How can agents remember previous tasks?',
+    search: 'Search', clear: 'Clear results', retry: 'Retry semantic search', cancel: 'Stop loading',
+    indexUnavailable: 'The paper index is unavailable. Please try searching again.',
+    editionMismatch: 'The search index does not match this edition. Reload the page.',
+    unknown: 'unknown', empty: 'No matching papers found. Try a more specific topic or an arXiv ID.',
+    count: count => `${count} ${count === 1 ? 'paper' : 'papers'}`, shortlist: 'Shortlist', featured: 'Featured',
+    published: 'Published', curated: 'Curated', editorial: 'Editorial', original: 'Original abstract',
+    upvotes: count => `${count} HF upvotes`, unknownUpvotes: 'HF upvotes unknown',
+    historical: ' (historical count)', checked: 'Checked', exact: 'Exact arXiv ID match',
+    ranking: 'Ranking score', relevance: 'Relevance', freshness: 'freshness', popularity: 'popularity',
+    penalty: 'shortlist adjustment', scoreHelp: 'This is a ranking score, not a probability.',
+    exactMode: 'Exact ID lookup', keywordMode: 'Keyword results', semanticMode: 'Semantic results',
+    rerankedMode: 'Semantic results with relevance reranking',
+    timeout: 'Semantic search timed out. Keyword search is still available.',
+    preparing: 'Keyword results are ready. Preparing semantic search…',
+    termsMatched: 'Exact terms matched. No additional semantic matches were found.',
+    rerankUnavailable: 'Semantic results are ready. Relevance reranking is unavailable; retry to enable it.',
+    ready: 'Semantic results are ready. Ranked by relevance, publication date, and community interest.',
+    unavailable: 'Semantic search is unavailable. Keyword search is still available.',
+    startFailed: 'Semantic search could not start. Keyword search is still available.',
+    finding: 'Keyword results are ready. Finding semantic matches…',
+    loading: 'Loading the paper index…', exactDone: 'Exact arXiv ID lookup complete.',
+    retryPrompt: 'Keyword results are ready. Retry semantic search to compare by meaning.',
+    searchFailed: 'Search is unavailable. Please try again.', stopped: 'Loading stopped. Keyword search is still available.',
+    sections: {},
+};
 const asset = name => new URL(name, import.meta.url);
 const create = (tag, className, text) => {
     const element = document.createElement(tag);
@@ -10,55 +69,43 @@ const create = (tag, className, text) => {
 };
 const panel = create('section', 'paper-search');
 panel.setAttribute('aria-labelledby', 'paperSearchHeading');
-const heading = create('h2', '', 'Search the paper archive');
+const heading = create('h2', '', copy.heading);
 heading.id = 'paperSearchHeading';
-const editions = create('nav', 'search-editions');
-editions.setAttribute('aria-label', 'Paper editions');
-for (const [code, name] of [['en', 'English'], ['zh', 'Chinese']]) {
-    const link = create('a', '', name);
-    link.href = new URL(`../../${code}/`, import.meta.url).href;
-    if (code === language) link.setAttribute('aria-current', 'page');
-    editions.append(link);
-}
-const description = create('p', 'search-description',
-    'Find papers by question, topic, or arXiv ID. Search covers original abstracts and published editorial notes.');
+const description = create('p', 'search-description', copy.description);
+description.id = 'paperSearchDescription';
 const form = create('form', 'search-form');
 form.setAttribute('role', 'search');
-const label = create('label', 'search-label', 'Search this edition');
+const label = create('label', 'search-label', copy.label);
 label.htmlFor = 'paperSearchQuery';
 const input = create('input', 'search-input');
 input.id = 'paperSearchQuery';
 input.type = 'search';
 input.maxLength = 500;
-input.placeholder = 'How can agents remember previous tasks?';
+input.placeholder = copy.placeholder;
 input.autocomplete = 'off';
-input.setAttribute('aria-describedby', 'paperSearchHelp');
-const submit = create('button', 'search-submit', 'Search');
+input.setAttribute('aria-describedby', description.id);
+const submit = create('button', 'search-submit', copy.search);
 submit.type = 'submit';
-const clear = create('button', 'search-clear', 'Clear results');
+const clear = create('button', 'search-clear', copy.clear);
 clear.type = 'button';
 const fields = create('div', 'search-fields');
 fields.append(input, submit, clear);
 form.append(label, fields);
-const help = create('p', 'search-help', language === 'zh'
-    ? 'Semantic models download in the background (approximately 250 MB on first use, then cached). Queries are processed in your browser.'
-    : 'Semantic search downloads approximately 120 MB on first use, then caches the model. Queries are processed in your browser.');
-help.id = 'paperSearchHelp';
 const status = create('p', 'search-status');
 status.setAttribute('role', 'status');
 status.setAttribute('aria-live', 'polite');
 const actions = create('div', 'search-actions');
-const retry = create('button', 'search-retry', 'Retry semantic search');
+const retry = create('button', 'search-retry', copy.retry);
 retry.type = 'button';
 retry.hidden = true;
-const cancel = create('button', 'search-cancel', 'Stop model loading');
+const cancel = create('button', 'search-cancel', copy.cancel);
 cancel.type = 'button';
 cancel.hidden = true;
 actions.append(retry, cancel);
 const results = create('div', 'search-results');
 results.id = 'paperSearchResults';
 results.hidden = true;
-panel.append(editions, heading, description, form, help, status, actions, results);
+panel.append(heading, description, form, status, actions, results);
 const header = document.querySelector('.site-header');
 if (header) header.after(panel);
 else document.body.prepend(panel);
@@ -83,10 +130,10 @@ function setStatus(message) { status.textContent = message; }
 async function loadIndex() {
     indexPromise ||= (async () => {
         const response = await fetch(asset('index.json'));
-        if (!response.ok) throw new Error('The paper index is unavailable. Please try searching again.');
+        if (!response.ok) throw new Error(copy.indexUnavailable);
         const bytes = await response.arrayBuffer();
         const corpus = JSON.parse(new TextDecoder().decode(bytes));
-        if (corpus.language !== language) throw new Error('The search index does not match this edition. Reload the page.');
+        if (corpus.language !== language) throw new Error(copy.editionMismatch);
         const digest = await crypto.subtle.digest('SHA-256', bytes);
         corpusHash = Array.from(new Uint8Array(digest), value => value.toString(16).padStart(2, '0')).join('');
         index = createSearchIndex(corpus);
@@ -106,15 +153,14 @@ function safeLink(href) {
 }
 
 function dateLabel(value) {
-    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : 'unknown';
+    return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value) ? value.slice(0, 10) : copy.unknown;
 }
 
 function render(items, mode) {
     results.replaceChildren();
     results.hidden = false;
     const summary = create('p', 'search-result-summary', items.length
-        ? `${items.length} ${items.length === 1 ? 'paper' : 'papers'} · ${mode}`
-        : 'No matching papers found. Try a more specific topic or an arXiv ID.');
+        ? `${copy.count(items.length)} · ${mode}` : copy.empty);
     results.append(summary);
     for (const result of items) {
         const paper = result.document;
@@ -127,17 +173,17 @@ function render(items, mode) {
             if (new URL(href).origin !== location.origin) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
         }
         title.append(link);
-        const metadata = create('p', 'search-result-meta', `${paper.id} · ${paper.kind === 'shortlist' ? 'Shortlist' : 'Featured'} · Published ${dateLabel(paper.published_at)} · Curated ${dateLabel(paper.curated_at || paper.date)}`);
+        const metadata = create('p', 'search-result-meta', `${paper.id} · ${paper.kind === 'shortlist' ? copy.shortlist : copy.featured} · ${copy.published} ${dateLabel(paper.published_at)} · ${copy.curated} ${dateLabel(paper.curated_at || paper.date)}`);
         card.append(title, metadata);
         if (paper.original_title && paper.original_title !== paper.title) {
             card.append(create('p', 'search-original-title', paper.original_title));
         }
         for (const snippet of result.snippets) {
             const block = create('div', 'search-snippet');
-            block.append(create('p', 'search-snippet-label', `${snippet.source === 'arxiv' ? 'arXiv' : 'Editorial'} · ${snippet.section}`),
+            block.append(create('p', 'search-snippet-label', `${snippet.source === 'arxiv' ? 'arXiv' : copy.editorial} · ${copy.sections[snippet.section] || snippet.section}`),
                 create('p', 'search-snippet-text', snippet.text));
             if (snippet.source === 'arxiv' && safeLink(paper.original_url)) {
-                const source = create('a', 'search-source-link', 'Original abstract');
+                const source = create('a', 'search-source-link', copy.original);
                 source.href = safeLink(paper.original_url);
                 source.target = '_blank';
                 source.rel = 'noopener noreferrer';
@@ -145,16 +191,16 @@ function render(items, mode) {
             }
             card.append(block);
         }
-        const heatValue = typeof paper.hf_upvotes === 'number' ? `${paper.hf_upvotes} HF upvotes` : 'HF upvotes unknown';
-        const heat = ['legacy', 'stale'].includes(paper.hf_status) ? heatValue + ' (historical count)' : heatValue;
-        const checked = paper.hf_checked_at ? ` · Checked ${dateLabel(paper.hf_checked_at)}` : '';
+        const heatValue = typeof paper.hf_upvotes === 'number' ? copy.upvotes(paper.hf_upvotes) : copy.unknownUpvotes;
+        const heat = ['legacy', 'stale'].includes(paper.hf_status) ? heatValue + copy.historical : heatValue;
+        const checked = paper.hf_checked_at ? ` · ${copy.checked} ${dateLabel(paper.hf_checked_at)}` : '';
         card.append(create('p', 'search-heat', heat + checked));
-        if (result.exact) card.append(create('p', 'search-score', 'Exact arXiv ID match'));
+        if (result.exact) card.append(create('p', 'search-score', copy.exact));
         else {
             const detail = create('details', 'search-score-detail');
-            detail.append(create('summary', '', `Ranking score ${result.score.toFixed(1)}`));
+            detail.append(create('summary', '', `${copy.ranking} ${result.score.toFixed(1)}`));
             const score = result.breakdown;
-            detail.append(create('p', '', `Relevance ${score.relevance.toFixed(1)} / 70 + freshness ${score.freshness.toFixed(1)} / 10 + popularity ${score.popularity.toFixed(1)} / 20${score.shortlist ? ` − shortlist adjustment ${score.shortlist.toFixed(1)}` : ''}. This is a ranking score, not a probability.`));
+            detail.append(create('p', '', `${copy.relevance} ${score.relevance.toFixed(1)} / 70 + ${copy.freshness} ${score.freshness.toFixed(1)} / 10 + ${copy.popularity} ${score.popularity.toFixed(1)} / 20${score.shortlist ? ` − ${copy.penalty} ${score.shortlist.toFixed(1)}` : ''} · ${copy.scoreHelp}`));
             card.append(detail);
         }
         results.append(card);
@@ -162,7 +208,7 @@ function render(items, mode) {
 }
 
 function lexicalResults(query) {
-    render(search(index, query), canonicalId(query) ? 'Exact ID lookup' : 'Keyword results');
+    render(search(index, query), canonicalId(query) ? copy.exactMode : copy.keywordMode);
 }
 
 function stopWorker(message, allowRetry = true) {
@@ -182,7 +228,7 @@ function stopWorker(message, allowRetry = true) {
 
 function armTimeout() {
     clearTimeout(timeout);
-    timeout = setTimeout(() => stopWorker('Semantic search timed out. Keyword search is still available.'), LOAD_TIMEOUT);
+    timeout = setTimeout(() => stopWorker(activeQuery ? copy.timeout : '', Boolean(activeQuery)), LOAD_TIMEOUT);
 }
 
 function ensureWorker() {
@@ -194,7 +240,7 @@ function ensureWorker() {
         const message = event.data;
         if (message.type === 'progress') {
             if (activeQuery && !currentSemantic && !canonicalId(activeQuery)) setStatus(
-                'Keyword results are ready. Preparing semantic search in the background…');
+                copy.preparing);
             return;
         }
         if (message.type === 'ready') {
@@ -217,27 +263,26 @@ function ensureWorker() {
             if (!semanticResults.length) {
                 const keywordResults = search(index, activeQuery);
                 if (keywordResults.length && tokenize(activeQuery).length <= 3) {
-                    render(keywordResults, 'Keyword results');
-                    setStatus('Exact terms matched. No additional semantic matches were found.');
+                    render(keywordResults, copy.keywordMode);
+                    setStatus(copy.termsMatched);
                     return;
                 }
             }
             render(semanticResults, message.mode === 'reranked'
-                ? 'Semantic results with multilingual reranking' : 'Semantic results');
+                ? copy.rerankedMode : copy.semanticMode);
             setStatus(message.mode === 'semantic-fallback'
-                ? 'Semantic results are ready. Multilingual reranking is unavailable; retry to enable it.'
-                : 'Semantic results are ready. Ranked by relevance, publication date, and community interest.');
+                ? copy.rerankUnavailable : copy.ready);
             retry.hidden = message.mode !== 'semantic-fallback';
             return;
         }
         if (message.type === 'error') {
             if (message.id !== 0 && message.id !== generation) return;
             if (message.id === 0 && currentSemantic) return;
-            stopWorker(activeQuery ? 'Semantic search is unavailable. Keyword search is still available.' : '', Boolean(activeQuery));
+            stopWorker(activeQuery ? copy.unavailable : '', Boolean(activeQuery));
         }
     };
     worker.onerror = () => {
-        if (worker === instance) stopWorker('Semantic search could not start. Keyword search is still available.');
+        if (worker === instance) stopWorker(activeQuery ? copy.startFailed : '', Boolean(activeQuery));
     };
     return worker;
 }
@@ -249,7 +294,7 @@ function warmup() {
         ensureWorker().postMessage({ type: 'warmup', language, id: 0 });
         cancel.hidden = !activeQuery;
         armTimeout();
-    } catch { stopWorker('Semantic search could not start. Keyword search is still available.'); }
+    } catch { stopWorker(activeQuery ? copy.startFailed : '', Boolean(activeQuery)); }
 }
 
 function runSemantic(id, query) {
@@ -261,9 +306,8 @@ function runSemantic(id, query) {
         cancel.hidden = false;
         retry.hidden = true;
         armTimeout();
-        setStatus(workerReady ? 'Keyword results are ready. Finding semantic matches…'
-            : 'Keyword results are ready. Loading semantic models…');
-    } catch { stopWorker('Semantic search could not start. Keyword search is still available.'); }
+        setStatus(workerReady ? copy.finding : copy.preparing);
+    } catch { stopWorker(copy.startFailed); }
 }
 
 async function submitQuery() {
@@ -274,19 +318,20 @@ async function submitQuery() {
     currentSemantic = false;
     pendingSearch = 0;
     results.hidden = true;
-    setStatus('Loading the paper index…');
+    setStatus(copy.loading);
     try {
         await loadIndex();
         if (id !== generation) return;
         lexicalResults(query);
         if (canonicalId(query)) {
-            setStatus('Exact arXiv ID lookup complete.');
+            setStatus(copy.exactDone);
             if (!warmupStarted) clearTimeout(timeout);
             cancel.hidden = !warmupStarted;
-        } else if (modelStopped) setStatus('Keyword results are ready. Retry semantic search to compare by meaning.');
+        } else if (modelStopped) setStatus(copy.retryPrompt);
         else runSemantic(id, query);
     } catch (error) {
-        if (id === generation) setStatus(error.message || 'Search is unavailable. Please try again.');
+        if (id === generation) setStatus([copy.indexUnavailable, copy.editionMismatch].includes(error.message)
+            ? error.message : copy.searchFailed);
     }
 }
 
@@ -312,7 +357,7 @@ function reset() {
 form.addEventListener('submit', event => { event.preventDefault(); submitQuery(); });
 clear.addEventListener('click', reset);
 input.addEventListener('search', () => { if (!input.value) reset(); });
-cancel.addEventListener('click', () => stopWorker('Model loading stopped. Keyword search is still available.'));
+cancel.addEventListener('click', () => stopWorker(copy.stopped));
 retry.addEventListener('click', () => {
     stopWorker('', false);
     modelStopped = false;
