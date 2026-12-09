@@ -1,4 +1,5 @@
 import { canonicalId, createSearchIndex, retrieve, search, tokenize } from './search-core.mjs';
+import { selectDisplaySnippet } from './search-presentation.mjs';
 
 const language = document.documentElement.lang.toLowerCase().startsWith('zh') ? 'zh' : 'en';
 const copy = language === 'zh' ? {
@@ -11,6 +12,7 @@ const copy = language === 'zh' ? {
     unknown: '未知', empty: '没有找到匹配的论文，请尝试更具体的主题或 arXiv ID。',
     count: count => `${count} 篇论文`, shortlist: '候补', featured: '精选',
     published: '发表', curated: '收录', editorial: '站内解读', original: '原始摘要',
+    editorialUnavailable: '暂无中文解读，可查看原始摘要。',
     upvotes: count => `HF 点赞 ${count}`, unknownUpvotes: 'HF 点赞暂无数据',
     historical: '（历史数据）', checked: '更新', exact: 'arXiv ID 精确匹配',
     ranking: '排序得分', relevance: '相关性', freshness: '时间', popularity: '热度',
@@ -178,19 +180,23 @@ function render(items, mode) {
         if (paper.original_title && paper.original_title !== paper.title) {
             card.append(create('p', 'search-original-title', paper.original_title));
         }
-        for (const snippet of result.snippets.slice(0, 1)) {
-            const block = create('div', 'search-snippet');
+        const snippet = selectDisplaySnippet(result, activeQuery, language);
+        const block = create('div', 'search-snippet');
+        if (snippet) {
             block.append(create('p', 'search-snippet-label', `${snippet.source === 'arxiv' ? 'arXiv' : copy.editorial} · ${copy.sections[snippet.section] || snippet.section}`),
                 create('p', 'search-snippet-text', snippet.text));
-            if (snippet.source === 'arxiv' && safeLink(paper.original_url)) {
-                const source = create('a', 'search-source-link', copy.original);
-                source.href = safeLink(paper.original_url);
-                source.target = '_blank';
-                source.rel = 'noopener noreferrer';
-                block.append(source);
-            }
-            card.append(block);
+        } else if (language === 'zh') {
+            block.append(create('p', 'search-snippet-text', copy.editorialUnavailable));
         }
+        const originalUrl = safeLink(paper.original_url);
+        if (originalUrl && (language === 'zh' || snippet?.source === 'arxiv')) {
+            const source = create('a', 'search-source-link', copy.original);
+            source.href = originalUrl;
+            source.target = '_blank';
+            source.rel = 'noopener noreferrer';
+            block.append(source);
+        }
+        card.append(block);
         const heatValue = typeof paper.hf_upvotes === 'number' ? copy.upvotes(paper.hf_upvotes) : copy.unknownUpvotes;
         const heat = ['legacy', 'stale'].includes(paper.hf_status) ? heatValue + copy.historical : heatValue;
         const checked = paper.hf_checked_at ? ` · ${copy.checked} ${dateLabel(paper.hf_checked_at)}` : '';
