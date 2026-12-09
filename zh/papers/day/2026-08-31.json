@@ -246,5 +246,106 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"28\" text-anchor=\"middle\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Knowing Before Answering: Decoding LMs for RAG Triage</text><rect x=\"25\" y=\"55\" width=\"130\" height=\"95\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"90\" y=\"77\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">RAG Input</text><text x=\"90\" y=\"93\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">Query + Docs</text><rect x=\"35\" y=\"103\" width=\"110\" height=\"16\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#999\" stroke-width=\"0.8\"/><text x=\"90\" y=\"115\" text-anchor=\"middle\" font-size=\"7\" fill=\"#555\">Retrieved evidence</text><text x=\"90\" y=\"140\" text-anchor=\"middle\" font-size=\"8\" fill=\"#888\">Sufficient? Conflicting?</text><line x1=\"155\" y1=\"100\" x2=\"195\" y2=\"100\" stroke=\"#333\" stroke-width=\"1.5\" marker-end=\"url(#a6)\"/><rect x=\"195\" y=\"50\" width=\"190\" height=\"150\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"290\" y=\"72\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Language Model</text><text x=\"290\" y=\"88\" text-anchor=\"middle\" font-size=\"9\" fill=\"#666\">16 models tested</text><rect x=\"210\" y=\"98\" width=\"160\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\"/><text x=\"290\" y=\"110\" text-anchor=\"middle\" font-size=\"7\" fill=\"#555\">Early layers</text><rect x=\"210\" y=\"118\" width=\"160\" height=\"28\" rx=\"3\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"290\" y=\"134\" text-anchor=\"middle\" font-size=\"8\" font-weight=\"bold\" fill=\"#2563eb\">Mid-layers: Best signal</text><text x=\"290\" y=\"143\" text-anchor=\"middle\" font-size=\"7\" fill=\"#2563eb\">Hidden activations</text><rect x=\"210\" y=\"150\" width=\"160\" height=\"16\" rx=\"3\" fill=\"#e5e7eb\"/><text x=\"290\" y=\"162\" text-anchor=\"middle\" font-size=\"7\" fill=\"#555\">Late layers</text><rect x=\"210\" y=\"172\" width=\"75\" height=\"20\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#999\" stroke-width=\"0.8\"/><text x=\"247\" y=\"186\" text-anchor=\"middle\" font-size=\"7\" fill=\"#888\">Attention</text><rect x=\"295\" y=\"172\" width=\"75\" height=\"20\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#999\" stroke-width=\"0.8\"/><text x=\"332\" y=\"186\" text-anchor=\"middle\" font-size=\"7\" fill=\"#888\">MLP output</text><line x1=\"385\" y1=\"133\" x2=\"425\" y2=\"133\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#a6b)\"/><rect x=\"425\" y=\"60\" width=\"160\" height=\"130\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"2.5\"/><text x=\"505\" y=\"82\" text-anchor=\"middle\" font-size=\"12\" font-weight=\"bold\" fill=\"#2563eb\">Linear Probe</text><text x=\"505\" y=\"98\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">轻量线性分类器</text><text x=\"505\" y=\"115\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">3-way classification:</text><rect x=\"440\" y=\"122\" width=\"130\" height=\"18\" rx=\"3\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"505\" y=\"135\" text-anchor=\"middle\" font-size=\"8\" fill=\"#16a34a\">1. Sufficient</text><rect x=\"440\" y=\"143\" width=\"130\" height=\"18\" rx=\"3\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"505\" y=\"156\" text-anchor=\"middle\" font-size=\"8\" fill=\"#ef4444\">2. Insufficient</text><rect x=\"440\" y=\"164\" width=\"130\" height=\"18\" rx=\"3\" fill=\"#fefce8\" stroke=\"#d97706\" stroke-width=\"1\"/><text x=\"505\" y=\"177\" text-anchor=\"middle\" font-size=\"8\" fill=\"#d97706\">3. Conflicting</text><line x1=\"585\" y1=\"130\" x2=\"625\" y2=\"80\" stroke=\"#16a34a\" stroke-width=\"1.5\" marker-end=\"url(#a6g)\"/><line x1=\"585\" y1=\"152\" x2=\"625\" y2=\"130\" stroke=\"#ef4444\" stroke-width=\"1.5\" marker-end=\"url(#a6r)\"/><line x1=\"585\" y1=\"172\" x2=\"625\" y2=\"172\" stroke=\"#d97706\" stroke-width=\"1.5\" marker-end=\"url(#a6o)\"/><rect x=\"625\" y=\"55\" width=\"150\" height=\"50\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"700\" y=\"75\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Answer</text><text x=\"700\" y=\"92\" text-anchor=\"middle\" font-size=\"8\" fill=\"#16a34a\">生成回答</text><rect x=\"625\" y=\"112\" width=\"150\" height=\"40\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.5\"/><text x=\"700\" y=\"132\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#ef4444\">Abstain</text><text x=\"700\" y=\"146\" text-anchor=\"middle\" font-size=\"8\" fill=\"#ef4444\">拒绝回答</text><rect x=\"625\" y=\"160\" width=\"150\" height=\"40\" rx=\"8\" fill=\"#fefce8\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"700\" y=\"180\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#d97706\">Flag Conflict</text><text x=\"700\" y=\"194\" text-anchor=\"middle\" font-size=\"8\" fill=\"#d97706\">标记矛盾</text><rect x=\"50\" y=\"225\" width=\"700\" height=\"155\" rx=\"10\" fill=\"#f8f9fa\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"400\" y=\"248\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#333\">Key Findings</text><rect x=\"80\" y=\"260\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#eef4ff\" stroke=\"#2563eb\" stroke-width=\"1.5\"/><text x=\"180\" y=\"282\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#2563eb\">Feature Router</text><text x=\"180\" y=\"300\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">Beats prompting baselines</text><text x=\"180\" y=\"316\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">Beats specialized RAG models</text><text x=\"180\" y=\"332\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">Consistent across 16 LMs</text><text x=\"180\" y=\"350\" text-anchor=\"middle\" font-size=\"8\" fill=\"#2563eb\">跨架构跨规模一致有效</text><rect x=\"310\" y=\"260\" width=\"200\" height=\"100\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"410\" y=\"282\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#16a34a\">Best Signal Source</text><text x=\"410\" y=\"302\" text-anchor=\"middle\" font-size=\"9\" fill=\"#333\">Mid-layer hidden states</text><text x=\"410\" y=\"318\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">&gt; Attention values</text><text x=\"410\" y=\"334\" text-anchor=\"middle\" font-size=\"9\" fill=\"#16a34a\">&gt; MLP outputs</text><text x=\"410\" y=\"350\" text-anchor=\"middle\" font-size=\"8\" fill=\"#16a34a\">中间层隐藏态最优</text><rect x=\"540\" y=\"260\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1\"/><text x=\"630\" y=\"282\" text-anchor=\"middle\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Implication</text><text x=\"630\" y=\"302\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">LMs internally encode</text><text x=\"630\" y=\"318\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">whether evidence is</text><text x=\"630\" y=\"334\" text-anchor=\"middle\" font-size=\"9\" fill=\"#555\">sufficient to answer</text><text x=\"630\" y=\"350\" text-anchor=\"middle\" font-size=\"8\" fill=\"#333\">模型内部已知证据够不够</text><defs><marker id=\"a6\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#333\"/></marker><marker id=\"a6b\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#2563eb\"/></marker><marker id=\"a6g\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#16a34a\"/></marker><marker id=\"a6r\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#ef4444\"/></marker><marker id=\"a6o\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\"><path d=\"M 0 0 L 10 5 L 0 10 z\" fill=\"#d97706\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": []
+  "shortlist": [
+    {
+      "arxiv_id": "2608.27990",
+      "title": "CAITLYN: Can LLM Agents Autonomously Synthesize Defenses against Emerging Injection Attacks?",
+      "abs_url": "https://arxiv.org/abs/2608.27990",
+      "pdf_url": "https://arxiv.org/pdf/2608.27990",
+      "date": "2026-08-31",
+      "rank": 1,
+      "summary": "提出智能体自主合成防御的中间件CAITLYN，双系统架构可自动检测并生成针对新型注入攻击的防御能力。",
+      "reason": "智能体安全的自愈范式，面对未知攻击可自主生成防御。"
+    },
+    {
+      "arxiv_id": "2608.28062",
+      "title": "WeAgent-MMSearch: Native Text-Vision Interaction for Multimodal Search Agents",
+      "abs_url": "https://arxiv.org/abs/2608.28062",
+      "pdf_url": "https://arxiv.org/pdf/2608.28062",
+      "date": "2026-08-31",
+      "rank": 2,
+      "summary": "构建原生文本-视觉交互的多模态搜索智能体，检索图像可全程持久引用，后训练提升平均分19.22。",
+      "reason": "填补多模态搜索中视觉信息被丢弃的关键空白。"
+    },
+    {
+      "arxiv_id": "2608.27800",
+      "title": "ContextLeak: Exfiltrating LLM Agent Context via Malicious Tools",
+      "abs_url": "https://arxiv.org/abs/2608.27800",
+      "pdf_url": "https://arxiv.org/pdf/2608.27800",
+      "date": "2026-08-31",
+      "rank": 3,
+      "summary": "用强化学习自动生成恶意工具的名称和描述，诱导智能体泄露运行时上下文（提示词、轨迹、工具列表）。",
+      "reason": "揭示工具生态中被忽视的上下文窃取攻击面。"
+    },
+    {
+      "arxiv_id": "2608.28378",
+      "title": "PersonaForge: Realistic Multi-Turn User Simulation for Agentic Systems",
+      "abs_url": "https://arxiv.org/abs/2608.28378",
+      "pdf_url": "https://arxiv.org/pdf/2608.28378",
+      "date": "2026-08-31",
+      "rank": 4,
+      "summary": "分析1.6万真实会话发现75.9%为多轮交互，提出四维人格驱动的用户模拟框架，显著提升智能体多轮任务完成率。",
+      "reason": "用数据证明单轮训练与真实使用的巨大鸿沟并给出解法。"
+    },
+    {
+      "arxiv_id": "2608.27984",
+      "title": "When Evidence Shapes Collaboration: Knowledge-Conditioned Topology Generation for Multi-Agent Systems",
+      "abs_url": "https://arxiv.org/abs/2608.27984",
+      "pdf_url": "https://arxiv.org/pdf/2608.27984",
+      "date": "2026-08-31",
+      "rank": 5,
+      "summary": "提出K-GAT神经符号框架，将外部证据直接融入多智能体协作拓扑的自回归生成过程。",
+      "reason": "GPQA上+15.7%且token消耗减半，知识引导拓扑思路新颖。"
+    },
+    {
+      "arxiv_id": "2608.28363",
+      "title": "EvoUndo: Recoverability-Constrained Self-Evolution for LLM Agent Harnesses",
+      "abs_url": "https://arxiv.org/abs/2608.28363",
+      "pdf_url": "https://arxiv.org/pdf/2608.28363",
+      "date": "2026-08-31",
+      "rank": 6,
+      "summary": "系统研究智能体自修改的可恢复性问题，发现197个能力提升的突变在不同状态下无法安全回滚。",
+      "reason": "首次严格形式化智能体自演化的可逆性约束。"
+    },
+    {
+      "arxiv_id": "2608.27797",
+      "title": "CEDAR: Automata as Verifiable Interfaces for Language-Guided Embodied Action",
+      "abs_url": "https://arxiv.org/abs/2608.27797",
+      "pdf_url": "https://arxiv.org/pdf/2608.27797",
+      "date": "2026-08-31",
+      "rank": 7,
+      "summary": "用确定性有限自动机表示技能和约束，通过交集运算在构造层面保证时空约束，无需反复提示。",
+      "reason": "形式方法与LLM智能体的优雅结合，约束可组合可验证。"
+    },
+    {
+      "arxiv_id": "2608.27911",
+      "title": "TACIT-Switch: Cost-Aware Model Escalation for LLM Agents from Censored Supervision",
+      "abs_url": "https://arxiv.org/abs/2608.27911",
+      "pdf_url": "https://arxiv.org/pdf/2608.27911",
+      "date": "2026-08-31",
+      "rank": 8,
+      "summary": "从轨迹累积风险学习何时将小模型智能体切换到大模型，部署时无需教师模型，成功率提升7-11个百分点。",
+      "reason": "实用的成本-质量权衡方案，解决智能体模型选择难题。"
+    },
+    {
+      "arxiv_id": "2608.28389",
+      "title": "CamoDocs: A Poisoning Attack Against Retrieval-Augmented Language Models Using Camouflaged Documents",
+      "abs_url": "https://arxiv.org/abs/2608.28389",
+      "pdf_url": "https://arxiv.org/pdf/2608.28389",
+      "date": "2026-08-31",
+      "rank": 9,
+      "summary": "提出伪装文档投毒攻击，通过分散token避免查询重叠特征，在7种RAG防御和多个商用模型上保持高攻击成功率。",
+      "reason": "绕过现有检测的隐蔽RAG投毒，暴露防御盲区。"
+    },
+    {
+      "arxiv_id": "2607.13396",
+      "title": "Set-shifting Behavioral Test for Harnessed Agents",
+      "abs_url": "https://arxiv.org/abs/2607.13396",
+      "pdf_url": "https://arxiv.org/pdf/2607.13396",
+      "date": "2026-08-31",
+      "rank": 10,
+      "summary": "借鉴认知心理学的集合转换概念，测试智能体在工具可靠性静默变化时的适应行为。",
+      "reason": "用认知科学视角诊断智能体的行为刚性，评估角度新颖。"
+    }
+  ]
 }

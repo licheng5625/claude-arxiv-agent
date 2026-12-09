@@ -198,5 +198,106 @@
       "svg": "<svg viewBox=\"0 0 800 400\" xmlns=\"http://www.w3.org/2000/svg\" style=\"background:#fff\"><rect width=\"800\" height=\"400\" fill=\"#fafafa\"/><text x=\"400\" y=\"30\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"15\" font-weight=\"bold\" fill=\"#1a1a1a\">Selective RAG: Predicting When Retrieval Helps</text><rect x=\"30\" y=\"60\" width=\"130\" height=\"50\" rx=\"8\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"95\" y=\"82\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" fill=\"#333\">Question q</text><text x=\"95\" y=\"98\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">用户问题</text><path d=\"M160 85 L210 85\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a6)\" fill=\"none\"/><rect x=\"210\" y=\"50\" width=\"200\" height=\"70\" rx=\"8\" fill=\"#e0f2fe\" stroke=\"#2563eb\" stroke-width=\"3\"/><text x=\"310\" y=\"72\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#2563eb\">Benefit Predictor</text><text x=\"310\" y=\"90\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">LLM Internal State Probe</text><text x=\"310\" y=\"106\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">探测内部状态</text><path d=\"M310 120 L310 150\" stroke=\"#333\" stroke-width=\"2\" marker-end=\"url(#a6)\" fill=\"none\"/><text x=\"340\" y=\"140\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">predict</text><rect x=\"220\" y=\"150\" width=\"180\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"1.5\"/><text x=\"310\" y=\"175\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#333\">Will retrieval help? P(benefit)</text><path d=\"M265 190 L200 230\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#a6g)\" fill=\"none\"/><path d=\"M355 190 L430 230\" stroke=\"#ef4444\" stroke-width=\"2\" marker-end=\"url(#a6r)\" fill=\"none\"/><text x=\"210\" y=\"218\" font-family=\"Arial\" font-size=\"9\" fill=\"#16a34a\">Yes</text><text x=\"410\" y=\"218\" font-family=\"Arial\" font-size=\"9\" fill=\"#ef4444\">No</text><rect x=\"100\" y=\"235\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"190\" y=\"258\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">RAG Mode</text><rect x=\"120\" y=\"268\" width=\"60\" height=\"25\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"150\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">Retrieve</text><path d=\"M180 280 L195 280\" stroke=\"#16a34a\" stroke-width=\"1\" marker-end=\"url(#a6g)\" fill=\"none\"/><rect x=\"195\" y=\"268\" width=\"65\" height=\"25\" rx=\"4\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1\"/><text x=\"228\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#16a34a\">Generate</text><rect x=\"360\" y=\"235\" width=\"180\" height=\"70\" rx=\"8\" fill=\"#fff\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"450\" y=\"258\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#ef4444\">Direct Mode</text><rect x=\"390\" y=\"268\" width=\"120\" height=\"25\" rx=\"4\" fill=\"#fee2e2\" stroke=\"#ef4444\" stroke-width=\"1\"/><text x=\"450\" y=\"285\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"8\" fill=\"#ef4444\">Generate (no retrieval)</text><path d=\"M190 305 L310 340\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M450 305 L310 340\" stroke=\"#333\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"240\" y=\"335\" width=\"140\" height=\"35\" rx=\"6\" fill=\"#fff\" stroke=\"#333\" stroke-width=\"2\"/><text x=\"310\" y=\"357\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" font-weight=\"bold\" fill=\"#333\">Better Answer</text><rect x=\"550\" y=\"100\" width=\"220\" height=\"180\" rx=\"8\" fill=\"#fff\" stroke=\"#ddd\" stroke-width=\"1\"/><text x=\"660\" y=\"125\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"11\" font-weight=\"bold\" fill=\"#333\">Prediction Signals</text><rect x=\"570\" y=\"140\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"155\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Retrieval signals</text><rect x=\"570\" y=\"168\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"183\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Answer characteristics</text><rect x=\"570\" y=\"196\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#f3f4f6\" stroke=\"#ccc\" stroke-width=\"1\"/><text x=\"660\" y=\"211\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#333\">Semantic consistency</text><rect x=\"570\" y=\"224\" width=\"180\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"660\" y=\"239\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#2563eb\">LLM internal state ★</text><text x=\"660\" y=\"268\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"9\" fill=\"#666\">内部状态探测效果最佳</text><text x=\"400\" y=\"390\" text-anchor=\"middle\" font-family=\"Arial\" font-size=\"10\" fill=\"#16a34a\">Selective RAG > Always RAG > Never RAG</text><defs><marker id=\"a6\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#333\"/></marker><marker id=\"a6g\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#16a34a\"/></marker><marker id=\"a6r\" markerWidth=\"8\" markerHeight=\"6\" refX=\"8\" refY=\"3\" orient=\"auto\"><path d=\"M0,0 L8,3 L0,6\" fill=\"#ef4444\"/></marker></defs></svg>"
     }
   ],
-  "shortlist": []
+  "shortlist": [
+    {
+      "arxiv_id": "2608.18423",
+      "title": "FM-Bench: A Benchmark for Long-Horizon Management with Competing Agents",
+      "abs_url": "https://arxiv.org/abs/2608.18423",
+      "pdf_url": "https://arxiv.org/pdf/2608.18423",
+      "date": "2026-08-20",
+      "rank": 1,
+      "summary": "让LLM管理足球俱乐部20年，首个多模型头对头长程决策基准，揭示管理行为而非算力决定胜负",
+      "reason": "长程Agent评估的新范式，发现模型差异源于策略行为而非规模"
+    },
+    {
+      "arxiv_id": "2608.19047",
+      "title": "Eureka: Task-Conditioned Meta-Agent Orchestration for Scientific Discovery",
+      "abs_url": "https://arxiv.org/abs/2608.19047",
+      "pdf_url": "https://arxiv.org/pdf/2608.19047",
+      "date": "2026-08-20",
+      "rank": 2,
+      "summary": "提出任务条件化元Agent架构，将长程任务编译为动态义务图，完成170/170递归任务并推进黎曼猜想相关证明",
+      "reason": "科学发现Agent的雄心之作，理论与实验双重验证"
+    },
+    {
+      "arxiv_id": "2608.18554",
+      "title": "CentaurBench: Benchmarking LLM Capabilities on Augmenting vs. Automating Real-World Work Tasks",
+      "abs_url": "https://arxiv.org/abs/2608.18554",
+      "pdf_url": "https://arxiv.org/pdf/2608.18554",
+      "date": "2026-08-20",
+      "rank": 3,
+      "summary": "区分LLM的自动化能力与增强能力，发现自动化最强的模型在辅助人类任务上反而表现较差",
+      "reason": "揭示自动化≠增强的关键洞察，对人机协作有实际指导意义"
+    },
+    {
+      "arxiv_id": "2608.18272",
+      "title": "SeisEvo: Evolution of Seismic Data Reconstruction Algorithms by Agents",
+      "abs_url": "https://arxiv.org/abs/2608.18272",
+      "pdf_url": "https://arxiv.org/pdf/2608.18272",
+      "date": "2026-08-20",
+      "rank": 4,
+      "summary": "用LLM多Agent搜索进化地震数据重建算法，输出可解释白盒算法而非黑盒模型，SNR提升3-7dB",
+      "reason": "AI发现算法而非替代算法的新范式，输出可部署的白盒方法"
+    },
+    {
+      "arxiv_id": "2608.18613",
+      "title": "CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence",
+      "abs_url": "https://arxiv.org/abs/2608.18613",
+      "pdf_url": "https://arxiv.org/pdf/2608.18613",
+      "date": "2026-08-20",
+      "rank": 5,
+      "summary": "构建Agent原生的网络威胁情报语料支架，小模型在结构化基底上超越旗舰模型在平坦基底的表现",
+      "reason": "证明数据基底结构比模型能力更关键，F1提升0.19-0.28"
+    },
+    {
+      "arxiv_id": "2608.18280",
+      "title": "What Makes Software Issue Resolution Tasks Difficult for Agents?",
+      "abs_url": "https://arxiv.org/abs/2608.18280",
+      "pdf_url": "https://arxiv.org/pdf/2608.18280",
+      "date": "2026-08-20",
+      "rank": 6,
+      "summary": "大规模实证研究发现Agent任务难度可从静态特征预测(AUC=0.863)，补丁碎片化和仓库规模是主要驱动因素",
+      "reason": "为构建难度可控的Agent基准奠定基础，实用性强"
+    },
+    {
+      "arxiv_id": "2601.17178",
+      "title": "TrojanGYM: A Detector-in-the-Loop LLM for Adaptive RTL Hardware Trojan Insertion",
+      "abs_url": "https://arxiv.org/abs/2601.17178",
+      "pdf_url": "https://arxiv.org/pdf/2601.17178",
+      "date": "2026-08-20",
+      "rank": 7,
+      "summary": "LLM Agent自动生成硬件木马以暴露检测器盲点，对现代GNN检测器达68.75%逃逸率",
+      "reason": "对抗性红队测试硬件安全的创新应用，揭示检测器脆弱性"
+    },
+    {
+      "arxiv_id": "2608.18575",
+      "title": "Beyond LLM-Based Reasoning: Lightweight GNNs for Agent Failure Attribution",
+      "abs_url": "https://arxiv.org/abs/2608.18575",
+      "pdf_url": "https://arxiv.org/pdf/2608.18575",
+      "date": "2026-08-20",
+      "rank": 8,
+      "summary": "轻量级图神经网络以极低成本匹配或超越LLM在多Agent失败归因上的表现",
+      "reason": "挑战'万事皆需大模型'的假设，提供高效实用替代方案"
+    },
+    {
+      "arxiv_id": "2608.18232",
+      "title": "Contracting for LLM Delegation: Moral Hazard in Technology and Effort Choice",
+      "abs_url": "https://arxiv.org/abs/2608.18232",
+      "pdf_url": "https://arxiv.org/pdf/2608.18232",
+      "date": "2026-08-20",
+      "rank": 9,
+      "summary": "将委托-代理经济学扩展到LLM技术选择场景，证明简单线性合约可有效激励复杂Agent工作流",
+      "reason": "为多模型Agent委托提供严格的经济学理论框架"
+    },
+    {
+      "arxiv_id": "2605.06185",
+      "title": "Event-Causal RAG: A Retrieval-Augmented Generation Framework for Long Video Reasoning in Complex Scenarios",
+      "abs_url": "https://arxiv.org/abs/2605.06185",
+      "pdf_url": "https://arxiv.org/pdf/2605.06185",
+      "date": "2026-08-20",
+      "rank": 10,
+      "summary": "用状态-事件-状态结构和双向图检索实现超长视频因果推理，配套发布小时级视频QA基准",
+      "reason": "在单GPU上实现流式长视频理解，准确率提升5-12%"
+    }
+  ]
 }

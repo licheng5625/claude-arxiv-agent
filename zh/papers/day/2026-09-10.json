@@ -219,5 +219,106 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 540\" font-family=\"Helvetica, Arial, sans-serif\">\n  <rect width=\"800\" height=\"540\" fill=\"#fbfbfd\"/>\n  <text x=\"400\" y=\"38\" text-anchor=\"middle\" font-size=\"23\" font-weight=\"bold\" fill=\"#111827\">Agent 知道自己会不会成功吗？</text>\n  <text x=\"400\" y=\"62\" text-anchor=\"middle\" font-size=\"13\" fill=\"#6b7280\">从模型内部表征读出「最终任务成功」的信号 —— 零开销可靠性监控</text>\n\n  <!-- trajectory -->\n  <text x=\"90\" y=\"100\" font-size=\"12\" font-weight=\"bold\" fill=\"#374151\">多轮交互轨迹</text>\n  <g>\n    <rect x=\"60\" y=\"112\" width=\"70\" height=\"34\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"95\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">step 1</text>\n    <rect x=\"150\" y=\"112\" width=\"70\" height=\"34\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"185\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">step 2</text>\n    <rect x=\"240\" y=\"112\" width=\"70\" height=\"34\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"275\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">step 3</text>\n    <text x=\"345\" y=\"134\" font-size=\"14\" fill=\"#9ca3af\">···</text>\n    <rect x=\"370\" y=\"112\" width=\"70\" height=\"34\" rx=\"5\" fill=\"#eff6ff\" stroke=\"#2563eb\"/><text x=\"405\" y=\"134\" text-anchor=\"middle\" font-size=\"10\" fill=\"#1e3a8a\">step n</text>\n    <line x1=\"130\" y1=\"129\" x2=\"148\" y2=\"129\" stroke=\"#2563eb\" stroke-width=\"1.4\" marker-end=\"url(#g1)\"/>\n    <line x1=\"220\" y1=\"129\" x2=\"238\" y2=\"129\" stroke=\"#2563eb\" stroke-width=\"1.4\" marker-end=\"url(#g1)\"/>\n    <line x1=\"310\" y1=\"129\" x2=\"338\" y2=\"129\" stroke=\"#2563eb\" stroke-width=\"1.4\" marker-end=\"url(#g1)\"/>\n  </g>\n\n  <!-- residual stream -->\n  <rect x=\"60\" y=\"164\" width=\"380\" height=\"46\" rx=\"8\" fill=\"#f9fafb\" stroke=\"#d1d5db\"/>\n  <text x=\"250\" y=\"184\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#374151\">残差流隐藏表征 (residual stream)</text>\n  <text x=\"250\" y=\"200\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#6b7280\">现成就有，无需改 prompt、无需多次采样</text>\n\n  <!-- two methods -->\n  <rect x=\"60\" y=\"238\" width=\"380\" height=\"100\" rx=\"10\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <text x=\"250\" y=\"262\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#1e3a8a\">方法一 · LTD 潜在轨迹动力学</text>\n  <text x=\"250\" y=\"283\" text-anchor=\"middle\" font-size=\"10\" fill=\"#3b82f6\">概括整条轨迹里残差表征的「变化」</text>\n  <path d=\"M90,320 Q140,290 190,312 T290,300 T410,318\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\"/>\n  <circle cx=\"90\" cy=\"320\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"190\" cy=\"312\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"290\" cy=\"300\" r=\"3\" fill=\"#2563eb\"/><circle cx=\"410\" cy=\"318\" r=\"3\" fill=\"#2563eb\"/>\n\n  <rect x=\"60\" y=\"356\" width=\"380\" height=\"90\" rx=\"10\" fill=\"#fff7ed\" stroke=\"#ea580c\" stroke-width=\"2\"/>\n  <text x=\"250\" y=\"380\" text-anchor=\"middle\" font-size=\"12.5\" font-weight=\"bold\" fill=\"#9a3412\">方法二 · ARP 动作表征探针</text>\n  <text x=\"250\" y=\"401\" text-anchor=\"middle\" font-size=\"10\" fill=\"#c2410c\">在每个「动作决策处」形成的表征上预测成功</text>\n  <rect x=\"110\" y=\"414\" width=\"26\" height=\"20\" fill=\"#fdba74\"/><rect x=\"180\" y=\"414\" width=\"26\" height=\"20\" fill=\"#fdba74\"/>\n  <rect x=\"250\" y=\"414\" width=\"26\" height=\"20\" fill=\"#fdba74\"/><rect x=\"320\" y=\"414\" width=\"26\" height=\"20\" fill=\"#fdba74\"/>\n  <text x=\"250\" y=\"440\" text-anchor=\"middle\" font-size=\"8.5\" fill=\"#c2410c\">↑ 每个 action 决策点</text>\n\n  <!-- predictor -->\n  <line x1=\"440\" y1=\"288\" x2=\"500\" y2=\"288\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#g2)\"/>\n  <line x1=\"440\" y1=\"400\" x2=\"500\" y2=\"330\" stroke=\"#111827\" stroke-width=\"1.8\" marker-end=\"url(#g2)\"/>\n  <rect x=\"505\" y=\"250\" width=\"260\" height=\"90\" rx=\"10\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/>\n  <text x=\"635\" y=\"278\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"bold\" fill=\"#166534\">预测最终任务成功</text>\n  <text x=\"635\" y=\"300\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#15803d\">= 校准的可靠性监控信号</text>\n  <text x=\"635\" y=\"322\" text-anchor=\"middle\" font-size=\"10.5\" fill=\"#15803d\">零额外推理开销</text>\n\n  <!-- results -->\n  <rect x=\"505\" y=\"360\" width=\"260\" height=\"86\" rx=\"10\" fill=\"#111827\"/>\n  <text x=\"635\" y=\"386\" text-anchor=\"middle\" font-size=\"11.5\" font-weight=\"bold\" fill=\"#fff\">3 基准 × 3 模型族</text>\n  <text x=\"635\" y=\"406\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#93c5fd\">Bash / SQL / Python</text>\n  <text x=\"635\" y=\"422\" text-anchor=\"middle\" font-size=\"9.5\" fill=\"#93c5fd\">Qwen14B / Qwen7B / DeepSeek6.7B</text>\n  <text x=\"635\" y=\"440\" text-anchor=\"middle\" font-size=\"10.5\" font-weight=\"bold\" fill=\"#86efac\">稳定超越表层 &amp; 序列级校准基线</text>\n\n  <!-- bottom note -->\n  <rect x=\"60\" y=\"468\" width=\"380\" height=\"60\" rx=\"10\" fill=\"#f9fafb\" stroke=\"#d1d5db\"/>\n  <text x=\"250\" y=\"492\" text-anchor=\"middle\" font-size=\"11\" font-weight=\"bold\" fill=\"#374151\">对比基线的劣势</text>\n  <text x=\"250\" y=\"512\" text-anchor=\"middle\" font-size=\"10\" fill=\"#6b7280\">表层生成 / 序列级：要改 prompt 或多次 rollout</text>\n\n  <defs>\n    <marker id=\"g1\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#2563eb\"/></marker>\n    <marker id=\"g2\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#111827\"/></marker>\n  </defs>\n</svg>"
     }
   ],
-  "shortlist": []
+  "shortlist": [
+    {
+      "arxiv_id": "2609.09203",
+      "title": "OpenDiscoveryTrace: Process Traces for Evaluating AI Scientist Workflows",
+      "abs_url": "https://arxiv.org/abs/2609.09203",
+      "pdf_url": "https://arxiv.org/pdf/2609.09203",
+      "date": "2026-09-10",
+      "rank": 1,
+      "summary": "发布558条AI科学家完整过程轨迹数据集，揭示成功率相近的模型在错误模式上差异巨大（Claude比GPT-5.4多30倍错误）",
+      "reason": "仅看最终产出无法区分的模型差异，过程级评测填补了关键盲区"
+    },
+    {
+      "arxiv_id": "2510.15047",
+      "title": "Why Do LLM Agents Fail in Exploring New Environments? A World-Modeling Perspective",
+      "abs_url": "https://arxiv.org/abs/2510.15047",
+      "pdf_url": "https://arxiv.org/pdf/2510.15047",
+      "date": "2026-09-10",
+      "rank": 2,
+      "summary": "发现LLM agent在陌生环境中的「探索坍缩」现象，提出先学世界模型再做RL的SPA方法，1.5B模型超越20B基线",
+      "reason": "精准定位了agent泛化失败的根因并给出有效的小模型修复路径"
+    },
+    {
+      "arxiv_id": "2609.09410",
+      "title": "Benchmarking Hybrid Deep Research Across Database Querying and Web Search",
+      "abs_url": "https://arxiv.org/abs/2609.09410",
+      "pdf_url": "https://arxiv.org/pdf/2609.09410",
+      "date": "2026-09-10",
+      "rank": 3,
+      "summary": "首个同时要求网页搜索和SQL查询才能完成的深度研究基准，380道题，GPT-5在难题上仅约50%通过率",
+      "reason": "现实中agent需要跨结构化与非结构化信息，此基准首次量化了这一瓶颈"
+    },
+    {
+      "arxiv_id": "2606.14397",
+      "title": "Running the Gauntlet: Re-evaluating the Capabilities of Agents Beyond Familiar Environments",
+      "abs_url": "https://arxiv.org/abs/2606.14397",
+      "pdf_url": "https://arxiv.org/pdf/2606.14397",
+      "date": "2026-09-10",
+      "rank": 4,
+      "summary": "在时间感知、图形理解、3D推理等被忽视的维度上测试agent，SOTA仅28.2%而非专家人类超80%",
+      "reason": "揭示了agent在视觉密集型专业任务上的巨大能力鸿沟"
+    },
+    {
+      "arxiv_id": "2609.10266",
+      "title": "KVShareArena: KV-Cache Reuse Across Contexts and Model Checkpoints",
+      "abs_url": "https://arxiv.org/abs/2609.10266",
+      "pdf_url": "https://arxiv.org/pdf/2609.10266",
+      "date": "2026-09-10",
+      "rank": 5,
+      "summary": "首个针对非前缀KV缓存复用的基准，系统评测了RAG和多agent场景下跨上下文/跨模型版本的缓存修复方法",
+      "reason": "KV缓存复用是推理加速的关键路径，此工作填补了评测空白"
+    },
+    {
+      "arxiv_id": "2606.13945",
+      "title": "LatentDx: Latent Multi-Agent Communication for Cross-Hospital Rare-Disease Diagnosis",
+      "abs_url": "https://arxiv.org/abs/2606.13945",
+      "pdf_url": "https://arxiv.org/pdf/2606.13945",
+      "date": "2026-09-10",
+      "rank": 6,
+      "summary": "医院agent间通过压缩潜在KV块通信而非传输临床文本，实现隐私保护的跨院罕见病协作诊断",
+      "reason": "用潜空间通信同时解决多agent协作与医疗隐私，思路新颖且实用"
+    },
+    {
+      "arxiv_id": "2609.10052",
+      "title": "Direct Diversity Optimization for Diverse Successful Trajectories in Preference Post-Training",
+      "abs_url": "https://arxiv.org/abs/2609.10052",
+      "pdf_url": "https://arxiv.org/pdf/2609.10052",
+      "date": "2026-09-10",
+      "rank": 7,
+      "summary": "提出DDO离线后训练方法，在同一决策状态保留多条成功策略分支而非坍缩到单一路径",
+      "reason": "agent的策略多样性直接关系到鲁棒性，DDO给出了原则性的训练解法"
+    },
+    {
+      "arxiv_id": "2609.09671",
+      "title": "Introducing Consort: A Spec-First Agent Framework for Enforced, Test-Driven Development on Live Database Branches",
+      "abs_url": "https://arxiv.org/abs/2609.09671",
+      "pdf_url": "https://arxiv.org/pdf/2609.09671",
+      "date": "2026-09-10",
+      "rank": 8,
+      "summary": "区分三种agent约束模式（提示说服/前置结构/不可绕过的控制），提出在活数据库分支上做TDD的编码框架",
+      "reason": "agent写代码的质量保障从「靠提示」升级到「靠架构强制」，思路值得借鉴"
+    },
+    {
+      "arxiv_id": "2609.09646",
+      "title": "RobustSGPO: Search-Space Control for Agent Harness Evolution",
+      "abs_url": "https://arxiv.org/abs/2609.09646",
+      "pdf_url": "https://arxiv.org/pdf/2609.09646",
+      "date": "2026-09-10",
+      "rank": 9,
+      "summary": "在语义梯度提示优化中引入搜索空间控制，通过权限调度和快照回退将agent完成率从60%提升到80%",
+      "reason": "系统化解决了prompt自动优化中编辑范围和回滚的工程难题"
+    },
+    {
+      "arxiv_id": "2609.09768",
+      "title": "Fine-Tuning a KV Cache Concatenation-Aware Model or Recomputing KV Caches? Why Not Both?",
+      "abs_url": "https://arxiv.org/abs/2609.09768",
+      "pdf_url": "https://arxiv.org/pdf/2609.09768",
+      "date": "2026-09-10",
+      "rank": 10,
+      "summary": "结合KV缓存感知微调与选择性重算，在124k token输入上RULER提升9.7分且首token延迟降低80%",
+      "reason": "RAG长上下文场景下的实用加速方案，质量和速度兼得"
+    }
+  ]
 }

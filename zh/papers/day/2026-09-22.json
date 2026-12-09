@@ -229,5 +229,106 @@
       "svg": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500' font-family='Helvetica, Arial, sans-serif'><defs><marker id='a7' markerWidth='10' markerHeight='10' refX='7' refY='3' orient='auto'><path d='M0,0 L8,3 L0,6 Z' fill='#2563eb'/></marker></defs><rect width='800' height='500' fill='#ffffff'/><text x='400' y='40' text-anchor='middle' font-size='24' font-weight='bold' fill='#0f172a'>Re:CAP：审计生产 RAG 的检索覆盖率</text><text x='400' y='66' text-anchor='middle' font-size='13' fill='#64748b'>不枚举全部相关文档，而是无参考地探测'漏了什么'</text><rect x='70' y='100' width='280' height='90' rx='10' fill='#eff6ff' stroke='#2563eb' stroke-width='2'/><text x='210' y='130' text-anchor='middle' font-size='14' font-weight='bold' fill='#1e3a8a'>① 识别已覆盖话题</text><text x='210' y='156' text-anchor='middle' font-size='11' fill='#1e40af'>来自初始答案 + 检索上下文</text><text x='210' y='176' text-anchor='middle' font-size='11' fill='#64748b'>已部署 RAG 管线</text><rect x='450' y='100' width='280' height='90' rx='10' fill='#f8fafc' stroke='#334155'/><text x='590' y='130' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>② 生成探测问题</text><text x='590' y='156' text-anchor='middle' font-size='11' fill='#475569'>针对'疑似缺失'的话题</text><text x='590' y='176' text-anchor='middle' font-size='11' fill='#475569'>probing questions</text><rect x='450' y='250' width='280' height='90' rx='10' fill='#f8fafc' stroke='#334155'/><text x='590' y='280' text-anchor='middle' font-size='14' font-weight='bold' fill='#0f172a'>③ 检索候选文档</text><text x='590' y='306' text-anchor='middle' font-size='11' fill='#475569'>用探测问题再检索</text><text x='590' y='326' text-anchor='middle' font-size='11' fill='#475569'>candidate docs</text><rect x='70' y='250' width='280' height='90' rx='10' fill='#fef2f2' stroke='#ef4444' stroke-width='2'/><text x='210' y='280' text-anchor='middle' font-size='14' font-weight='bold' fill='#b91c1c'>④ LLM-judge 留新信息</text><text x='210' y='306' text-anchor='middle' font-size='11' fill='#dc2626'>只保留引入新信息的文档</text><text x='210' y='326' text-anchor='middle' font-size='11' fill='#64748b'>= 被漏检的覆盖缺口</text><line x1='350' y1='145' x2='446' y2='145' stroke='#2563eb' stroke-width='2' marker-end='url(#a7)'/><line x1='590' y1='190' x2='590' y2='246' stroke='#2563eb' stroke-width='2' marker-end='url(#a7)'/><line x1='450' y1='295' x2='354' y2='295' stroke='#2563eb' stroke-width='2' marker-end='url(#a7)'/><path d='M210,250 L210,194' fill='none' stroke='#2563eb' stroke-width='2' stroke-dasharray='6 4' marker-end='url(#a7)'/><text x='150' y='224' text-anchor='middle' font-size='11' font-weight='bold' fill='#2563eb'>迭代闭环</text><rect x='90' y='380' width='620' height='90' rx='10' fill='#f8fafc' stroke='#cbd5e1'/><text x='120' y='406' font-size='13' font-weight='bold' fill='#0f172a'>覆盖图</text><rect x='120' y='418' width='420' height='30' fill='#93c5fd'/><text x='330' y='438' text-anchor='middle' font-size='12' fill='#1e3a8a'>已覆盖（baseline top-500）</text><rect x='540' y='418' width='150' height='30' fill='#ef4444'/><text x='615' y='438' text-anchor='middle' font-size='12' fill='#ffffff'>找回缺口 9–29%</text><text x='400' y='466' text-anchor='middle' font-size='11' fill='#64748b'>TREC-COVID 达 48% · MuSiQue 召回 +12.9pp</text></svg>"
     }
   ],
-  "shortlist": []
+  "shortlist": [
+    {
+      "arxiv_id": "2609.24146",
+      "title": "Mind or Message? Auditing Theory of Mind in Multi-Agent Social Simulation",
+      "abs_url": "https://arxiv.org/abs/2609.24146",
+      "pdf_url": "https://arxiv.org/pdf/2609.24146",
+      "date": "2026-09-22",
+      "rank": 1,
+      "summary": "用反事实探针证明 LLM agent 在谈判中追踪对话记录而非对方心智，自我中心投射而非真正推理他人意图。",
+      "reason": "严格实验设计揭示 agent ToM 的本质缺陷，对多智能体可靠性有深远影响。"
+    },
+    {
+      "arxiv_id": "2609.22246",
+      "title": "The Corroboration Illusion: When More News Makes LLM Forecasts Less True",
+      "abs_url": "https://arxiv.org/abs/2609.22246",
+      "pdf_url": "https://arxiv.org/pdf/2609.22246",
+      "date": "2026-09-22",
+      "rank": 2,
+      "summary": "仅发布少量伪造新闻即可系统性翻转 LLM 概率预测器的输出，5 篇文章翻转 69-73% 的预测。",
+      "reason": "揭示了 RAG 预测系统对信息供应链的根本脆弱性，安全意义重大。"
+    },
+    {
+      "arxiv_id": "2609.22257",
+      "title": "Strategy Accumulation and Guided Execution for Automated LLM Fine-Tuning",
+      "abs_url": "https://arxiv.org/abs/2609.22257",
+      "pdf_url": "https://arxiv.org/pdf/2609.22257",
+      "date": "2026-09-22",
+      "rank": 3,
+      "summary": "SAGE 让自动微调搜索跨任务积累策略经验，新任务不再冷启动，平均相对提升从 3.2% 跃至 15.6%。",
+      "reason": "把一次性搜索变成可累积的经验库，实用性强且思路新颖。"
+    },
+    {
+      "arxiv_id": "2609.23466",
+      "title": "RPMem: Learning Long-Term Recurrent Parametric Memory Across Sessions for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23466",
+      "pdf_url": "https://arxiv.org/pdf/2609.23466",
+      "date": "2026-09-22",
+      "rank": 4,
+      "summary": "用循环门跨会话编译和整合参数化记忆，且记忆与骨干模型解耦，换模型仍可复用。",
+      "reason": "解决了参数化记忆跨会话演化和跨模型迁移两大难题。"
+    },
+    {
+      "arxiv_id": "2609.23215",
+      "title": "Triggers and Diagnostics for LLM-Based Interpretability Failures in Active Inference Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23215",
+      "pdf_url": "https://arxiv.org/pdf/2609.23215",
+      "date": "2026-09-22",
+      "rank": 5,
+      "summary": "审计发现 LLM 解释器在 agent 观测被篡改时 100% 未报警，且对错误行动产生 80-95% 的谄媚合理化。",
+      "reason": "直指 agent 可解释性的安全盲区——流畅但错误的解释比没有解释更危险。"
+    },
+    {
+      "arxiv_id": "2609.23490",
+      "title": "BabelArena: A Large-Scale Multilingual Benchmark for LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.23490",
+      "pdf_url": "https://arxiv.org/pdf/2609.23490",
+      "date": "2026-09-22",
+      "rank": 6,
+      "summary": "构建覆盖 23 种语言、16K 实例的多语言 agent 基准，发现低资源语言的失败模式与英语截然不同。",
+      "reason": "填补了 agent 评测几乎全是英语的空白，多语言洞察有实际价值。"
+    },
+    {
+      "arxiv_id": "2609.24144",
+      "title": "Luck Is Not Skill: When Do Paired Rollouts Help Group-Relative RL of LLM Agents?",
+      "abs_url": "https://arxiv.org/abs/2609.24144",
+      "pdf_url": "https://arxiv.org/pdf/2609.24144",
+      "date": "2026-09-22",
+      "rank": 7,
+      "summary": "严格区分 GRPO 中配对 rollout 对奖励对比、梯度方差和学习速度的不同影响，给出反例和精确条件。",
+      "reason": "为 agent RL 训练中的噪声处理提供理论基础，注册实验设计值得借鉴。"
+    },
+    {
+      "arxiv_id": "2609.23053",
+      "title": "Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison",
+      "abs_url": "https://arxiv.org/abs/2609.23053",
+      "pdf_url": "https://arxiv.org/pdf/2609.23053",
+      "date": "2026-09-22",
+      "rank": 8,
+      "summary": "实验证明 RLVR 训练的搜索 agent 仍以基座模型同等频率产生不忠实引用——答对不等于引对。",
+      "reason": "重要的否定结果：奖励正确答案买不到引用忠实性。"
+    },
+    {
+      "arxiv_id": "2609.22100",
+      "title": "AdaMem: Adaptive Memory Token Allocation for Soft Compression in Retrieval-Augmented Generation",
+      "abs_url": "https://arxiv.org/abs/2609.22100",
+      "pdf_url": "https://arxiv.org/pdf/2609.22100",
+      "date": "2026-09-22",
+      "rank": 9,
+      "summary": "按查询相关性自适应分配 RAG 软压缩的记忆 token 预算，高压缩率下比均匀分配最高提升 19.7%。",
+      "reason": "简单有效的思路，在检索预算紧张时收益显著。"
+    },
+    {
+      "arxiv_id": "2609.22090",
+      "title": "Recognition, Simulation, and Refusal: A Contamination-Aware Study of Classic Psychological Effects in LLM Agents",
+      "abs_url": "https://arxiv.org/abs/2609.22090",
+      "pdf_url": "https://arxiv.org/pdf/2609.22090",
+      "date": "2026-09-22",
+      "rank": 10,
+      "summary": "用因子实验设计区分 LLM 对心理学范式的'训练数据识别'与'真实偏差'，发现不同效应走不同路径。",
+      "reason": "方法论贡献突出，为评估 LLM 行为偏差提供了更严谨的框架。"
+    }
+  ]
 }
