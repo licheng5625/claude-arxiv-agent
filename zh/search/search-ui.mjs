@@ -16,7 +16,7 @@ const copy = language === 'zh' ? {
     upvotes: count => `HF 点赞 ${count}`, unknownUpvotes: 'HF 点赞暂无数据',
     historical: '（历史数据）', checked: '更新', exact: 'arXiv ID 精确匹配',
     ranking: '排序得分', relevance: '相关性', freshness: '时间', popularity: '热度',
-    penalty: '候补扣分', scoreHelp: '此分数用于排序，不代表准确率。',
+    penalty: '候补扣分',
     exactMode: '精确匹配', keywordMode: '关键词结果', semanticMode: '语义检索结果',
     rerankedMode: '语义检索与相关性重排',
     timeout: '语义检索超时，仍可使用关键词检索。',
@@ -46,7 +46,7 @@ const copy = language === 'zh' ? {
     upvotes: count => `${count} HF upvotes`, unknownUpvotes: 'HF upvotes unknown',
     historical: ' (historical count)', checked: 'Checked', exact: 'Exact arXiv ID match',
     ranking: 'Ranking score', relevance: 'Relevance', freshness: 'freshness', popularity: 'popularity',
-    penalty: 'shortlist adjustment', scoreHelp: 'This is a ranking score, not a probability.',
+    penalty: 'shortlist adjustment',
     exactMode: 'Exact ID lookup', keywordMode: 'Keyword results', semanticMode: 'Semantic results',
     rerankedMode: 'Semantic results with relevance reranking',
     timeout: 'Semantic search timed out. Keyword search is still available.',
@@ -206,7 +206,7 @@ function render(items, mode) {
             const detail = create('details', 'search-score-detail');
             detail.append(create('summary', '', `${copy.ranking} ${result.score.toFixed(1)}`));
             const score = result.breakdown;
-            detail.append(create('p', '', `${copy.relevance} ${score.relevance.toFixed(1)} / 70 + ${copy.freshness} ${score.freshness.toFixed(1)} / 10 + ${copy.popularity} ${score.popularity.toFixed(1)} / 20${score.shortlist ? ` − ${copy.penalty} ${score.shortlist.toFixed(1)}` : ''} · ${copy.scoreHelp}`));
+            detail.append(create('p', '', `${copy.relevance} ${score.relevance.toFixed(1)} / 70 + ${copy.freshness} ${score.freshness.toFixed(1)} / 10 + ${copy.popularity} ${score.popularity.toFixed(1)} / 20${score.shortlist ? ` − ${copy.penalty} ${score.shortlist.toFixed(1)}` : ''}`));
             card.append(detail);
         }
         results.append(card);
