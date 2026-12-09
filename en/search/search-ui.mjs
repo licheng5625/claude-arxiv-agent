@@ -70,29 +70,52 @@ const create = (tag, className, text) => {
     return element;
 };
 const panel = create('section', 'paper-search');
-panel.setAttribute('aria-labelledby', 'paperSearchHeading');
+panel.id = 'paperSearchPanel';
+panel.setAttribute('aria-labelledby', 'paperSearchPanelHeading');
+const headerForm = document.getElementById('paperSearchForm');
+const headerInput = document.getElementById('paperSearchQuery');
+const mount = document.getElementById('paperSearchMount');
+const integrated = Boolean(headerForm && headerInput && mount);
 const heading = create('h2', '', copy.heading);
-heading.id = 'paperSearchHeading';
+heading.id = 'paperSearchPanelHeading';
 const description = create('p', 'search-description', copy.description);
 description.id = 'paperSearchDescription';
-const form = create('form', 'search-form');
+const form = integrated ? headerForm : create('form', 'search-form');
+form.id = 'paperSearchForm';
 form.setAttribute('role', 'search');
 const label = create('label', 'search-label', copy.label);
 label.htmlFor = 'paperSearchQuery';
-const input = create('input', 'search-input');
+const input = integrated ? headerInput : create('input', 'search-input');
 input.id = 'paperSearchQuery';
 input.type = 'search';
 input.maxLength = 500;
-input.placeholder = copy.placeholder;
+if (!input.placeholder) input.placeholder = copy.placeholder;
 input.autocomplete = 'off';
-input.setAttribute('aria-describedby', description.id);
+input.setAttribute('aria-label', copy.label);
+input.setAttribute('aria-controls', 'paperSearchResults');
 const submit = create('button', 'search-submit', copy.search);
 submit.type = 'submit';
 const clear = create('button', 'search-clear', copy.clear);
 clear.type = 'button';
-const fields = create('div', 'search-fields');
-fields.append(input, submit, clear);
-form.append(label, fields);
+const toolbar = create('div', 'search-toolbar');
+toolbar.append(heading, clear);
+panel.append(toolbar);
+if (integrated) {
+    panel.classList.add('paper-search--integrated');
+    panel.hidden = true;
+    mount.append(panel);
+} else {
+    panel.classList.add('paper-search--standalone');
+    input.setAttribute('aria-describedby', description.id);
+    const fields = create('div', 'search-fields');
+    fields.append(input, submit);
+    form.append(label, fields);
+    panel.append(description, form);
+    clear.hidden = true;
+    const header = document.querySelector('.site-header');
+    if (header) header.after(panel);
+    else document.body.prepend(panel);
+}
 const status = create('p', 'search-status');
 status.setAttribute('role', 'status');
 status.setAttribute('aria-live', 'polite');
@@ -107,10 +130,7 @@ actions.append(retry, cancel);
 const results = create('div', 'search-results');
 results.id = 'paperSearchResults';
 results.hidden = true;
-panel.append(heading, description, form, status, actions, results);
-const header = document.querySelector('.site-header');
-if (header) header.after(panel);
-else document.body.prepend(panel);
+panel.append(status, actions, results);
 
 let indexPromise;
 let index;
@@ -124,10 +144,21 @@ let timeout;
 let pendingSearch = 0;
 let modelStopped = false;
 let warmupStarted = false;
-let automaticWarmupAllowed = true;
+let inputTimer;
+let searchVisible = false;
 const LOAD_TIMEOUT = 300000;
 
 function setStatus(message) { status.textContent = message; }
+
+function setActive(active, restoreScroll = false) {
+    clear.hidden = !active;
+    if (!integrated) return;
+    if (active !== searchVisible) {
+        window.dispatchEvent(new CustomEvent('paper-search-state', { detail: { active, restoreScroll } }));
+        searchVisible = active;
+    }
+    panel.hidden = !active;
+}
 
 async function loadIndex() {
     indexPromise ||= (async () => {
@@ -317,13 +348,16 @@ function runSemantic(id, query) {
 }
 
 async function submitQuery() {
+    clearTimeout(inputTimer);
     const query = input.value.trim();
-    if (!query) { reset(); return; }
+    if (!query) { reset({ focus: false }); return; }
     const id = ++generation;
     activeQuery = query;
     currentSemantic = false;
     pendingSearch = 0;
     results.hidden = true;
+    retry.hidden = true;
+    setActive(true);
     setStatus(copy.loading);
     try {
         await loadIndex();
@@ -333,7 +367,10 @@ async function submitQuery() {
             setStatus(copy.exactDone);
             if (!warmupStarted) clearTimeout(timeout);
             cancel.hidden = !warmupStarted;
-        } else if (modelStopped) setStatus(copy.retryPrompt);
+        } else if (modelStopped) {
+            retry.hidden = false;
+            setStatus(copy.retryPrompt);
+        }
         else runSemantic(id, query);
     } catch (error) {
         if (id === generation) setStatus([copy.indexUnavailable, copy.editionMismatch].includes(error.message)
@@ -341,8 +378,9 @@ async function submitQuery() {
     }
 }
 
-function reset() {
-    const wasBusy = pendingSearch || warmupStarted;
+function reset({ focus = true, restoreScroll = true } = {}) {
+    const wasSearching = Boolean(pendingSearch);
+    clearTimeout(inputTimer);
     ++generation;
     activeQuery = '';
     pendingSearch = 0;
@@ -350,19 +388,52 @@ function reset() {
     input.value = '';
     results.replaceChildren();
     results.hidden = true;
-    clearTimeout(timeout);
+    if (!warmupStarted) clearTimeout(timeout);
     cancel.hidden = true;
     retry.hidden = true;
-    if (worker && (wasBusy || !workerReady)) stopWorker('', false);
+    if (worker && wasSearching) stopWorker('', false);
     modelStopped = false;
-    automaticWarmupAllowed = false;
     setStatus('');
-    input.focus();
+    setActive(false, restoreScroll);
+    if (focus) input.focus({ preventScroll: true });
 }
 
 form.addEventListener('submit', event => { event.preventDefault(); submitQuery(); });
-clear.addEventListener('click', reset);
-input.addEventListener('search', () => { if (!input.value) reset(); });
+clear.addEventListener('click', () => reset());
+input.addEventListener('input', () => {
+    clearTimeout(inputTimer);
+    if (!input.value.trim()) { reset({ focus: false }); return; }
+    ++generation;
+    activeQuery = '';
+    currentSemantic = false;
+    retry.hidden = true;
+    cancel.hidden = true;
+    if (!warmupStarted && !pendingSearch) clearTimeout(timeout);
+    results.hidden = true;
+    setActive(true);
+    setStatus(copy.loading);
+    inputTimer = setTimeout(submitQuery, 240);
+});
+input.addEventListener('search', () => { if (!input.value) reset({ focus: false }); });
+input.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        reset({ focus: false });
+        input.blur();
+    }
+});
+window.addEventListener('paper-navigation', () => reset({ focus: false, restoreScroll: false }));
+results.addEventListener('click', event => {
+    const link = event.target.closest('a[href]');
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const url = new URL(link.href);
+    if (url.origin === location.origin && url.pathname === location.pathname && url.hash) {
+        event.preventDefault();
+        reset({ focus: false, restoreScroll: false });
+        if (location.hash === url.hash) window.dispatchEvent(new HashChangeEvent('hashchange'));
+        else location.hash = url.hash;
+    }
+});
 cancel.addEventListener('click', () => stopWorker(copy.stopped));
 retry.addEventListener('click', () => {
     stopWorker('', false);
@@ -372,7 +443,7 @@ retry.addEventListener('click', () => {
 });
 if (language === 'zh') {
     const start = () => {
-        const prepare = () => { if (automaticWarmupAllowed) warmup(); };
+        const prepare = () => warmup();
         if ('requestIdleCallback' in window) window.requestIdleCallback(prepare, { timeout: 3000 });
         else setTimeout(prepare, 500);
     };

@@ -1,25 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agent Papers</title>
-    <link rel="stylesheet" href="assets/style.css">
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📚</text></svg>">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7f3">
+  <title>Agent Papers</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
     <link rel="stylesheet" href="search/search.css">
 </head>
 <body>
-    <header class="site-header">
-        <h1>Agent Papers</h1>
-        <p class="subtitle">Agent 与 RAG 论文精选、解读与检索</p>
+  <a class="skip" href="#content" data-copy="skip">Skip to papers</a>
+  <div class="wrap">
+    <header class="masthead">
+      <div class="identity"><h1>Agent Papers</h1><p data-copy="tagline">Selected papers, illustrated</p></div>
+      <form class="masthead-search" role="search" id="paperSearchForm">
+        <h2 class="visually-hidden" id="paperSearchHeading" data-copy="searchHeading">Search papers</h2>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input class="masthead-search-input" type="search" id="paperSearchQuery" maxlength="500" aria-labelledby="paperSearchHeading" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">↵</kbd>
+      </form>
     </header>
-    <nav class="date-nav" id="dateNav"></nav>
-    <main class="papers-grid" id="papersGrid"></main>
-    <section class="shortlist-section" id="shortlist"></section>
-    <footer>
-        <p class="gen-model" id="genModel"></p>
-    </footer>
-    <script src="assets/app.js"></script>
+    <div class="date-navigation" id="dateNavigation">
+      <nav class="timeline" id="timeline">
+        <span class="timeline-label" data-copy="browse">Browse by date</span>
+        <div class="timeline-dates" id="recentDates"></div>
+        <div class="date-controls">
+          <button class="date-step" id="olderIssue" type="button" data-copy="older" disabled>← Previous issue</button>
+          <button class="date-step" id="newerIssue" type="button" data-copy="newer" disabled>Next issue →</button>
+          <button class="archive-toggle" id="archiveToggle" type="button" aria-expanded="false" aria-controls="archivePanel" disabled><span data-copy="jump">Jump to date</span> <span aria-hidden="true">⌄</span></button>
+        </div>
+      </nav>
+      <section class="archive-panel" id="archivePanel" hidden>
+        <div class="archive-heading">
+          <button id="previousMonth" type="button">‹</button>
+          <label><span class="visually-hidden" data-copy="selectMonth">Select month</span><select id="archiveMonth"></select></label>
+          <button id="nextMonth" type="button">›</button>
+        </div>
+        <div class="calendar calendar-weekdays" id="calendarWeekdays" aria-hidden="true"></div>
+        <div class="calendar" id="archiveDays"></div>
+        <p class="archive-status" id="archiveStatus" role="status"></p>
+      </section>
+    </div>
+    <p class="navigation-status" id="navigationStatus" role="status" hidden></p>
+    <div id="paperSearchMount"></div>
+    <main id="content" tabindex="-1"></main>
+  </div>
     <script type="module" src="search/search-ui.mjs"></script>
 </body>
 </html>
