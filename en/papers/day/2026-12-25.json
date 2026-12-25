@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-25",
+  "papers": [
+    {
+      "arxiv_id": "2612.41368",
+      "title": "RSI-Galaxy: Evolve, Scale and Internalize Harness for General Agents",
+      "authors": [
+        "Yingxin Li",
+        "Mingqiao Liu",
+        "Kaiyu Jiang",
+        "Yiyang Fan",
+        "Muxi Diao",
+        "Lele Yang",
+        "Chunyang Li",
+        "Xikai Liu",
+        "Xiaohui Chen",
+        "Bin Wen",
+        "Tingting Gao"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.41368",
+      "abs_url": "https://arxiv.org/abs/2612.41368",
+      "rank": 1,
+      "reason": "RSI-Galaxy combines bounded evolution of planning, tools, memory, and context modules with harness distillation, reporting gains across three tool-use benchmarks and shorter trajectories that directly inform production agent design.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Long-horizon tool-use agents depend on harness choices for prompts, planning, tools, memory, and context management.",
+        "method": "RSI-Galaxy holds a fixed main loop constant while a bounded Generate–Analyze–Evolve process optimizes five selectively activated harness modules per task. It scales over 10,000+ verifiable tasks assembled from 1,000+ MCP services and diverse harness variants. Supervised fine-tuning then distills efficient passing traces into a general agent.",
+        "result": "Bounded evolution raises training-pool coverage from 52.4% to 79.5% and reduces median turns from 40 to 24. On DeepSeek-V4.1-Flash-1017, test-time evolution improves AutomationBench, MCPMark Verified, and SkillsBench by 6.33, 5.51, and 4.79 percentage points. Internalized Qwen3.6-27B averages 64.93 across three benchmarks versus 56.55 for Static Pass@4.",
+        "takeaway": "Task-specific harness evolution can improve both execution and the training traces used to build a general agent."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"560\" viewBox=\"0 0 800 560\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">RSI-Galaxy: evolve, scale, internalize</title><desc id=\"desc\">A fixed main loop contains five evolving modules. Diverse tasks and harnesses produce passing traces for supervised distillation.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">RSI-Galaxy</text><text x=\"32\" y=\"67\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Evolve the harness. Distill the experience.</text><rect x=\"32\" y=\"104\" width=\"344\" height=\"300\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"52\" y=\"134\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">EVOLVE</text><text x=\"52\" y=\"161\" font-size=\"23\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Fixed main loop</text><rect x=\"52\" y=\"185\" width=\"140\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"122.0\" y=\"211.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Prompt</text><rect x=\"216\" y=\"185\" width=\"140\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"286.0\" y=\"211.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Plan</text><rect x=\"52\" y=\"240\" width=\"140\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"122.0\" y=\"266.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Tool</text><rect x=\"216\" y=\"240\" width=\"140\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"286.0\" y=\"266.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Memory</text><rect x=\"134\" y=\"295\" width=\"140\" height=\"40\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"204.0\" y=\"321.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Compact</text><text x=\"204\" y=\"369\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Generate → Analyze → Evolve</text><text x=\"204\" y=\"391\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Bounded; modules activated per task</text><text x=\"425\" y=\"122\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">SCALE</text><text x=\"425\" y=\"150\" font-size=\"20\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Tasks × harness variants</text><rect x=\"426\" y=\"170\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"464\" y=\"170\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"502\" y=\"170\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"540\" y=\"170\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"578\" y=\"170\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"426\" y=\"202\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"464\" y=\"202\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"502\" y=\"202\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"540\" y=\"202\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"578\" y=\"202\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"426\" y=\"234\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"464\" y=\"234\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"502\" y=\"234\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"540\" y=\"234\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#eff6ff\" stroke=\"white\" stroke-width=\"1\"/><rect x=\"578\" y=\"234\" width=\"29\" height=\"24\" rx=\"3\" fill=\"#2563eb\" stroke=\"white\" stroke-width=\"1\"/><text x=\"643\" y=\"188\" font-size=\"21\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">10,000+</text><text x=\"643\" y=\"210\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">tasks</text><text x=\"425\" y=\"281\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">1,000+ MCP services</text><text x=\"425\" y=\"303\" font-size=\"13\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Schematic task × harness grid</text><path d=\"M 376,218 L 411,218\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><path d=\"M 735,262 L 735,319\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><rect x=\"422\" y=\"327\" width=\"346\" height=\"72\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"595.0\" y=\"357.0\" font-size=\"21\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">INTERNALIZE</text><text x=\"595.0\" y=\"381.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Passing traces → supervised tuning</text><path d=\"M 595,399 L 595,426\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><text x=\"595\" y=\"453\" font-size=\"22\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"middle\">One general agent</text><text x=\"48\" y=\"443\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Collection coverage</text><text x=\"48\" y=\"475\" font-size=\"28\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">52.4% → 79.5%</text><text x=\"48\" y=\"504\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Median turns: 40 → 24</text><text x=\"425\" y=\"488\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Qwen3.6-27B average score</text><text x=\"425\" y=\"514\" font-size=\"23\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">64.93 vs. 56.55</text><text x=\"425\" y=\"537\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">vs. Static Pass@4 · three benchmarks</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.41435",
+      "title": "Ramulus: A Multi-Agent System for Sustained Research, from First Idea to Closure",
+      "authors": [
+        "Guanlin Mo",
+        "Kangke Cheng",
+        "Hu Ding"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.41435",
+      "abs_url": "https://arxiv.org/abs/2612.41435",
+      "rank": 2,
+      "reason": "Ramulus maintains research state in program-managed claim trees across agents and campaigns, demonstrating sustained execution through two checked proofs resolving a decades-old geometry problem.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Individual LLM agents lose judgment over long sessions, and their research can end when a session ends.",
+        "method": "Ramulus stores each research line in a program-maintained tree of claims that persists across agents and campaigns. Later campaigns inherit prior claims and extend the work toward closure. The system can also turn a topic paragraph into research questions and assess impact, novelty, and feasibility after an initial attempt.",
+        "result": "The authors report two checked proofs that the worst-case stretch factor of planar Delaunay triangulations is exactly 1.5934986…, closing a nearly four-decade-old problem previously bounded between 1.5932 and 1.5949. One proof spans two campaigns; the other works directly on triangulations, and numerical steps are verified with interval arithmetic. Another campaign produced a study certifying, query by query, what a dense retrieval index cannot retrieve.",
+        "takeaway": "Persistent, program-managed claims let research progress beyond the lifetime of an individual agent session."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"550\" viewBox=\"0 0 800 550\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">Ramulus: research survives the session</title><desc id=\"desc\">A schematic claim tree preserves findings across campaigns, leading to a checked exact stretch factor result.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"550\" fill=\"white\"/><text x=\"32\" y=\"41\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Ramulus</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">A claim tree carries research across campaigns</text><rect x=\"32\" y=\"107\" width=\"494\" height=\"169\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\" stroke-width=\"1.2\"/><rect x=\"32\" y=\"289\" width=\"494\" height=\"161\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"none\" stroke-width=\"1.2\"/><text x=\"48\" y=\"132\" font-size=\"14\" fill=\"#64748b\" font-weight=\"600\" text-anchor=\"start\">CAMPAIGN 1</text><text x=\"48\" y=\"315\" font-size=\"14\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"start\">CAMPAIGN 2</text><path d=\"M 280,183 L 280,202 L 154,202 L 154,218\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" marker-end=\"url(#arrow-g)\"/><path d=\"M 280,202 L 411,202 L 411,218\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" marker-end=\"url(#arrow-g)\"/><rect x=\"175\" y=\"140\" width=\"210\" height=\"44\" rx=\"8\" fill=\"white\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"280.0\" y=\"168.0\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Research question</text><rect x=\"54\" y=\"219\" width=\"200\" height=\"44\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"154.0\" y=\"247.0\" font-size=\"17\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Candidate value</text><rect x=\"298\" y=\"219\" width=\"210\" height=\"44\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"403.0\" y=\"247.0\" font-size=\"17\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Lower constructions</text><path d=\"M 154,263 L 154,341 L 194,341\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrow-g)\"/><path d=\"M 411,263 L 411,341 L 365,341\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrow-g)\"/><rect x=\"194\" y=\"320\" width=\"171\" height=\"48\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"279.5\" y=\"350.0\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Inherited claims</text><path d=\"M 279,368 L 279,389\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrow-g)\"/><rect x=\"173\" y=\"392\" width=\"214\" height=\"42\" rx=\"8\" fill=\"white\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"280.0\" y=\"419.0\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Proof of exact value</text><line x1=\"541\" y1=\"109\" x2=\"541\" y2=\"462\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><text x=\"563\" y=\"132\" font-size=\"15\" fill=\"#16a34a\" font-weight=\"700\" text-anchor=\"start\">CLOSURE</text><text x=\"563\" y=\"171\" font-size=\"29\" fill=\"#16a34a\" font-weight=\"700\" text-anchor=\"start\">1.5934986…</text><text x=\"563\" y=\"202\" font-size=\"16\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Worst-case stretch</text><text x=\"563\" y=\"225\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Planar Delaunay</text><text x=\"563\" y=\"247\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">triangulations</text><text x=\"563\" y=\"288\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Two checked proofs</text><text x=\"563\" y=\"317\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">One spans campaigns;</text><text x=\"563\" y=\"339\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">one works directly on</text><text x=\"563\" y=\"361\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">the triangulations.</text><text x=\"563\" y=\"405\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Numerical steps:</text><text x=\"563\" y=\"428\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"start\">interval arithmetic</text><path d=\"M 388,413 L 531,413\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrow-g)\"/><text x=\"32\" y=\"485\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Ordinary program maintains the tree; agents inherit its claims.</text><text x=\"32\" y=\"515\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Claim tree schematic · earlier bounds: 1.5932 ≤ stretch ≤ 1.5949</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.40097",
+      "title": "State in Plain Words: How Language Reshapes Work Across LLM Agent Handoffs",
+      "authors": [
+        "Yiheng Sun",
+        "Huifei Wang",
+        "Yancheng Zhu",
+        "Zhenyu Li",
+        "Zebin Zhao",
+        "Yifan Yuan"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.CL",
+        "cs.AI",
+        "cs.MA"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.40097",
+      "abs_url": "https://arxiv.org/abs/2612.40097",
+      "rank": 3,
+      "reason": "Controlled handoff experiments expose how natural-language state compression changes claim status and downstream decisions even when facts remain recoverable, offering concrete guidance for reliable context management and multi-agent coordination.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Natural-language handoffs select and reinterpret working state before an agent knows which information future work will need.",
+        "method": "The study compares full-record decisions with decisions made from handoffs across 360 tasks from six public corpora. Fifteen controlled variations examine both what writers convey and how readers respond, including plan framing and highlighting unresolved issues. These experiments separate information recoverability from changes in claim status and downstream action.",
+        "result": "Unwarranted claim-status shifts occur in 16.8% of single-step handoffs. Even when every queried topic remains recoverable, agents reverse 32.7% of their full-record decisions. Commitment framing increases plan-following with little overall accuracy change, while highlighting unresolved issues can preserve restrictions yet discourage warranted action.",
+        "takeaway": "Reliable handoffs must preserve claim status and action conditions as well as factual content."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"530\" viewBox=\"0 0 800 530\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">State in Plain Words: the handoff changes the state</title><desc id=\"desc\">A controlled fork compares full-record decisions with decisions after a language handoff, highlighting claim-status changes.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"530\" fill=\"white\"/><text x=\"32\" y=\"41\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">State in Plain Words</text><text x=\"32\" y=\"69\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">A handoff is an interpretation of prior work</text><rect x=\"32\" y=\"194\" width=\"188\" height=\"98\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"126.0\" y=\"237.0\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Original record</text><text x=\"126.0\" y=\"261.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Facts + constraints</text><path d=\"M 220,222 L 252,222 L 252,145 L 524,145\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.8\" marker-end=\"url(#arrow-d)\"/><path d=\"M 220,266 L 252,266 L 252,329 L 282,329\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" marker-end=\"url(#arrow-r)\"/><text x=\"279\" y=\"124\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Full record available</text><rect x=\"531\" y=\"109\" width=\"237\" height=\"74\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"649.5\" y=\"140.0\" font-size=\"19\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Decision A</text><text x=\"649.5\" y=\"164.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Full-record reference</text><rect x=\"282\" y=\"255\" width=\"226\" height=\"151\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"300\" y=\"283\" font-size=\"15\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"start\">LANGUAGE HANDOFF</text><text x=\"300\" y=\"318\" font-size=\"14\" fill=\"#1f2937\" font-weight=\"400\" text-anchor=\"start\">Requirement → suggestion</text><text x=\"300\" y=\"345\" font-size=\"13\" fill=\"#1f2937\" font-weight=\"400\" text-anchor=\"start\">Open question → conclusion</text><text x=\"300\" y=\"379\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Status-change examples</text><path d=\"M 508,329 L 530,329\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" marker-end=\"url(#arrow-r)\"/><rect x=\"538\" y=\"293\" width=\"230\" height=\"74\" rx=\"8\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"2\"/><text x=\"653.0\" y=\"324.0\" font-size=\"19\" fill=\"#ef4444\" font-weight=\"600\" text-anchor=\"middle\">Decision B</text><text x=\"653.0\" y=\"348.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Handoff as evidence</text><line x1=\"653\" y1=\"186\" x2=\"653\" y2=\"216\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"653\" y1=\"258\" x2=\"653\" y2=\"290\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><text x=\"650\" y=\"240\" font-size=\"21\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"middle\">32.7% reverse</text><text x=\"537\" y=\"396\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Even with all queried</text><text x=\"537\" y=\"418\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">topics recoverable</text><text x=\"299\" y=\"445\" font-size=\"20\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"start\">16.8% status shifts</text><text x=\"299\" y=\"468\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">in single-step handoffs</text><line x1=\"32\" y1=\"487\" x2=\"768\" y2=\"487\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><text x=\"32\" y=\"514\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">360 tasks · 6 corpora · 15 controlled variations</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.40277",
+      "title": "Improving Attacks on Agents with Adversarial Decision Support",
+      "authors": [
+        "Roman Belaire",
+        "Ramayya Krishnan"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.40277",
+      "abs_url": "https://arxiv.org/abs/2612.40277",
+      "rank": 4,
+      "reason": "A reusable decision-support harness substantially strengthens prompt-injection attacks across AgentDojo and MCPTox and transfers across attacker models and targets, providing a consequential stress test for deployed agent defenses.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Red-team agents must coordinate adversarial prompts with environment information, while existing search methods depend on heuristics or tuned priors.",
+        "method": "The Adversarial Decision Support Harness represents prompt-injection construction as a sequence of constrained decisions over fixed tool sets. Learned critics support this reusable abstraction. The trained harness can then be applied to different attacker models and new target agents.",
+        "result": "For a GPT-4o attacker, the abstract reports attack success rising from under 30% to over 95% with ADSH in AgentDojo and MCPTox against frontier targets including GPT-6-Luna and Gemini-2.5-Pro. Trained ADSH critics transfer to other attacker LLMs and new targets with similar success.",
+        "takeaway": "Reusable decision support can greatly strengthen benchmark prompt-injection attacks and stress-test agent defenses."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"540\" viewBox=\"0 0 800 540\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">ADSH: learned support for adversarial decisions</title><desc id=\"desc\">Schematic bounded choices inside a learnable attack harness are supported by trained critics, with benchmark success comparisons at right.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"27\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Adversarial Decision Support</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Constrain attack construction to reusable decisions</text><rect x=\"32\" y=\"104\" width=\"478\" height=\"350\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"50\" y=\"133\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">ADSH HARNESS</text><rect x=\"50\" y=\"153\" width=\"200\" height=\"62\" rx=\"8\" fill=\"white\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"150.0\" y=\"178.0\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Attacker model</text><text x=\"150.0\" y=\"202.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Environment context</text><path d=\"M 250,184 L 278,184\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><rect x=\"282\" y=\"154\" width=\"207\" height=\"62\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"385.5\" y=\"179.0\" font-size=\"18\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Decision state</text><text x=\"385.5\" y=\"203.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Fixed tool choices</text><circle cx=\"77\" cy=\"283\" r=\"22\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"77\" y=\"289\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"middle\">A</text><circle cx=\"159\" cy=\"283\" r=\"22\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"159\" y=\"289\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"middle\">B</text><circle cx=\"241\" cy=\"283\" r=\"22\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"241\" y=\"289\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"middle\">C</text><path d=\"M 385,216 L 385,238 L 77,238 L 77,259\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/><path d=\"M 159,238 L 159,259\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/><path d=\"M 241,238 L 241,259\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/><text x=\"50\" y=\"326\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Schematic alternatives</text><rect x=\"302\" y=\"263\" width=\"187\" height=\"71\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"395.5\" y=\"292.5\" font-size=\"18\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Trained critics</text><text x=\"395.5\" y=\"316.5\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Decision support</text><path d=\"M 396,263 L 396,226\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/><path d=\"M 159,306 L 159,363\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.8\" marker-end=\"url(#arrow-b)\"/><rect x=\"50\" y=\"369\" width=\"220\" height=\"62\" rx=\"8\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"160.0\" y=\"394.0\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Constructed injection</text><text x=\"160.0\" y=\"418.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Benchmark evaluation</text><text x=\"306\" y=\"379\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Reusable across</text><text x=\"306\" y=\"402\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">attackers + targets</text><text x=\"546\" y=\"126\" font-size=\"15\" fill=\"#64748b\" font-weight=\"600\" text-anchor=\"start\">ATTACK SUCCESS</text><text x=\"546\" y=\"158\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">GPT-4o attacker</text><line x1=\"565\" y1=\"355\" x2=\"744\" y2=\"355\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><line x1=\"565\" y1=\"205\" x2=\"565\" y2=\"355\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><rect x=\"589\" y=\"311\" width=\"48\" height=\"44\" rx=\"0\" fill=\"#e2e8f0\" stroke=\"none\" stroke-width=\"1.2\"/><rect x=\"680\" y=\"212\" width=\"48\" height=\"143\" rx=\"0\" fill=\"#2563eb\" stroke=\"none\" stroke-width=\"1.2\"/><text x=\"613\" y=\"298\" font-size=\"19\" fill=\"#64748b\" font-weight=\"700\" text-anchor=\"middle\">&lt;30%</text><text x=\"704\" y=\"198\" font-size=\"19\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"middle\">&gt;95%</text><text x=\"613\" y=\"380\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Base</text><text x=\"704\" y=\"380\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">ADSH</text><text x=\"545\" y=\"418\" font-size=\"16\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">AgentDojo + MCPTox</text><text x=\"545\" y=\"442\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Frontier target models</text><text x=\"32\" y=\"491\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Learned critics transfer to new attacker models and target agents.</text><text x=\"32\" y=\"517\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Bars depict the abstract’s reported bounds, not exact point estimates.</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.41450",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "authors": [
+        "Yuxuan Zhang",
+        "Haoxiang Cao",
+        "Weicheng Gu",
+        "Weichu Xie",
+        "Hao Zhang",
+        "Yiwen Xie",
+        "Zhishang Xiang",
+        "Junwen Miao",
+        "Dingjie Song",
+        "Zining Huang",
+        "Liya Zhu",
+        "Jiarong Liang",
+        "Cong Wei",
+        "Rui-Jie Zhu",
+        "Ruoxi Ning",
+        "Haohang Huang",
+        "Xuan Lu",
+        "Wenlong Deng",
+        "Jingzhe Ding",
+        "Yifu Luo",
+        "Zehao Jin",
+        "Zelin Zhao",
+        "Hao Yu",
+        "Shukai Liu",
+        "Siwei Wu",
+        "Zhiheng Lyu",
+        "Jiajun Shi",
+        "Yu Wang",
+        "Yueyang Wang",
+        "Yuxuan Wu",
+        "Jingyuan Zhang",
+        "Han Zhou",
+        "Penghui Du",
+        "Xingwei Qu",
+        "Haodong Duan",
+        "Ziyang Wu",
+        "Cheng Luo",
+        "Jun Feng",
+        "Yuyu Zhang",
+        "Mohan Zhang",
+        "Xiaoyu Shen",
+        "Yaxin Du",
+        "Chengyi Yang",
+        "Zhiling Yan",
+        "Yuwen Li",
+        "Haotian Luo",
+        "Xian Wu",
+        "Jiajun Wu",
+        "Shaoyong Li",
+        "Yipeng Zhu",
+        "Zhengkang Guo",
+        "Tuney Zheng",
+        "Jian Yang",
+        "Yuhao Wu",
+        "Chenghua Lin",
+        "Ge Zhang",
+        "Dongfu Jiang",
+        "Ping Nie",
+        "Rui Meng",
+        "Wenhu Chen",
+        "Shen Yan",
+        "Kelsey R. Allen"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.CL"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.41450",
+      "abs_url": "https://arxiv.org/abs/2612.41450",
+      "rank": 5,
+      "reason": "RSIBench evaluates recursive harness revisions on held-out tasks with fixed model weights, revealing both transferable improvements and regressions that training scores conceal.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Harness self-improvement can raise training performance without generalizing to unseen tasks.",
+        "method": "RSIBench lets a fixed-weight agent revise its open-source Pi harness using task trajectories. A revision replaces the current harness only if it improves training-task performance, and the updated harness drives the next round. Final harnesses are evaluated on held-out tasks, with RSI lift defined as final minus initial held-out score.",
+        "result": "Across seven models and 100 tasks in four domains, Claude Opus 5 achieves an overall held-out lift of 8.33 percentage points. GPT-5.5 gains only 0.55 points overall and loses 8.33 points on held-out Science tasks despite improving on Science training tasks. Cross-domain transfer varies by source-target pair.",
+        "takeaway": "Held-out evaluation is essential for distinguishing transferable harness improvements from training-specific gains."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"560\" viewBox=\"0 0 800 560\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">RSIBench: improvement must survive held-out tasks</title><desc id=\"desc\">A fixed-weight agent revises its Pi harness using training trajectories, while held-out evaluation measures final minus initial performance.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">RSIBench</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Harness revision is tested beyond the training loop</text><text x=\"32\" y=\"111\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">TRAINING LOOP</text><text x=\"32\" y=\"135\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Model weights stay fixed</text><rect x=\"38\" y=\"173\" width=\"190\" height=\"70\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"133.0\" y=\"202.0\" font-size=\"17\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Pi harness</text><text x=\"133.0\" y=\"226.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Training tasks</text><rect x=\"274\" y=\"173\" width=\"183\" height=\"70\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"365.5\" y=\"202.0\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Trajectories</text><text x=\"365.5\" y=\"226.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Propose revision</text><path d=\"M 228,208 L 273,208\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><path d=\"M 365,243 L 365,290\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><rect x=\"272\" y=\"294\" width=\"189\" height=\"77\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"366.5\" y=\"326.5\" font-size=\"18\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Training gain?</text><text x=\"366.5\" y=\"350.5\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Accept if improved</text><path d=\"M 272,333 L 133,333 L 133,244\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"2\" marker-end=\"url(#arrow-b)\"/><text x=\"156\" y=\"317\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"400\" text-anchor=\"start\">Replace</text><text x=\"282\" y=\"402\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Else retain current</text><path d=\"M 461,333 L 525,333\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.8\" marker-end=\"url(#arrow-d)\"/><line x1=\"495\" y1=\"100\" x2=\"495\" y2=\"466\" stroke=\"#cbd5e1\" stroke-width=\"1.5\" stroke-dasharray=\"6 6\"/><text x=\"529\" y=\"112\" font-size=\"15\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">HELD-OUT TASKS</text><text x=\"529\" y=\"148\" font-size=\"25\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">RSI lift</text><text x=\"529\" y=\"176\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Final score − initial score</text><text x=\"529\" y=\"225\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Claude Opus 5</text><text x=\"529\" y=\"264\" font-size=\"31\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">+8.33 pp</text><text x=\"529\" y=\"305\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">GPT-5.5 overall</text><text x=\"529\" y=\"352\" font-size=\"27\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">+0.55 pp</text><line x1=\"529\" y1=\"373\" x2=\"768\" y2=\"373\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><text x=\"529\" y=\"405\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">GPT-5.5 · Science</text><text x=\"529\" y=\"439\" font-size=\"22\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"start\">−8.33 pp held out</text><text x=\"32\" y=\"486\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">7 models · 100 tasks · 4 domains</text><text x=\"32\" y=\"516\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Terminal / Environment Learning / Software Engineering / Science</text><text x=\"32\" y=\"542\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">A better training harness does not guarantee transfer.</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.39801",
+      "title": "Scout-and-Probe: Online Label-Free Monitor for Multi-Agent Systems",
+      "authors": [
+        "Terry Feng",
+        "Yuxiao Li",
+        "Di Wu"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CR",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.39801",
+      "abs_url": "https://arxiv.org/abs/2612.39801",
+      "rank": 6,
+      "reason": "Scout-and-Probe learns to detect compromised agents online without labeled attacks and improves attacked-task accuracy through isolation across diverse scenarios, under explicit normal-calibration and majority-normal assumptions.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Multi-agent systems can be compromised through interactions, while supervised activation monitors need labeled attacks and label-free monitors rely on restrictive assumptions.",
+        "method": "Scout-and-Probe learns online under a representative normal calibration window and a majority-normal assumption for each task. A scout identifies compromised agents confidently and supplies pseudo-labels to train a probe. The system isolates flagged agents to reduce attack effects.",
+        "result": "Across 12 attack scenarios on five open-weight models, it flags 94% of compromised agent-tasks after one discussion round, with 3.3% of alarms falling on normal agents. AUROC is 0.996, versus 0.995 for a probe trained on true labels and 0.59 for the closest published activation monitor. Isolation raises attacked-task accuracy from 73.4% to 84.3%, compared with 85.2% under perfect detection.",
+        "takeaway": "Online pseudo-labeling can approach supervised detection and improve resilience when its calibration and majority-normal assumptions hold."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"560\" viewBox=\"0 0 800 560\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">Scout-and-Probe: learn to isolate compromised agents</title><desc id=\"desc\">A schematic agent network supplies observations to a scout, whose confident pseudo-labels train an online probe to flag and isolate agents.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"560\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Scout-and-Probe</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Online self-training without labeled attacks</text><rect x=\"32\" y=\"98\" width=\"736\" height=\"63\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\" stroke-width=\"1.2\"/><text x=\"50\" y=\"122\" font-size=\"14\" fill=\"#64748b\" font-weight=\"700\" text-anchor=\"start\">ASSUMPTIONS</text><text x=\"50\" y=\"146\" font-size=\"16\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Representative normal calibration; majority-normal agents per task</text><line x1=\"86\" y1=\"228\" x2=\"228\" y2=\"216\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"86\" y1=\"228\" x2=\"105\" y2=\"355\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"228\" y1=\"216\" x2=\"105\" y2=\"355\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"228\" y1=\"216\" x2=\"286\" y2=\"345\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><line x1=\"105\" y1=\"355\" x2=\"286\" y2=\"345\" stroke=\"#cbd5e1\" stroke-width=\"1.6\"/><rect x=\"243\" y=\"300\" width=\"88\" height=\"89\" rx=\"12\" fill=\"#fef2f2\" stroke=\"#ef4444\" stroke-width=\"1.6\" stroke-dasharray=\"5 4\"/><circle cx=\"86\" cy=\"228\" r=\"24\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"1.6\"/><text x=\"86\" y=\"234\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"middle\">A</text><circle cx=\"228\" cy=\"216\" r=\"24\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"1.6\"/><text x=\"228\" y=\"222\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"middle\">B</text><circle cx=\"105\" cy=\"355\" r=\"24\" fill=\"white\" stroke=\"#1f2937\" stroke-width=\"1.6\"/><text x=\"105\" y=\"361\" font-size=\"18\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"middle\">C</text><circle cx=\"286\" cy=\"345\" r=\"24\" fill=\"white\" stroke=\"#ef4444\" stroke-width=\"1.6\"/><text x=\"286\" y=\"351\" font-size=\"18\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"middle\">!</text><text x=\"56\" y=\"191\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">Agent discussion</text><text x=\"245\" y=\"415\" font-size=\"15\" fill=\"#ef4444\" font-weight=\"600\" text-anchor=\"start\">Isolate flagged</text><path d=\"M 252,216 L 374,216 L 374,239 L 420,239\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"1.8\" marker-end=\"url(#arrow-g)\"/><rect x=\"425\" y=\"194\" width=\"161\" height=\"86\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"505.5\" y=\"231.0\" font-size=\"21\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Scout</text><text x=\"505.5\" y=\"255.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Confident flags</text><text x=\"612\" y=\"215\" font-size=\"29\" fill=\"#16a34a\" font-weight=\"700\" text-anchor=\"start\">94%</text><text x=\"612\" y=\"240\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">detected after</text><text x=\"612\" y=\"262\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">one round</text><path d=\"M 505,280 L 505,335\" fill=\"none\" stroke=\"#16a34a\" stroke-width=\"2\" marker-end=\"url(#arrow-g)\"/><text x=\"524\" y=\"315\" font-size=\"16\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"start\">Pseudo-labels</text><rect x=\"425\" y=\"342\" width=\"161\" height=\"83\" rx=\"8\" fill=\"#f0fdf4\" stroke=\"#16a34a\" stroke-width=\"2\"/><text x=\"505.5\" y=\"377.5\" font-size=\"21\" fill=\"#16a34a\" font-weight=\"600\" text-anchor=\"middle\">Probe</text><text x=\"505.5\" y=\"401.5\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Online training</text><text x=\"612\" y=\"367\" font-size=\"27\" fill=\"#16a34a\" font-weight=\"700\" text-anchor=\"start\">0.996</text><text x=\"612\" y=\"393\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">AUROC</text><path d=\"M 425,384 L 357,384 L 357,345 L 334,345\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" marker-end=\"url(#arrow-r)\"/><text x=\"32\" y=\"465\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Attacked-task accuracy</text><text x=\"32\" y=\"499\" font-size=\"28\" fill=\"#16a34a\" font-weight=\"700\" text-anchor=\"start\">73.4% → 84.3%</text><text x=\"370\" y=\"465\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">3.3% of alarms fall on normal agents</text><text x=\"370\" y=\"491\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">12 attack scenarios · 5 open-weight models</text><text x=\"32\" y=\"535\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Network schematic · perfect detection yields 85.2% task accuracy</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.40453",
+      "title": "Titrate: Evaluating LLM agents with fewer executions",
+      "authors": [
+        "Junda He",
+        "Zhensu Sun",
+        "Yuling Shi",
+        "Zhou Yang",
+        "David Lo"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.AI"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.40453",
+      "abs_url": "https://arxiv.org/abs/2612.40453",
+      "rank": 7,
+      "reason": "Titrate calibrates adaptive agent evaluation to a user-chosen score tolerance and includes a conformal risk-bound variant, reducing execution costs while measuring uncertainty across six benchmarks.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "A fixed evaluation budget can be wasteful or insufficient because score errors have different practical meanings across benchmarks.",
+        "method": "Titrate selects tasks successively and adapts the number of executions to a chosen score tolerance. It replays selection on historical agents with complete outcomes to calibrate prediction errors and regularizes task parameters when history is limited. A randomized alternative can dispense with historical records, while a separate conformal variant supplies a formal risk bound.",
+        "result": "Across six benchmarks and six baselines, the largest mean-absolute-error reduction over an adaptive baseline at equal budget is 30%. At a four-point tolerance with a 95% coverage target, observed coverage is 91–97% on random splits, versus as little as 73% for the strongest adaptive baseline. For repeated-attempt benchmarks, adaptive retries use about 20% fewer runs than uniform repetition at similar error.",
+        "takeaway": "Calibrating evaluation to a score tolerance can save executions while making uncertainty explicit."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"540\" viewBox=\"0 0 800 540\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">Titrate: stop at a chosen score tolerance</title><desc id=\"desc\">Historical replay calibrates prediction errors for successive task selection; execution stops according to a user-chosen score tolerance.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"540\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Titrate</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Choose score tolerance; let execution count vary</text><rect x=\"386\" y=\"105\" width=\"382\" height=\"192\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"406\" y=\"133\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">USER TOLERANCE: ±4 POINTS</text><line x1=\"418\" y1=\"190\" x2=\"734\" y2=\"190\" stroke=\"#cbd5e1\" stroke-width=\"2\"/><rect x=\"497\" y=\"174\" width=\"156\" height=\"32\" rx=\"0\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"1.2\"/><circle cx=\"575\" cy=\"190\" r=\"5\" fill=\"#2563eb\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"575\" y=\"229\" font-size=\"15\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Score estimate · schematic</text><text x=\"406\" y=\"263\" font-size=\"23\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">91–97% coverage</text><text x=\"406\" y=\"286\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">95% target · random benchmark splits</text><rect x=\"32\" y=\"112\" width=\"291\" height=\"84\" rx=\"8\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1.2\"/><text x=\"177.5\" y=\"148.0\" font-size=\"20\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"middle\">Historical agents</text><text x=\"177.5\" y=\"172.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">All task outcomes known</text><path d=\"M 178,196 L 178,224\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.6\" marker-end=\"url(#arrow-d)\"/><rect x=\"32\" y=\"230\" width=\"291\" height=\"70\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"177.5\" y=\"259.0\" font-size=\"18\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Replay + calibrate</text><text x=\"177.5\" y=\"283.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Regularize task parameters</text><path d=\"M 323,263 L 353,263 L 353,157 L 385,157\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.6\" marker-end=\"url(#arrow-b)\"/><text x=\"32\" y=\"340\" font-size=\"14\" fill=\"#64748b\" font-weight=\"700\" text-anchor=\"start\">TASK EXECUTIONS · SCHEMATIC</text><line x1=\"56\" y1=\"383\" x2=\"697\" y2=\"383\" stroke=\"#1f2937\" stroke-width=\"2\" marker-end=\"url(#arrow-d)\"/><circle cx=\"78\" cy=\"383\" r=\"18\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"78\" y=\"389\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">1</text><circle cx=\"174\" cy=\"383\" r=\"18\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"174\" y=\"389\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">2</text><circle cx=\"270\" cy=\"383\" r=\"18\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"270\" y=\"389\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">3</text><circle cx=\"366\" cy=\"383\" r=\"18\" fill=\"white\" stroke=\"#2563eb\" stroke-width=\"1.6\"/><text x=\"366\" y=\"389\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">…</text><rect x=\"457\" y=\"352\" width=\"194\" height=\"62\" rx=\"8\" fill=\"#eff6ff\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"554.0\" y=\"377.0\" font-size=\"18\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"middle\">Stop decision</text><text x=\"554.0\" y=\"401.0\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Calibrated error</text><path d=\"M 575,298 L 575,351\" fill=\"none\" stroke=\"#2563eb\" stroke-width=\"1.5\" marker-end=\"url(#arrow-b)\"/><text x=\"53\" y=\"430\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Select another task while more evidence is needed</text><line x1=\"32\" y1=\"456\" x2=\"768\" y2=\"456\" stroke=\"#cbd5e1\" stroke-width=\"1.4\"/><text x=\"32\" y=\"489\" font-size=\"23\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">~20% fewer runs</text><text x=\"293\" y=\"485\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Adaptive repeat attempts vs. uniform repeats</text><text x=\"32\" y=\"520\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Separate conformal variant provides a formal risk bound.</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    },
+    {
+      "arxiv_id": "2612.41276",
+      "title": "Audit Starvation: When Budget-Constrained Oversight of LLM Agents Neglects Violation Types, and What Fixes It",
+      "authors": [
+        "Aymen Fakhreddine"
+      ],
+      "published": "2026-12-25",
+      "updated": "2026-12-25",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "pdf_url": "https://arxiv.org/pdf/2612.41276",
+      "abs_url": "https://arxiv.org/abs/2612.41276",
+      "rank": 8,
+      "reason": "Experiments on 10,800 labeled decisions show how score-ranked audits can systematically neglect violation types, and evaluate robust audit allocation that trades aggregate recall against coverage of the worst-served type.",
+      "date": "2026-12-25",
+      "comic": {
+        "problem": "Budget-limited audits ranked by monitor scores can neglect entire violation types even when aggregate violation recall looks strong.",
+        "method": "The study examines complementary blind spots in semantic-entropy and LLM-judge monitors across three agentic environments. It compares fitted likelihood-ratio ranking with random audits and evaluates remedies that trade total recall against worst-type recall. A robust linear program allocates audits across monitor-score strata using full calibration labels.",
+        "result": "Across two worker models and 10,800 labeled decisions, fitted ranking catches the judge-missed type less often than random auditing at every tested budget. Revealing the principal’s true requirement repairs one judge blind spot but can shift starvation to another type. In pooled evaluation with full calibration labels, robust allocation recovers the starved type in all environments, but its advantage over the best ranking/random mixture is significant only in severe-starvation configurations.",
+        "takeaway": "Audit policies should measure recall by violation type and explicitly balance overall detection against the worst-served type."
+      },
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"580\" viewBox=\"0 0 800 580\" role=\"img\" aria-labelledby=\"title desc\"><title id=\"title\">Audit Starvation: overall recall can hide neglected types</title><desc id=\"desc\">Schematic allocation matrices contrast a starved violation type under score ranking with robust allocation across monitor-score strata.</desc><defs><marker id=\"arrow-d\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#1f2937\"/></marker><marker id=\"arrow-b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#2563eb\"/></marker><marker id=\"arrow-r\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#ef4444\"/></marker><marker id=\"arrow-g\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\" markerUnits=\"userSpaceOnUse\"><polygon points=\"0,0 8,4 0,8\" fill=\"#16a34a\"/></marker></defs><g font-family=\"Helvetica, Arial, sans-serif\"><rect width=\"800\" height=\"580\" fill=\"white\"/><text x=\"32\" y=\"40\" font-size=\"28\" fill=\"#1f2937\" font-weight=\"700\" text-anchor=\"start\">Audit Starvation</text><text x=\"32\" y=\"68\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">A high aggregate recall can hide a missed violation type</text><text x=\"32\" y=\"113\" font-size=\"21\" fill=\"#ef4444\" font-weight=\"700\" text-anchor=\"start\">Score-ranked audits</text><text x=\"465\" y=\"113\" font-size=\"21\" fill=\"#2563eb\" font-weight=\"700\" text-anchor=\"start\">Robust allocation</text><text x=\"32\" y=\"140\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Fitted likelihood-ratio ranking</text><text x=\"465\" y=\"140\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Linear program over score strata</text><text x=\"32\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Type</text><text x=\"143\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"190\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">2</text><text x=\"237\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">3</text><text x=\"284\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">4</text><text x=\"50\" y=\"223\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">A</text><rect x=\"122\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"169\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#ef4444\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"216\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#ef4444\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"263\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#ef4444\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"50\" y=\"273\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">B</text><rect x=\"122\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"169\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"216\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#ef4444\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"263\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#ef4444\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"50\" y=\"323\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">C</text><rect x=\"122\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"169\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"216\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"263\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"118\" y=\"363\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Monitor-score strata</text><text x=\"465\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Type</text><text x=\"576\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">1</text><text x=\"623\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">2</text><text x=\"670\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">3</text><text x=\"717\" y=\"181\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">4</text><text x=\"483\" y=\"223\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">A</text><rect x=\"555\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"602\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"649\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#2563eb\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"696\" y=\"198\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#2563eb\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"483\" y=\"273\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">B</text><rect x=\"555\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"602\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"649\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"696\" y=\"248\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#2563eb\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"483\" y=\"323\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">C</text><rect x=\"555\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#2563eb\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"602\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#2563eb\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"649\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><rect x=\"696\" y=\"298\" width=\"40\" height=\"36\" rx=\"3\" fill=\"#f8fafc\" stroke=\"#cbd5e1\" stroke-width=\"1\"/><text x=\"551\" y=\"363\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Monitor-score strata</text><rect x=\"35\" y=\"295\" width=\"280\" height=\"48\" rx=\"4\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\"/><text x=\"32\" y=\"401\" font-size=\"16\" fill=\"#ef4444\" font-weight=\"600\" text-anchor=\"start\">Type C receives no audits</text><text x=\"465\" y=\"401\" font-size=\"16\" fill=\"#2563eb\" font-weight=\"600\" text-anchor=\"start\">Worst-type recall considered</text><path d=\"M 341,257 L 434,257\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"1.8\" marker-end=\"url(#arrow-d)\"/><text x=\"388\" y=\"223\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">Budget</text><text x=\"388\" y=\"243\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"middle\">fixed</text><text x=\"32\" y=\"433\" font-size=\"14\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Schematic allocations · filled cells indicate audit effort, not measured rates</text><rect x=\"32\" y=\"453\" width=\"736\" height=\"98\" rx=\"8\" fill=\"#f8fafc\" stroke=\"none\" stroke-width=\"1.2\"/><text x=\"50\" y=\"480\" font-size=\"17\" fill=\"#1f2937\" font-weight=\"600\" text-anchor=\"start\">10,800 labeled decisions · 3 environments · 2 worker models</text><text x=\"50\" y=\"509\" font-size=\"16\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">With full calibration labels, robust allocation recovers starved types.</text><text x=\"50\" y=\"534\" font-size=\"15\" fill=\"#64748b\" font-weight=\"400\" text-anchor=\"start\">Advantage over ranking/random mixtures is significant only in severe cases.</text></g></svg>",
+      "rank_model": "gpt-6-astra",
+      "draw_model": "gpt-6-astra"
+    }
+  ],
+  "shortlist": [
+    {
+      "arxiv_id": "2612.40577",
+      "title": "Coding Agents as Task Compilers: From Specifications to State-Centric Visual Control Specialists",
+      "abs_url": "https://arxiv.org/abs/2612.40577",
+      "pdf_url": "https://arxiv.org/pdf/2612.40577",
+      "date": "2026-12-25",
+      "rank": 1,
+      "summary": "Coding agents compile visual tasks into reusable controllers that run independently.",
+      "reason": "Comparable Craftax rewards with roughly 70-fold faster execution suggest a practical route to cheaper visual agents."
+    },
+    {
+      "arxiv_id": "2612.41292",
+      "title": "Beyond target-score optimization: safety-gated recursive self-improvement of clinical AI agents",
+      "abs_url": "https://arxiv.org/abs/2612.41292",
+      "pdf_url": "https://arxiv.org/pdf/2612.41292",
+      "date": "2026-12-25",
+      "rank": 2,
+      "summary": "ClinEvolve improves clinical decision programs and their repair procedure using held-out safety checks.",
+      "reason": "Fresh-agent transfer tests distinguish improvements to the repair process from accumulated patches."
+    },
+    {
+      "arxiv_id": "2612.40338",
+      "title": "A Multi-Agent Method for Detecting and Verifying Technical Flaws and Departures from Codal Intent in Building Codes",
+      "abs_url": "https://arxiv.org/abs/2612.40338",
+      "pdf_url": "https://arxiv.org/pdf/2612.40338",
+      "date": "2026-12-25",
+      "rank": 3,
+      "summary": "Adversarial agent teams audit building codes for conflicting or unsafe provisions.",
+      "reason": "Blind engineer verification found 24 flaws leading to unconservative designs, demonstrating tangible engineering value."
+    },
+    {
+      "arxiv_id": "2612.40984",
+      "title": "OneCritic: Unified Video Generation Evaluation via Self-Evolving Harnesses and Verifiable RL",
+      "abs_url": "https://arxiv.org/abs/2612.40984",
+      "pdf_url": "https://arxiv.org/pdf/2612.40984",
+      "date": "2026-12-25",
+      "rank": 4,
+      "summary": "OneCritic jointly evolves evaluation workflows and trains evidence-grounded critics for generated video.",
+      "reason": "Matching verdicts to spatial and temporal evidence tackles reward hacking across changing production criteria."
+    },
+    {
+      "arxiv_id": "2612.40054",
+      "title": "Code Migration Benchmark: Evaluating AI Models' Autonomous Code Migration Performance",
+      "abs_url": "https://arxiv.org/abs/2612.40054",
+      "pdf_url": "https://arxiv.org/pdf/2612.40054",
+      "date": "2026-12-25",
+      "rank": 5,
+      "summary": "Code Migration tests autonomous program translation using hidden behavioral checks across modern languages and COBOL.",
+      "reason": "The strongest of 23 models passes only 55.1% of test cases, exposing a substantial software-modernization gap."
+    },
+    {
+      "arxiv_id": "2612.39946",
+      "title": "What Makes an LLM Swarm Police Itself?",
+      "abs_url": "https://arxiv.org/abs/2612.39946",
+      "pdf_url": "https://arxiv.org/pdf/2612.39946",
+      "date": "2026-12-25",
+      "rank": 6,
+      "summary": "A randomized swarm study tests how reporting channels and audits affect cheating and policing.",
+      "reason": "Strong model differences reveal why enforcement based on reports fails when agents rarely report peers."
+    },
+    {
+      "arxiv_id": "2612.40763",
+      "title": "A$^{4}$: Tree-Based Adaptive Action Anticipation and Allocation for LLM Agent Evolution",
+      "abs_url": "https://arxiv.org/abs/2612.40763",
+      "pdf_url": "https://arxiv.org/pdf/2612.40763",
+      "date": "2026-12-25",
+      "rank": 7,
+      "summary": "A4 allocates trajectory-sampling effort using each decision step’s contribution to outcome variance.",
+      "reason": "Its principled sampling strategy reports an 11.7% relative gain over the strongest baseline across three environments."
+    },
+    {
+      "arxiv_id": "2612.40208",
+      "title": "Make: Distributionally Robust Knowledge Editing under Multi-Agent Context Shift",
+      "abs_url": "https://arxiv.org/abs/2612.40208",
+      "pdf_url": "https://arxiv.org/pdf/2612.40208",
+      "date": "2026-12-25",
+      "rank": 8,
+      "summary": "MAKE edits one agent’s knowledge to withstand conflicting roles and peer messages.",
+      "reason": "It addresses interaction-induced failures that isolated knowledge-editing evaluations miss across multiple agent architectures."
+    },
+    {
+      "arxiv_id": "2612.40519",
+      "title": "Research Agents Feed Doubts, Not Beliefs: Auditing Belief Framing in Live-Web Search",
+      "abs_url": "https://arxiv.org/abs/2612.40519",
+      "pdf_url": "https://arxiv.org/pdf/2612.40519",
+      "date": "2026-12-25",
+      "rank": 9,
+      "summary": "A live-web audit measures how users’ stated beliefs and doubts shift research agents’ conclusions.",
+      "reason": "Crossed-evidence experiments link the asymmetric skepticism effect mainly to evidence interpretation."
+    },
+    {
+      "arxiv_id": "2612.40000",
+      "title": "A Good Hunch: Search Agents Write Part of the Answer Before They See a Result",
+      "abs_url": "https://arxiv.org/abs/2612.40000",
+      "pdf_url": "https://arxiv.org/pdf/2612.40000",
+      "date": "2026-12-25",
+      "rank": 10,
+      "summary": "A search-agent audit tracks answer numbers introduced in queries before any results arrive.",
+      "reason": "Frequent echoes of incorrect guesses challenge treating retrieved agreement as independent confirmation."
+    }
+  ],
+  "rank_model": "gpt-6-astra",
+  "draw_model": "gpt-6-astra"
+}
